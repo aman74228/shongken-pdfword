@@ -22,6 +22,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Hide scroll-reveal items only when motion will run them; show everything if the script never arrives.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-on');
+        setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.remove('motion-on'); }, 2500);
+      }
+    </script>
     <slot name="head" />
   </head>
   <body>

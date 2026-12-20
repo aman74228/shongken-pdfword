@@ -23,6 +23,7 @@
     "astro": "5.18.2",
     "coi-serviceworker": "0.1.7",
     "docx-to-pdf-wasm": "0.1.0",
+    "motion": "^15.0.3",
     "typescript": "5.9.3"
   },
   "devDependencies": {

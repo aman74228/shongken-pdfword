@@ -14,6 +14,13 @@ const sizes = [[1440, 900], [1024, 768], [768, 1024], [390, 844], [360, 740]];
     const overflow = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     console.log(`${w}x${h}: picker bottom ${Math.round(box.y + box.height)} / ${h} ${box.y + box.height <= h ? 'VISIBLE' : 'CUT OFF'}; sideways scroll: ${overflow}`);
     await p.screenshot({ path: `${out}/home-${w}x${h}.png` });
+    if (w === 1440 || w === 390) {
+      // Scroll through so every section's reveal plays, then come back up.
+      const hgt = await p.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < hgt; y += Math.round(h / 2)) { await p.evaluate((yy) => scrollTo(0, yy), y); await p.waitForTimeout(350); }
+      await p.waitForTimeout(3800);
+      await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
+    }
     if (w === 1440 || w === 390) await p.screenshot({ path: `${out}/home-${w}-full.png`, fullPage: true });
     await p.close();
   }
