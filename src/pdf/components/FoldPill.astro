@@ -12,10 +12,10 @@
  *
  * With reduced motion it shows the finished PDF page and does not move.
  */
-interface Props { mode?: 'play' | 'progress'; class?: string }
-const { mode = 'play', class: cls = '' } = Astro.props;
+interface Props { mode?: 'play' | 'progress'; class?: string; dir?: 'word' | 'pdf' }
+const { mode = 'play', class: cls = '', dir = 'word' } = Astro.props;
 ---
-<span class:list={['fold', `fold--${mode}`, cls]} data-dir="word" aria-hidden="true">
+<span class:list={['fold', `fold--${mode}`, cls]} data-dir={dir} aria-hidden="true">
   <span class="stage">
     <span class="page">
       <span class="face face--word">

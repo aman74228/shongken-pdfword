@@ -169,15 +169,11 @@ const { id = 'picker', initial = 'word' } = Astro.props;
       picker.querySelector<HTMLElement>(`input[data-input="${mode()}"]`)?.focus();
     });
     picker.querySelector('[data-convert]')!.addEventListener('click', async () => {
-      const note = picker.querySelector('[data-note]')!;
-      if (mode() === 'pdf') {
-        note.textContent = 'PDF to Word is being built and arrives in the next update. Nothing was uploaded.';
-        return;
-      }
       if (!current) return;
+      const tool = mode() === 'pdf' ? 'pdf-to-word' : 'word-to-pdf';
       // The file waits in this browser's storage for the page change, and the tool page deletes it on arrival.
-      const ok = await stashFile(current, 'word-to-pdf');
-      location.href = url(ok ? 'word-to-pdf/?from=home' : 'word-to-pdf/');
+      const ok = await stashFile(current, tool);
+      location.href = url(ok ? `${tool}/?from=home` : `${tool}/`);
     });
     for (const r of picker.querySelectorAll<HTMLInputElement>('.switch input')) r.addEventListener('change', reset);
 

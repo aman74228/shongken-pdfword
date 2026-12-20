@@ -21,3 +21,21 @@ console.log(downloaded === 'invoice-inr.pdf' ? 'PASS  homepage file converted on
 console.log(left === 0 ? 'PASS  stored copy deleted after reading' : 'FAIL  stored copy left: ' + left);
 console.log('URL after:', p.url());
 await b.close();
+
+// The same for a PDF chosen on the homepage in PDF to Word mode.
+{
+  const b2 = await chromium.launch();
+  const ctx2 = await b2.newContext({ acceptDownloads: true });
+  const q = await ctx2.newPage();
+  let got = null;
+  q.on('download', (d) => (got = d.suggestedFilename()));
+  await q.goto(base);
+  await q.locator('#picker .switch label', { hasText: 'PDF to Word' }).click();
+  await q.locator('#picker input[data-input="pdf"]').setInputFiles('tests/fixtures/pdf/invoice-inr.pdf');
+  await q.locator('#picker [data-convert]').click();
+  await q.waitForURL(/pdf-to-word/);
+  await q.waitForFunction(() => document.querySelector('.item')?.dataset.status === 'done', null, { timeout: 120000 });
+  await q.waitForTimeout(500);
+  console.log(got === 'invoice-inr.docx' ? 'PASS  homepage PDF converted on the PDF to Word page' : 'FAIL  PDF handoff: ' + got);
+  await b2.close();
+}

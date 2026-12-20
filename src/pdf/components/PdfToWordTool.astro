@@ -1,0 +1,353 @@
+---
+/**
+ * The PDF to Word tool: the same white card as Word to PDF, changing state in place.
+ * Empty → files listed (page count and a first-page picture) → working → done, or a clear error.
+ * A Word file downloads by itself unless the reader noticed something that may not come through:
+ * then the notes are shown first and the person downloads when ready (rule 6).
+ */
+import FoldPill from './FoldPill.astro';
+import './tool-card.css';
+import { MAX_BYTES } from '../pdf2word/converter';
+const maxMb = Math.round(MAX_BYTES / 1024 / 1024);
+---
+<section class="tool-card p2w" data-p2w aria-labelledby="p2w-title">
+  <h2 class="visually-hidden" id="p2w-title">Convert PDF to Word</h2>
+
+  <div class="drop" data-drop>
+    <div class="empty" data-empty>
+      <span class="chip chip--pdf">PDF</span>
+      <p class="drop-title">Drop PDF files here</p>
+      <label class="btn btn-primary choose">
+        <input class="visually-hidden" type="file" multiple accept=".pdf,application/pdf" data-input />
+        Choose PDF file
+      </label>
+      <p class="meta">.pdf, up to {maxMb} MB each. You can choose several.</p>
+      <p class="notice" data-unsupported hidden></p>
+    </div>
+
+    <div class="queue" data-queue hidden>
+      <div class="status" data-status hidden>
+        <span class="status-pill"><FoldPill mode="progress" dir="pdf" /></span>
+        <div class="status-text">
+          <p class="stage" data-stage>Reading the PDF</p>
+          <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><span data-bar-fill></span></div>
+        </div>
+        <button type="button" class="btn-text" data-cancel>Cancel</button>
+      </div>
+
+      <ol class="items" data-items aria-label="Files"></ol>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary convert" data-convert>Convert to Word</button>
+        <label class="btn-text add" data-add>
+          <input class="visually-hidden" type="file" multiple accept=".pdf,application/pdf" data-input />
+          Add more files
+        </label>
+        <button type="button" class="btn btn-quiet-ink again" data-again hidden>Convert another</button>
+      </div>
+      <p class="touchups" data-touchups hidden>Simple layouts come through closely. Complex ones may need a few touch-ups in Word.</p>
+    </div>
+  </div>
+
+  <p class="private">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z"/></svg>
+    Your file stays on your device
+  </p>
+  <p class="visually-hidden" role="status" aria-live="polite" data-live></p>
+</section>
+
+<template data-item-template>
+  <li class="item">
+    <span class="thumb" data-thumb><span class="chip chip--pdf" data-chip>PDF</span></span>
+    <div class="info">
+      <p class="name" data-name></p>
+      <p class="state" data-state></p>
+    </div>
+    <div class="item-actions">
+      <a class="btn btn-ink download" data-download hidden>Download Word file</a>
+      <button type="button" class="remove" data-remove>Remove</button>
+    </div>
+    <ul class="notes" data-notes hidden></ul>
+    <form class="unlock" data-unlock hidden>
+      <label class="visually-hidden" data-pw-label>Password</label>
+      <input type="password" autocomplete="off" data-pw placeholder="Password" />
+      <button type="submit" class="btn-ink">Unlock</button>
+    </form>
+  </li>
+</template>
+
+<style>
+  .touchups { color: var(--color-ink-muted); font-size: var(--text-small); }
+  .touchups[hidden] { display: none; }
+</style>
+
+<script>
+  import { PdfToWord, PdfError, inspectPdf, supported, type PdfProblem, type PdfInspection } from '../pdf2word/converter';
+  import { MESSAGES } from '../pdf2word/messages';
+  import { takeFile } from '../handoff';
+
+  type Status = 'checking' | 'ready' | 'locked' | 'waiting' | 'converting' | 'done' | 'error' | 'cancelled';
+  interface Item {
+    id: number; file: File; status: Status; inspection?: PdfInspection; problem?: PdfProblem; password?: string;
+    docx?: Blob; docxUrl?: string; pages?: number; thumbUrl?: string; notes?: string[]; el: HTMLLIElement;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-p2w]')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const drop = $('[data-drop]'), empty = $('[data-empty]'), queue = $('[data-queue]');
+  const list = $<HTMLOListElement>('[data-items]');
+  const status = $('[data-status]'), stage = $('[data-stage]'), bar = $('[data-bar]'), barFill = $('[data-bar-fill]');
+  const fold = status.querySelector<HTMLElement>('.fold')!;
+  const convertBtn = $<HTMLButtonElement>('[data-convert]'), againBtn = $<HTMLButtonElement>('[data-again]'), addLabel = $('[data-add]');
+  const touchups = $('[data-touchups]');
+  const live = $('[data-live]');
+  const tpl = document.querySelector<HTMLTemplateElement>('[data-item-template]')!;
+
+  const engine = new PdfToWord();
+  const fmt = (b: number) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
+  const docxName = (n: string) => n.replace(/\.pdf$/i, '') + '.docx';
+  const announce = (t: string) => { live.textContent = ''; setTimeout(() => (live.textContent = t), 50); };
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  let items: Item[] = [];
+  let nextId = 1;
+  let running = false;
+
+  // --- Progress: the fold pill is driven by --p (0 to 1) -------------------------------
+  let shownP = 0, targetP = 0, raf = 0;
+  const setProgress = (p: number) => {
+    targetP = Math.max(0, Math.min(1, p));
+    if (!raf) raf = requestAnimationFrame(tick);
+    barFill.style.transform = `scaleX(${targetP})`;
+    bar.setAttribute('aria-valuenow', String(Math.round(targetP * 100)));
+  };
+  const tick = () => {
+    shownP += (targetP - shownP) * 0.12;
+    if (Math.abs(targetP - shownP) < 0.002) shownP = targetP;
+    fold.style.setProperty('--p', shownP.toFixed(3));
+    raf = shownP === targetP ? 0 : requestAnimationFrame(tick);
+  };
+  const resetProgress = () => { shownP = targetP = 0; fold.style.setProperty('--p', '0'); barFill.style.transform = 'scaleX(0)'; };
+
+  // --- Rendering -----------------------------------------------------------------------
+  const stateText = (it: Item): string => {
+    const size = fmt(it.file.size);
+    const pages = it.inspection?.pages ? ` · ${plural(it.inspection.pages, 'page')}` : '';
+    switch (it.status) {
+      case 'checking': return `${size} · Checking…`;
+      case 'ready': return `${size}${pages} · Ready`;
+      case 'locked': return `${size} · Locked with a password`;
+      case 'waiting': return `${size}${pages} · Waiting`;
+      case 'converting': return `${size}${pages} · Converting…`;
+      case 'done': return `Word file ready · ${fmt(it.docx!.size)}${it.notes?.length ? ' · Check the notes below, then download' : ''}`;
+      case 'cancelled': return `${size} · Cancelled`;
+      case 'error': return MESSAGES[it.problem ?? 'failed'].title;
+    }
+  };
+
+  function render(it: Item) {
+    const el = it.el;
+    el.dataset.status = it.status === 'locked' && it.problem === 'wrong-password' ? 'locked' : it.status;
+    el.querySelector('[data-name]')!.textContent = it.status === 'done' ? docxName(it.file.name) : it.file.name;
+    const st = el.querySelector<HTMLElement>('[data-state]')!;
+    st.textContent = it.status === 'locked' && it.problem === 'wrong-password' ? MESSAGES['wrong-password'].title : stateText(it);
+    if (it.status === 'error' || it.status === 'locked') {
+      const next = document.createElement('span');
+      next.className = 'next';
+      next.textContent = MESSAGES[it.status === 'locked' ? (it.problem === 'wrong-password' ? 'wrong-password' : 'locked') : (it.problem ?? 'failed')].next;
+      st.append(next);
+    }
+    const notes = el.querySelector<HTMLUListElement>('[data-notes]')!;
+    const n = it.status === 'done' ? (it.notes ?? []) : [];
+    notes.replaceChildren(...n.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+    notes.hidden = n.length === 0;
+    el.querySelector<HTMLFormElement>('[data-unlock]')!.hidden = it.status !== 'locked';
+
+    const thumb = el.querySelector<HTMLElement>('[data-thumb]')!;
+    if (it.thumbUrl && !thumb.querySelector('img')) {
+      const img = new Image(); img.src = it.thumbUrl; img.alt = ''; thumb.replaceChildren(img);
+    }
+    const dl = el.querySelector<HTMLAnchorElement>('[data-download]')!;
+    dl.hidden = it.status !== 'done';
+    if (it.docxUrl) { dl.href = it.docxUrl; dl.download = docxName(it.file.name); }
+    dl.classList.toggle('btn-primary', items.length === 1);
+    dl.classList.toggle('btn-ink', items.length !== 1);
+    el.querySelector<HTMLButtonElement>('[data-remove]')!.hidden = it.status === 'converting' || it.status === 'waiting';
+  }
+
+  function renderAll() {
+    const has = items.length > 0;
+    empty.hidden = has; queue.hidden = !has;
+    drop.classList.toggle('has-files', has);
+    items.forEach(render);
+    const ready = items.some((i) => i.status === 'ready' || i.status === 'cancelled');
+    const pending = items.some((i) => i.status === 'waiting' || i.status === 'converting' || i.status === 'checking');
+    convertBtn.hidden = running || !ready;
+    const finished = has && !running && !ready && !pending;
+    againBtn.hidden = !finished;
+    addLabel.hidden = running ? false : finished && items.every((i) => i.status !== 'locked');
+    touchups.hidden = !items.some((i) => i.status === 'done');
+  }
+
+  // --- Adding files --------------------------------------------------------------------
+  async function addFiles(files: File[]) {
+    const added: Item[] = [];
+    for (const file of files) {
+      const el = tpl.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+      const it: Item = { id: nextId++, file, status: 'checking', el };
+      const pw = el.querySelector<HTMLInputElement>('[data-pw]')!;
+      pw.id = `p2w-pw-${it.id}`;
+      el.querySelector<HTMLLabelElement>('[data-pw-label]')!.htmlFor = pw.id;
+      el.querySelector('[data-remove]')!.addEventListener('click', () => removeItem(it));
+      el.querySelector('[data-remove]')!.setAttribute('aria-label', `Remove ${file.name}`);
+      el.querySelector('[data-download]')!.setAttribute('aria-label', `Download ${docxName(file.name)}`);
+      el.querySelector('[data-unlock]')!.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!pw.value) { pw.focus(); return; }
+        it.password = pw.value; it.problem = undefined;
+        it.status = running ? 'waiting' : 'ready';
+        pw.value = '';
+        renderAll();
+        if (!running) void start();
+      });
+      items.push(it); added.push(it);
+      list.append(el);
+      renderAll();
+    }
+    for (const it of added) {
+      it.inspection = await inspectPdf(it.file).catch(() => ({ problem: 'failed' as PdfProblem }));
+      const p = it.inspection.problem;
+      if (it.inspection.thumb) it.thumbUrl = URL.createObjectURL(it.inspection.thumb);
+      if (p === 'locked') it.status = 'locked';
+      else if (p) { it.status = 'error'; it.problem = p; }
+      else it.status = running ? 'waiting' : 'ready';
+      renderAll();
+      if (p) announce(`${it.file.name}: ${MESSAGES[p].title}`);
+    }
+    const first = items.find((i) => i.status === 'locked');
+    if (first) first.el.querySelector<HTMLInputElement>('[data-pw]')!.focus();
+    else if (!convertBtn.hidden) convertBtn.focus();
+  }
+
+  function removeItem(it: Item) {
+    if (it.docxUrl) URL.revokeObjectURL(it.docxUrl);
+    if (it.thumbUrl) URL.revokeObjectURL(it.thumbUrl);
+    it.el.remove();
+    items = items.filter((i) => i !== it);
+    renderAll();
+    (items.length ? convertBtn.hidden ? addLabel.querySelector('input')! : convertBtn : root.querySelector<HTMLInputElement>('[data-empty] [data-input]')!).focus();
+  }
+
+  // --- Converting ----------------------------------------------------------------------
+  async function start() {
+    const todo = items.filter((i) => i.status === 'ready' || i.status === 'cancelled');
+    if (!todo.length) return;
+    if (!supported()) { showUnsupported(); return; }
+    todo.forEach((i) => (i.status = 'waiting'));
+    if (running) { renderAll(); return; }
+    running = true;
+    renderAll();
+    status.hidden = false;
+    let it: Item | undefined;
+    while (running && (it = items.find((i) => i.status === 'waiting'))) {
+      const batch = items.filter((i) => ['waiting', 'converting', 'done'].includes(i.status));
+      const n = batch.indexOf(it) + 1, total = batch.length;
+      const label = total > 1 ? ` (${n} of ${total})` : '';
+      it.status = 'converting';
+      renderAll();
+      resetProgress();
+      stage.textContent = `Reading the PDF${label}`;
+      announce(`Converting ${it.file.name}`);
+      try {
+        const bytes = new Uint8Array(await it.file.arrayBuffer());
+        const r = await engine.convert(bytes, it.password, (s, p) => {
+          if (s === 'read') {
+            const pages = it!.inspection?.pages ?? 0;
+            const page = Math.min(pages, Math.floor((p / 100) * pages) + 1);
+            stage.textContent = pages > 1 ? `Reading page ${page} of ${pages}${label}` : `Reading the PDF${label}`;
+            setProgress((p / 100) * 0.85);
+          } else { stage.textContent = `Writing the Word file${label}`; setProgress(0.9); }
+        });
+        setProgress(1);
+        it.docx = r.docx; it.notes = r.notes; it.pages = r.pages;
+        it.docxUrl = URL.createObjectURL(r.docx);
+        it.status = 'done';
+        renderAll();
+        if (!r.notes.length) { save(it); announce(`${docxName(it.file.name)} is ready and downloading.`); }
+        else announce(`${docxName(it.file.name)} is ready. ${plural(r.notes.length, 'note')} about what may not come through. Download when ready.`);
+      } catch (e) {
+        const problem: PdfProblem = e instanceof PdfError ? e.problem : 'failed';
+        if (problem === 'cancelled') { it.status = 'cancelled'; break; }
+        if (problem === 'wrong-password' || problem === 'locked') { it.status = 'locked'; it.problem = it.password ? 'wrong-password' : undefined; it.password = undefined; }
+        else { it.status = 'error'; it.problem = problem; }
+        renderAll();
+        announce(`${it.file.name}: ${MESSAGES[it.problem ?? 'locked'].title}`);
+        if (it.status === 'locked') it.el.querySelector<HTMLInputElement>('[data-pw]')!.focus();
+      }
+    }
+    running = false;
+    status.hidden = true;
+    renderAll();
+    if (!againBtn.hidden) {
+      const firstDone = items.find((i) => i.status === 'done');
+      (firstDone ? firstDone.el.querySelector<HTMLElement>('[data-download]')! : againBtn).focus();
+    }
+  }
+
+  function save(it: Item) {
+    const a = document.createElement('a');
+    a.href = it.docxUrl!; a.download = docxName(it.file.name);
+    document.body.append(a); a.click(); a.remove();
+  }
+
+  function showUnsupported() {
+    const n = $('[data-unsupported]');
+    n.textContent = `${MESSAGES['unsupported-browser'].title} ${MESSAGES['unsupported-browser'].next}`;
+    n.hidden = false;
+    for (const i of items) if (i.status === 'ready') { i.status = 'error'; i.problem = 'unsupported-browser'; }
+    renderAll();
+    announce(n.textContent);
+  }
+
+  // --- Events --------------------------------------------------------------------------
+  for (const input of root.querySelectorAll<HTMLInputElement>('[data-input]')) {
+    input.addEventListener('change', () => { const f = [...(input.files ?? [])]; input.value = ''; if (f.length) void addFiles(f); });
+  }
+  convertBtn.addEventListener('click', () => void start());
+  $('[data-cancel]').addEventListener('click', () => {
+    running = false;
+    engine.cancel();
+    for (const i of items) if (i.status === 'waiting' || i.status === 'converting') i.status = 'cancelled';
+    status.hidden = true;
+    renderAll();
+    announce('Cancelled. Nothing was saved.');
+    convertBtn.focus();
+  });
+  againBtn.addEventListener('click', () => {
+    for (const i of [...items]) { if (i.docxUrl) URL.revokeObjectURL(i.docxUrl); if (i.thumbUrl) URL.revokeObjectURL(i.thumbUrl); i.el.remove(); }
+    items = [];
+    renderAll();
+    root.querySelector<HTMLInputElement>('[data-empty] [data-input]')!.focus();
+  });
+
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('is-over'); });
+  drop.addEventListener('dragleave', (e) => { if (!drop.contains(e.relatedTarget as Node)) drop.classList.remove('is-over'); });
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('is-over');
+    const f = [...(e.dataTransfer?.files ?? [])];
+    if (f.length) void addFiles(f);
+  });
+
+  // --- A file chosen on the homepage ---------------------------------------------------
+  if (new URLSearchParams(location.search).has('from')) {
+    void (async () => {
+      const f = await takeFile('pdf-to-word');
+      history.replaceState(null, '', location.pathname + location.hash);
+      if (!f) return;
+      await addFiles([f]);
+      void start();
+    })();
+  }
+  if (!supported()) showUnsupported();
+</script>
