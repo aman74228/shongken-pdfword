@@ -1,11 +1,223 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../brand/components/Header.astro';
+import Footer from '../brand/components/Footer.astro';
+import FoldPill from '../pdf/components/FoldPill.astro';
+import FilePicker from '../pdf/components/FilePicker.astro';
 import { url } from '../lib/url';
+
+const nav = [
+  { href: '#tools', label: 'Tools' },
+  { href: '#privacy', label: 'Privacy' },
+  { href: '#questions', label: 'Questions' },
+];
+
+const faqs = [
+  {
+    q: 'Is it free?',
+    a: 'Yes. There is no sign-up, no watermark and no limit on how many files you convert.',
+  },
+  {
+    q: 'Is my file uploaded anywhere?',
+    a: 'No. The converter runs inside your browser, so your file is read and converted on your own phone or computer. It is never sent to a server.',
+  },
+  {
+    q: 'Why is the first Word to PDF conversion slower?',
+    a: 'The first time, your browser downloads the converter, about 74 MB. It is saved on your device, so the next conversions start in a few seconds without downloading again.',
+  },
+  {
+    q: 'Does it keep Hindi, Gujarati and the ₹ sign?',
+    a: 'Yes. Word to PDF includes fonts for Hindi and Gujarati, and keeps the rupee sign, tables, images, headers, footers and page numbers.',
+  },
+  {
+    q: 'Does it work on my phone?',
+    a: 'Yes, in recent versions of Safari, Chrome, Edge and Firefox. The Word to PDF converter needs about 1 GB of memory, so very old phones may not manage it. If that happens, you will see a message rather than a broken file.',
+  },
+];
 ---
-<Base title="Shongken PDF" description="Word to PDF and PDF to Word in your browser. Nothing uploaded.">
-  <main style="font: 18px/1.5 system-ui, sans-serif; background:#0B0910; color:#F6F3FB; min-height:100vh; margin:0; padding:48px 24px;">
-    <h1>Shongken PDF</h1>
-    <p>Under construction. Phase 0: engine testing.</p>
-    <p><a style="color:#C9B6FF" href={url('word-to-pdf/lab/')}>Open the Word to PDF engine test</a></p>
+<Base
+  title="Shongken PDF: Word to PDF and PDF to Word, nothing uploaded"
+  description="Convert Word to PDF and PDF to Word in your browser. Free, no sign-up, and your file is never uploaded."
+>
+  <Header product="Shongken PDF" links={nav} />
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-panel panel">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="display">
+            <span class="line-1">Word <span class="visually-hidden">to</span><FoldPill /> PDF.</span>
+            <span class="line-2">Nothing uploaded.</span>
+          </h1>
+          <p class="lede">
+            Turn Word files into PDFs, and PDFs back into Word, right in your browser. Your file is never sent to a server.
+          </p>
+        </div>
+        <div class="hero-tool">
+          <FilePicker id="picker" />
+        </div>
+      </div>
+    </section>
+
+    <section class="tools wrap" id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">Tools</h2>
+      <ul class="tool-list">
+        <li>
+          <a href={url('word-to-pdf/')}>
+            <span class="tool-name">Word to PDF</span>
+            <span class="tool-desc">Keeps fonts, tables, images, page numbers, Hindi, Gujarati and ₹.</span>
+            <span class="tool-types">.docx · .doc</span>
+          </a>
+        </li>
+        <li>
+          <a href={url('pdf-to-word/')}>
+            <span class="tool-name">PDF to Word</span>
+            <span class="tool-desc">Rebuilds editable paragraphs, headings, lists and simple tables.</span>
+            <span class="tool-types">.pdf</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="privacy wrap" id="privacy" aria-labelledby="privacy-title">
+      <div class="panel privacy-panel">
+        <h2 id="privacy-title">How your file stays private</h2>
+        <p class="privacy-lead">
+          Most converters upload your file to their server. This one brings the converter to you instead: it runs in your browser, so your file never leaves your phone or computer.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt>No upload</dt>
+            <dd>Your file is read and converted inside this browser tab.</dd>
+          </div>
+          <div>
+            <dt>No account</dt>
+            <dd>There is nothing to sign up for, and nothing is stored about you.</dd>
+          </div>
+          <div>
+            <dt>Check it yourself</dt>
+            <dd>Once the converter has loaded, turn off Wi-Fi and mobile data. Converting still works.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="steps wrap" id="how" aria-labelledby="steps-title">
+      <h2 id="steps-title">How it works</h2>
+      <ol class="step-list">
+        <li>
+          <h3>Choose your file</h3>
+          <p>Pick a Word file or a PDF, or drop it on the box above.</p>
+        </li>
+        <li>
+          <h3>Convert</h3>
+          <p>The first time, the converter downloads once and is saved for next time.</p>
+        </li>
+        <li>
+          <h3>Download</h3>
+          <p>Your new file downloads as soon as it is ready, with the same name.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="faq wrap" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
   </main>
+
+  <Footer product="Shongken PDF" links={nav} />
 </Base>
+
+<style>
+  /* Hero */
+  .hero { padding-top: var(--space-2); }
+  .hero-panel {
+    display: grid; gap: var(--space-3);
+    padding: var(--space-3) var(--space-2) var(--space-2);
+  }
+  @media (min-width: 1024px) {
+    .hero-panel {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: var(--space-6);
+      padding: var(--space-6);
+    }
+  }
+  .display {
+    font-size: var(--text-display); line-height: var(--leading-tight); letter-spacing: var(--tracking-display);
+    font-weight: 800;
+  }
+  .display span[class^='line'] { display: block; }
+  .line-2 { color: var(--color-text-muted); }
+  .lede { margin-top: var(--space-2); color: var(--color-text-muted); font-size: var(--text-body); max-width: 34em; }
+  @media (min-width: 768px) {
+    .hero-panel { padding: var(--space-5); }
+    .lede { margin-top: var(--space-3); font-size: var(--text-body-lg); }
+  }
+
+  section h2 { font-size: var(--text-h2); line-height: 1.05; letter-spacing: var(--tracking-heading); }
+
+  /* Tools: a list, not a row of cards */
+  .tools { margin-top: var(--space-12); }
+  .tool-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; border-top: 1px solid var(--color-panel-line); }
+  .tool-list li { border-bottom: 1px solid var(--color-panel-line); }
+  .tool-list a {
+    display: grid; gap: var(--space-1); padding: var(--space-3) 0; color: var(--color-text); text-decoration: none;
+  }
+  @media (min-width: 768px) {
+    .tool-list a { grid-template-columns: 16rem 1fr auto; align-items: baseline; gap: var(--space-4); }
+  }
+  .tool-name { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; transition: color var(--motion-fast) var(--ease); }
+  .tool-list a:hover .tool-name { color: var(--color-accent); }
+  .tool-desc { color: var(--color-text-muted); }
+  .tool-types { color: var(--color-text-muted); font-size: var(--text-small); }
+
+  /* Privacy */
+  .privacy { margin-top: var(--space-12); }
+  .privacy-panel { padding: var(--space-5) var(--space-3); display: grid; gap: var(--space-4); }
+  @media (min-width: 1024px) {
+    .privacy-panel { padding: var(--space-8); grid-template-columns: 1fr 1fr; column-gap: var(--space-8); }
+    .privacy-panel h2 { grid-column: 1 / -1; max-width: 14em; }
+  }
+  .privacy-lead { font-size: var(--text-body-lg); color: var(--color-text); max-width: 32em; }
+  .facts { margin: 0; display: grid; gap: var(--space-3); }
+  .facts dt { font-weight: 800; font-size: 1.125rem; }
+  .facts dd { margin: 4px 0 0; color: var(--color-text-muted); }
+
+  /* Steps: a real sequence, so numbers are meaningful */
+  .steps { margin-top: var(--space-12); }
+  .step-list { list-style: none; counter-reset: step; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+  @media (min-width: 768px) { .step-list { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); } }
+  .step-list li { counter-increment: step; padding-top: var(--space-3); border-top: 1px solid var(--color-panel-line); }
+  .step-list li::before {
+    content: counter(step); display: block; margin-bottom: var(--space-2);
+    font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .step-list h3 { font-size: var(--text-h3); }
+  .step-list p { margin-top: var(--space-1); color: var(--color-text-muted); }
+
+  /* Questions */
+  .faq { margin-top: var(--space-12); }
+  .faq-list { margin-top: var(--space-4); border-top: 1px solid var(--color-panel-line); max-width: 52rem; }
+  details { border-bottom: 1px solid var(--color-panel-line); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
+    min-height: 64px; padding: var(--space-2) 0; font-weight: 700; font-size: 1.125rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ''; flex: none; width: 12px; height: 12px; margin-right: 4px;
+    border-right: 2px solid var(--color-accent); border-bottom: 2px solid var(--color-accent);
+    transform: rotate(45deg) translateY(-3px); transition: transform var(--motion-base) var(--ease);
+  }
+  details[open] summary::after { transform: rotate(225deg) translateY(-3px); }
+  details p { padding-bottom: var(--space-3); color: var(--color-text-muted); max-width: 40em; }
+  section { scroll-margin-top: var(--space-3); }
+</style>

@@ -1,0 +1,181 @@
+---
+/**
+ * The white file picker card: the brightest thing on the page.
+ * The Word to PDF / PDF to Word switch works without JavaScript (radio buttons + CSS :has()).
+ * A small script shows the "Selected" state. Conversion itself is wired in Phase 2 and 3.
+ */
+interface Props { id?: string; initial?: 'word' | 'pdf'; headingLevel?: 2 | 3 }
+const { id = 'picker', initial = 'word' } = Astro.props;
+---
+<section class="picker" id={id} aria-labelledby={`${id}-title`}>
+  <h2 class="visually-hidden" id={`${id}-title`}>Choose a file to convert</h2>
+
+  <fieldset class="switch">
+    <legend class="visually-hidden">Conversion</legend>
+    <label><input type="radio" name={`${id}-mode`} value="word" checked={initial === 'word'} /><span>Word to PDF</span></label>
+    <label><input type="radio" name={`${id}-mode`} value="pdf" checked={initial === 'pdf'} /><span>PDF to Word</span></label>
+  </fieldset>
+
+  <div class="drop" data-drop>
+    <div class="empty">
+      <span class="chip chip--word for-word">DOCX</span>
+      <span class="chip chip--pdf for-pdf">PDF</span>
+      <p class="drop-title">
+        <span class="for-word">Drop a Word file here</span>
+        <span class="for-pdf">Drop a PDF here</span>
+      </p>
+      <label class="btn btn-primary choose for-word">
+        <input class="visually-hidden" type="file" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" data-input="word" />
+        Choose Word file
+      </label>
+      <label class="btn btn-primary choose for-pdf">
+        <input class="visually-hidden" type="file" accept=".pdf,application/pdf" data-input="pdf" />
+        Choose PDF file
+      </label>
+      <p class="meta">
+        <span class="for-word">.docx or .doc</span>
+        <span class="for-pdf">.pdf</span>
+      </p>
+    </div>
+
+    <div class="selected" hidden>
+      <span class="chip" data-chip></span>
+      <div class="file">
+        <p class="file-name" data-name></p>
+        <p class="meta" data-size></p>
+      </div>
+      <button type="button" class="remove" data-remove>Remove</button>
+      <button type="button" class="btn btn-primary convert" data-convert></button>
+      <p class="note" role="status" aria-live="polite" data-note></p>
+    </div>
+  </div>
+
+  <p class="private">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z"/></svg>
+    Your file stays on your device
+  </p>
+</section>
+
+<style>
+  .picker {
+    background: var(--color-card); color: var(--color-ink);
+    border-radius: var(--radius-card); padding: var(--space-2);
+    display: flex; flex-direction: column; gap: var(--space-2);
+  }
+  @media (min-width: 768px) { .picker { padding: var(--space-3); gap: var(--space-3); } }
+
+  /* Mode switch */
+  .switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0; padding: 4px; border: 0;
+    background: #f1edf8; border-radius: var(--radius-pill);
+  }
+  .switch label { position: relative; }
+  .switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .switch span {
+    display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 var(--space-2);
+    border-radius: var(--radius-pill); font-weight: 700; font-size: var(--text-small); color: var(--color-ink-muted);
+    transition: background-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+  }
+  .switch input:checked + span { background: var(--color-card); color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-card-line); }
+  .switch input:focus-visible + span { outline: 3px solid var(--color-action); outline-offset: 2px; }
+
+  /* Drop area */
+  .drop {
+    border: 2px dashed #cfc5e4; border-radius: 20px;
+    min-height: 248px; display: grid; place-items: center; padding: var(--space-3) var(--space-2);
+    transition: border-color var(--motion-fast) var(--ease), background-color var(--motion-fast) var(--ease);
+  }
+  .drop.is-over { border-color: var(--color-action); background: #f7f3ff; }
+  @media (min-width: 768px) { .drop { min-height: 296px; } }
+  .empty[hidden] { display: none; }
+  .empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+  .drop-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; }
+  .meta { color: var(--color-ink-muted); font-size: var(--text-small); }
+
+  .chip {
+    display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: var(--radius-pill);
+    font-weight: 800; font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--color-ink);
+  }
+  .chip--word { background: #dce8ff; }
+  .chip--pdf { background: #ffe1db; }
+
+  .choose { min-height: 56px; padding: 0 var(--space-4); font-size: var(--text-body-lg); }
+  .choose:focus-within { outline: 3px solid var(--color-action); outline-offset: 3px; }
+
+  /* Show the parts for the chosen mode only */
+  .for-pdf { display: none; }
+  .picker:has(input[value='pdf']:checked) .for-pdf { display: revert; }
+  .picker:has(input[value='pdf']:checked) .for-word { display: none; }
+  .picker:has(input[value='pdf']:checked) label.for-pdf,
+  .picker:has(input[value='pdf']:checked) .chip.for-pdf { display: inline-flex; }
+
+  /* Selected state */
+  .selected { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2); }
+  .selected[hidden] { display: none; }
+  .file { min-width: 0; }
+  .file-name { font-weight: 700; overflow-wrap: anywhere; }
+  .remove {
+    background: none; border: 0; color: var(--color-ink-muted); text-decoration: underline; text-underline-offset: 0.2em;
+    cursor: pointer; min-height: 44px; padding: 0 var(--space-1);
+  }
+  .remove:hover { color: var(--color-ink); }
+  .remove:focus-visible { outline: 3px solid var(--color-action); }
+  .convert { grid-column: 1 / -1; min-height: 56px; font-size: var(--text-body-lg); }
+  .convert:focus-visible { outline: 3px solid var(--color-action); outline-offset: 3px; }
+  .note { grid-column: 1 / -1; color: var(--color-ink-muted); font-size: var(--text-small); text-align: center; }
+  .note:empty { display: none; }
+
+  .private { display: flex; align-items: center; justify-content: center; gap: var(--space-1); color: var(--color-ink-muted); font-size: var(--text-small); font-weight: 500; }
+</style>
+
+<script>
+  // Shows the "Selected" state. Converting is added in Phase 2 (Word) and Phase 3 (PDF).
+  const fmt = (b: number) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
+
+  for (const picker of document.querySelectorAll<HTMLElement>('.picker')) {
+    const drop = picker.querySelector<HTMLElement>('[data-drop]')!;
+    const empty = picker.querySelector<HTMLElement>('.empty')!;
+    const selected = picker.querySelector<HTMLElement>('.selected')!;
+    const mode = () => (picker.querySelector<HTMLInputElement>('.switch input:checked')?.value === 'pdf' ? 'pdf' : 'word');
+
+    const show = (file: File) => {
+      const m = mode();
+      picker.querySelector('[data-name]')!.textContent = file.name;
+      picker.querySelector('[data-size]')!.textContent = fmt(file.size);
+      const chip = picker.querySelector<HTMLElement>('[data-chip]')!;
+      chip.textContent = m === 'word' ? (file.name.toLowerCase().endsWith('.doc') ? 'DOC' : 'DOCX') : 'PDF';
+      chip.className = `chip chip--${m}`;
+      picker.querySelector('[data-convert]')!.textContent = m === 'word' ? 'Convert to PDF' : 'Convert to Word';
+      picker.querySelector('[data-note]')!.textContent = '';
+      empty.hidden = true;
+      selected.hidden = false;
+      picker.querySelector<HTMLButtonElement>('[data-convert]')!.focus();
+    };
+    const reset = () => {
+      for (const i of picker.querySelectorAll<HTMLInputElement>('input[type=file]')) i.value = '';
+      selected.hidden = true;
+      empty.hidden = false;
+    };
+
+    for (const input of picker.querySelectorAll<HTMLInputElement>('input[type=file]')) {
+      input.addEventListener('change', () => input.files?.[0] && show(input.files[0]));
+    }
+    picker.querySelector('[data-remove]')!.addEventListener('click', () => {
+      reset();
+      picker.querySelector<HTMLElement>(`input[data-input="${mode()}"]`)?.focus();
+    });
+    picker.querySelector('[data-convert]')!.addEventListener('click', () => {
+      picker.querySelector('[data-note]')!.textContent = 'Converting is added in the next build step. Nothing was uploaded.';
+    });
+    for (const r of picker.querySelectorAll<HTMLInputElement>('.switch input')) r.addEventListener('change', reset);
+
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('is-over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('is-over'));
+    drop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      drop.classList.remove('is-over');
+      const f = e.dataTransfer?.files?.[0];
+      if (f) show(f);
+    });
+  }
+</script>
