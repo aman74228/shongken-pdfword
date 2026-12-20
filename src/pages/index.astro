@@ -6,7 +6,8 @@ import FoldPill from '../pdf/components/FoldPill.astro';
 import FilePicker from '../pdf/components/FilePicker.astro';
 import RouteDiagram from '../pdf/components/RouteDiagram.astro';
 import { url } from '../lib/url';
-import { PAGE_TOOLS } from '../pdf/nav';
+import { SITE_URL } from '../../site.config.mjs';
+import { PAGE_TOOLS, footerGroups } from '../pdf/nav';
 
 const nav = [
   { href: '#tools', label: 'Tools' },
@@ -49,11 +50,24 @@ const faqs = [
     a: 'Yes, in recent versions of Safari, Chrome, Edge and Firefox. Word to PDF needs about 1 GB of memory, so a very old phone may not manage it. If that happens, you will see a message, not a broken file.',
   },
 ];
+
+const home = new URL(url(''), SITE_URL).href;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shongken PDF', url: home, inLanguage: 'en', description: 'Free Word and PDF tools that run in your browser. Files never leave your device.' },
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Shongken PDF', url: home,
+    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in a web browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    description: 'Convert Word to PDF and PDF to Word, merge, split, rotate and reorder PDFs, and convert JPG to PDF and PDF to JPG in your browser.',
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
 ---
 <Base
   title="Shongken PDF: Word to PDF and PDF to Word in your browser"
   description="Convert Word to PDF and PDF to Word right in your browser. Free, no sign-up, and your file never leaves your device."
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Header product="Shongken PDF" links={nav} />
 
   <main id="main">
@@ -239,7 +253,7 @@ const faqs = [
     </section>
   </main>
 
-  <Footer product="Shongken PDF" links={nav} />
+  <Footer product="Shongken PDF" groups={footerGroups()} />
 </Base>
 
 <script>

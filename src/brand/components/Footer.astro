@@ -1,17 +1,26 @@
 ---
+// Shongken footer: product name, one plain line about privacy, and columns of links.
 import { url } from '../../lib/url';
-interface Props { product: string; links?: { href: string; label: string }[] }
-const { product, links = [] } = Astro.props;
+interface Group { title: string; links: { href: string; label: string }[] }
+interface Props { product: string; groups?: Group[] }
+const { product, groups = [] } = Astro.props;
+const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap row">
-    <div>
+    <div class="about">
       <a class="name" href={url('')} translate="no">{product}</a>
       <p class="muted">A free tool by <span translate="no">Shongken</span>. Your files never leave your device.</p>
+      <p class="muted small">© {year} <span translate="no">Shongken</span></p>
     </div>
-    {links.length > 0 && (
-      <nav aria-label="Footer">
-        <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    {groups.length > 0 && (
+      <nav class="cols" aria-label="Footer">
+        {groups.map((g) => (
+          <div>
+            <h2 class="col-title">{g.title}</h2>
+            <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </div>
+        ))}
       </nav>
     )}
   </div>
@@ -19,8 +28,17 @@ const { product, links = [] } = Astro.props;
 
 <style>
   .site-footer { padding: var(--space-8) 0 var(--space-6); margin-top: var(--space-2); }
-  .row { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; align-items: flex-start; }
+  .row { display: grid; gap: var(--space-5); }
+  @media (min-width: 1024px) { .row { grid-template-columns: 1fr 2fr; gap: var(--space-8); } }
   .name { color: var(--color-text); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
-  .muted { color: var(--color-text-muted); margin-top: var(--space-1); font-size: var(--text-small); }
-  ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--text-small); }
+  .muted { color: var(--color-text-muted); margin-top: var(--space-1); font-size: var(--text-small); max-width: 22rem; }
+  .small { font-size: 0.875rem; }
+  .cols { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+  .col-title { font-size: var(--text-small); font-weight: 700; color: var(--color-text-muted); letter-spacing: 0.01em; }
+  ul { margin: var(--space-1) 0 0; padding: 0; list-style: none; display: grid; }
+  a:not(.name) {
+    display: inline-flex; align-items: center; min-height: 40px; color: var(--color-text); text-decoration: none;
+    font-size: var(--text-small); font-weight: 500;
+  }
+  a:not(.name):hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.2em; }
 </style>

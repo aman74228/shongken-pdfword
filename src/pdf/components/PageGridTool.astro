@@ -78,7 +78,7 @@ const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reo
 
       <div class="actions">
         <button type="button" class="btn btn-primary convert" data-go>{action}</button>
-        <a class="btn btn-ink download" data-download hidden>Download</a>
+        <button type="button" class="btn btn-ink download" data-download hidden>Download</button>
         <p class="result" data-result hidden></p>
       </div>
     </div>
@@ -161,7 +161,7 @@ const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reo
   const drop = $('[data-drop]'), empty = $('[data-empty]'), work = $('[data-work]');
   const list = $<HTMLOListElement>('[data-pages]');
   const tpl = document.querySelector<HTMLTemplateElement>('[data-page-template]')!;
-  const go = $<HTMLButtonElement>('[data-go]'), dl = $<HTMLAnchorElement>('[data-download]'), result = $('[data-result]');
+  const go = $<HTMLButtonElement>('[data-go]'), dl = $<HTMLButtonElement>('[data-download]'), result = $('[data-result]');
   const status = $('[data-status]'), stage = $('[data-stage]'), barFill = $('[data-bar-fill]'), bar = $('[data-bar]');
   const live = $('[data-live]');
   const announce = (t: string) => { live.textContent = ''; setTimeout(() => (live.textContent = t), 50); };
@@ -170,7 +170,7 @@ const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reo
   let file: File | null = null;
   let doc: any = null;
   let pages: Page[] = [];
-  let outUrl: string | null = null;
+  let lastBlob: { blob: Blob; name: string } | null = null;
   let observer: IntersectionObserver | null = null;
 
   const ICON = {
@@ -393,7 +393,7 @@ const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reo
   }
 
   function resetResult() {
-    if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
+    lastBlob = null;
     dl.hidden = true; result.hidden = true; go.hidden = false;
   }
 
@@ -449,8 +449,7 @@ const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reo
         }
       }
       progress(1);
-      outUrl = URL.createObjectURL(blob);
-      dl.href = outUrl; dl.download = name;
+      lastBlob = { blob, name };
       dl.textContent = name.endsWith('.zip') ? 'Download zip' : name.endsWith('.jpg') ? 'Download JPG' : 'Download PDF';
       dl.hidden = false; go.hidden = true;
       result.textContent = `Ready: ${message}`; result.hidden = false;
@@ -469,7 +468,7 @@ const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reo
   }
 
   go.addEventListener('click', () => void run());
-  dl.addEventListener('click', () => { /* the link downloads */ });
+  dl.addEventListener('click', () => { if (lastBlob) saveBlob(lastBlob.blob, lastBlob.name); });
   $('[data-reset]').addEventListener('click', () => {
     stopOps(); resetResult(); observer?.disconnect();
     if (doc) void doc.destroy();

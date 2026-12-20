@@ -54,6 +54,8 @@ let t0 = t();
 let f = await download(() => page.getByRole('button', { name: 'Merge PDF' }).click());
 check(pages(f) === 14, `merge: 3 + 1 + 10 = ${pages(f)} pages (${secs(t0)})`);
 check(/Resume|Aarav|Priya|Experience/i.test(text(f, 4)), 'merge: page 4 is the resume');
+const again = await download(() => page.getByRole('button', { name: 'Download PDF' }).click());
+check(pages(again) === 14, 'merge: the Download PDF button saves it again');
 check(sizes(f)[1][0] > sizes(f)[1][1] && sizes(f)[0][0] < sizes(f)[0][1], 'merge: page sizes kept (portrait, then landscape)');
 // Corrupt and locked are refused.
 await page.getByRole('button', { name: 'Start over' }).click();
