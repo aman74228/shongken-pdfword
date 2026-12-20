@@ -6,6 +6,7 @@ import FoldPill from '../pdf/components/FoldPill.astro';
 import FilePicker from '../pdf/components/FilePicker.astro';
 import RouteDiagram from '../pdf/components/RouteDiagram.astro';
 import { url } from '../lib/url';
+import { PAGE_TOOLS } from '../pdf/nav';
 
 const nav = [
   { href: '#tools', label: 'Tools' },
@@ -85,7 +86,7 @@ const faqs = [
       <div class="wrap">
         <div class="section-head" data-reveal-group>
           <p class="eyebrow" data-reveal>Tools</p>
-          <h2 id="tools-title" data-reveal>Two converters. Both run on your device.</h2>
+          <h2 id="tools-title" data-reveal>Every tool runs on your device.</h2>
         </div>
         <ul class="tool-grid" data-reveal-group>
           <li data-reveal="rise">
@@ -118,6 +119,18 @@ const faqs = [
               </span>
             </a>
           </li>
+        </ul>
+        <h3 class="more-title" data-reveal>More PDF tools</h3>
+        <ul class="mini-grid" data-reveal-group>
+          {PAGE_TOOLS.map((t) => (
+            <li data-reveal="rise">
+              <a class={`mini mini--${t.tone}`} href={url(`${t.slug}/`)}>
+                <span class="mini-types" aria-hidden="true">{t.from} → {t.to}</span>
+                <span class="mini-name">{t.name}</span>
+                <span class="mini-desc">{t.blurb}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
@@ -390,6 +403,26 @@ const faqs = [
   }
   .tool-go span { transition: transform var(--motion-slow) var(--ease); }
   .tool:hover .tool-go span { transform: translateX(4px); }
+
+  .more-title { margin-top: var(--space-6); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+  .mini-grid { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+  @media (min-width: 560px) { .mini-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .mini-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); } }
+  .mini {
+    display: grid; gap: 4px; height: 100%; padding: var(--space-3); border-radius: 24px; color: var(--color-ink); text-decoration: none;
+    background: #fff; box-shadow: inset 0 0 0 1px var(--color-card-line); transition: transform var(--motion-slow) var(--ease), background-color var(--motion-fast) var(--ease);
+  }
+  .mini:hover { transform: translateY(-3px); }
+  .mini--word:hover { background: var(--color-word-tint); }
+  .mini--pdf:hover { background: var(--color-pdf-tint); }
+  .mini--lavender:hover { background: var(--color-lavender); }
+  .mini-types { justify-self: start; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.02em; padding: 2px 10px; border-radius: var(--radius-pill); }
+  .mini--word .mini-types { background: var(--color-word-tint); color: var(--color-word-ink); }
+  .mini--pdf .mini-types { background: var(--color-pdf-tint); color: var(--color-pdf-ink); }
+  .mini--lavender .mini-types { background: var(--color-lavender); color: #3b2470; }
+  .mini--word:hover .mini-types, .mini--pdf:hover .mini-types, .mini--lavender:hover .mini-types { background: #fff; }
+  .mini-name { margin-top: var(--space-1); font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; }
+  .mini-desc { color: #3d3550; font-size: var(--text-small); }
 
   /* The little page stack on each tool card */
   .pages { position: relative; display: block; width: 80px; height: 100px; margin: var(--space-1) 0 0 var(--space-1); transform-style: preserve-3d; }

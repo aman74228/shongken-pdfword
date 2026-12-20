@@ -1,0 +1,42 @@
+---
+import ToolPage from '../../pdf/components/ToolPage.astro';
+import FileListTool from '../../pdf/components/FileListTool.astro';
+
+const faqs = [
+  { q: 'Is JPG to PDF free?', a: 'Yes. There is no sign-up, no watermark and no limit on the number of pictures.' },
+  { q: 'Are my photos uploaded?', a: 'No. The PDF is made in your browser, on your own phone or computer. Your photos are never sent to a server.' },
+  { q: 'Can I put several photos in one PDF?', a: 'Yes. Choose as many as you like. Each photo becomes one page, in the order shown in the list.' },
+  { q: 'Does it make my photos blurry?', a: 'No. JPG and PNG pictures go into the PDF as they are, without being squeezed again.' },
+  { q: 'Which page size should I choose?', a: '“Same as picture” makes each page the size of its photo. Choose A4 or Letter if you will print it or send it as a document. The photo is fitted inside the page.' },
+  { q: 'Does it work with PNG and iPhone photos?', a: 'PNG works everywhere. iPhone HEIC photos work in Safari. In other browsers, save them as JPG first.' },
+];
+const steps = [
+  { title: 'Choose your pictures', text: 'Tap “Choose pictures”, or drop JPG or PNG files on the box.' },
+  { title: 'Set the order and page size', text: 'Move the pictures into order. Pick a page size, and a white border if you want one.' },
+  { title: 'Convert and download', text: 'Tap “Convert to PDF”. The PDF downloads as soon as it is ready.' },
+];
+const limits = [
+  'Each picture can be up to 50 MB.',
+  'JPG and PNG work in every browser. WebP and GIF are changed to PNG first. HEIC works in Safari only.',
+  'The text in a photo is not made searchable. The page is a picture.',
+];
+---
+<ToolPage
+  path="jpg-to-pdf/"
+  pageTitle="JPG to PDF: turn photos into a PDF, free | Shongken PDF"
+  description="Convert JPG and PNG pictures into one PDF in your browser. Choose the order and page size. Free, no sign-up, no watermark. Your photos never leave your device."
+  crumb="JPG to PDF"
+  appName="Shongken PDF: JPG to PDF"
+  appDescription="Turn JPG and PNG pictures into a PDF in your browser. Your photos never leave your device."
+  lede="Turn photos and scans into one PDF, a page for each picture. It’s free, and your photos never leave your device."
+  howTitle="Convert JPG to PDF in three steps"
+  steps={steps}
+  qualityTitle="Your photos keep their quality"
+  qualityLead="JPG and PNG pictures are placed in the PDF as they are, without being compressed again."
+  limits={limits}
+  faqTitle="About JPG to PDF"
+  faqs={faqs}
+>
+  <Fragment slot="title">JPG to PDF, a page for each photo</Fragment>
+  <FileListTool kind="images" />
+</ToolPage>

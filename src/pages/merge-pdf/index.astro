@@ -1,0 +1,41 @@
+---
+import ToolPage from '../../pdf/components/ToolPage.astro';
+import FileListTool from '../../pdf/components/FileListTool.astro';
+
+const faqs = [
+  { q: 'Is merging PDFs free?', a: 'Yes. There is no sign-up, no watermark and no limit on how many files you join.' },
+  { q: 'Are my PDFs uploaded?', a: 'No. The files are joined in your browser, on your own phone or computer. They are never sent to a server.' },
+  { q: 'Can I change the order?', a: 'Yes. Use the up and down arrows next to each file, or drag a file to a new place. The files are joined from top to bottom.' },
+  { q: 'Does merging lower the quality?', a: 'No. Pages are copied as they are, so text, pictures and fonts stay exactly the same.' },
+  { q: 'Can I merge PDFs that have a password?', a: 'Not yet. Open the file with its password in a PDF reader, save a copy without the password, and add that copy.' },
+];
+const steps = [
+  { title: 'Choose your PDFs', text: 'Tap “Choose PDF files”, or drop two or more PDFs on the box. You can add more at any time.' },
+  { title: 'Put them in order', text: 'Use the arrows or drag the files so they read from top to bottom in the order you want.' },
+  { title: 'Merge and download', text: 'Tap “Merge PDF”. The joined PDF downloads as soon as it is ready, usually in a second or two.' },
+];
+const limits = [
+  'Each file can be up to 200 MB. Very large merges are slower on phones.',
+  'Password-protected PDFs cannot be merged yet.',
+  'Bookmarks and form fields from the original files are not carried over. Links inside pages are kept.',
+];
+---
+<ToolPage
+  path="merge-pdf/"
+  pageTitle="Merge PDF: join PDF files in your browser, free | Shongken PDF"
+  description="Merge PDF files into one PDF in your browser. Free, no sign-up, no watermark. Put files in any order. Your files never leave your device."
+  crumb="Merge PDF"
+  appName="Shongken PDF: Merge PDF"
+  appDescription="Join several PDF files into one PDF in your browser. Your files never leave your device."
+  lede="Join two or more PDFs into one file, in the order you choose. It’s free, and your files never leave your device."
+  howTitle="Merge PDF files in three steps"
+  steps={steps}
+  qualityTitle="Pages are copied as they are"
+  qualityLead="Merging does not convert or compress anything. Every page keeps its text, pictures, fonts and size."
+  limits={limits}
+  faqTitle="About merging PDFs"
+  faqs={faqs}
+>
+  <Fragment slot="title">Merge PDF files into one</Fragment>
+  <FileListTool kind="merge" />
+</ToolPage>

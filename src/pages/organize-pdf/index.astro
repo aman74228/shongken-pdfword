@@ -1,0 +1,41 @@
+---
+import ToolPage from '../../pdf/components/ToolPage.astro';
+import PageGridTool from '../../pdf/components/PageGridTool.astro';
+
+const faqs = [
+  { q: 'Is it free to reorder PDF pages?', a: 'Yes. There is no sign-up and no watermark.' },
+  { q: 'Is my PDF uploaded?', a: 'No. Everything happens in your browser, on your own phone or computer. Your file is never sent to a server.' },
+  { q: 'How do I move a page?', a: 'Drag it to a new place, or use the arrow buttons under it to move it one place earlier or later. The arrows work with a keyboard too.' },
+  { q: 'Can I delete pages as well?', a: 'Yes. Use the bin button under a page to remove it from the new PDF. Your original file is not changed.' },
+  { q: 'Can I rotate pages here too?', a: 'Yes. Each page has turn left and turn right buttons.' },
+];
+const steps = [
+  { title: 'Choose your PDF', text: 'Tap “Choose PDF file” or drop a PDF on the box. You see every page.' },
+  { title: 'Move, turn or remove pages', text: 'Drag pages into a new order, or use the buttons under each page.' },
+  { title: 'Save and download', text: 'Tap “Save PDF”. The new PDF downloads straight away.' },
+];
+const limits = [
+  'Files can be up to 200 MB.',
+  'Password-protected PDFs cannot be changed yet.',
+  'Bookmarks and form fields are not carried over to the new file.',
+];
+---
+<ToolPage
+  path="organize-pdf/"
+  pageTitle="Reorder PDF pages: move, delete and rotate, free | Shongken PDF"
+  description="Reorder, delete and rotate PDF pages in your browser. Drag pages into place and save. Free, no sign-up. Your file never leaves your device."
+  crumb="Reorder PDF pages"
+  appName="Shongken PDF: Reorder PDF pages"
+  appDescription="Move, delete and rotate pages of a PDF in your browser. Your file never leaves your device."
+  lede="Put pages in a new order, take out the ones you don’t need, and turn any that face the wrong way. It’s free, and your file never leaves your device."
+  howTitle="Reorder PDF pages in three steps"
+  steps={steps}
+  qualityTitle="Pages move, nothing else changes"
+  qualityLead="Pages are copied into the new order as they are, so text, pictures and fonts keep their quality."
+  limits={limits}
+  faqTitle="About reordering PDF pages"
+  faqs={faqs}
+>
+  <Fragment slot="title">Reorder PDF pages, drag and drop</Fragment>
+  <PageGridTool kind="organize" />
+</ToolPage>
