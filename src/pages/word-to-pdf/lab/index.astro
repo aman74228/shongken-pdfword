@@ -1,0 +1,290 @@
+---
+// Phase 0 proof page. Plain on purpose: it measures the two Word to PDF engines.
+import Base from '../../../layouts/Base.astro';
+import { url } from '../../../lib/url';
+
+const fixtures = [
+  'resume.docx',
+  'invoice-inr.docx',
+  'long-report.docx',
+  'hindi-gujarati.docx',
+  'images-landscape.docx',
+  'resume-legacy.doc',
+  'corrupt.docx',
+  'empty.docx',
+  'not-a-word-file.docx',
+];
+const coiUrl = url('word-to-pdf/coi-serviceworker.js');
+---
+<Base title="Engine test · Shongken PDF" description="Phase 0 test page for the Word to PDF engines.">
+  <script is:inline slot="head" src={coiUrl}></script>
+  <style is:global>
+    body { font: 16px/1.5 system-ui, sans-serif; background: #0B0910; color: #F6F3FB; margin: 0; padding: 24px; max-width: 960px; }
+    a { color: #C9B6FF; }
+    button, label.btn { font: inherit; background: #7B3FF2; color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; margin: 4px 8px 4px 0; display: inline-block; }
+    button.secondary { background: transparent; color: #C9B6FF; outline: 1px solid #C9B6FF; }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #C9B6FF; outline-offset: 2px; }
+    section { background: #1F1136; border-radius: 24px; padding: 20px 24px; margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #3a2a5a; vertical-align: top; }
+    .muted { color: #B5ABC6; }
+    progress { width: 100%; height: 12px; }
+    textarea { width: 100%; height: 200px; background: #0B0910; color: #F6F3FB; border: 1px solid #3a2a5a; border-radius: 12px; font: 12px/1.4 ui-monospace, monospace; }
+    .ok { color: #9be89b; } .bad { color: #ff9b8f; }
+  </style>
+
+  <h1>Word to PDF engine test</h1>
+  <p class="muted">Phase 0 proof. This page compares two converters. Everything runs on this device: no file is uploaded.</p>
+
+  <section aria-labelledby="env-h">
+    <h2 id="env-h">This device</h2>
+    <p id="env">Checking…</p>
+  </section>
+
+  <section aria-labelledby="eng-h">
+    <h2 id="eng-h">Engines</h2>
+    <p><strong>LibreOffice</strong> <span class="muted" id="lo-size"></span></p>
+    <button id="lo-load" type="button">Load LibreOffice</button>
+    <button id="lo-clear" type="button" class="secondary">Clear downloaded engine</button>
+    <progress id="lo-progress" max="100" value="0" hidden></progress>
+    <p id="lo-status" role="status" aria-live="polite" class="muted"></p>
+    <p><strong>Quick mode</strong> <span class="muted">(docx-to-pdf-wasm, about 1 MB)</span></p>
+    <button id="q-load" type="button">Load Quick mode</button>
+    <p id="q-status" role="status" aria-live="polite" class="muted"></p>
+  </section>
+
+  <section aria-labelledby="run-h">
+    <h2 id="run-h">Tests</h2>
+    <button id="run-all" type="button">Run all test files</button>
+    <label class="btn" for="own">Test my own Word file</label>
+    <input id="own" type="file" accept=".docx,.doc" hidden />
+    <p class="muted">Use only files with nothing private in them.</p>
+    <p id="run-status" role="status" aria-live="polite" class="muted"></p>
+    <table>
+      <thead><tr><th>File</th><th>Engine</th><th>Result</th><th>Time</th><th>Pages</th><th>Size</th><th>Engine memory</th><th>PDF</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="rep-h">
+    <h2 id="rep-h">Report</h2>
+    <p class="muted">After the tests, copy this and send it to the developer.</p>
+    <button id="copy" type="button">Copy report</button>
+    <textarea id="report" readonly aria-label="Test report"></textarea>
+  </section>
+
+  <script define:vars={{ fixtures, base: import.meta.env.BASE_URL }}>
+    window.__labConfig = { fixtures, base };
+  </script>
+
+  <script>
+    import { LibreOfficeEngine } from '../../../lib/engines/libreoffice';
+    import { QuickEngine } from '../../../lib/engines/quick';
+    import { precheckWord } from '../../../lib/engines/precheck';
+
+    const cfg = (window as any).__labConfig as { fixtures: string[]; base: string };
+    const abs = (p: string) => new URL(cfg.base + p, location.href).href;
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const mb = (b: number) => (b / 1048576).toFixed(1) + ' MB';
+    const lo = new LibreOfficeEngine(abs('word-to-pdf/engine/libreoffice/2.3.1/'), abs('fonts/noto/'), 60_000);
+    const quick = new QuickEngine(abs('engines/quick/0.1.0/docx-to-pdf.wasm'));
+    let loReady = false;
+    let qReady = false;
+
+    const report: any = { page: location.href, started: new Date().toISOString(), env: {}, loads: {}, results: [] };
+
+    function env() {
+      const n = navigator as any;
+      const e = {
+        userAgent: navigator.userAgent,
+        crossOriginIsolated: self.crossOriginIsolated,
+        sharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined',
+        deviceMemoryGB: n.deviceMemory ?? null,
+        cpuThreads: navigator.hardwareConcurrency ?? null,
+        saveData: n.connection?.saveData ?? null,
+        connection: n.connection?.effectiveType ?? null,
+        screen: `${screen.width}x${screen.height}@${devicePixelRatio}`,
+        decompressionStream: typeof DecompressionStream !== 'undefined',
+      };
+      report.env = e;
+      $('env').textContent =
+        `Isolated: ${e.crossOriginIsolated ? 'yes' : 'no'} · Threads: ${e.cpuThreads ?? '?'} · Memory: ${e.deviceMemoryGB ?? '?'} GB · Data saver: ${e.saveData ?? '?'} · Connection: ${e.connection ?? '?'}`;
+      if (!e.crossOriginIsolated) $('env').textContent += ' — LibreOffice needs isolation. Reload the page once.';
+    }
+
+    async function pageMemory(): Promise<number | null> {
+      const p = performance as any;
+      try {
+        if (self.crossOriginIsolated && p.measureUserAgentSpecificMemory) return (await p.measureUserAgentSpecificMemory()).bytes;
+      } catch {}
+      return p.memory?.usedJSHeapSize ?? null;
+    }
+
+    function updateReport() {
+      $<HTMLTextAreaElement>('report').value = JSON.stringify(report, null, 2);
+    }
+
+    async function loadLo() {
+      if (loReady) return;
+      const bar = $<HTMLProgressElement>('lo-progress');
+      bar.hidden = false;
+      $<HTMLButtonElement>('lo-load').disabled = true;
+      try {
+        const r = await lo.load((p) => {
+          if (p.stage === 'download') {
+            bar.value = Math.round((p.loaded / p.total) * 100);
+            $('lo-status').textContent = `Getting the converter ready ${bar.value}%${p.fromCache ? ' (from this device)' : ''}`;
+          } else if (p.stage === 'unpack') $('lo-status').textContent = 'Unpacking…';
+          else $('lo-status').textContent = 'Starting…';
+        });
+        loReady = true;
+        const mem = await lo.memoryBytes();
+        report.loads.libreoffice = { ...r.timings, engineMemory: mem, pageMemory: await pageMemory() };
+        $('lo-status').textContent = `Ready in ${(r.timings.total / 1000).toFixed(1)} s (download ${(r.timings.download / 1000).toFixed(1)} s, start ${(r.timings.start / 1000).toFixed(1)} s). Engine memory ${mb(mem)}.`;
+      } catch (err) {
+        report.loads.libreoffice = { error: String(err) };
+        $('lo-status').textContent = 'Failed: ' + (err as Error).message;
+        $<HTMLButtonElement>('lo-load').disabled = false;
+      }
+      updateReport();
+    }
+
+    async function loadQuick() {
+      if (qReady) return;
+      try {
+        const ms = await quick.load();
+        qReady = true;
+        report.loads.quick = { total: ms };
+        $('q-status').textContent = `Ready in ${(ms / 1000).toFixed(2)} s.`;
+      } catch (err) {
+        report.loads.quick = { error: String(err) };
+        $('q-status').textContent = 'Failed: ' + (err as Error).message;
+      }
+      updateReport();
+    }
+
+    function countPages(pdf: Uint8Array): number {
+      const s = new TextDecoder('latin1').decode(pdf);
+      return (s.match(/\/Type\s*\/Page(?!s)/g) || []).length;
+    }
+
+    const outputs: Record<string, Uint8Array> = {};
+
+    async function runOne(name: string, bytes: Uint8Array, engine: 'libreoffice' | 'quick') {
+      const ext = name.split('.').pop()!.toLowerCase();
+      const row: any = { file: name, engine, inputBytes: bytes.length, precheck: precheckWord(bytes, name) };
+      if (engine === 'libreoffice' && lo.dead) {
+        loReady = false;
+        await loadLo(); // Restart after a stall. Engine files come from this device's cache.
+      }
+      const t0 = performance.now();
+      try {
+        if (engine === 'libreoffice') {
+          const pdf = await lo.convert(bytes, ext);
+          row.ms = performance.now() - t0;
+          row.engineMemory = await lo.memoryBytes();
+          outputs[`${name}|${engine}`] = pdf;
+        } else {
+          if (ext === 'doc') throw new Error('Quick mode reads .docx only');
+          const r = await quick.convert(bytes);
+          row.ms = performance.now() - t0;
+          row.engineMemory = r.memBytes;
+          outputs[`${name}|${engine}`] = r.pdf;
+        }
+        const pdf = outputs[`${name}|${engine}`];
+        row.ok = pdf.length > 0;
+        row.outputBytes = pdf.length;
+        row.pages = countPages(pdf);
+      } catch (err) {
+        row.ms = performance.now() - t0;
+        row.ok = false;
+        row.error = (err as Error).message;
+      }
+      report.results.push(row);
+      addRow(row);
+      updateReport();
+      return row;
+    }
+
+    function addRow(r: any) {
+      const tr = document.createElement('tr');
+      const key = `${r.file}|${r.engine}`;
+      const cells = [
+        r.file,
+        r.engine === 'libreoffice' ? 'LibreOffice' : 'Quick',
+        r.ok ? 'Converted' : 'Failed: ' + (r.error ?? 'empty output'),
+        (r.ms / 1000).toFixed(2) + ' s',
+        r.pages ?? '–',
+        r.outputBytes ? (r.outputBytes / 1024).toFixed(0) + ' KB' : '–',
+        r.engineMemory ? mb(r.engineMemory) : '–',
+      ];
+      for (const [i, c] of cells.entries()) {
+        const td = document.createElement('td');
+        td.textContent = String(c);
+        if (i === 2) td.className = r.ok ? 'ok' : 'bad';
+        tr.append(td);
+      }
+      const td = document.createElement('td');
+      if (outputs[key]) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([outputs[key] as BlobPart], { type: 'application/pdf' }));
+        a.download = r.file.replace(/\.[^.]+$/, '') + `.${r.engine}.pdf`;
+        a.textContent = 'Download';
+        td.append(a);
+      }
+      tr.append(td);
+      $('results').append(tr);
+    }
+
+    async function runAll() {
+      $<HTMLButtonElement>('run-all').disabled = true;
+      await loadQuick();
+      await loadLo();
+      for (const f of cfg.fixtures) {
+        $('run-status').textContent = `Converting ${f}…`;
+        const bytes = new Uint8Array(await (await fetch(abs('word-to-pdf/lab/fixtures/' + f))).arrayBuffer());
+        if (qReady) await runOne(f, bytes, 'quick');
+        if (loReady) await runOne(f, bytes, 'libreoffice');
+      }
+      report.finished = new Date().toISOString();
+      report.pageMemoryAfter = await pageMemory();
+      updateReport();
+      $('run-status').textContent = 'All tests finished.';
+      $<HTMLButtonElement>('run-all').disabled = false;
+      (window as any).__labDone = true;
+    }
+
+    $('lo-load').addEventListener('click', loadLo);
+    $('q-load').addEventListener('click', loadQuick);
+    $('run-all').addEventListener('click', runAll);
+    $('lo-clear').addEventListener('click', async () => {
+      await caches.delete('shongken-engines-v1');
+      $('lo-status').textContent = 'Downloaded engine removed from this device.';
+    });
+    $<HTMLInputElement>('own').addEventListener('change', async (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      await loadQuick();
+      await loadLo();
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (qReady) await runOne('(your file) ' + file.name, bytes, 'quick');
+      if (loReady) await runOne('(your file) ' + file.name, bytes, 'libreoffice');
+    });
+    $('copy').addEventListener('click', async () => {
+      await navigator.clipboard.writeText($<HTMLTextAreaElement>('report').value);
+      $('copy').textContent = 'Copied';
+    });
+
+    env();
+    lo.downloadSize().then(async (b) => {
+      const cached = await lo.cached();
+      report.env.engineDownloadBytes = b;
+      report.env.engineCached = cached;
+      $('lo-size').textContent = `(${mb(b)} download${cached ? ', already on this device' : ''})`;
+      updateReport();
+    });
+    updateReport();
+    (window as any).__lab = { report, outputs, runAll, loadLo, loadQuick };
+  </script>
+</Base>
