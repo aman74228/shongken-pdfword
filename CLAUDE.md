@@ -169,3 +169,4 @@ Begin with Phase 0.
 - **Engines are built, not committed:** `scripts/prepare-engines.mjs` copies them from npm into `public/` (gitignored), splits files into 20 MiB parts, patches the LibreOffice worker.
 - **Always pre-check files before LibreOffice** (`src/lib/engines/precheck.ts`): it hangs on corrupt zips and turns empty or text files into PDFs.
 - Phase 0 results: `docs/phase-0/REPORT.md`.
+- **Deploys:** GitHub Pages source is "GitHub Actions"; every merge into `main` deploys. Claude cannot re-run or dispatch workflows here, so a failed deploy is restarted by a new commit to `main` or by Aman clicking "Re-run failed jobs".
