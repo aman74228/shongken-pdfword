@@ -1,0 +1,49 @@
+---
+import ToolPage from '../../pdf/components/ToolPage.astro';
+import FoldPill from '../../pdf/components/FoldPill.astro';
+import PdfToWordTool from '../../pdf/components/PdfToWordTool.astro';
+import { MAX_BYTES } from '../../pdf/pdf2word/converter';
+
+const maxMb = Math.round(MAX_BYTES / 1024 / 1024);
+
+const faqs = [
+  { q: 'Is this PDF to Word converter free?', a: 'Yes. There is no sign-up, no watermark and no limit on the number of files.' },
+  { q: 'Is my PDF uploaded?', a: 'No. The converter runs in your browser, so your PDF is read and turned into a Word file on your own phone or computer. It is never sent to a server.' },
+  { q: 'Will I be able to edit the Word file?', a: 'Yes. The text comes through as real paragraphs, headings, lists and tables that you can edit, not as pictures of the pages.' },
+  { q: 'Can it convert a scanned PDF?', a: 'Not yet. A scanned PDF holds pictures of paper, not text, and turning pictures into text (OCR) is not available here. You are told when a PDF looks scanned.' },
+  { q: 'Can I convert a PDF that has a password?', a: 'Yes, if you know the password. Type it when asked. It is used on your device only and is not stored. The converter never tries to break a password.' },
+  { q: 'What is the largest file I can convert?', a: `Up to ${maxMb} MB per file. Long PDFs with many pictures take longer, especially on phones.` },
+];
+const steps = [
+  { title: 'Choose your PDF', text: 'Tap “Choose PDF file”, or drop one or more PDFs on the box. You see the page count and a picture of the first page.' },
+  { title: 'Convert to Word', text: 'The converter reads every page and rebuilds the text as paragraphs, headings, lists and tables. Most files take a few seconds.' },
+  { title: 'Get your Word file', text: 'The .docx downloads as soon as it is ready. If something may not have come through, you see a note first and download when you are ready.' },
+];
+const limits = [
+  'Scanned PDFs have no text to convert yet.',
+  'Pages set in columns come through as one column, in reading order.',
+  'Charts and drawings made of lines and shapes are left out. Pictures are kept.',
+  'Tables come through when they have ruled lines. Tables without lines become text separated by tabs.',
+  'Fonts are matched by name. If a font is not on your computer, Word shows a similar one.',
+  'Hindi and Gujarati text comes through, but a few words may have a stray space. You are told when a file has them.',
+];
+---
+<ToolPage
+  path="pdf-to-word/"
+  pageTitle="PDF to Word converter: free, editable, in your browser | Shongken PDF"
+  description="Convert PDF to an editable Word file (.docx) in your browser. Free, no sign-up. Keeps headings, lists, tables, pictures and links. Your file never leaves your device."
+  crumb="PDF to Word"
+  appName="Shongken PDF: PDF to Word"
+  appDescription="Convert PDF files to editable Word documents (.docx) in your browser. Your file never leaves your device."
+  lede="Choose a PDF and get a Word file you can edit, with real paragraphs, headings, lists and tables. It’s free, and your file never leaves your device."
+  howTitle="Convert PDF to Word in three steps"
+  steps={steps}
+  qualityTitle="Real paragraphs, not pictures of pages"
+  qualityLead="Lines are joined back into paragraphs. Headings, bold, italic, colours, lists, links, pictures, page breaks, headers, footers and page numbers are kept, and ruled tables become Word tables."
+  limits={limits}
+  faqTitle="About PDF to Word"
+  faqs={faqs}
+>
+  <Fragment slot="title">PDF <span class="visually-hidden">to</span><FoldPill dir="pdf" /> Word, ready to edit</Fragment>
+  <PdfToWordTool />
+</ToolPage>

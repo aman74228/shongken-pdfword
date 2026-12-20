@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { patchPdfjsWorker } from './patch-pdfjs.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const nm = (p) => join(root, 'node_modules', p);
@@ -111,9 +112,12 @@ const pdfjsVersion = pkgVersion('pdfjs-dist');
 for (const dir of ['public/word-to-pdf/engine/pdfjs', 'public/engines/pdfjs']) {
   const o = join(root, dir, pdfjsVersion);
   mkdirSync(o, { recursive: true });
-  copyFileSync(nm('pdfjs-dist/build/pdf.worker.min.mjs'), join(o, 'pdf.worker.min.mjs'));
+  writeFileSync(join(o, 'pdf.worker.min.mjs'), patchPdfjsWorker(readFileSync(nm('pdfjs-dist/build/pdf.worker.min.mjs'), 'utf8')));
 }
-console.log(`pdf.js worker ${pdfjsVersion}: copied`);
+// The same patch for the Node build used by the PDF to Word tests.
+mkdirSync(join(root, 'tests/output'), { recursive: true });
+writeFileSync(join(root, 'tests/output/pdf.worker.legacy.mjs'), patchPdfjsWorker(readFileSync(nm('pdfjs-dist/legacy/build/pdf.worker.mjs'), 'utf8')));
+console.log(`pdf.js worker ${pdfjsVersion}: copied and patched (ActualText)`);
 
 // Cross-origin isolation helper for GitHub Pages (no custom headers there).
 // It sits inside the page's folder, so its scope is that folder only.
@@ -127,5 +131,5 @@ console.log('coi-serviceworker: copied');
 // Phase 0 lab: serve the test documents so the lab page can run them with one tap.
 const fixturesOut = join(root, 'public/word-to-pdf/lab/fixtures');
 mkdirSync(fixturesOut, { recursive: true });
-for (const f of readdirSync(join(root, 'tests/fixtures'))) copyFileSync(join(root, 'tests/fixtures', f), join(fixturesOut, f));
+for (const f of readdirSync(join(root, 'tests/fixtures'), { withFileTypes: true })) if (f.isFile()) copyFileSync(join(root, 'tests/fixtures', f.name), join(fixturesOut, f.name));
 console.log('lab fixtures: copied');
