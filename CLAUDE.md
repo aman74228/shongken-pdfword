@@ -170,3 +170,4 @@ Begin with Phase 0.
 - **Always pre-check files before LibreOffice** (`src/lib/engines/precheck.ts`): it hangs on corrupt zips and turns empty or text files into PDFs.
 - Phase 0 results: `docs/phase-0/REPORT.md`.
 - **Deploys:** GitHub Pages source is "GitHub Actions"; every merge into `main` deploys. Claude cannot re-run or dispatch workflows here, so a failed deploy is restarted by a new commit to `main` or by Aman clicking "Re-run failed jobs".
+- **coi-serviceworker on iPhone:** always set `window.coi = { coepCredentialless: () => false }` before loading it. Its default asks Safari for COEP "credentialless", which iOS Safari lacks, so the page never isolates (seen on iPhone 15, iOS 26.6.2).

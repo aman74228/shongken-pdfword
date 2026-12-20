@@ -17,6 +17,11 @@ const fixtures = [
 const coiUrl = url('word-to-pdf/coi-serviceworker.js');
 ---
 <Base title="Engine test · Shongken PDF" description="Phase 0 test page for the Word to PDF engines.">
+  <!-- Always use COEP "require-corp". The helper's default picks "credentialless" for any browser
+       without window.chrome or window.netscape, which includes Safari on iPhone, and Safari does not
+       support it there, so the page never became isolated. All our files are same-origin, so
+       require-corp works in every browser. -->
+  <script is:inline slot="head">window.coi = { coepCredentialless: () => false };</script>
   <script is:inline slot="head" src={coiUrl}></script>
   <style is:global>
     body { font: 16px/1.5 system-ui, sans-serif; background: #0B0910; color: #F6F3FB; margin: 0; padding: 24px; max-width: 960px; }
@@ -111,8 +116,10 @@ const coiUrl = url('word-to-pdf/coi-serviceworker.js');
         decompressionStream: typeof DecompressionStream !== 'undefined',
       };
       report.env = e;
+      const sw = navigator.serviceWorker;
+      (e as any).serviceWorker = !sw ? 'not available' : sw.controller ? 'in control' : 'not in control';
       $('env').textContent =
-        `Isolated: ${e.crossOriginIsolated ? 'yes' : 'no'} · Threads: ${e.cpuThreads ?? '?'} · Memory: ${e.deviceMemoryGB ?? '?'} GB · Data saver: ${e.saveData ?? '?'} · Connection: ${e.connection ?? '?'}`;
+ `Isolated: ${e.crossOriginIsolated ? 'yes' : 'no'} · Helper: ${(e as any).serviceWorker} · Threads: ${e.cpuThreads ?? '?'} · Memory: ${e.deviceMemoryGB ?? '?'} GB · Data saver: ${e.saveData ?? '?'} · Connection: ${e.connection ?? '?'}`;
       if (!e.crossOriginIsolated) $('env').textContent += ' — LibreOffice needs isolation. Reload the page once.';
     }
 
@@ -130,6 +137,12 @@ const coiUrl = url('word-to-pdf/coi-serviceworker.js');
 
     async function loadLo() {
       if (loReady) return;
+      if (!self.crossOriginIsolated) {
+        report.loads.libreoffice = { error: 'not cross-origin isolated', serviceWorker: report.env.serviceWorker };
+        $('lo-status').textContent = 'Cannot start: this page is not isolated in this browser (see "This device" above). Reload once; if it still says no, send a screenshot.';
+        updateReport();
+        return;
+      }
       const bar = $<HTMLProgressElement>('lo-progress');
       bar.hidden = false;
       $<HTMLButtonElement>('lo-load').disabled = true;
