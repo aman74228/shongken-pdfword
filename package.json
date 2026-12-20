@@ -1,0 +1,31 @@
+{
+  "name": "shongken-pdfword",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Shongken PDF: Word to PDF and PDF to Word in the browser. Files never leave the device.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "engines": "node scripts/prepare-engines.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "dev": "npm run engines && astro dev",
+    "build": "npm run engines && astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "0.9.12",
+    "@bentopdf/libreoffice-wasm": "2.3.1",
+    "astro": "5.18.2",
+    "coi-serviceworker": "0.1.7",
+    "docx-to-pdf-wasm": "0.1.0",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "docx": "9.5.1",
+    "pdfjs-dist": "4.10.38"
+  }
+}

@@ -1,0 +1,171 @@
+# Shongken PDF: build brief
+
+You are the designer, content writer and developer on this project. I am Aman, a UI/UX designer. I judge the design and the results; you own the code. Explain technical choices to me in plain language.
+
+**Repo:** https://github.com/aman74228/shongken-pdfword.git (public, contains only a README)
+
+## Start here
+
+1. Clone the repo. Save this whole brief as `CLAUDE.md` in the root so every later session follows it.
+2. Install these skills, and read each one's files before using it:
+   - `npx skills add anthropics/skills` (choose `frontend-design`)
+   - `npx skills add vercel-labs/agent-skills` (choose `web-design-guidelines`)
+3. Ask me up to 5 questions if anything here blocks you.
+4. Do **Phase 0 only**, then stop and show me the results.
+
+Work one phase at a time. At the end of each phase: run the checks, commit, push, give me the live link, list what does not work yet, and wait for my go-ahead.
+
+## What we are building
+
+A free website that converts Word to PDF and PDF to Word, as easy to use as iLovePDF: choose a file, convert, download. No sign-up.
+
+- It is the first product under my brand **Shongken**. More products will follow, so keep brand colours, type and shared components separate from PDF-specific code.
+- Product name: **Shongken PDF**. Shongken is the parent brand.
+- No logo. Use the name as plain text, set in the site font. Do not draw a symbol. For the favicon, use a plain letter S in the same font.
+- Audience: India first, and global. Language: English.
+- Goals: search traffic, later income from ads, and a portfolio piece.
+
+## Hard rules
+
+1. **Zero cost.** No paid service, trial or API key.
+2. **Files never leave the user's device.** All conversion runs in the browser. No backend, upload, database, account or analytics for now.
+3. **No third-party services.** Open-source libraries are fine, but bundle and serve them from our own site. No CDN scripts, Google Fonts links or embeds.
+4. **Licences must allow commercial use.** MIT, Apache-2.0, BSD and MPL-2.0 are fine. Do not use AGPL or GPL packages (this rules out MuPDF, PyMuPDF and Ghostscript). List all licences on a `/licenses/` page.
+5. **Never invent proof.** No fake reviews, ratings, user counts, client logos or certifications.
+6. **Never fail silently.** If a conversion may lose something, tell the user before they download.
+7. The repo is public: never commit secrets or real personal documents.
+
+## Tech stack
+
+- **Astro** static site with TypeScript. Plain HTML by default, JavaScript only where a tool needs it.
+- CSS variables for design tokens. Tailwind is optional; pick one approach and stay with it.
+- Conversion runs in **Web Workers** so the page never freezes.
+- Deploy with GitHub Actions to GitHub Pages at `https://aman74228.github.io/shongken-pdfword/`.
+- Keep the site URL, base path and an `INDEXABLE` switch in one config file. Every link and asset must work under the sub-path now and at the root of a .com later.
+- While on the temporary link, `INDEXABLE` is off: add a `noindex` meta tag to every page.
+- Keep the build portable. GitHub Pages does not allow running an online business, so we will move to Cloudflare Pages before adding ads. Cloudflare limits each file to 25 MiB.
+
+## Conversion engines
+
+### Word to PDF
+
+Findings so far. Treat them as a starting point and verify them:
+
+| Engine | Size | Result |
+|---|---|---|
+| `docx-to-pdf-wasm` 0.1.0 (MIT) | about 1 MB compressed | Tested in Node. Very fast; headings, tables and colours were good. It **lost Hindi, Gujarati, the ₹ sign, bullet symbols and page numbers.** |
+| `@bentopdf/libreoffice-wasm` 2.3.1 (MPL-2.0) | about 77 MB compressed, 250 MB unpacked | Full LibreOffice. **Not yet tested in a browser.** Has Calibri and Cambria look-alike fonts. I found no Gujarati font in its file list. |
+
+Plan:
+- Use LibreOffice as the main engine if Phase 0 proves it works. Load it only after the user picks a file, show real download progress, and cache it so it downloads once.
+- Split the large files into parts under 25 MiB and join them in the browser.
+- Add open-licensed Noto fonts for Devanagari and Gujarati. Load them only when the document needs them.
+- It needs a cross-origin isolated page (COOP and COEP headers). GitHub Pages cannot set headers, so self-host `coi-serviceworker` (MIT). Scope it to `/word-to-pdf/` only, because isolation can block ads elsewhere. On Cloudflare, use a `_headers` file instead.
+- On phones or with data saver on, state the download size and ask before starting.
+- Offer the light engine as "Quick mode" only when a pre-check finds nothing it is known to lose.
+- Accept `.docx`. Accept `.doc` only if LibreOffice handles it reliably.
+
+### PDF to Word
+
+- Read with `pdfjs-dist` (Apache-2.0) and write with `docx` (MIT).
+- Rebuild real, editable paragraphs: join lines, detect headings from font size, keep bold, italic, colour, alignment, lists, images, links and page breaks. Rebuild simple ruled tables.
+- Do not paste page screenshots into Word and call it converted.
+- Detect scanned PDFs and say clearly that there is no text to convert yet.
+- Ask for the password on locked PDFs. Never try to break one.
+- Show a short note that complex layouts may need touch-ups.
+
+## Design direction
+
+My references, for feel only:
+- https://overtake-wbs.framer.website/ : big rounded panels, large tight headline, an icon pill set inside the headline
+- https://buzzy-marketing.framer.website/ : floating white nav pill, warm off-white background, friendly and bold
+- https://growth-agency-website.framer.website/ : restraint, quiet secondary text, precise spacing, clean dark theme
+
+**Make an original design.** Do not copy their layouts, text, images, logos or code.
+
+The palette is **dark purple, black and purple**. This is my decision, so do not swap the hues. You may fine-tune the shades if you can explain why.
+- Page background, black `#0B0910`
+- Large panels, dark purple `#1F1136`
+- Main action, purple `#7B3FF2` with white text. Use it for one main action per screen.
+- Text `#F6F3FB`, secondary text `#B5ABC6`
+- Links, focus rings and small highlights on dark, light purple `#C9B6FF`. Do not use `#7B3FF2` for small text or thin lines on dark: the contrast is too low.
+- File picker card, white `#FFFFFF`, with ink `#0B0910` and secondary text `#5D5470`. It is the brightest thing on the page, so the eye goes straight to it.
+- Word tint `#DCE8FF`, PDF tint `#FFE1DB`, used only on that white card to identify file types
+- Keep all colours flat. Purple on black easily looks like a generic AI or crypto site, so no purple gradients, neon glows, blurred orbs, grid backgrounds or gradient text.
+- Font: Schibsted Grotesk, self-hosted. Headline 72 to 88px on desktop, 40 to 44px on mobile, tight letter spacing. Body 17 to 18px.
+- Panels 28 to 32px radius, buttons fully rounded, spacing in multiples of 8
+
+**Signature moment:** the homepage headline holds a small pill in which a Word page folds and becomes a PDF page. Use the same motion as the conversion progress state, so the brand idea and the product are one thing. This is the only showy animation.
+
+Rules:
+- The tool comes first. The file picker is fully visible without scrolling at 1440x900 and 390x844.
+- No stock photos, gradient blobs, glass effects, emoji icons or rows of identical feature cards.
+- Other motion is 150 to 250ms and explains a change. Respect `prefers-reduced-motion`.
+- One dark theme for launch. No theme switch. Long reading pages (Privacy, Terms, guides) may use a white content panel.
+
+## Tool page flow
+
+One screen, changing state in place:
+
+1. **Empty:** large drop area, "Choose Word file" button, accepted types, and "Your file stays on your device".
+2. **Selected:** file name, size, page preview if possible, remove, "Convert to PDF".
+3. **Working:** real stages ("Getting the converter ready 34%", "Converting"), with cancel.
+4. **Done:** start the download automatically, plus a clear "Download PDF" button, file size, and "Convert another".
+5. **Error:** what happened and what to do next. Cover wrong type, empty, corrupt, locked, too large, out of memory, offline and unsupported browser.
+
+Support drag and drop, click, keyboard and several files in a row. Keep the original file name with the new extension. Set the file-size limit from real testing, not a guess. A file chosen on the homepage carries over to the tool page; if it is held in browser storage for that, delete it as soon as it is read.
+
+## Pages
+
+- **Home:** headline, file picker with a Word to PDF / PDF to Word switch, all tools, how your files stay private, three steps, FAQ, footer
+- **/word-to-pdf/** and **/pdf-to-word/**
+- **About, Privacy, Terms, Contact, Licences, 404**
+- **Phase 4 tools:** merge, split, rotate and reorder pages, JPG to PDF, PDF to JPG
+
+Only show tools that work. No "coming soon" cards.
+
+## Writing
+
+Write like a helpful person: short sentences, plain words, active voice, sentence case. Say what happens ("Your file is converted in your browser, so it is never uploaded"), not slogans. Avoid "seamless", "effortless", "unleash", "powerful" and "revolutionary". A button keeps the same name through the whole flow. Use my draft only as a starting point: **"Word to PDF. Nothing uploaded."**
+
+## SEO
+
+- One search intent per page. Unique title, meta description, H1 and canonical URL.
+- Server-rendered text on every page: the tool, how to use it, what converts well, known limits, and 4 to 6 real questions.
+- Structured data: `WebSite`, `WebApplication`, `BreadcrumbList`. No rating markup.
+- XML sitemap, robots.txt, Open Graph images, descriptive internal links, clean URLs.
+- No doorway pages. A page such as "compress PDF to 100KB" exists only when the tool on it really does that job.
+- Targets on mobile: Lighthouse 95+ in all categories on the home and tool pages with `INDEXABLE` on, LCP under 2.5s, CLS under 0.1, under 100 KB of JavaScript before a file is chosen.
+
+## Quality checks
+
+Create test files yourself in `/tests/fixtures`: a resume, an invoice with ₹ and a table, a long report with header, footer and page numbers, Hindi and Gujarati text, images, landscape pages, a scanned PDF, a locked PDF and a corrupt file.
+
+- Test real conversions with Playwright in Chromium, Firefox and WebKit. Open the output and check its pages and text, not just that a file downloaded.
+- Render the output to images and look at it.
+- Confirm in the network log that no file data is sent anywhere.
+- Meet WCAG 2.2 AA: keyboard use, visible focus, contrast, and status messages read out by screen readers.
+- Check at 360, 390, 768, 1024 and 1440px widths.
+
+## Phases
+
+- **Phase 0, proof:** set up the project and deployment. Build one plain test page that runs both Word to PDF engines on the test files. Report quality, download size, time, memory, and which browsers and phones work. Include side-by-side images against desktop LibreOffice. Recommend one approach. If LibreOffice fails in the browser, stop and give me the options.
+- **Phase 1, design:** tokens, type, components and the homepage with the signature moment. Show me desktop and mobile screenshots.
+- **Phase 2:** Word to PDF, complete.
+- **Phase 3:** PDF to Word, complete.
+- **Phase 4:** the extra tools.
+- **Phase 5:** remaining pages, writing and SEO.
+- **Phase 6:** full checks, then a checklist for moving to Cloudflare Pages and the .com domain.
+
+Begin with Phase 0.
+
+---
+
+## Working notes (kept up to date by Claude)
+
+- **Workflow:** develop on a `claude/...` branch, open a PR into `main` at the end of each phase; Aman merges; GitHub Actions deploys `main` to Pages. Aman tests real phones on the live lab page.
+- **Brief wins over skill defaults:** e.g. web-design-guidelines says Title Case; this brief says sentence case.
+- **Engine location:** LibreOffice files are served from `/word-to-pdf/engine/` because only `/word-to-pdf/` is cross-origin isolated (coi-serviceworker scope) and every worker script must be inside it.
+- **Engines are built, not committed:** `scripts/prepare-engines.mjs` copies them from npm into `public/` (gitignored), splits files into 20 MiB parts, patches the LibreOffice worker.
+- **Always pre-check files before LibreOffice** (`src/lib/engines/precheck.ts`): it hangs on corrupt zips and turns empty or text files into PDFs.
+- Phase 0 results: `docs/phase-0/REPORT.md`.
