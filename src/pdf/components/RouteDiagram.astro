@@ -1,0 +1,123 @@
+---
+/**
+ * "Where your file goes": two lanes. A token (your file) travels along each.
+ * Lane 1: to someone else's server and back. Lane 2: never leaves the device frame.
+ * Without JavaScript, or with reduced motion, both tokens rest at the end as a PDF.
+ */
+---
+<div class="route" data-route>
+  <div class="lane lane--cloud">
+    <p class="lane-label">Most online converters</p>
+    <div class="track" data-track>
+      <span class="rail" aria-hidden="true"></span>
+      <div class="node">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg>
+        </span>
+        <span class="node-label">Your file</span>
+      </div>
+      <div class="node node--away" data-away>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01"/></svg>
+        </span>
+        <span class="node-label">Their server</span>
+      </div>
+      <div class="node">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg>
+        </span>
+        <span class="node-label">Sent back</span>
+      </div>
+      <span class="token" data-token aria-hidden="true"><span class="t-word">DOCX</span><span class="t-pdf">PDF</span></span>
+    </div>
+    <p class="lane-note">Your file crosses the internet and is stored, at least for a while, on a computer you cannot see.</p>
+  </div>
+
+  <div class="lane lane--device">
+    <p class="lane-label">Shongken PDF</p>
+    <div class="device">
+      <span class="device-label">Your phone or computer</span>
+      <div class="track" data-track>
+        <span class="rail" aria-hidden="true"></span>
+        <div class="node">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg>
+          </span>
+          <span class="node-label">Your file</span>
+        </div>
+        <div class="node node--here" data-here>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 9h18 M6 7h.01 M9 7h.01"/></svg>
+          </span>
+          <span class="node-label">Your browser</span>
+        </div>
+        <div class="node">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>
+          </span>
+          <span class="node-label">Your PDF</span>
+        </div>
+        <span class="token" data-token aria-hidden="true"><span class="t-word">DOCX</span><span class="t-pdf">PDF</span></span>
+      </div>
+    </div>
+    <p class="lane-note">Your file is converted inside this browser tab. It never leaves your device.</p>
+  </div>
+
+  <button type="button" class="btn btn-quiet replay" data-replay hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>
+    Play again
+  </button>
+</div>
+
+<style>
+  .route { display: grid; gap: var(--space-4); }
+  @media (min-width: 1024px) { .route { grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; } }
+
+  .lane { display: grid; gap: var(--space-2); align-content: start; }
+  .lane-label { font-weight: 800; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .lane--cloud .lane-label { color: var(--color-text-muted); }
+  .lane-note { color: var(--color-text-muted); font-size: var(--text-small); max-width: 30em; }
+
+  .device {
+    position: relative; border: 2px solid var(--color-accent); border-radius: var(--radius-card);
+    padding: var(--space-5) var(--space-2) var(--space-3);
+  }
+  .device-label {
+    position: absolute; top: -0.8em; left: var(--space-3); padding: 0 var(--space-1);
+    background: var(--color-bg); color: var(--color-accent); font-size: var(--text-small); font-weight: 700;
+  }
+  .lane--cloud .track { padding: var(--space-5) var(--space-2) var(--space-3); border: 2px dashed var(--color-panel-line); border-radius: var(--radius-card); }
+
+  .track { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .node { display: grid; justify-items: center; gap: var(--space-1); text-align: center; position: relative; z-index: 1; }
+  .icon {
+    display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+    background: var(--color-panel); color: var(--color-text);
+  }
+  .icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .node--away .icon { background: var(--color-pdf-tint); color: var(--color-pdf-ink); }
+  .node--here .icon { background: var(--color-lavender); color: var(--color-action); }
+  .node-label { font-size: var(--text-small); font-weight: 600; line-height: 1.3; }
+
+  /* The rail joins the three icon centres */
+  .rail {
+    position: absolute; left: calc(100% / 6); right: calc(100% / 6); height: 2px;
+    background: var(--color-panel-line);
+  }
+  .lane--cloud .rail { top: calc(var(--space-5) + 27px); left: calc((100% - 2 * var(--space-2)) / 6 + var(--space-2)); right: calc((100% - 2 * var(--space-2)) / 6 + var(--space-2)); }
+  .lane--device .rail { top: 27px; }
+
+  .token {
+    position: absolute; z-index: 2; left: calc(100% * 5 / 6); top: 28px; margin: -14px 0 0 -28px;
+    display: grid; width: 56px; height: 28px; border-radius: var(--radius-pill);
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.03em; color: var(--color-ink);
+    box-shadow: 0 0 0 3px var(--color-bg);
+  }
+  .lane--cloud .token { top: calc(var(--space-5) + 28px); left: calc((100% - 2 * var(--space-2)) * 5 / 6 + var(--space-2)); }
+  .token > span { grid-area: 1 / 1; display: grid; place-items: center; padding: 0 10px; border-radius: inherit; }
+  .t-word { background: var(--color-word-tint); opacity: 0; }
+  .t-pdf { background: var(--color-pdf-tint); }
+
+  .replay { justify-self: start; }
+  @media (min-width: 1024px) { .replay { grid-column: 1 / -1; } }
+</style>

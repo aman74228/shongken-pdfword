@@ -8,12 +8,14 @@
  *                  Phase 2 uses this for the conversion progress state, so the brand idea and
  *                  the product's progress are one motion.
  *
+ * data-dir="pdf" turns a PDF page into a Word page instead. Call replayFold(el) to play again.
+ *
  * With reduced motion it shows the finished PDF page and does not move.
  */
 interface Props { mode?: 'play' | 'progress'; class?: string }
 const { mode = 'play', class: cls = '' } = Astro.props;
 ---
-<span class:list={['fold', `fold--${mode}`, cls]} aria-hidden="true">
+<span class:list={['fold', `fold--${mode}`, cls]} data-dir="word" aria-hidden="true">
   <span class="stage">
     <span class="page">
       <span class="face face--word">
@@ -95,6 +97,11 @@ const { mode = 'play', class: cls = '' } = Astro.props;
     40% { transform: scale(2.1); }
     100% { transform: scale(2.1); }
   }
+
+  /* PDF to Word: the PDF page is in front and turns over to the Word page */
+  .fold[data-dir='pdf'] .face--pdf { transform: none; }
+  .fold[data-dir='pdf'] .face--word { transform: rotateY(180deg); }
+  .fold[data-dir='pdf'] .flap { display: none; }
 
   /* Progress mode: the same timeline, paused at the current progress (--p from 0 to 1). */
   .fold--progress .page,

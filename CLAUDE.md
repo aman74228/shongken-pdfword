@@ -171,3 +171,8 @@ Begin with Phase 0.
 - Phase 0 results: `docs/phase-0/REPORT.md`.
 - **Deploys:** GitHub Pages source is "GitHub Actions"; every merge into `main` deploys. Claude cannot re-run or dispatch workflows here, so a failed deploy is restarted by a new commit to `main` or by Aman clicking "Re-run failed jobs".
 - **coi-serviceworker on iPhone:** always set `window.coi = { coepCredentialless: () => false }` before loading it. Its default asks Safari for COEP "credentialless", which iOS Safari lacks, so the page never isolates (seen on iPhone 15, iOS 26.6.2).
+- **Design changes Aman approved after Phase 1 (these override the brief):**
+  - The page mixes dark and light sections. Light bands use `--color-paper` #F5F2FB. There is no theme switch.
+  - The Word, PDF and lavender tints may be used anywhere, not only on the white card.
+  - More motion is fine: entrance and scroll reveals with Motion (MIT, `motion` package). Always respect reduced motion: `html.motion-on` hides reveal items only while the script runs.
+  - The hero headline is "Word ⟷ PDF, and back." with "Your file never leaves your device." Don't use "Nothing uploaded".
