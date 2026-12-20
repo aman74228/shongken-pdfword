@@ -51,7 +51,14 @@ In all three browsers the PDF text was checked with `pdftotext`: Hindi, Gujarati
 | Chromium (Chrome, Edge, most Android) | Works. Cross-origin isolation through the self-hosted service worker works. |
 | Firefox 1543 (Playwright) | Works. Same results as Chromium; engine ready in 5.4 s locally. |
 | WebKit 2359 (Playwright, desktop Linux build of Safari's engine) | Works. Same results; engine ready in 6.0 s locally. Real iPhones may still fail: iOS caps memory per tab, and the engine reserves 1 GB. |
-| Real phones | Waiting for your test on the live link. |
+| Windows desktop, Chrome 159 (live site) | Works. First real download: 74 MB in 15 s; ready in 18.8 s. Same results. |
+| **iPhone 15, iOS 26.6, Safari (live site)** | **Works** after the isolation fix below. Engine ready in 4.7 s from cache (start 4.2 s), full 1 GB granted. Conversions 0.07–0.7 s. Every PDF is the same size, to the byte, as on desktop. |
+| iPhone, Chrome | Same engine as Safari underneath, so the same fix applies. Not retested. |
+| Android | Not tested yet. |
+
+## iPhone fix
+
+The first iPhone runs failed: the page was never cross-origin isolated, so LibreOffice could not start its helper threads. The cause was `coi-serviceworker`: it asks any browser without `window.chrome` or `window.netscape` (which includes Safari) for COEP "credentialless", and iOS Safari does not support that. The lab now forces COEP "require-corp", which every browser supports. That's safe because all our files are same-origin. After the fix the iPhone showed "Isolated: yes" and passed every test.
 
 ## Privacy check
 
