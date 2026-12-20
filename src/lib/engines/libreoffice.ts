@@ -112,6 +112,10 @@ export class LibreOfficeEngine {
       }
     }
 
+    if (signal?.aborted) {
+      URL.revokeObjectURL(wasmUrl); URL.revokeObjectURL(dataUrl);
+      throw new DOMException('Cancelled', 'AbortError');
+    }
     onProgress({ stage: 'start', loaded: total, total, fromCache: !anyNetwork });
     this.dead = false;
     // The engine must sit inside the cross-origin isolated folder (/word-to-pdf/), or its
@@ -158,15 +162,18 @@ export class LibreOfficeEngine {
       },
       START_TIMEOUT_MS,
     );
+    // The engine has read both files; let the browser free the 250 MB of unpacked copies.
+    URL.revokeObjectURL(wasmUrl); URL.revokeObjectURL(dataUrl);
     const t3 = performance.now();
     return { timings: { download: t1 - t0, unpack: t2 - t1, start: t3 - t2, total: t3 - t0 } };
   }
 
-  async convert(input: Uint8Array, ext: string, password?: string): Promise<Uint8Array> {
+  async convert(input: Uint8Array, ext: string, password?: string, onProgress?: (percent: number) => void): Promise<Uint8Array> {
     const copy = input.slice();
     const r = await this.call<{ data: Uint8Array }>(
       { type: 'convert', inputData: copy, inputExt: ext, outputFormat: 'pdf', password },
       [copy.buffer],
+      (p: { percent?: number }) => { if (typeof p?.percent === 'number') onProgress?.(p.percent); },
     );
     return r.data;
   }
@@ -179,5 +186,8 @@ export class LibreOfficeEngine {
   destroy() {
     this.worker?.terminate();
     this.worker = null;
+    // Anything still waiting on the old worker will never hear back: fail it now.
+    for (const [, p] of this.pending) p.reject(new Error('The converter was stopped'));
+    this.pending.clear();
   }
 }

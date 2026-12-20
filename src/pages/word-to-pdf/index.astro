@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../brand/components/Header.astro';
+import Footer from '../../brand/components/Footer.astro';
+import FoldPill from '../../pdf/components/FoldPill.astro';
+import WordToPdfTool from '../../pdf/components/WordToPdfTool.astro';
+import { url } from '../../lib/url';
+import { SITE_URL } from '../../../site.config.mjs';
+import { MAX_BYTES } from '../../pdf/word/inspect';
+
+const maxMb = Math.round(MAX_BYTES / 1024 / 1024);
+const nav = [
+  { href: url(''), label: 'Home' },
+  { href: '#how', label: 'How to use' },
+  { href: '#questions', label: 'Questions' },
+];
+const coiUrl = url('word-to-pdf/coi-serviceworker.js');
+const pageUrl = new URL(url('word-to-pdf/'), SITE_URL).href;
+const homeUrl = new URL(url(''), SITE_URL).href;
+
+const faqs = [
+  { q: 'Is this Word to PDF converter free?', a: 'Yes. There is no sign-up, no watermark and no limit on the number of files.' },
+  { q: 'Is my Word file uploaded?', a: 'No. The converter runs in your browser, so your file is read and converted on your own phone or computer. It is never sent to a server.' },
+  { q: 'Why does the first conversion take longer?', a: 'The first time, your browser downloads the converter, about 74 MB. It is saved on your device, so later conversions start in a few seconds, even offline.' },
+  { q: 'Will my fonts look the same?', a: 'Calibri, Cambria, Arial, Times New Roman and Courier New are matched with fonts of the same size, so lines break in the same places. Hindi and Gujarati fonts are included. If your file uses a font the converter does not have, you are told before you convert, and a similar font is used.' },
+  { q: 'Can I convert a Word file that has a password?', a: 'Yes. Type the password when asked. It is used on your device only and is not stored.' },
+  { q: 'What is the largest file I can convert?', a: `Up to ${maxMb} MB per file. Big files take longer and need more memory, so on a phone, files with many large photos may be slow.` },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Shongken PDF: Word to PDF',
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (runs in a web browser)',
+    browserRequirements: 'Requires a recent browser with WebAssembly',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    description: 'Convert Word documents (.docx and .doc) to PDF in your browser. Your file never leaves your device.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Word to PDF', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base
+  title="Word to PDF converter: free, in your browser | Shongken PDF"
+  description="Convert Word (.docx, .doc) to PDF in your browser. Free, no sign-up, keeps Hindi, Gujarati and ₹. Your file never leaves your device."
+>
+  <!-- Cross-origin isolation for the converter (see CLAUDE.md: always COEP require-corp, for iPhone). -->
+  <script is:inline slot="head">window.coi = { coepCredentialless: () => false };</script>
+  <script is:inline slot="head" src={coiUrl}></script>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <Header product="Shongken PDF" links={nav} />
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-panel panel">
+        <div class="hero-copy">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href={url('')}>Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Word to PDF</span>
+          </nav>
+          <h1 id="hero-title" class="title">
+            Word <span class="visually-hidden">to</span><FoldPill /> PDF, right in your browser
+          </h1>
+          <p class="lede">Choose a Word file and get a PDF that looks the same. It’s free, there’s nothing to sign up for, and your file never leaves your device.</p>
+        </div>
+        <div class="hero-tool">
+          <WordToPdfTool />
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light how" id="how" aria-labelledby="how-title">
+      <div class="wrap how-grid">
+        <div class="section-head">
+          <p class="eyebrow">How to use</p>
+          <h2 id="how-title">Convert Word to PDF in three steps</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="num" aria-hidden="true">1</span><div><h3>Choose your Word file</h3><p>Tap “Choose Word file”, or drop one or more .docx or .doc files on the box. If something might not come through, you see a note before you convert.</p></div></li>
+          <li><span class="num" aria-hidden="true">2</span><div><h3>Convert to PDF</h3><p>The first time, the converter downloads once (about 74 MB) and is saved on this device. After that, it starts in a few seconds.</p></div></li>
+          <li><span class="num" aria-hidden="true">3</span><div><h3>Get your PDF</h3><p>Each PDF downloads as soon as it is ready, with the same name as your Word file. You can also download it again from the list.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band-dark quality" aria-labelledby="quality-title">
+      <div class="wrap quality-grid">
+        <div class="section-head">
+          <p class="eyebrow">What converts well</p>
+          <h2 id="quality-title">Built on LibreOffice, so your layout carries over</h2>
+          <p class="muted lead">Tables, pictures, headers, footers and page numbers stay where you put them. Fonts for Hindi and Gujarati are included, and the ₹ sign stays a ₹.</p>
+        </div>
+        <div class="limits">
+          <h3>Known limits</h3>
+          <ul>
+            <li>Fonts the converter does not have are replaced with a similar font, so a line may break in a different place. You are told which fonts before you convert.</li>
+            <li>Bengali, Tamil, Telugu and other scripts beyond Hindi and Gujarati have no font yet. If your file has them, you are told before you convert.</li>
+            <li>Charts and embedded spreadsheets appear as their last saved picture.</li>
+            <li>Files up to {maxMb} MB. Very large files can be slow on phones.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light faq" id="questions" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">About Word to PDF</h2>
+        </div>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer product="Shongken PDF" links={[{ href: url(''), label: 'Home' }, { href: url('#privacy'), label: 'Privacy' }]} />
+</Base>
+
+<style>
+  section { scroll-margin-top: var(--space-3); }
+  section h2 { font-size: var(--text-h2); line-height: 1.04; letter-spacing: var(--tracking-heading); }
+  .section-head { display: grid; gap: var(--space-2); max-width: 40rem; align-content: start; }
+
+  .hero { padding-top: var(--space-2); }
+  .hero-panel { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-2) var(--space-2); }
+  @media (min-width: 768px) { .hero-panel { padding: var(--space-5); } }
+  @media (min-width: 1024px) {
+    .hero-panel { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: var(--space-6); padding: var(--space-6); align-items: start; }
+    .hero-copy { padding-top: var(--space-4); }
+  }
+  .crumbs { font-size: var(--text-small); color: var(--color-text-muted); margin-bottom: var(--space-2); }
+  .title {
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); line-height: 1; letter-spacing: -0.035em; font-weight: 800;
+  }
+  .lede { margin-top: var(--space-2); color: var(--color-text-muted); max-width: 32em; }
+  @media (min-width: 768px) { .lede { margin-top: var(--space-3); font-size: var(--text-body-lg); } }
+  @media (max-width: 767px) { .lede { display: none; } }
+
+  .how { margin-top: var(--space-8); }
+  .how-grid, .quality-grid, .faq-grid { display: grid; gap: var(--space-5); }
+  @media (min-width: 1024px) {
+    .how-grid, .quality-grid, .faq-grid { grid-template-columns: 1fr 1.3fr; gap: var(--space-8); }
+  }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .steps li { display: grid; grid-template-columns: 48px 1fr; gap: var(--space-2); }
+  .num {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--color-lavender); color: var(--color-action); font-weight: 800; font-size: 1.25rem;
+  }
+  .steps h3 { font-size: var(--text-h3); padding-top: 8px; }
+  .steps p { margin-top: 4px; color: var(--color-ink-muted); }
+
+  .lead { font-size: var(--text-body-lg); }
+  .limits { background: var(--color-panel); border-radius: var(--radius-card); padding: var(--space-4) var(--space-3); }
+  @media (min-width: 768px) { .limits { padding: var(--space-5); } }
+  .limits h3 { font-size: var(--text-h3); }
+  .limits ul { margin: var(--space-2) 0 0; padding-left: 1.2em; display: grid; gap: var(--space-1); color: var(--color-text-muted); }
+
+  .faq-list { border-top: 1px solid var(--color-paper-line); }
+  details { border-bottom: 1px solid var(--color-paper-line); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
+    min-height: 72px; padding: var(--space-2) 0; font-weight: 700; font-size: 1.125rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+'; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--color-lavender); color: var(--color-action); font-size: 1.375rem; font-weight: 500; line-height: 1;
+    transition: transform var(--motion-slow) var(--ease);
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding-bottom: var(--space-3); color: var(--color-ink-muted); max-width: 40em; }
+</style>

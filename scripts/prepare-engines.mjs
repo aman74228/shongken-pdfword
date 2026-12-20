@@ -105,6 +105,16 @@ mkdirSync(quickOut, { recursive: true });
 copyFileSync(nm('docx-to-pdf-wasm/build/docx-to-pdf.opt.wasm'), join(quickOut, 'docx-to-pdf.wasm'));
 console.log(`Quick engine ${quickVersion}: copied`);
 
+// pdf.js worker (Apache-2.0), for page previews and PDF to Word. A copy sits inside /word-to-pdf/,
+// because a worker script outside the isolated folder is refused there.
+const pdfjsVersion = pkgVersion('pdfjs-dist');
+for (const dir of ['public/word-to-pdf/engine/pdfjs', 'public/engines/pdfjs']) {
+  const o = join(root, dir, pdfjsVersion);
+  mkdirSync(o, { recursive: true });
+  copyFileSync(nm('pdfjs-dist/build/pdf.worker.min.mjs'), join(o, 'pdf.worker.min.mjs'));
+}
+console.log(`pdf.js worker ${pdfjsVersion}: copied`);
+
 // Cross-origin isolation helper for GitHub Pages (no custom headers there).
 // It sits inside the page's folder, so its scope is that folder only.
 const coiTargets = ['public/word-to-pdf'];
