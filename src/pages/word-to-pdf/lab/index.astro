@@ -26,6 +26,7 @@ const coiUrl = url('word-to-pdf/coi-serviceworker.js');
     button:disabled { opacity: .5; cursor: default; }
     :focus-visible { outline: 3px solid #C9B6FF; outline-offset: 2px; }
     section { background: #1F1136; border-radius: 24px; padding: 20px 24px; margin: 16px 0; }
+    .table-scroll { overflow-x: auto; }
     table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
     th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #3a2a5a; vertical-align: top; }
     .muted { color: #B5ABC6; }
@@ -61,10 +62,12 @@ const coiUrl = url('word-to-pdf/coi-serviceworker.js');
     <input id="own" type="file" accept=".docx,.doc" hidden />
     <p class="muted">Use only files with nothing private in them.</p>
     <p id="run-status" role="status" aria-live="polite" class="muted"></p>
+    <div class="table-scroll">
     <table>
       <thead><tr><th>File</th><th>Engine</th><th>Result</th><th>Time</th><th>Pages</th><th>Size</th><th>Engine memory</th><th>PDF</th></tr></thead>
       <tbody id="results"></tbody>
     </table>
+    </div>
   </section>
 
   <section aria-labelledby="rep-h">
@@ -136,15 +139,23 @@ const coiUrl = url('word-to-pdf/coi-serviceworker.js');
             bar.value = Math.round((p.loaded / p.total) * 100);
             $('lo-status').textContent = `Getting the converter ready ${bar.value}%${p.fromCache ? ' (from this device)' : ''}`;
           } else if (p.stage === 'unpack') $('lo-status').textContent = 'Unpacking…';
-          else $('lo-status').textContent = 'Starting…';
+          else {
+            const steps: Record<string, string> = {
+              'download-wasm': 'loading code', compile: 'compiling code', filesystem: 'setting up files',
+              'lok-init': 'starting LibreOffice', ready: 'ready',
+            };
+            const secs = lo.lastStep ? ` (${(lo.lastStep.atMs / 1000).toFixed(0)} s)` : '';
+            $('lo-status').textContent = `Starting: ${p.step ? steps[p.step] ?? p.step : 'waiting'}${secs}…`;
+          }
         });
         loReady = true;
         const mem = await lo.memoryBytes();
-        report.loads.libreoffice = { ...r.timings, engineMemory: mem, pageMemory: await pageMemory() };
+        report.loads.libreoffice = { ...r.timings, lastStep: lo.lastStep, engineMemory: mem, pageMemory: await pageMemory() };
         $('lo-status').textContent = `Ready in ${(r.timings.total / 1000).toFixed(1)} s (download ${(r.timings.download / 1000).toFixed(1)} s, start ${(r.timings.start / 1000).toFixed(1)} s). Engine memory ${mb(mem)}.`;
       } catch (err) {
-        report.loads.libreoffice = { error: String(err) };
-        $('lo-status').textContent = 'Failed: ' + (err as Error).message;
+        report.loads.libreoffice = { error: String(err), lastStep: lo.lastStep };
+        $('lo-status').textContent =
+          'Failed: ' + (err as Error).message + (lo.lastStep ? ` (last step: ${lo.lastStep.step}, after ${(lo.lastStep.atMs / 1000).toFixed(0)} s)` : ' (no start-up step reached)');
         $<HTMLButtonElement>('lo-load').disabled = false;
       }
       updateReport();

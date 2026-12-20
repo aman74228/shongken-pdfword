@@ -3,7 +3,17 @@
 import { fetchParts, gunzip, isCached, type SplitFile } from './fetch-parts';
 
 export interface LoManifest { version: string; files: { wasm: SplitFile; data: SplitFile } }
-export interface LoadProgress { stage: 'download' | 'unpack' | 'start'; loaded: number; total: number; fromCache: boolean }
+export interface LoadProgress {
+  stage: 'download' | 'unpack' | 'start';
+  loaded: number;
+  total: number;
+  fromCache: boolean;
+  /** During 'start': the engine's own step, e.g. 'compile', 'filesystem', 'lok-init'. */
+  step?: string;
+}
+
+/** Starting the engine can be slow on phones (compiling 147 MB of code), so it gets its own limit. */
+const START_TIMEOUT_MS = 180_000;
 
 const FONT_FILES = [
   'NotoSansDevanagari-Regular.ttf',
@@ -43,7 +53,15 @@ export class LibreOfficeEngine {
     return isCached(this.engineDir, [m.files.wasm, m.files.data]);
   }
 
-  private call<T>(msg: Record<string, unknown>, transfer: Transferable[] = [], onProgress?: (p: any) => void): Promise<T> {
+  /** The last start-up step the engine reported, and when. Tells a slow start from a crash. */
+  lastStep: { step: string; atMs: number } | null = null;
+
+  private call<T>(
+    msg: Record<string, unknown>,
+    transfer: Transferable[] = [],
+    onProgress?: (p: any) => void,
+    timeoutMs = this.timeoutMs,
+  ): Promise<T> {
     const id = nextId++;
     return new Promise<T>((resolve, reject) => {
       if (!this.worker) return reject(new Error('Converter not loaded'));
@@ -54,7 +72,7 @@ export class LibreOfficeEngine {
         this.destroy();
         this.dead = true;
         reject(new Error('The converter stopped responding'));
-      }, this.timeoutMs);
+      }, timeoutMs);
       this.pending.set(id, {
         resolve: (v) => { clearTimeout(timer); resolve(v); },
         reject: (e) => { clearTimeout(timer); reject(e); },
@@ -133,6 +151,12 @@ export class LibreOfficeEngine {
         extraFonts,
       },
       extraFonts.map((f) => f.data),
+      (p: { phase?: string }) => {
+        if (!p?.phase) return;
+        this.lastStep = { step: p.phase, atMs: performance.now() - t2 };
+        onProgress({ stage: 'start', loaded: total, total, fromCache: !anyNetwork, step: p.phase });
+      },
+      START_TIMEOUT_MS,
     );
     const t3 = performance.now();
     return { timings: { download: t1 - t0, unpack: t2 - t1, start: t3 - t2, total: t3 - t0 } };
