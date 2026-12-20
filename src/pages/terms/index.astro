@@ -1,0 +1,37 @@
+---
+import ReadingPage from '../../pdf/components/ReadingPage.astro';
+import { url } from '../../lib/url';
+---
+<ReadingPage
+  path="terms/"
+  pageTitle="Terms of use | Shongken PDF"
+  description="The terms for using Shongken PDF: free to use, files stay on your device, check important results, and no warranty."
+  crumb="Terms"
+  title="Terms of use"
+  lede="Plain terms for a free tool. By using the site, you agree to them."
+  updated="20 December 2026"
+>
+  <h2>Using the tools</h2>
+  <p>Shongken PDF is free to use for personal and work purposes. You do not need an account. Please do not use the site to break the law, or to process files you do not have the right to use.</p>
+
+  <h2>Your files are yours</h2>
+  <p>Your files stay on your device and remain yours. We do not receive them and claim no rights over them. See the <a href={url('privacy/')}>privacy page</a> for details.</p>
+
+  <h2>Check important results</h2>
+  <p>Conversions run on your device and try hard to keep your document as it was, and the tools tell you before you download when something may not have come through. Even so, layouts, fonts or pictures can sometimes change. Before you send, print or sign an important document, open the result and check it.</p>
+
+  <h2>No warranty</h2>
+  <p>The site is provided “as is”, without any warranty. We do our best to keep it working and accurate, but we cannot promise it will always be available or free of mistakes.</p>
+
+  <h2>Limit of liability</h2>
+  <p>To the fullest extent the law allows, Shongken is not liable for any loss or damage that comes from using the site, including lost or changed data. Keep a copy of your original files. Because conversion happens on your device, your originals are never changed by the tools.</p>
+
+  <h2>Open-source software</h2>
+  <p>The site is built with open-source software, each under its own licence. You can read them on the <a href={url('licenses/')}>licences page</a>.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms. When we do, the date at the top of this page will change.</p>
+
+  <h2>Law</h2>
+  <p>These terms are governed by the laws of India.</p>
+</ReadingPage>

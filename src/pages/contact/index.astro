@@ -1,0 +1,34 @@
+---
+import ReadingPage from '../../pdf/components/ReadingPage.astro';
+const issues = 'https://github.com/aman74228/shongken-pdfword/issues';
+---
+<ReadingPage
+  path="contact/"
+  pageTitle="Contact | Shongken PDF"
+  description="Report a problem with a conversion or suggest a tool for Shongken PDF."
+  crumb="Contact"
+  title="Contact"
+  lede="Found a file that does not convert well, or want a tool we do not have yet? Tell us."
+>
+  <h2>Report a problem or suggest a tool</h2>
+  <p>The best way to reach us is on GitHub, where the site’s code lives. Opening an issue needs a free GitHub account.</p>
+  <p><a class="go" href={issues} rel="noopener">Open an issue on GitHub</a></p>
+  <p>Helpful things to include:</p>
+  <ul>
+    <li>Which tool you used, such as Word to PDF.</li>
+    <li>Your browser and device, such as Chrome on an Android phone.</li>
+    <li>What you expected and what happened instead. A screenshot helps.</li>
+  </ul>
+  <p class="note"><strong>Please do not attach private documents.</strong> Issues on GitHub are public. If a file is needed to show the problem, make a copy with the private details removed, or describe what is in it.</p>
+
+  <h2>Before you write</h2>
+  <p>Each tool page has a “Known limits” section and answers to common questions. Your answer may already be there.</p>
+</ReadingPage>
+
+<style>
+  .go {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-3); border-radius: var(--radius-pill);
+    background: var(--color-ink); color: #fff !important; font-weight: 700; text-decoration: none;
+  }
+  .go:hover { background: #2a2338; }
+</style>

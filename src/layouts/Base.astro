@@ -1,12 +1,20 @@
 ---
-import { INDEXABLE } from '../../site.config.mjs';
+import { INDEXABLE, SITE_URL } from '../../site.config.mjs';
 import { url } from '../lib/url';
 import '../brand/styles/tokens.css';
 import '../brand/styles/base.css';
 import fontLatin from '../brand/fonts/SchibstedGrotesk-latin.woff2?url';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  /** Picture shown when the page is shared, under public/og/ (1200×630). */
+  ogImage?: string;
+  /** Keep this page out of search results even when the site is indexable. */
+  noindex?: boolean;
+}
+const { title, description, ogImage = 'default', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogUrl = new URL(url(`og/${ogImage}.png`), SITE_URL).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,7 +24,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
+    {(!INDEXABLE || noindex) && <meta name="robots" content={noindex ? 'noindex' : 'noindex, nofollow'} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shongken PDF" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0B0910" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />

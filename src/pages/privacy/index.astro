@@ -1,0 +1,45 @@
+---
+import ReadingPage from '../../pdf/components/ReadingPage.astro';
+import { url } from '../../lib/url';
+---
+<ReadingPage
+  path="privacy/"
+  pageTitle="Privacy policy | Shongken PDF"
+  description="Shongken PDF never uploads your files. Conversion runs in your browser. No accounts, no analytics, no tracking cookies. Read exactly what is stored on your device."
+  crumb="Privacy"
+  title="Privacy"
+  lede="Short version: your files never leave your device. We have no accounts, no analytics and no tracking."
+  updated="20 December 2026"
+>
+  <h2>Your files</h2>
+  <p>Every tool on this site runs inside your browser. When you choose a file, it is read from your device, converted or changed on your device, and the result is saved to your device. <strong>Your files are never uploaded</strong> to us or to anyone else. We cannot see them, and we do not keep them.</p>
+  <p>You can check this yourself: open your browser’s developer tools, go to the Network tab, and convert a file. You will see the page download the converter, but nothing goes out with your file in it.</p>
+
+  <h2>Passwords</h2>
+  <p>If you type a password to open a locked file, it is used only on your device to open that file. It is not saved or sent anywhere. We never try to break a password.</p>
+
+  <h2>What is stored in your browser</h2>
+  <ul>
+    <li><strong>The Word to PDF converter.</strong> It is about 74 MB, so it is saved in your browser’s storage after the first download. That way you do not download it again next time. It holds program files only, never your documents. You can remove it by clearing this site’s data in your browser settings.</li>
+    <li><strong>A file passed from the home page.</strong> If you choose a file on the home page, it is held in your browser for a moment so the tool page can open it. It is deleted as soon as the tool page reads it.</li>
+    <li><strong>A small helper script</strong> on the Word to PDF page lets the converter run safely in its own space (it sets “cross-origin isolation”). It does not store or send any data.</li>
+  </ul>
+  <p>We do not use cookies, and we do not use local storage to follow you.</p>
+
+  <h2>What we do not do</h2>
+  <ul>
+    <li>No accounts or sign-up.</li>
+    <li>No analytics, tracking pixels or fingerprinting.</li>
+    <li>No ads, for now.</li>
+    <li>No fonts, scripts or embeds from other companies. Everything, including the fonts, is served from this site.</li>
+  </ul>
+
+  <h2>Hosting</h2>
+  <p>The site is hosted on GitHub Pages. Like any web host, GitHub receives the normal details your browser sends when it asks for a page, such as your IP address and browser type, and may keep them in its logs for security. It never receives your files. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub’s privacy statement</a> for how it handles this.</p>
+
+  <h2>If this changes</h2>
+  <p>We may later move to another host or show ads to pay for running the site. Before that happens, this page will be updated to say exactly what changes, and the date at the top will change. Your files will still never be uploaded.</p>
+
+  <h2>Questions</h2>
+  <p>See the <a href={url('contact/')}>contact page</a>.</p>
+</ReadingPage>

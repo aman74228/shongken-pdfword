@@ -9,7 +9,7 @@ import Header from '../../brand/components/Header.astro';
 import Footer from '../../brand/components/Footer.astro';
 import { url } from '../../lib/url';
 import { SITE_URL } from '../../../site.config.mjs';
-import { footerLinks } from '../nav';
+import { footerGroups } from '../nav';
 
 interface Props {
   path: string;
@@ -63,7 +63,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title={p.pageTitle} description={p.description}>
+<Base title={p.pageTitle} description={p.description} ogImage={p.path.replace(/\/$/, '')}>
   <slot name="head" slot="head" />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -134,7 +134,7 @@ const jsonLd = [
     <slot name="after" />
   </main>
 
-  <Footer product="Shongken PDF" links={footerLinks()} />
+  <Footer product="Shongken PDF" groups={footerGroups()} />
 </Base>
 
 <style>

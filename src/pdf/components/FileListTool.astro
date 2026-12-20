@@ -50,7 +50,7 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
 
       <div class="actions">
         <button type="button" class="btn btn-primary convert" data-go>{isMerge ? 'Merge PDF' : 'Convert to PDF'}</button>
-        <a class="btn btn-ink download" data-download hidden>Download PDF</a>
+        <button type="button" class="btn btn-ink download" data-download hidden>Download PDF</button>
         <label class="btn-text add" data-add>
           <input class="visually-hidden" type="file" multiple accept={accept} data-input />
           Add more files
@@ -119,7 +119,7 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
   const drop = $('[data-drop]'), empty = $('[data-empty]'), queue = $('[data-queue]');
   const list = $<HTMLOListElement>('[data-items]');
   const tpl = document.querySelector<HTMLTemplateElement>('[data-item-template]')!;
-  const go = $<HTMLButtonElement>('[data-go]'), dl = $<HTMLAnchorElement>('[data-download]'), result = $('[data-result]');
+  const go = $<HTMLButtonElement>('[data-go]'), dl = $<HTMLButtonElement>('[data-download]'), result = $('[data-result]');
   const status = $('[data-status]'), stage = $('[data-stage]'), barFill = $('[data-bar-fill]'), bar = $('[data-bar]');
   const live = $('[data-live]');
   const announce = (t: string) => { live.textContent = ''; setTimeout(() => (live.textContent = t), 50); };
@@ -127,7 +127,7 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
   interface Entry { id: number; file: File; el: HTMLLIElement; pages?: number; img?: { w: number; h: number; type: 'jpg' | 'png'; data?: ArrayBuffer }; problem?: PageProblem }
   let entries: Entry[] = [];
   let nextId = 1;
-  let outUrl: string | null = null;
+  let lastBlob: { blob: Blob; name: string } | null = null;
   let busy = false;
 
   const problemText = (p: PageProblem) => `${PROBLEM_TEXT[p].title} ${PROBLEM_TEXT[p].next}`;
@@ -298,7 +298,7 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
   }
 
   function resetResult() {
-    if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
+    lastBlob = null;
     dl.hidden = true; result.hidden = true; go.hidden = false;
     result.style.color = '';
   }
@@ -334,8 +334,7 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
       progress(1);
       const blob = new Blob([out], { type: 'application/pdf' });
       const name = isMerge ? `${baseName(entries[0].file.name)}-merged.pdf` : `${entries.length === 1 ? baseName(entries[0].file.name) : 'pictures'}.pdf`;
-      outUrl = URL.createObjectURL(blob);
-      dl.href = outUrl; dl.download = name; dl.hidden = false; go.hidden = true;
+      lastBlob = { blob, name }; dl.hidden = false; go.hidden = true;
       const pages = isMerge ? entries.reduce((s, e) => s + (e.pages ?? 0), 0) : entries.length;
       result.textContent = `Ready: ${name} · ${pages} page${pages === 1 ? '' : 's'} · ${fmtSize(blob.size)}`;
       result.hidden = false;
@@ -352,6 +351,7 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
   }
 
   go.addEventListener('click', () => void run());
+  dl.addEventListener('click', () => { if (lastBlob) saveBlob(lastBlob.blob, lastBlob.name); });
   $('[data-clear]').addEventListener('click', clear);
   for (const input of root.querySelectorAll<HTMLInputElement>('[data-input]')) {
     input.addEventListener('change', () => { const f = [...(input.files ?? [])]; input.value = ''; void add(f); });

@@ -1,0 +1,36 @@
+---
+import ReadingPage from '../../pdf/components/ReadingPage.astro';
+import { url } from '../../lib/url';
+import { TOOLS } from '../../pdf/nav';
+---
+<ReadingPage
+  path="about/"
+  pageTitle="About Shongken PDF: free PDF tools that run in your browser"
+  description="Shongken PDF is a free set of Word and PDF tools that run in your browser, so your files are never uploaded. Here is how it works and why."
+  crumb="About"
+  title="PDF tools that never see your files"
+  lede="Shongken PDF converts and edits Word and PDF files on your own phone or computer. Nothing is uploaded, and there is nothing to sign up for."
+>
+  <h2>Why it exists</h2>
+  <p>Most online converters ask you to upload your file to their server. That is a lot of trust to give for a resume, an invoice or a contract. Today’s browsers are fast enough to do the work themselves, so Shongken PDF does it there instead.</p>
+
+  <h2>How it works</h2>
+  <p>When you choose a file, the page loads the converter into your browser and runs it there. Your file is read from your device, changed on your device, and saved back to your device. It is never sent to us or anyone else.</p>
+  <ul>
+    <li><strong>Word to PDF</strong> uses LibreOffice, the free office suite, compiled to run inside a web page. It downloads once (about 74 MB) and is then kept in your browser for next time.</li>
+    <li><strong>PDF to Word</strong> reads the PDF with pdf.js, the PDF reader inside Firefox, and rebuilds the text as editable Word paragraphs, headings, lists and tables.</li>
+    <li><strong>Merge, split, reorder, rotate and JPG tools</strong> use pdf-lib to copy pages without changing them.</li>
+  </ul>
+  <p>All of these are open-source projects. You can see every one, with its licence, on the <a href={url('licenses/')}>licences page</a>.</p>
+
+  <h2>What it costs</h2>
+  <p>Nothing. There is no paid plan, no trial and no watermark. Later we may show ads to pay for running the site. If we do, they will never get your files, and the <a href={url('privacy/')}>privacy page</a> will say what changes before they appear.</p>
+
+  <h2>Who makes it</h2>
+  <p>Shongken PDF is the first product from <span translate="no">Shongken</span>, a small independent studio that makes simple, private tools. It is built for people in India first, and works anywhere.</p>
+
+  <h2>The tools</h2>
+  <ul>
+    {TOOLS.map((t) => <li><a href={url(`${t.slug}/`)}>{t.name}</a>: {t.blurb}</li>)}
+  </ul>
+</ReadingPage>

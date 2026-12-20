@@ -24,16 +24,20 @@ export const TOOLS: ToolLink[] = [...CONVERTERS, ...PAGE_TOOLS];
 
 export interface LinkGroup { title: string; links: { href: string; label: string }[] }
 
-export function footerGroups(): LinkGroup[] {
-  return [
-    { title: 'Convert', links: [...CONVERTERS, ...PAGE_TOOLS.filter((t) => /jpg/.test(t.slug))].map((t) => ({ href: url(`${t.slug}/`), label: t.name })) },
-    { title: 'Edit pages', links: PAGE_TOOLS.filter((t) => !/jpg/.test(t.slug)).map((t) => ({ href: url(`${t.slug}/`), label: t.name })) },
-  ];
-}
+/** About, privacy and other site pages (Phase 5). */
+export const INFO_PAGES = [
+  { slug: 'about', name: 'About' },
+  { slug: 'privacy', name: 'Privacy' },
+  { slug: 'terms', name: 'Terms' },
+  { slug: 'contact', name: 'Contact' },
+  { slug: 'licenses', name: 'Licences' },
+];
 
-export function footerLinks() {
+export function footerGroups(): LinkGroup[] {
+  const link = (t: { slug: string; name: string }) => ({ href: url(`${t.slug}/`), label: t.name });
   return [
-    { href: url(''), label: 'Home' },
-    ...TOOLS.map((t) => ({ href: url(`${t.slug}/`), label: t.name })),
+    { title: 'Convert', links: [...CONVERTERS, ...PAGE_TOOLS.filter((t) => /jpg/.test(t.slug))].map(link) },
+    { title: 'Edit pages', links: PAGE_TOOLS.filter((t) => !/jpg/.test(t.slug)).map(link) },
+    { title: 'Shongken PDF', links: INFO_PAGES.map(link) },
   ];
 }
