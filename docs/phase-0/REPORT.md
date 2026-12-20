@@ -1,6 +1,6 @@
 # Phase 0 report: Word to PDF engines
 
-Date: 20 December 2026. Tested in headless Chromium 158 (Linux, 4 threads), served locally from the production build.
+Date: 20 December 2026. Tested in headless Chromium 158, Firefox and WebKit (Linux, 4 threads), served locally from the production build.
 
 ## Recommendation
 
@@ -42,18 +42,20 @@ The last three rows are why the tool will check every file before conversion (`s
 
 Real-network times are estimates from file size; your phone test will give real numbers.
 
+In all three browsers the PDF text was checked with `pdftotext`: Hindi, Gujarati and ₹ are present, and the footer reads "Page 3 of 10" on page 3.
+
 ## Browsers
 
 | Browser | Status |
 |---|---|
 | Chromium (Chrome, Edge, most Android) | Works. Cross-origin isolation through the self-hosted service worker works. |
-| Firefox | **Not tested yet.** This environment blocks the Playwright browser download. |
-| WebKit (Safari, every iPhone browser) | **Not tested yet**, same reason. iPhones are the biggest risk because of the 1 GB memory reservation. |
+| Firefox 1543 (Playwright) | Works. Same results as Chromium; engine ready in 5.4 s locally. |
+| WebKit 2359 (Playwright, desktop Linux build of Safari's engine) | Works. Same results; engine ready in 6.0 s locally. Real iPhones may still fail: iOS caps memory per tab, and the engine reserves 1 GB. |
 | Real phones | Waiting for your test on the live link. |
 
 ## Privacy check
 
-Network log during the full run: 51 requests, **0 to any other site, 0 that sent data** (all GET requests for our own pages and engine files). Converted files exist only as in-memory blobs.
+Network log during the full run in all three browsers: in Chromium, 51 requests, **0 to any other site, 0 that sent data** (all GET requests for our own pages and engine files). Converted files exist only as in-memory blobs.
 
 ## What I built
 
