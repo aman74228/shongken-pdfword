@@ -2,12 +2,34 @@
 // Only tools that work are listed (no "coming soon").
 import { url } from '../lib/url';
 
-export interface ToolLink { slug: string; name: string; blurb: string; from: string; to: string }
+export interface ToolLink { slug: string; name: string; blurb: string; from: string; to: string; tone: 'word' | 'pdf' | 'lavender' }
 
-export const TOOLS: ToolLink[] = [
-  { slug: 'word-to-pdf', name: 'Word to PDF', blurb: 'Turn a .docx or .doc into a PDF that looks the same.', from: 'DOCX', to: 'PDF' },
-  { slug: 'pdf-to-word', name: 'PDF to Word', blurb: 'Turn a PDF back into a Word file you can edit.', from: 'PDF', to: 'DOCX' },
+/** The two converters, shown large on the homepage. */
+export const CONVERTERS: ToolLink[] = [
+  { slug: 'word-to-pdf', name: 'Word to PDF', blurb: 'Turn a .docx or .doc into a PDF that looks the same.', from: 'DOCX', to: 'PDF', tone: 'word' },
+  { slug: 'pdf-to-word', name: 'PDF to Word', blurb: 'Turn a PDF back into a Word file you can edit.', from: 'PDF', to: 'DOCX', tone: 'pdf' },
 ];
+
+/** Page tools (Phase 4). */
+export const PAGE_TOOLS: ToolLink[] = [
+  { slug: 'merge-pdf', name: 'Merge PDF', blurb: 'Join several PDFs into one, in the order you choose.', from: 'PDF + PDF', to: 'PDF', tone: 'pdf' },
+  { slug: 'split-pdf', name: 'Split PDF', blurb: 'Take out the pages you need, or one PDF per page.', from: 'PDF', to: 'PDFs', tone: 'lavender' },
+  { slug: 'organize-pdf', name: 'Reorder pages', blurb: 'Move, remove and turn pages, then save.', from: 'PDF', to: 'PDF', tone: 'word' },
+  { slug: 'rotate-pdf', name: 'Rotate PDF', blurb: 'Turn sideways pages the right way up.', from: 'PDF', to: 'PDF', tone: 'pdf' },
+  { slug: 'jpg-to-pdf', name: 'JPG to PDF', blurb: 'Turn photos and scans into one PDF.', from: 'JPG', to: 'PDF', tone: 'lavender' },
+  { slug: 'pdf-to-jpg', name: 'PDF to JPG', blurb: 'Save each page as a picture.', from: 'PDF', to: 'JPG', tone: 'word' },
+];
+
+export const TOOLS: ToolLink[] = [...CONVERTERS, ...PAGE_TOOLS];
+
+export interface LinkGroup { title: string; links: { href: string; label: string }[] }
+
+export function footerGroups(): LinkGroup[] {
+  return [
+    { title: 'Convert', links: [...CONVERTERS, ...PAGE_TOOLS.filter((t) => /jpg/.test(t.slug))].map((t) => ({ href: url(`${t.slug}/`), label: t.name })) },
+    { title: 'Edit pages', links: PAGE_TOOLS.filter((t) => !/jpg/.test(t.slug)).map((t) => ({ href: url(`${t.slug}/`), label: t.name })) },
+  ];
+}
 
 export function footerLinks() {
   return [

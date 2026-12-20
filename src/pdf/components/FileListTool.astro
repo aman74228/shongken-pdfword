@@ -1,0 +1,367 @@
+---
+/**
+ * An ordered list of files that become one PDF. Used by:
+ *  - merge:  several PDFs joined in the order shown
+ *  - images: JPG and PNG pictures, one per page
+ * Move files with the up/down buttons (or drag), remove them, add more.
+ */
+import './tool-card.css';
+interface Props { kind: 'merge' | 'images' }
+const { kind } = Astro.props;
+const isMerge = kind === 'merge';
+const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif,image/*';
+---
+<section class="tool-card list-tool" data-list-tool data-kind={kind} aria-labelledby="lt-title">
+  <h2 class="visually-hidden" id="lt-title">{isMerge ? 'Merge PDF files' : 'Turn pictures into a PDF'}</h2>
+
+  <div class="drop" data-drop>
+    <div class="empty" data-empty>
+      <span class={`chip ${isMerge ? 'chip--pdf' : 'chip--img'}`}>{isMerge ? 'PDF' : 'JPG'}</span>
+      <p class="drop-title">{isMerge ? 'Drop PDF files here' : 'Drop pictures here'}</p>
+      <label class="btn btn-primary choose">
+        <input class="visually-hidden" type="file" multiple accept={accept} data-input />
+        {isMerge ? 'Choose PDF files' : 'Choose pictures'}
+      </label>
+      <p class="meta">{isMerge ? 'Two or more .pdf files, up to 200 MB each.' : 'JPG or PNG, up to 50 MB each. You can choose many.'}</p>
+      <p class="notice" data-error hidden></p>
+    </div>
+
+    <div class="queue" data-queue hidden>
+      {!isMerge && (
+        <fieldset class="options" data-options>
+          <legend class="opt-label">Page size:</legend>
+          <label class="opt"><input type="radio" name="img-size" value="fit" checked /> <span>Same as picture</span></label>
+          <label class="opt"><input type="radio" name="img-size" value="a4" /> <span>A4</span></label>
+          <label class="opt"><input type="radio" name="img-size" value="letter" /> <span>Letter</span></label>
+          <label class="check"><input type="checkbox" data-margin /> <span>White border</span></label>
+        </fieldset>
+      )}
+      <p class="hint">{isMerge ? 'Files are joined from top to bottom.' : 'Each picture becomes one page, from top to bottom.'} Use the arrows or drag to change the order.</p>
+
+      <ol class="items" data-items aria-label="Files"></ol>
+      <p class="notice inline" data-error-inline hidden></p>
+
+      <div class="status" data-status hidden>
+        <div class="status-text">
+          <p class="stage" data-stage>Working</p>
+          <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><span data-bar-fill></span></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary convert" data-go>{isMerge ? 'Merge PDF' : 'Convert to PDF'}</button>
+        <a class="btn btn-ink download" data-download hidden>Download PDF</a>
+        <label class="btn-text add" data-add>
+          <input class="visually-hidden" type="file" multiple accept={accept} data-input />
+          Add more files
+        </label>
+        <button type="button" class="btn-text" data-clear>Start over</button>
+      </div>
+      <p class="result" data-result hidden></p>
+    </div>
+  </div>
+
+  <p class="private">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z"/></svg>
+    Your files stay on your device
+  </p>
+  <p class="visually-hidden" role="status" aria-live="polite" data-live></p>
+</section>
+
+<template data-item-template>
+  <li class="item">
+    <span class="thumb" data-thumb><span class="chip" data-chip></span></span>
+    <div class="info">
+      <p class="name" data-name></p>
+      <p class="state" data-state></p>
+    </div>
+    <div class="item-actions">
+      <button type="button" class="icon-btn" data-up><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 14l6-6 6 6"/></svg></button>
+      <button type="button" class="icon-btn" data-down><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 10l6 6 6-6"/></svg></button>
+      <button type="button" class="remove" data-remove>Remove</button>
+    </div>
+  </li>
+</template>
+
+<style>
+  .options { border: 0; margin: 0; padding: var(--space-2); border-radius: var(--radius-inner); background: #f1edf8; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; }
+  .opt, .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+  .opt input, .check input { width: 20px; height: 20px; accent-color: var(--color-action); }
+  .opt-label { font-weight: 700; float: left; padding: 0; margin-right: var(--space-1); }
+  .hint { color: var(--color-ink-muted); font-size: var(--text-small); }
+  .chip--img { background: var(--color-lavender); }
+  .list-tool :global(.chip--img) { background: var(--color-lavender); }
+  .list-tool .status { grid-template-columns: 1fr; }
+  .items :global(.item) { touch-action: pan-y; }
+  .items :global(.item.is-dragging) { opacity: 0.4; }
+  .items :global(.item.is-drop-before) { box-shadow: inset 0 3px 0 var(--color-action); }
+  .icon-btn {
+    all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; background: #f1edf8; color: var(--color-ink);
+  }
+  .icon-btn:hover { background: var(--color-lavender); }
+  .icon-btn:focus-visible { outline: 3px solid var(--color-action); outline-offset: 1px; }
+  .icon-btn:disabled { opacity: 0.35; cursor: default; }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .result { color: #1d6b3a; font-weight: 600; }
+  .result[hidden], .notice[hidden] { display: none; }
+  .notice.inline { max-width: none; }
+  .thumb :global(img) { max-height: 72px; object-fit: contain; }
+</style>
+
+<script>
+  import { openPdf, drawPage, runOp, saveBlob, baseName, fmtSize, PageError, PROBLEM_TEXT, MAX_PDF_BYTES, MAX_IMAGE_BYTES, type PageProblem } from '../pages/common';
+
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const root = document.querySelector<HTMLElement>('[data-list-tool]')!;
+  const isMerge = root.dataset.kind === 'merge';
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const drop = $('[data-drop]'), empty = $('[data-empty]'), queue = $('[data-queue]');
+  const list = $<HTMLOListElement>('[data-items]');
+  const tpl = document.querySelector<HTMLTemplateElement>('[data-item-template]')!;
+  const go = $<HTMLButtonElement>('[data-go]'), dl = $<HTMLAnchorElement>('[data-download]'), result = $('[data-result]');
+  const status = $('[data-status]'), stage = $('[data-stage]'), barFill = $('[data-bar-fill]'), bar = $('[data-bar]');
+  const live = $('[data-live]');
+  const announce = (t: string) => { live.textContent = ''; setTimeout(() => (live.textContent = t), 50); };
+
+  interface Entry { id: number; file: File; el: HTMLLIElement; pages?: number; img?: { w: number; h: number; type: 'jpg' | 'png'; data?: ArrayBuffer }; problem?: PageProblem }
+  let entries: Entry[] = [];
+  let nextId = 1;
+  let outUrl: string | null = null;
+  let busy = false;
+
+  const problemText = (p: PageProblem) => `${PROBLEM_TEXT[p].title} ${PROBLEM_TEXT[p].next}`;
+  const setText = (el: Element, t: string) => (el.textContent = t);
+
+  // --- Reading files -------------------------------------------------------------------
+  async function readPdf(e: Entry) {
+    try {
+      const doc = await openPdf(e.file, MAX_PDF_BYTES);
+      e.pages = doc.numPages;
+      const c = await drawPage(doc, 1, { width: 56 });
+      const img = new Image(); img.alt = ''; img.src = c.toDataURL('image/png');
+      e.el.querySelector('[data-thumb]')!.replaceChildren(img);
+      void doc.destroy();
+    } catch (err) {
+      e.problem = err instanceof PageError ? err.problem : 'corrupt';
+    }
+  }
+
+  /** Pictures: JPG and PNG go in as they are. Other kinds the browser can open (WebP, GIF, HEIC in Safari) become JPG or PNG first. */
+  async function readImage(e: Entry) {
+    const f = e.file;
+    if (f.size === 0) { e.problem = 'empty'; return; }
+    if (f.size > MAX_IMAGE_BYTES) { e.problem = 'too-large'; return; }
+    const head = new Uint8Array(await f.slice(0, 12).arrayBuffer());
+    const isJpg = head[0] === 0xff && head[1] === 0xd8;
+    const isPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
+    // Know the picture by its first bytes, not its name: JPG, PNG, GIF, WebP, BMP, TIFF, HEIC/AVIF.
+    const ascii = String.fromCharCode(...head);
+    const known = isJpg || isPng || ascii.startsWith('GIF8') || (ascii.startsWith('RIFF') && ascii.slice(8, 12) === 'WEBP')
+      || ascii.startsWith('BM') || ascii.startsWith('II*') || ascii.startsWith('MM\0*') || ascii.slice(4, 8) === 'ftyp';
+    if (!known) { e.problem = 'not-image'; return; }
+    let bmp: ImageBitmap;
+    try { bmp = await createImageBitmap(f); } catch { e.problem = 'image-unreadable'; return; }
+    const w = bmp.width, h = bmp.height;
+    // A small preview
+    const pc = document.createElement('canvas');
+    const ps = Math.min(1, 112 / Math.max(w, h));
+    pc.width = Math.max(1, Math.round(w * ps)); pc.height = Math.max(1, Math.round(h * ps));
+    pc.getContext('2d')!.drawImage(bmp, 0, 0, pc.width, pc.height);
+    const img = new Image(); img.alt = ''; img.src = pc.toDataURL('image/png');
+    e.el.querySelector('[data-thumb]')!.replaceChildren(img);
+    if (isJpg || isPng) {
+      e.img = { w, h, type: isJpg ? 'jpg' : 'png' };
+    } else {
+      // Re-encode once: keep transparency as PNG, otherwise JPG.
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d')!;
+      ctx.drawImage(bmp, 0, 0);
+      const keepAlpha = /png|gif|webp/i.test(f.type);
+      const blob = await new Promise<Blob | null>((r) => c.toBlob(r, keepAlpha ? 'image/png' : 'image/jpeg', 0.92));
+      c.width = c.height = 0;
+      if (!blob) { e.problem = 'out-of-memory'; return; }
+      e.img = { w, h, type: keepAlpha ? 'png' : 'jpg', data: await blob.arrayBuffer() };
+    }
+    bmp.close();
+  }
+
+  async function add(files: File[]) {
+    if (!files.length) return;
+    $('[data-error]').hidden = true;
+    resetResult();
+    const added: Entry[] = [];
+    for (const file of files) {
+      const el = tpl.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+      const e: Entry = { id: nextId++, file, el };
+      const chip = el.querySelector<HTMLElement>('[data-chip]')!;
+      chip.textContent = isMerge ? 'PDF' : (file.name.split('.').pop() ?? 'IMG').toUpperCase().slice(0, 4);
+      chip.classList.add(isMerge ? 'chip--pdf' : 'chip--img');
+      setText(el.querySelector('[data-name]')!, file.name);
+      setText(el.querySelector('[data-state]')!, 'Reading…');
+      wire(e);
+      entries.push(e); added.push(e);
+      list.append(el);
+    }
+    empty.hidden = true; queue.hidden = false; drop.classList.add('has-files');
+    render();
+    await Promise.all(added.map((e) => (isMerge ? readPdf(e) : readImage(e))));
+    render();
+    const bad = added.filter((e) => e.problem).length;
+    announce(`${added.length - bad} file${added.length - bad === 1 ? '' : 's'} added${bad ? `, ${bad} cannot be used` : ''}. ${entries.length} in the list.`);
+  }
+
+  // --- Ordering ------------------------------------------------------------------------
+  function wire(e: Entry) {
+    e.el.querySelector('[data-up]')!.addEventListener('click', () => move(e, -1));
+    e.el.querySelector('[data-down]')!.addEventListener('click', () => move(e, 1));
+    e.el.querySelector('[data-remove]')!.addEventListener('click', () => remove(e));
+    // Drag to reorder, from anywhere on the row except its buttons.
+    const el = e.el;
+    let dragging = false;
+    el.addEventListener('pointerdown', (ev) => {
+      if ((ev.target as HTMLElement).closest('button') || ev.button !== 0 || busy) return;
+      dragging = true; el.setPointerCapture(ev.pointerId); el.classList.add('is-dragging');
+    });
+    el.addEventListener('pointermove', (ev) => {
+      if (!dragging) return;
+      const over = (document.elementFromPoint(ev.clientX, ev.clientY) as HTMLElement | null)?.closest<HTMLLIElement>('.item');
+      for (const q of entries) q.el.classList.toggle('is-drop-before', q.el === over && over !== el);
+    });
+    const end = (ev: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false; el.classList.remove('is-dragging');
+      const over = (document.elementFromPoint(ev.clientX, ev.clientY) as HTMLElement | null)?.closest<HTMLLIElement>('.item');
+      for (const q of entries) q.el.classList.remove('is-drop-before');
+      const target = entries.find((q) => q.el === over);
+      if (!target || target === e) return;
+      entries.splice(entries.indexOf(e), 1);
+      entries.splice(entries.indexOf(target), 0, e);
+      list.insertBefore(e.el, target.el);
+      resetResult(); render();
+      announce(`${e.file.name} is now number ${entries.indexOf(e) + 1}.`);
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', () => { dragging = false; el.classList.remove('is-dragging'); });
+  }
+
+  function move(e: Entry, by: number) {
+    const i = entries.indexOf(e), j = i + by;
+    if (j < 0 || j >= entries.length) return;
+    entries.splice(i, 1); entries.splice(j, 0, e);
+    if (by < 0) list.insertBefore(e.el, entries[j + 1].el); else list.insertBefore(e.el, entries[j - 1].el.nextSibling);
+    resetResult(); render();
+    const btn = e.el.querySelector<HTMLButtonElement>(by < 0 ? '[data-up]' : '[data-down]')!;
+    (btn.disabled ? e.el.querySelector<HTMLButtonElement>(by < 0 ? '[data-down]' : '[data-up]')! : btn).focus();
+    announce(`${e.file.name} is now number ${j + 1} of ${entries.length}.`);
+  }
+
+  function remove(e: Entry) {
+    const i = entries.indexOf(e);
+    entries.splice(i, 1); e.el.remove();
+    resetResult();
+    if (!entries.length) { clear(); return; }
+    render();
+    const next = entries[Math.min(i, entries.length - 1)];
+    next.el.querySelector<HTMLButtonElement>('[data-remove]')!.focus();
+    announce(`${e.file.name} removed. ${entries.length} left.`);
+  }
+
+  function clear() {
+    entries = []; list.replaceChildren(); resetResult();
+    queue.hidden = true; empty.hidden = false; drop.classList.remove('has-files');
+    root.querySelector<HTMLInputElement>('[data-input]')!.focus();
+  }
+
+  // --- Rendering -----------------------------------------------------------------------
+  function render() {
+    entries.forEach((e, i) => {
+      const name = e.file.name;
+      const up = e.el.querySelector<HTMLButtonElement>('[data-up]')!, down = e.el.querySelector<HTMLButtonElement>('[data-down]')!;
+      up.disabled = i === 0; down.disabled = i === entries.length - 1;
+      up.setAttribute('aria-label', `Move ${name} up`); down.setAttribute('aria-label', `Move ${name} down`);
+      e.el.querySelector('[data-remove]')!.setAttribute('aria-label', `Remove ${name}`);
+      const state = e.el.querySelector('[data-state]')!;
+      e.el.dataset.status = e.problem ? 'error' : '';
+      if (e.problem) setText(state, problemText(e.problem));
+      else if (isMerge && e.pages) setText(state, `${fmtSize(e.file.size)} · ${e.pages} page${e.pages === 1 ? '' : 's'}`);
+      else if (!isMerge && e.img) setText(state, `${fmtSize(e.file.size)} · ${e.img.w} × ${e.img.h}`);
+    });
+    const ready = entries.filter((e) => !e.problem && (isMerge ? e.pages : e.img));
+    const reading = entries.some((e) => !e.problem && !(isMerge ? e.pages : e.img));
+    const bad = entries.some((e) => e.problem);
+    const inline = $('[data-error-inline]');
+    inline.hidden = !(bad || (isMerge && ready.length === 1 && !reading));
+    inline.textContent = bad ? 'Some files cannot be used. Remove them to continue.' : 'Add at least one more PDF to merge.';
+    go.disabled = busy || reading || bad || ready.length < (isMerge ? 2 : 1);
+  }
+
+  function resetResult() {
+    if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
+    dl.hidden = true; result.hidden = true; go.hidden = false;
+    result.style.color = '';
+  }
+
+  function progress(p: number, text?: string) {
+    if (text) stage.textContent = text;
+    barFill.style.transform = `scaleX(${p})`;
+    bar.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+  }
+
+  async function run() {
+    if (busy || !entries.length) return;
+    busy = true; go.disabled = true; status.hidden = false;
+    try {
+      let out: ArrayBuffer;
+      if (isMerge) {
+        progress(0.1, 'Reading files');
+        const files = await Promise.all(entries.map((e) => e.file.arrayBuffer()));
+        progress(0.4, 'Joining pages');
+        [out] = await runOp({ op: 'merge', files }, files);
+      } else {
+        progress(0.1, 'Reading pictures');
+        const images = [];
+        for (const [i, e] of entries.entries()) {
+          progress(0.1 + (0.4 * i) / entries.length);
+          images.push({ data: e.img!.data ? e.img!.data.slice(0) : await e.file.arrayBuffer(), type: e.img!.type, w: e.img!.w, h: e.img!.h });
+        }
+        progress(0.6, 'Making the PDF');
+        const size = (root.querySelector<HTMLInputElement>('input[name="img-size"]:checked')?.value ?? 'fit') as 'fit' | 'a4' | 'letter';
+        const margin = root.querySelector<HTMLInputElement>('[data-margin]')?.checked ? 36 : 0;
+        [out] = await runOp({ op: 'images', images, size, margin }, images.map((x) => x.data));
+      }
+      progress(1);
+      const blob = new Blob([out], { type: 'application/pdf' });
+      const name = isMerge ? `${baseName(entries[0].file.name)}-merged.pdf` : `${entries.length === 1 ? baseName(entries[0].file.name) : 'pictures'}.pdf`;
+      outUrl = URL.createObjectURL(blob);
+      dl.href = outUrl; dl.download = name; dl.hidden = false; go.hidden = true;
+      const pages = isMerge ? entries.reduce((s, e) => s + (e.pages ?? 0), 0) : entries.length;
+      result.textContent = `Ready: ${name} · ${pages} page${pages === 1 ? '' : 's'} · ${fmtSize(blob.size)}`;
+      result.hidden = false;
+      saveBlob(blob, name);
+      announce(`${name} is ready and downloading.`);
+      dl.focus();
+    } catch (e) {
+      const p = e instanceof PageError ? e.problem : 'failed';
+      result.textContent = problemText(p); result.style.color = 'var(--color-pdf-ink)'; result.hidden = false;
+      announce(result.textContent);
+    } finally {
+      busy = false; status.hidden = true; render();
+    }
+  }
+
+  go.addEventListener('click', () => void run());
+  $('[data-clear]').addEventListener('click', clear);
+  for (const input of root.querySelectorAll<HTMLInputElement>('[data-input]')) {
+    input.addEventListener('change', () => { const f = [...(input.files ?? [])]; input.value = ''; void add(f); });
+  }
+  for (const r of root.querySelectorAll<HTMLInputElement>('[data-options] input')) r.addEventListener('change', resetResult);
+  drop.addEventListener('dragover', (e) => { if (e.dataTransfer?.types.includes('Files')) { e.preventDefault(); drop.classList.add('is-over'); } });
+  drop.addEventListener('dragleave', (e) => { if (!drop.contains(e.relatedTarget as Node)) drop.classList.remove('is-over'); });
+  drop.addEventListener('drop', (e) => {
+    if (!e.dataTransfer?.files.length) return;
+    e.preventDefault(); drop.classList.remove('is-over');
+    void add([...e.dataTransfer.files]);
+  });
+</script>

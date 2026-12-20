@@ -1,0 +1,491 @@
+---
+/**
+ * One PDF, shown as a grid of its pages. Used by four tools:
+ *  - split:    pick pages or ranges, get them as a new PDF (or one PDF per range, in a zip)
+ *  - rotate:   turn some or all pages
+ *  - organize: move, turn and remove pages
+ *  - to-jpg:   save pages as JPG pictures
+ * Works with mouse, touch and keyboard: every page has buttons, dragging is a shortcut.
+ */
+import './tool-card.css';
+interface Props { kind: 'split' | 'rotate' | 'organize' | 'to-jpg' }
+const { kind } = Astro.props;
+const action = { split: 'Split PDF', rotate: 'Save rotated PDF', organize: 'Save PDF', 'to-jpg': 'Convert to JPG' }[kind];
+const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reorder PDF pages', 'to-jpg': 'Convert PDF to JPG' }[kind];
+---
+<section class="tool-card grid-tool" data-grid-tool data-kind={kind} aria-labelledby="gt-title">
+  <h2 class="visually-hidden" id="gt-title">{title}</h2>
+
+  <div class="drop" data-drop>
+    <div class="empty" data-empty>
+      <span class="chip chip--pdf">PDF</span>
+      <p class="drop-title">Drop a PDF here</p>
+      <label class="btn btn-primary choose">
+        <input class="visually-hidden" type="file" accept=".pdf,application/pdf" data-input />
+        Choose PDF file
+      </label>
+      <p class="meta">One .pdf, up to 200 MB.</p>
+      <p class="notice" data-error hidden></p>
+    </div>
+
+    <div class="work" data-work hidden>
+      <div class="file-row">
+        <div class="info">
+          <p class="name" data-name></p>
+          <p class="state" data-state></p>
+        </div>
+        <button type="button" class="remove" data-reset>Choose another file</button>
+      </div>
+
+      {kind === 'split' && (
+        <fieldset class="options" data-options>
+          <legend class="visually-hidden">How to split</legend>
+          <label class="opt"><input type="radio" name="split-mode" value="pick" checked /> <span>Pick pages</span></label>
+          <label class="opt"><input type="radio" name="split-mode" value="each" /> <span>Every page as its own PDF</span></label>
+          <div class="ranges" data-ranges-row>
+            <label for="gt-ranges">Pages</label>
+            <input id="gt-ranges" type="text" inputmode="numeric" autocomplete="off" placeholder="For example 1-3, 5" data-ranges aria-describedby="gt-ranges-hint" />
+            <p class="hint" id="gt-ranges-hint">Tap pages below, or type numbers and ranges. Separate with commas.</p>
+            <label class="check"><input type="checkbox" data-separate /> <span>Each range as a separate PDF</span></label>
+          </div>
+        </fieldset>
+      )}
+      {kind === 'rotate' && (
+        <div class="options row" data-options>
+          <span class="opt-label">All pages:</span>
+          <button type="button" class="btn-ink small" data-rotate-all="-90">Turn left</button>
+          <button type="button" class="btn-ink small" data-rotate-all="90">Turn right</button>
+        </div>
+      )}
+      {kind === 'to-jpg' && (
+        <fieldset class="options row" data-options>
+          <legend class="opt-label">Picture quality:</legend>
+          <label class="opt"><input type="radio" name="jpg-dpi" value="150" checked /> <span>Normal (150 dpi)</span></label>
+          <label class="opt"><input type="radio" name="jpg-dpi" value="300" /> <span>High (300 dpi)</span></label>
+        </fieldset>
+      )}
+      {(kind === 'to-jpg') && <p class="hint" data-select-hint>All pages are included. Tap a page to leave it out.</p>}
+      {(kind === 'organize') && <p class="hint">Drag pages to move them, or use the buttons under each page.</p>}
+
+      <ol class="pages" data-pages aria-label="Pages"></ol>
+
+      <div class="status" data-status hidden>
+        <div class="status-text">
+          <p class="stage" data-stage>Working</p>
+          <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><span data-bar-fill></span></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary convert" data-go>{action}</button>
+        <a class="btn btn-ink download" data-download hidden>Download</a>
+        <p class="result" data-result hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <p class="private">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z"/></svg>
+    Your file stays on your device
+  </p>
+  <p class="visually-hidden" role="status" aria-live="polite" data-live></p>
+</section>
+
+<template data-page-template>
+  <li class="pg" draggable="false">
+    <button type="button" class="pg-face" data-face aria-pressed="false">
+      <span class="pg-img" data-img></span>
+      <span class="pg-num" data-num></span>
+    </button>
+    <div class="pg-tools" data-tools></div>
+  </li>
+</template>
+
+<style>
+  .work { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; }
+  .work[hidden] { display: none; }
+  .file-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-1) var(--space-2); }
+  .options { border: 0; margin: 0; padding: var(--space-2); border-radius: var(--radius-inner); background: #f1edf8; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; }
+  .opt, .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+  .opt input, .check input { width: 20px; height: 20px; accent-color: var(--color-action); }
+  .opt-label { font-weight: 700; float: left; padding: 0; margin-right: var(--space-1); }
+  .ranges { flex-basis: 100%; display: grid; gap: 6px; }
+  .ranges[hidden] { display: none; }
+  .ranges label[for] { font-weight: 700; }
+  .ranges input[type='text'] {
+    min-height: 48px; padding: 0 var(--space-2); border-radius: var(--radius-pill); border: 1px solid #cfc5e4;
+    font: inherit; font-size: 16px; color: var(--color-ink); background: #fff; max-width: 24rem;
+  }
+  .ranges input[aria-invalid='true'] { border-color: var(--color-pdf-ink); box-shadow: 0 0 0 1px var(--color-pdf-ink); }
+  .hint { color: var(--color-ink-muted); font-size: var(--text-small); }
+  .small { min-height: 40px; padding: 0 var(--space-2); font-size: var(--text-small); }
+
+  .pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-2); max-height: 560px; overflow: auto; padding: 4px; }
+  .pg { display: grid; gap: 6px; justify-items: center; position: relative; transition: transform var(--motion-fast) var(--ease), opacity var(--motion-fast) var(--ease); }
+  .pg.is-dragging { opacity: 0.4; }
+  .pg.is-drop-before::before { content: ''; position: absolute; left: -9px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--color-action); }
+  .pg-face {
+    all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; gap: 4px; width: 100%;
+    padding: 6px; border-radius: 12px; border: 2px solid transparent;
+  }
+  .pg-face:focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
+  .pg-img { width: 100%; aspect-ratio: 1 / 1.3; display: grid; place-items: center; }
+  .pg-img :global(canvas) { max-width: 100%; max-height: 100%; box-shadow: 0 0 0 1px var(--color-card-line), 0 2px 6px rgba(11, 9, 16, 0.08); background: #fff; border-radius: 3px; transition: transform var(--motion-slow) var(--ease); }
+  .pg-num { font-size: var(--text-small); font-weight: 700; color: var(--color-ink-muted); }
+  .pg[data-selected='true'] .pg-face { border-color: var(--color-action); background: #f3eeff; }
+  .pg[data-selected='true'] .pg-num { color: var(--color-action); }
+  .pg[data-excluded='true'] .pg-img { opacity: 0.3; }
+  .pg-tools { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+  .pg-tools :global(button) {
+    all: unset; box-sizing: border-box; cursor: pointer; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; background: #f1edf8; color: var(--color-ink);
+  }
+  .pg-tools :global(button:hover) { background: var(--color-lavender); }
+  .pg-tools :global(button:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 1px; }
+  .pg-tools :global(button:disabled) { opacity: 0.35; cursor: default; }
+  .pg-tools :global(svg) { width: 18px; height: 18px; }
+  .result { color: #1d6b3a; font-weight: 600; }
+  .result[hidden] { display: none; }
+  [data-kind='split'] .pg-face, [data-kind='to-jpg'] .pg-face { cursor: pointer; }
+  [data-kind='rotate'] .pg-face, [data-kind='organize'] .pg-face { cursor: grab; }
+</style>
+
+<script>
+  import { openPdf, drawPage, runOp, saveBlob, baseName, fmtSize, parseRanges, PageError, PROBLEM_TEXT, stopOps } from '../pages/common';
+  import { makeZip } from '../../lib/zip-write';
+
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const root = document.querySelector<HTMLElement>('[data-grid-tool]')!;
+  const kind = root.dataset.kind as 'split' | 'rotate' | 'organize' | 'to-jpg';
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const drop = $('[data-drop]'), empty = $('[data-empty]'), work = $('[data-work]');
+  const list = $<HTMLOListElement>('[data-pages]');
+  const tpl = document.querySelector<HTMLTemplateElement>('[data-page-template]')!;
+  const go = $<HTMLButtonElement>('[data-go]'), dl = $<HTMLAnchorElement>('[data-download]'), result = $('[data-result]');
+  const status = $('[data-status]'), stage = $('[data-stage]'), barFill = $('[data-bar-fill]'), bar = $('[data-bar]');
+  const live = $('[data-live]');
+  const announce = (t: string) => { live.textContent = ''; setTimeout(() => (live.textContent = t), 50); };
+
+  interface Page { n: number; rotate: number; selected: boolean; el: HTMLLIElement; canvas?: HTMLCanvasElement }
+  let file: File | null = null;
+  let doc: any = null;
+  let pages: Page[] = [];
+  let outUrl: string | null = null;
+  let observer: IntersectionObserver | null = null;
+
+  const ICON = {
+    left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>',
+    right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 5l-7 7 7 7"/></svg>',
+    fwd: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 5l7 7-7 7"/></svg>',
+    del: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>',
+  };
+
+  function setError(problem: string) {
+    const m = PROBLEM_TEXT[problem as keyof typeof PROBLEM_TEXT] ?? PROBLEM_TEXT.failed;
+    const n = $('[data-error]');
+    n.textContent = `${m.title} ${m.next}`;
+    n.hidden = false;
+    announce(n.textContent);
+  }
+
+  async function load(f: File) {
+    $('[data-error]').hidden = true;
+    try {
+      doc = await openPdf(f);
+    } catch (e) {
+      setError(e instanceof PageError ? e.problem : 'corrupt');
+      return;
+    }
+    file = f;
+    pages = [];
+    list.replaceChildren();
+    observer?.disconnect();
+    observer = new IntersectionObserver((entries) => {
+      for (const en of entries) if (en.isIntersecting) { const p = pages.find((x) => x.el === en.target); if (p) void thumb(p); observer!.unobserve(en.target); }
+    }, { root: list, rootMargin: '200px' });
+    for (let n = 1; n <= doc.numPages; n++) {
+      const el = tpl.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+      const p: Page = { n, rotate: 0, selected: kind === 'to-jpg', el };
+      pages.push(p);
+      list.append(el);
+      observer.observe(el);
+      wire(p);
+    }
+    $('[data-name]').textContent = f.name;
+    empty.hidden = true; work.hidden = false;
+    drop.classList.add('has-files');
+    resetResult();
+    render();
+    announce(`${f.name} opened, ${doc.numPages} pages.`);
+    (root.querySelector<HTMLElement>('[data-ranges]') ?? go).focus();
+  }
+
+  async function thumb(p: Page) {
+    if (p.canvas) return;
+    try { p.canvas = await drawPage(doc, p.n, { width: 100 }); } catch { return; }
+    p.el.querySelector('[data-img]')!.replaceChildren(p.canvas);
+    applyRotation(p);
+  }
+  /** Turns the preview; a sideways page is shrunk so it still fits its box. */
+  function applyRotation(p: Page) {
+    const c = p.canvas;
+    if (!c) return;
+    let scale = 1;
+    if (p.rotate % 180) {
+      const box = c.parentElement!;
+      scale = Math.min(1, box.clientWidth / c.offsetHeight, box.clientHeight / c.offsetWidth);
+    }
+    c.style.transform = `rotate(${p.rotate}deg) scale(${scale.toFixed(3)})`;
+  }
+
+  function button(html: string, label: string, onClick: () => void) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.innerHTML = html; b.setAttribute('aria-label', label); b.title = label;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function wire(p: Page) {
+    const face = p.el.querySelector<HTMLButtonElement>('[data-face]')!;
+    const tools = p.el.querySelector<HTMLElement>('[data-tools]')!;
+    if (kind === 'split' || kind === 'to-jpg') {
+      face.addEventListener('click', () => {
+        p.selected = !p.selected;
+        if (kind === 'split') syncRangesFromSelection();
+        render(); resetResult();
+      });
+    } else {
+      face.removeAttribute('aria-pressed');
+      face.tabIndex = -1;
+      tools.append(button(ICON.left, `Turn page ${p.n} left`, () => turn(p, -90)), button(ICON.right, `Turn page ${p.n} right`, () => turn(p, 90)));
+      if (kind === 'organize') {
+        tools.append(
+          button(ICON.back, `Move page ${p.n} earlier`, () => move(p, -1)),
+          button(ICON.fwd, `Move page ${p.n} later`, () => move(p, 1)),
+          button(ICON.del, `Remove page ${p.n}`, () => removePage(p)),
+        );
+        dragSetup(p);
+      }
+    }
+  }
+
+  function turn(p: Page, by: number) { p.rotate = (((p.rotate + by) % 360) + 360) % 360; applyRotation(p); resetResult(); render(); announce(`Page ${p.n} turned ${by < 0 ? 'left' : 'right'}.`); }
+  function move(p: Page, by: number) {
+    const i = pages.indexOf(p), j = i + by;
+    if (j < 0 || j >= pages.length) return;
+    pages.splice(i, 1); pages.splice(j, 0, p);
+    if (by < 0) list.insertBefore(p.el, pages[j + 1].el); else list.insertBefore(p.el, pages[j - 1].el.nextSibling);
+    resetResult(); render();
+    p.el.querySelector<HTMLButtonElement>(`[aria-label="Move page ${p.n} ${by < 0 ? 'earlier' : 'later'}"]`)?.focus();
+    announce(`Page ${p.n} is now number ${j + 1} of ${pages.length}.`);
+  }
+  function removePage(p: Page) {
+    if (pages.length === 1) { announce('A PDF needs at least one page.'); return; }
+    const i = pages.indexOf(p);
+    pages.splice(i, 1); p.el.remove();
+    resetResult(); render();
+    const next = pages[Math.min(i, pages.length - 1)];
+    next.el.querySelector<HTMLButtonElement>('[data-tools] button')?.focus();
+    announce(`Page ${p.n} removed. ${pages.length} pages left.`);
+  }
+
+  // Drag to reorder (mouse and touch), as a shortcut to the buttons.
+  let dragging: Page | null = null;
+  function dragSetup(p: Page) {
+    const el = p.el;
+    el.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('[data-tools]')) return;
+      dragging = p; el.setPointerCapture(e.pointerId); el.classList.add('is-dragging');
+      e.preventDefault();
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (dragging !== p) return;
+      const over = (document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null)?.closest<HTMLLIElement>('.pg');
+      for (const q of pages) q.el.classList.toggle('is-drop-before', q.el === over && over !== el);
+    });
+    const end = (e: PointerEvent) => {
+      if (dragging !== p) return;
+      dragging = null; el.classList.remove('is-dragging');
+      const over = (document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null)?.closest<HTMLLIElement>('.pg');
+      for (const q of pages) q.el.classList.remove('is-drop-before');
+      const target = pages.find((q) => q.el === over);
+      if (!target || target === p) return;
+      pages.splice(pages.indexOf(p), 1);
+      pages.splice(pages.indexOf(target), 0, p);
+      list.insertBefore(p.el, target.el);
+      resetResult(); render();
+      announce(`Page ${p.n} is now number ${pages.indexOf(p) + 1} of ${pages.length}.`);
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', () => { dragging = null; el.classList.remove('is-dragging'); for (const q of pages) q.el.classList.remove('is-drop-before'); });
+  }
+
+  // --- Split: the page boxes and the ranges text stay in step ------------------------
+  const rangesInput = root.querySelector<HTMLInputElement>('[data-ranges]');
+  const splitMode = () => root.querySelector<HTMLInputElement>('input[name="split-mode"]:checked')?.value ?? 'pick';
+  function syncRangesFromSelection() {
+    if (!rangesInput) return;
+    const nums = pages.filter((p) => p.selected).map((p) => p.n);
+    const parts: string[] = [];
+    for (let i = 0; i < nums.length;) {
+      let j = i;
+      while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+      parts.push(i === j ? `${nums[i]}` : `${nums[i]}-${nums[j]}`);
+      i = j + 1;
+    }
+    rangesInput.value = parts.join(', ');
+    rangesInput.removeAttribute('aria-invalid');
+  }
+  rangesInput?.addEventListener('input', () => {
+    const g = parseRanges(rangesInput.value, pages.length);
+    rangesInput.setAttribute('aria-invalid', String(!!rangesInput.value.trim() && !g));
+    const set = new Set((g ?? []).flat());
+    for (const p of pages) p.selected = set.has(p.n);
+    resetResult(); render();
+  });
+  for (const r of root.querySelectorAll<HTMLInputElement>('input[name="split-mode"]')) r.addEventListener('change', () => { resetResult(); render(); });
+  root.querySelector('[data-separate]')?.addEventListener('change', () => { resetResult(); render(); });
+
+  for (const b of root.querySelectorAll<HTMLButtonElement>('[data-rotate-all]')) {
+    b.addEventListener('click', () => {
+      const by = +b.dataset.rotateAll!;
+      for (const p of pages) { p.rotate = (((p.rotate + by) % 360) + 360) % 360; applyRotation(p); }
+      resetResult(); render();
+      announce(`All pages turned ${by < 0 ? 'left' : 'right'}.`);
+    });
+  }
+
+  // --- Rendering -------------------------------------------------------------------
+  function render() {
+    pages.forEach((p, i) => {
+      p.el.querySelector('[data-num]')!.textContent = kind === 'organize' && p.n !== i + 1 ? `${i + 1} (was ${p.n})` : `${p.n}`;
+      const face = p.el.querySelector<HTMLElement>('[data-face]')!;
+      if (kind === 'split') { p.el.dataset.selected = String(p.selected && splitMode() === 'pick'); face.setAttribute('aria-pressed', String(p.selected)); face.setAttribute('aria-label', `Page ${p.n}`); }
+      if (kind === 'to-jpg') { p.el.dataset.excluded = String(!p.selected); face.setAttribute('aria-pressed', String(p.selected)); face.setAttribute('aria-label', `Page ${p.n}, ${p.selected ? 'included' : 'left out'}`); }
+      if (kind === 'organize') {
+        const [back, fwd] = [...p.el.querySelectorAll<HTMLButtonElement>('[data-tools] button')].slice(2, 4);
+        if (back) back.disabled = i === 0;
+        if (fwd) fwd.disabled = i === pages.length - 1;
+      }
+    });
+    const ranges = root.querySelector<HTMLElement>('[data-ranges-row]');
+    if (ranges) ranges.hidden = splitMode() !== 'pick';
+    const total = doc?.numPages ?? 0;
+    let summary = `${fmtSize(file?.size ?? 0)} · ${total} page${total === 1 ? '' : 's'}`;
+    if (kind === 'split') {
+      if (splitMode() === 'each') summary += ` · makes ${total} PDFs`;
+      else { const n = pages.filter((p) => p.selected).length; summary += n ? ` · ${n} chosen` : ' · Choose pages'; }
+    }
+    if (kind === 'to-jpg') summary += ` · ${pages.filter((p) => p.selected).length} to convert`;
+    if (kind === 'rotate') { const n = pages.filter((p) => p.rotate).length; if (n) summary += ` · ${n} turned`; }
+    if (kind === 'organize' && pages.length !== total) summary += ` · ${pages.length} kept`;
+    $('[data-state]').textContent = summary;
+    go.disabled = (kind === 'split' && splitMode() === 'pick' && !groups()?.length) || (kind === 'to-jpg' && !pages.some((p) => p.selected));
+  }
+
+  function groups(): number[][] | null {
+    if (splitMode() === 'each') return pages.map((p) => [p.n]);
+    const g = rangesInput?.value.trim() ? parseRanges(rangesInput.value, pages.length) : null;
+    if (!g) return null;
+    const separate = root.querySelector<HTMLInputElement>('[data-separate]')?.checked;
+    return separate ? g : [g.flat()];
+  }
+
+  function resetResult() {
+    if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
+    dl.hidden = true; result.hidden = true; go.hidden = false;
+  }
+
+  function progress(p: number, text?: string) {
+    if (text) stage.textContent = text;
+    barFill.style.transform = `scaleX(${p})`;
+    bar.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+  }
+
+  async function run() {
+    if (!file || !doc) return;
+    go.disabled = true;
+    status.hidden = false;
+    progress(0.1, 'Working');
+    const base = baseName(file.name);
+    try {
+      let blob: Blob, name: string, message: string;
+      if (kind === 'to-jpg') {
+        const dpi = +(root.querySelector<HTMLInputElement>('input[name="jpg-dpi"]:checked')?.value ?? 150);
+        const chosen = pages.filter((p) => p.selected);
+        const out: { name: string; data: Uint8Array }[] = [];
+        for (let i = 0; i < chosen.length; i++) {
+          progress(i / chosen.length, `Making picture ${i + 1} of ${chosen.length}`);
+          const c = await drawPage(doc, chosen[i].n, { scale: dpi / 72 });
+          const b = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', 0.92));
+          c.width = c.height = 0;
+          if (!b) throw new PageError('out-of-memory');
+          out.push({ name: `${base}-page-${String(chosen[i].n).padStart(String(pages.length).length, '0')}.jpg`, data: new Uint8Array(await b.arrayBuffer()) });
+        }
+        if (out.length === 1) { blob = new Blob([out[0].data as Uint8Array<ArrayBuffer>], { type: 'image/jpeg' }); name = out[0].name; message = `1 picture · ${fmtSize(blob.size)}`; }
+        else { blob = makeZip(out); name = `${base}-jpg.zip`; message = `${out.length} pictures in a zip · ${fmtSize(blob.size)}`; }
+      } else {
+        const bytes = await file.arrayBuffer();
+        progress(0.3, kind === 'split' ? 'Splitting' : 'Saving');
+        let results: ArrayBuffer[];
+        if (kind === 'split') {
+          const g = groups()!;
+          results = await runOp({ op: 'extract', file: bytes, groups: g.map((x) => x.map((n) => n - 1)) }, [bytes]);
+          if (results.length === 1) {
+            blob = new Blob([results[0]], { type: 'application/pdf' });
+            const label = g[0].length === 1 ? `page-${g[0][0]}` : `pages-${rangesInput?.value.replace(/\s+/g, '').replace(/,/g, '_') || 'chosen'}`;
+            name = `${base}-${label}.pdf`; message = `1 PDF · ${g[0].length} page${g[0].length === 1 ? '' : 's'} · ${fmtSize(blob.size)}`;
+          } else {
+            const pad = String(pages.length).length;
+            const files = results.map((r, k) => ({ name: `${base}-${g[k].length === 1 ? `page-${String(g[k][0]).padStart(pad, '0')}` : `pages-${g[k][0]}-${g[k][g[k].length - 1]}`}.pdf`, data: new Uint8Array(r) }));
+            blob = makeZip(files); name = `${base}-split.zip`; message = `${files.length} PDFs in a zip · ${fmtSize(blob.size)}`;
+          }
+        } else {
+          results = await runOp({ op: 'organize', file: bytes, pages: pages.map((p) => ({ index: p.n - 1, rotate: p.rotate })) }, [bytes]);
+          blob = new Blob([results[0]], { type: 'application/pdf' });
+          name = `${base}-${kind === 'rotate' ? 'rotated' : 'reordered'}.pdf`;
+          message = `${pages.length} page${pages.length === 1 ? '' : 's'} · ${fmtSize(blob.size)}`;
+        }
+      }
+      progress(1);
+      outUrl = URL.createObjectURL(blob);
+      dl.href = outUrl; dl.download = name;
+      dl.textContent = name.endsWith('.zip') ? 'Download zip' : name.endsWith('.jpg') ? 'Download JPG' : 'Download PDF';
+      dl.hidden = false; go.hidden = true;
+      result.textContent = `Ready: ${message}`; result.hidden = false;
+      saveBlob(blob, name);
+      announce(`${name} is ready and downloading.`);
+      dl.focus();
+    } catch (e) {
+      const problem = e instanceof PageError ? e.problem : 'failed';
+      const m = PROBLEM_TEXT[problem];
+      result.textContent = `${m.title} ${m.next}`; result.hidden = false; result.style.color = 'var(--color-pdf-ink)';
+      announce(result.textContent);
+    } finally {
+      status.hidden = true;
+      go.disabled = false;
+    }
+  }
+
+  go.addEventListener('click', () => void run());
+  dl.addEventListener('click', () => { /* the link downloads */ });
+  $('[data-reset]').addEventListener('click', () => {
+    stopOps(); resetResult(); observer?.disconnect();
+    if (doc) void doc.destroy();
+    doc = null; file = null; pages = []; list.replaceChildren();
+    work.hidden = true; empty.hidden = false; drop.classList.remove('has-files');
+    if (rangesInput) rangesInput.value = '';
+    root.querySelector<HTMLInputElement>('[data-input]')!.focus();
+  });
+  const input = root.querySelector<HTMLInputElement>('[data-input]')!;
+  input.addEventListener('change', () => { const f = input.files?.[0]; input.value = ''; if (f) void load(f); });
+  drop.addEventListener('dragover', (e) => { if (!work.hidden) return; e.preventDefault(); drop.classList.add('is-over'); });
+  drop.addEventListener('dragleave', (e) => { if (!drop.contains(e.relatedTarget as Node)) drop.classList.remove('is-over'); });
+  drop.addEventListener('drop', (e) => {
+    if (!work.hidden) return;
+    e.preventDefault(); drop.classList.remove('is-over');
+    const f = e.dataTransfer?.files?.[0];
+    if (f) void load(f);
+  });
+</script>

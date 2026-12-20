@@ -1,0 +1,41 @@
+---
+import ToolPage from '../../pdf/components/ToolPage.astro';
+import PageGridTool from '../../pdf/components/PageGridTool.astro';
+
+const faqs = [
+  { q: 'Is splitting a PDF free?', a: 'Yes. There is no sign-up, no watermark and no page limit.' },
+  { q: 'Is my PDF uploaded?', a: 'No. The pages are taken out in your browser, on your own phone or computer. Your file is never sent to a server.' },
+  { q: 'How do I take out only some pages?', a: 'Tap the pages you want, or type them, for example “1-3, 7”. You get one new PDF with just those pages.' },
+  { q: 'Can I get every page as its own PDF?', a: 'Yes. Choose “Every page as its own PDF”. You get a zip file with one PDF per page.' },
+  { q: 'Can I get each range as a separate file?', a: 'Yes. Type the ranges, such as “1-3, 4-6”, and tick “Each range as a separate PDF”. You get a zip with one PDF per range.' },
+];
+const steps = [
+  { title: 'Choose your PDF', text: 'Tap “Choose PDF file” or drop a PDF on the box. You see every page.' },
+  { title: 'Pick the pages', text: 'Tap pages or type ranges such as “1-3, 7”. Or choose to split every page into its own PDF.' },
+  { title: 'Split and download', text: 'Tap “Split PDF”. One PDF downloads, or a zip when there are several.' },
+];
+const limits = [
+  'Files can be up to 200 MB.',
+  'Password-protected PDFs cannot be split yet.',
+  'Bookmarks and form fields are not carried over to the new files.',
+];
+---
+<ToolPage
+  path="split-pdf/"
+  pageTitle="Split PDF: extract pages in your browser, free | Shongken PDF"
+  description="Split a PDF or extract pages in your browser. Pick pages or ranges, or save every page as its own PDF. Free, no sign-up. Your file never leaves your device."
+  crumb="Split PDF"
+  appName="Shongken PDF: Split PDF"
+  appDescription="Extract pages from a PDF, or split it into several PDFs, in your browser. Your file never leaves your device."
+  lede="Take out the pages you need, or split a PDF into one file per page. It’s free, and your file never leaves your device."
+  howTitle="Split a PDF in three steps"
+  steps={steps}
+  qualityTitle="The pages stay exactly as they were"
+  qualityLead="Splitting copies pages into new files without changing them. Text stays text and pictures keep their quality."
+  limits={limits}
+  faqTitle="About splitting PDFs"
+  faqs={faqs}
+>
+  <Fragment slot="title">Split a PDF, keep the pages you need</Fragment>
+  <PageGridTool kind="split" />
+</ToolPage>

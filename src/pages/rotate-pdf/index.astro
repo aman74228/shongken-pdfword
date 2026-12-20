@@ -1,0 +1,40 @@
+---
+import ToolPage from '../../pdf/components/ToolPage.astro';
+import PageGridTool from '../../pdf/components/PageGridTool.astro';
+
+const faqs = [
+  { q: 'Is rotating a PDF free?', a: 'Yes. There is no sign-up and no watermark.' },
+  { q: 'Is my PDF uploaded?', a: 'No. The pages are turned in your browser, on your own phone or computer. Your file is never sent to a server.' },
+  { q: 'Can I rotate just one page?', a: 'Yes. Each page has its own turn left and turn right buttons. Use “All pages” to turn every page at once.' },
+  { q: 'Is the rotation permanent?', a: 'Yes. The new PDF opens with the pages turned in every PDF reader. Nothing else on the page changes.' },
+];
+const steps = [
+  { title: 'Choose your PDF', text: 'Tap “Choose PDF file” or drop a PDF on the box. You see every page.' },
+  { title: 'Turn the pages', text: 'Turn single pages with their buttons, or all pages at once.' },
+  { title: 'Save and download', text: 'Tap “Save rotated PDF”. The new PDF downloads straight away.' },
+];
+const limits = [
+  'Files can be up to 200 MB.',
+  'Password-protected PDFs cannot be rotated yet.',
+  'Pages turn in steps of 90 degrees.',
+];
+---
+<ToolPage
+  path="rotate-pdf/"
+  pageTitle="Rotate PDF pages in your browser, free | Shongken PDF"
+  description="Rotate one page or every page of a PDF and save it. Free, no sign-up, no watermark. Your file never leaves your device."
+  crumb="Rotate PDF"
+  appName="Shongken PDF: Rotate PDF"
+  appDescription="Rotate pages of a PDF and save the result, in your browser. Your file never leaves your device."
+  lede="Turn sideways or upside-down pages the right way up, one at a time or all together. It’s free, and your file never leaves your device."
+  howTitle="Rotate PDF pages in three steps"
+  steps={steps}
+  qualityTitle="Only the direction changes"
+  qualityLead="Rotating sets which way each page faces. The text, pictures and quality stay exactly the same."
+  limits={limits}
+  faqTitle="About rotating PDFs"
+  faqs={faqs}
+>
+  <Fragment slot="title">Rotate PDF pages the right way up</Fragment>
+  <PageGridTool kind="rotate" />
+</ToolPage>

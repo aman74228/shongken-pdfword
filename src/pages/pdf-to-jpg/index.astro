@@ -1,0 +1,41 @@
+---
+import ToolPage from '../../pdf/components/ToolPage.astro';
+import PageGridTool from '../../pdf/components/PageGridTool.astro';
+
+const faqs = [
+  { q: 'Is PDF to JPG free?', a: 'Yes. There is no sign-up and no watermark.' },
+  { q: 'Is my PDF uploaded?', a: 'No. The pictures are made in your browser, on your own phone or computer. Your file is never sent to a server.' },
+  { q: 'Can I convert only some pages?', a: 'Yes. Every page is included at first. Tap a page to leave it out.' },
+  { q: 'What do I get when there are many pages?', a: 'One page gives you a single JPG. Several pages come as a zip file with one JPG per page.' },
+  { q: 'Which quality should I choose?', a: 'Normal (150 dpi) is sharp on screens and small enough to share. High (300 dpi) is better for printing and makes bigger files.' },
+];
+const steps = [
+  { title: 'Choose your PDF', text: 'Tap “Choose PDF file” or drop a PDF on the box. You see every page.' },
+  { title: 'Pick pages and quality', text: 'Tap pages to leave them out. Choose Normal or High quality.' },
+  { title: 'Convert and download', text: 'Tap “Convert to JPG”. You get a JPG, or a zip of JPGs for several pages.' },
+];
+const limits = [
+  'Files can be up to 200 MB.',
+  'Password-protected PDFs cannot be converted yet.',
+  'Very large pages at High quality can run out of memory on phones. Use Normal if that happens.',
+];
+---
+<ToolPage
+  path="pdf-to-jpg/"
+  pageTitle="PDF to JPG: save PDF pages as pictures, free | Shongken PDF"
+  description="Convert PDF pages to JPG pictures in your browser. Choose pages and quality, get a JPG or a zip. Free, no sign-up. Your file never leaves your device."
+  crumb="PDF to JPG"
+  appName="Shongken PDF: PDF to JPG"
+  appDescription="Save PDF pages as JPG pictures in your browser. Your file never leaves your device."
+  lede="Save each page of a PDF as a JPG picture, ready to share or post. It’s free, and your file never leaves your device."
+  howTitle="Convert PDF to JPG in three steps"
+  steps={steps}
+  qualityTitle="Sharp pictures of every page"
+  qualityLead="Each page is drawn at 150 or 300 dots per inch and saved as a high-quality JPG."
+  limits={limits}
+  faqTitle="About PDF to JPG"
+  faqs={faqs}
+>
+  <Fragment slot="title">PDF to JPG, a picture of each page</Fragment>
+  <PageGridTool kind="to-jpg" />
+</ToolPage>
