@@ -1,0 +1,41 @@
+---
+// Shongken header: product name as plain text in the site font (no logo), in a floating pill.
+import { url } from '../../lib/url';
+interface Props { product: string; links?: { href: string; label: string }[] }
+const { product, links = [] } = Astro.props;
+---
+<header class="site-header">
+  <div class="wrap">
+    <nav class="pill" aria-label="Main">
+      <a class="name" href={url('')} translate="no">{product}</a>
+      {links.length > 0 && (
+        <ul>
+          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      )}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { padding-top: var(--space-2); position: relative; z-index: 2; }
+  .pill {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+    min-height: 56px; padding: 0 var(--space-1) 0 var(--space-3);
+    background: var(--color-panel); border-radius: var(--radius-pill);
+  }
+  .name { color: var(--color-text); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+  ul { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; }
+  ul a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2);
+    color: var(--color-text-muted); text-decoration: none; font-weight: 500; font-size: var(--text-small);
+    border-radius: var(--radius-pill); transition: color var(--motion-fast) var(--ease), background-color var(--motion-fast) var(--ease);
+  }
+  ul a:hover { color: var(--color-text); background: #2a1a48; }
+  @media (max-width: 480px) {
+    .pill { padding-left: var(--space-2); }
+    ul a { padding: 0 10px; }
+    /* The tools are right below on a phone; keep only the links that fit. */
+    li:first-child { display: none; }
+  }
+</style>

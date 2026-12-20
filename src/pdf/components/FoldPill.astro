@@ -1,0 +1,110 @@
+---
+/**
+ * The signature moment: a Word page folds its corner, turns over, and lands as a PDF page.
+ *
+ * mode="play":     plays once (about 3.6 s, under the 5 s limit for automatic motion) and
+ *                  replays on hover. Used in the homepage headline.
+ * mode="progress": the same keyframes, paused, and driven by the CSS variable --p (0 to 1).
+ *                  Phase 2 uses this for the conversion progress state, so the brand idea and
+ *                  the product's progress are one motion.
+ *
+ * With reduced motion it shows the finished PDF page and does not move.
+ */
+interface Props { mode?: 'play' | 'progress'; class?: string }
+const { mode = 'play', class: cls = '' } = Astro.props;
+---
+<span class:list={['fold', `fold--${mode}`, cls]} aria-hidden="true">
+  <span class="stage">
+    <span class="page">
+      <span class="face face--word">
+        <span class="tag">W</span>
+        <span class="line"></span><span class="line"></span><span class="line short"></span>
+        <span class="flap"></span>
+      </span>
+      <span class="face face--pdf">
+        <span class="band"></span>
+        <span class="line"></span><span class="line"></span><span class="line short"></span>
+      </span>
+    </span>
+  </span>
+</span>
+
+<style>
+  .fold {
+    --dur: 3.6s;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.5em; height: 0.82em; margin: 0 0.06em;
+    vertical-align: -0.08em;
+    background: var(--color-card); border-radius: var(--radius-pill);
+  }
+  .stage { perspective: 2.4em; display: block; }
+  .page {
+    position: relative; display: block; width: 0.4em; height: 0.54em;
+    transform-style: preserve-3d;
+    animation: fold-turn var(--dur) var(--ease) 0.6s both;
+  }
+  .fold--play:hover .page { animation-name: fold-turn-again; animation-delay: 0s; }
+  .fold--play:hover .flap { animation-name: fold-corner-again; animation-delay: 0s; }
+
+  .face {
+    position: absolute; inset: 0; display: flex; flex-direction: column; gap: 0.045em;
+    padding: 0.06em 0.05em; border-radius: 0.035em;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    overflow: hidden;
+  }
+  .face--word {
+    background: #dce8ff;
+    clip-path: polygon(0 0, 70% 0, 100% 22%, 100% 100%, 0 100%);
+    padding-top: 0.15em;
+  }
+  .face--pdf { background: #ffe1db; transform: rotateY(180deg); padding-top: 0.06em; }
+
+  .tag {
+    position: absolute; left: 0.05em; top: 0.04em;
+    font-size: 0.09em; line-height: 1; font-weight: 800; color: #2b5bd7; letter-spacing: 0;
+  }
+  .line { display: block; height: 0.035em; width: 100%; border-radius: 0.02em; background: #2b5bd7; opacity: 0.55; }
+  .face--pdf .line { background: #c8402f; }
+  .line.short { width: 60%; }
+  .band { display: block; height: 0.07em; width: 100%; background: #c8402f; border-radius: 0.02em; margin-bottom: 0.03em; }
+
+  /* The folded corner: a small flap that grows before the page turns */
+  .flap {
+    position: absolute; right: 0; top: 0; width: 30%; height: 22%;
+    background: #b9cdf5;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    transform-origin: 0 100%;
+    animation: fold-corner var(--dur) var(--ease) 0.6s both;
+  }
+
+  @keyframes fold-turn {
+    0%, 40% { transform: rotateY(0deg); }
+    85%, 100% { transform: rotateY(180deg); }
+  }
+  @keyframes fold-turn-again {
+    0%, 40% { transform: rotateY(0deg); }
+    85%, 100% { transform: rotateY(180deg); }
+  }
+  @keyframes fold-corner {
+    0%, 10% { transform: scale(1); }
+    40% { transform: scale(2.1); }
+    100% { transform: scale(2.1); }
+  }
+  @keyframes fold-corner-again {
+    0%, 10% { transform: scale(1); }
+    40% { transform: scale(2.1); }
+    100% { transform: scale(2.1); }
+  }
+
+  /* Progress mode: the same timeline, paused at the current progress (--p from 0 to 1). */
+  .fold--progress .page,
+  .fold--progress .flap {
+    animation-play-state: paused;
+    animation-delay: calc(var(--p, 0) * var(--dur) * -1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page, .flap, .fold--play:hover .page, .fold--play:hover .flap { animation: none !important; }
+    .page { transform: rotateY(180deg); }
+  }
+</style>
