@@ -176,3 +176,5 @@ Begin with Phase 0.
   - The Word, PDF and lavender tints may be used anywhere, not only on the white card.
   - More motion is fine: entrance and scroll reveals with Motion (MIT, `motion` package). Always respect reduced motion: `html.motion-on` hides reveal items only while the script runs.
   - The hero headline is "Word ⟷ PDF, and back." with "Your file never leaves your device." Don't use "Nothing uploaded".
+- **Word to PDF (Phase 2):** files limited to 30 MB (40 MB of photos runs the 1 GB engine out of memory). LibreOffice cannot open password-locked .docx, so `src/lib/office-decrypt.ts` unlocks them in the browser first (agile encryption, WebCrypto). Results: `docs/phase-2/REPORT.md`.
+- **Autonomy (Aman, Phase 2):** Aman asked Claude to carry on through Phase 5 without asking, merge each phase itself, and then write a plain-English Word report of all phases.

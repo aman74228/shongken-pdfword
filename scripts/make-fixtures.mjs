@@ -216,3 +216,29 @@ writeFileSync(join(out, 'corrupt.docx'), resume.subarray(0, Math.floor(resume.le
 writeFileSync(join(out, 'empty.docx'), Buffer.alloc(0));
 writeFileSync(join(out, 'not-a-word-file.docx'), 'This is a plain text file with a .docx name.\n');
 console.log('wrote corrupt.docx, empty.docx, not-a-word-file.docx');
+
+// 7. Fonts the converter does not have (Georgia, Aptos): the tool must warn before download.
+await save('other-fonts.docx', new Document({
+  styles: { default: { document: { run: { font: 'Aptos', size: 22 } } } },
+  sections: [{ children: [
+    new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: 'Quarterly letter', font: 'Georgia' })] }),
+    p('This paragraph uses Aptos, the newer Word default font.'),
+    p('This one uses Georgia.', { run: { font: 'Georgia' } }),
+    p('And this one uses Calibri, which the converter can match.', { run: { font: 'Calibri' } }),
+  ] }],
+}));
+
+// 8. A password-locked Word file (password: test1234). Needs Python's msoffcrypto-tool (MIT).
+import { execFileSync } from 'node:child_process';
+try {
+  execFileSync('python3', ['-c', `
+import sys
+from msoffcrypto.format.ooxml import OOXMLFile
+src, dst = sys.argv[1], sys.argv[2]
+f = OOXMLFile(open(src, 'rb'))
+with open(dst, 'wb') as o: f.encrypt('test1234', o)
+`, join(out, 'resume.docx'), join(out, 'locked.docx')]);
+  console.log('wrote locked.docx (password test1234)');
+} catch {
+  console.log('skipped locked.docx: run "pip install msoffcrypto-tool" first');
+}

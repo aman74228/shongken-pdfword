@@ -129,7 +129,9 @@ const { id = 'picker', initial = 'word' } = Astro.props;
 </style>
 
 <script>
-  // Shows the "Selected" state. Converting is added in Phase 2 (Word) and Phase 3 (PDF).
+  // Shows the "Selected" state. Convert hands the file to the tool page, which converts it.
+  import { stashFile } from '../handoff';
+  import { url } from '../../lib/url';
   const fmt = (b: number) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
 
   for (const picker of document.querySelectorAll<HTMLElement>('.picker')) {
@@ -138,7 +140,9 @@ const { id = 'picker', initial = 'word' } = Astro.props;
     const selected = picker.querySelector<HTMLElement>('.selected')!;
     const mode = () => (picker.querySelector<HTMLInputElement>('.switch input:checked')?.value === 'pdf' ? 'pdf' : 'word');
 
+    let current: File | null = null;
     const show = (file: File) => {
+      current = file;
       const m = mode();
       picker.querySelector('[data-name]')!.textContent = file.name;
       picker.querySelector('[data-size]')!.textContent = fmt(file.size);
@@ -164,8 +168,16 @@ const { id = 'picker', initial = 'word' } = Astro.props;
       reset();
       picker.querySelector<HTMLElement>(`input[data-input="${mode()}"]`)?.focus();
     });
-    picker.querySelector('[data-convert]')!.addEventListener('click', () => {
-      picker.querySelector('[data-note]')!.textContent = 'Converting is added in the next build step. Nothing was uploaded.';
+    picker.querySelector('[data-convert]')!.addEventListener('click', async () => {
+      const note = picker.querySelector('[data-note]')!;
+      if (mode() === 'pdf') {
+        note.textContent = 'PDF to Word is being built and arrives in the next update. Nothing was uploaded.';
+        return;
+      }
+      if (!current) return;
+      // The file waits in this browser's storage for the page change, and the tool page deletes it on arrival.
+      const ok = await stashFile(current, 'word-to-pdf');
+      location.href = url(ok ? 'word-to-pdf/?from=home' : 'word-to-pdf/');
     });
     for (const r of picker.querySelectorAll<HTMLInputElement>('.switch input')) r.addEventListener('change', reset);
 
