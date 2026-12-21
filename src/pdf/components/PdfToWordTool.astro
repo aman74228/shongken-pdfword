@@ -200,7 +200,7 @@ const maxMb = Math.round(MAX_BYTES / 1024 / 1024);
       el.querySelector<HTMLLabelElement>('[data-pw-label]')!.htmlFor = pw.id;
       el.querySelector('[data-remove]')!.addEventListener('click', () => removeItem(it));
       el.querySelector('[data-remove]')!.setAttribute('aria-label', `Remove ${file.name}`);
-      el.querySelector('[data-download]')!.setAttribute('aria-label', `Download ${docxName(file.name)}`);
+      el.querySelector('[data-download]')!.setAttribute('aria-label', `Download Word file: ${docxName(file.name)}`);
       el.querySelector('[data-unlock]')!.addEventListener('submit', (e) => {
         e.preventDefault();
         if (!pw.value) { pw.focus(); return; }
