@@ -223,3 +223,10 @@ From the photo tool brief (`docs/photo-tool-brief.md`). Work on branch `photo-to
 18. Do not change the PDF tools, their URLs or the domain setup in this branch, except shared components I approve.
 19. Do not add a paywall, watermark or download limit. Full quality is free.
 
+
+### Photo tool working notes (kept up to date by Claude)
+
+- **Branch:** `photo-tool`, created from the PDF work. Never push to `main` or other branches.
+- **Requirements data:** `src/data/photo-specs.ts`. `npm run test:specs` fails if an entry lacks an official source, quote or check date, or cites a non-official domain. Keep kB numbers exactly as the notice writes them.
+- **Fetching notices:** use plain `curl` (a custom User-Agent gets blocked by NTA's CDN). NTA, SSC and UPSC PDFs live on `cdnbbsr.s3waas.gov.in`. GATE and Passport Seva pages need a headless browser to render. SSC, IBPS and RRB reset connections from this server; SBI refuses non-browser downloads: ask Aman for the PDFs.
+- Phase 0 results: `docs/photo-tool/phase-0/REPORT.md`.

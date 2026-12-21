@@ -15,7 +15,8 @@
     "build": "npm run engines && astro check && astro build && node scripts/write-headers.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "build:cloudflare": "node -e \"if(!process.env.SITE_URL){console.error('Set SITE_URL to the domain, for example https://example.com');process.exit(1)}\" && BASE_PATH=/ INDEXABLE=true npm run build"
+    "build:cloudflare": "node -e \"if(!process.env.SITE_URL){console.error('Set SITE_URL to the domain, for example https://example.com');process.exit(1)}\" && BASE_PATH=/ INDEXABLE=true npm run build",
+    "test:specs": "node --test tests/photo/specs.test.ts"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
