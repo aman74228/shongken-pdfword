@@ -6,9 +6,16 @@ import Header from '../../brand/components/Header.astro';
 import Footer from '../../brand/components/Footer.astro';
 import PhotoTool from '../../photo/components/PhotoTool.astro';
 import { url } from '../../lib/url';
+import { footerGroups } from '../../pdf/nav';
+
+// The same Shongken header, nav and footer as the PDF pages.
+const nav = [
+  { href: url(''), label: 'Home' },
+  { href: url('#tools'), label: 'All tools' },
+];
 ---
 <Base title="Photo and signature tool (preview) | Shongken" description="Preview of the Shongken photo and signature tool." noindex>
-  <Header product="Shongken Photo" links={[{ href: url(''), label: 'Home' }]} />
+  <Header product="Shongken PDF" links={nav} />
   <main id="main" class="wrap page">
     <div class="panel hero">
       <div class="copy">
@@ -19,15 +26,15 @@ import { url } from '../../lib/url';
       <PhotoTool />
     </div>
   </main>
-  <Footer product="Shongken Photo" />
+  <Footer product="Shongken PDF" groups={footerGroups()} />
 </Base>
 
 <style>
   .page { padding-block: var(--space-2) var(--space-8); }
-  .hero { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-2) var(--space-2); }
+  .hero { display: grid; gap: var(--space-2); padding: var(--space-2); }
   @media (min-width: 768px) { .hero { padding: var(--space-5); } }
   @media (min-width: 1100px) { .hero { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--space-6); padding: var(--space-6); align-items: start; } .copy { padding-top: var(--space-3); } }
   h1 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem); line-height: 1; letter-spacing: -0.035em; margin-top: var(--space-1); }
   .copy .muted { margin-top: var(--space-2); max-width: 30em; }
-  @media (max-width: 767px) { .copy .muted { display: none; } }
+  @media (max-width: 767px) { .copy .muted, .eyebrow { display: none; } }
 </style>

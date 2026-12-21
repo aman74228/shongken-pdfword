@@ -74,6 +74,13 @@ export function checkFile(facts: ImageFacts, plan: Plan): CheckResult[] {
       } else {
         out.push({ rule: 'pixels', verdict: 'pass', message: `Pixels: ${px}, inside the allowed range.` });
       }
+    } else if (!plan.keepAspect && plan.kind !== 'print-photo') {
+      // The notice sets no pixel size: report it so people can see what they have.
+      out.push({ rule: 'pixels', verdict: 'pass', message: `Pixels: ${px}. The notice sets no pixel size.` });
+    }
+    if (!plan.aspect) {
+      const shape = shapeCheck(w, h, plan);
+      if (shape) out.push(shape);
     }
     if (plan.aspect) {
       const r = w / h;
@@ -95,6 +102,35 @@ export function checkFile(facts: ImageFacts, plan: Plan): CheckResult[] {
         : { rule: 'dpi', verdict: 'fail', message: facts.dpi ? `Wrong DPI: ${facts.dpi}. Must be ${plan.dpi}.` : `No DPI in the file. Must be ${plan.dpi}.` });
   }
   return out;
+}
+
+const KIND_NAME: Record<string, string> = {
+  photo: 'a photo', signature: 'a signature', 'left-thumb': 'a thumb impression', declaration: 'a declaration',
+};
+const orient = (r: number) => (r > 1.1 ? 'wide' : r < 0.9 ? 'tall' : 'square');
+
+/**
+ * Warns when a picture's shape is clearly not what this upload needs, e.g. a tall photo
+ * given as a signature. Compares with the shape we make (from the notice, or our choice).
+ */
+export function shapeCheck(w: number, h: number, plan: Plan): CheckResult | undefined {
+  if (plan.keepAspect || plan.kind === 'print-photo' || plan.kind === 'fingers-thumbs') return undefined;
+  const r = w / h, want = plan.width / plan.height;
+  const thing = KIND_NAME[plan.kind] ?? 'this upload';
+  const round = (x: number) => Math.round(x * 10) / 10;
+  if (orient(r) !== orient(want)) {
+    return {
+      rule: 'shape', verdict: 'warn',
+      message: `Wrong shape: this picture is ${orient(r)}, but ${thing} here should be ${orient(want)} (${plan.width} × ${plan.height} pixels). Is this the right file?`,
+    };
+  }
+  if (Math.abs(Math.log(r / want)) > Math.log(1.25)) {
+    return {
+      rule: 'shape', verdict: 'warn',
+      message: `Shape is off: the width is ${round(r)} × the height, but ${thing} here is about ${round(want)} × (${plan.width} × ${plan.height} pixels).`,
+    };
+  }
+  return undefined;
 }
 
 export function summary(results: CheckResult[]): string {

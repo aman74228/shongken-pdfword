@@ -168,6 +168,26 @@ ok((await page.locator('[data-tray-list] li').count()) === 2, 'two files in my s
   ok(names.sort().join() === 'jee-main-2027-photo.jpg,jee-main-2027-signature.jpg', `ZIP holds ${names.join(', ')}`);
 }
 
+// ------------------------------------------------------------------ files are grouped by exam
+await choose('neet-ug-photo');
+await make(inputs[0][1]);
+await page.locator('[data-add]').click();
+{
+  const groups = await page.locator('[data-tray-list] .group').evaluateAll((g) => g.map((x) => [x.dataset.group, x.querySelectorAll('li').length]));
+  ok(JSON.stringify(groups) === JSON.stringify([['neet-ug', 1], ['jee-main', 2]]), `my set is grouped by exam, selected exam first (${JSON.stringify(groups)})`);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-zip="neet-ug"]').click()]);
+  ok(dl.suggestedFilename() === 'neet-ug-files.zip', `each exam has its own ZIP (${dl.suggestedFilename()})`);
+}
+
+// ------------------------------------------------------------------ details and sources
+{
+  const toggle = page.locator('[data-spec-toggle]');
+  ok(await page.locator('[data-spec-more]').isHidden(), 'rules card starts as one summary line');
+  await toggle.click();
+  ok((await toggle.getAttribute('aria-expanded')) === 'true' && await page.locator('[data-spec-more]').isVisible(), '"Details and sources" opens the rules and sources');
+  await toggle.click();
+}
+
 // ------------------------------------------------------------------ check my file
 await choose('cuet-ug-photo', 'check');
 await page.locator('[data-input]').setInputFiles(inputs[0][1]);
@@ -176,6 +196,24 @@ const checkText = await page.locator('[data-checks]').innerText();
 ok(/Too big: [\d.]+ KB\. Must be 10 to 200 KB\./.test(checkText), `Check my file explains a big file: ${checkText.split('\n').find((l) => /Too big/.test(l))}`);
 ok((await page.locator('[data-verdict]').getAttribute('data-tone')) === 'fail', 'the verdict says fail');
 ok(/problem/.test(await page.locator('[data-live]').innerText()), 'the result is announced to screen readers');
+ok(/Pixels: 4000 × 3000 pixels/.test(checkText), 'Check my file reports the pixel size');
+ok(/Wrong shape: this picture is wide, but a photo here should be tall/.test(checkText), 'Check my file flags a landscape picture given as a photo');
+
+// ------------------------------------------------------------------ fix this file
+ok(await page.locator('[data-fix]').isVisible(), 'Fix this file is offered when a check fails');
+await page.locator('[data-fix]').click();
+await page.locator('[data-editor]').waitFor({ state: 'visible', timeout: 30000 });
+ok(await page.locator('[name="pt-mode"][value="make"]').isChecked(), 'Fix this file switches to Make my file');
+ok(await page.locator('[name="pt-upload"][value="cuet-ug-photo"]').isChecked(), 'with the same exam and upload');
+await page.locator('[data-make]').click();
+await page.locator('[data-result]').waitFor({ state: 'visible', timeout: 60000 });
+ok((await page.locator('[data-verdict]').getAttribute('data-tone')) === 'pass', 'the fixed file passes');
+
+// ------------------------------------------------------------------ shape warning: a photo given as a signature
+await choose('neet-ug-signature', 'check');
+await page.locator('[data-input]').setInputFiles({ name: 'portrait.webp', mimeType: 'image/webp', buffer: buf(pictures.tall) });
+await page.locator('[data-result]').waitFor({ state: 'visible' });
+ok(/Wrong shape: this picture is tall, but a signature here should be wide/.test(await page.locator('[data-checks]').innerText()), 'a portrait photo checked as a signature gets a shape warning');
 
 // ------------------------------------------------------------------ wrong file type
 await page.locator('[name="pt-mode"][value="make"]').check({ force: true });
@@ -193,6 +231,20 @@ ok(await page.locator('[data-tray]').isHidden(), 'Start again empties my set');
 ok(!(await page.locator('[data-result-img]').getAttribute('src')), 'Start again drops the picture');
 const stored = await page.evaluate(() => localStorage.length + sessionStorage.length);
 ok(stored === 0, 'nothing is kept in browser storage');
+
+// ------------------------------------------------------------------ picker above the fold
+for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+  const p2 = await (await browser.newContext({ viewport: vp })).newPage();
+  await p2.goto(`${base}photo-tool/`);
+  const low = [];
+  for (const exam of [...new Set(photoSpecs.map((s) => s.examId))]) {
+    await p2.locator('[data-exam]').selectOption(exam);
+    const bottom = await p2.evaluate(() => document.querySelector('[data-drop]').getBoundingClientRect().bottom);
+    if (bottom > vp.height) low.push(`${exam} ${Math.round(bottom)}`);
+  }
+  ok(low.length === 0, `upload area fully visible without scrolling at ${vp.width} × ${vp.height}${low.length ? ': ' + low.join(', ') : ''}`);
+  await p2.close();
+}
 
 // ------------------------------------------------------------------ network
 ok(offsite.length === 0, `no requests leave the site${offsite.length ? ': ' + offsite.join(', ') : ''}`);

@@ -15,7 +15,7 @@ export function shortDate(iso: string) {
 export const UPLOAD_NAMES: Record<UploadKind, string> = {
   photo: 'Photo',
   signature: 'Signature',
-  'fingers-thumbs': 'Fingers and thumbs',
+  'fingers-thumbs': 'Fingerprints',
   'left-thumb': 'Left thumb',
   declaration: 'Declaration',
   'print-photo': 'Photo to print',
@@ -43,18 +43,24 @@ export function specPanelHtml(spec: PhotoSpec, plan: Plan): string {
     .map((s) => `<blockquote><p>“${esc(s.quote)}”</p><footer>${esc(s.document)}, ${esc(s.page.toLowerCase().startsWith('web') ? 'web page' : s.page)}. <a href="${esc(s.url)}" rel="noopener" target="_blank">Open the source<span class="visually-hidden"> (opens in a new tab)</span></a></footer></blockquote>`)
     .join('');
   const conflict = spec.status === 'conflict';
-  return [
-    `<p class="spec-line"><strong>${esc(summaryLine(plan, spec))}</strong></p>`,
+  // The card shows the summary line and the short conflict note; the rest opens with
+  // "Details and sources", so the picker stays visible without scrolling.
+  const more = [
     spec.rules.length ? `<ul class="spec-rules">${spec.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : '',
     plan.ourChoice.length ? `<p class="spec-choice"><span class="tag">Our choice</span> ${plan.ourChoice.map(esc).join(' ')}</p>` : '',
     spec.liveCapture ? `<p class="spec-note">The form also takes a live photo with your camera. You still need to upload this file.</p>` : '',
-    conflict && spec.notes ? `<p class="spec-warn">${spec.notes.map(esc).join(' ')}</p>` : '',
-    !conflict && spec.notes ? `<p class="spec-note">${spec.notes.map(esc).join(' ')}</p>` : '',
+    spec.notes ? `<p class="${conflict ? 'spec-warn' : 'spec-note'}">${spec.notes.map(esc).join(' ')}</p>` : '',
     `<p class="spec-source">From the <a href="${esc(first.url)}" rel="noopener" target="_blank">${esc(first.document)}</a>${first.page.toLowerCase().startsWith('web') ? '' : `, ${esc(first.page.replace(/^Page/, 'page').replace(/^Pages/, 'pages'))}`}. Last checked ${shortDate(first.checked)}.</p>`,
     spec.nextNotice ? `<p class="spec-note">${esc(spec.nextNotice)}</p>` : '',
     conflict
       ? `<div class="spec-quotes"><p class="quotes-title">Exact wording from the notice</p>${quotes}</div>`
       : `<details class="spec-quotes"><summary>Exact wording from the notice</summary>${quotes}</details>`,
+  ].join('');
+  return [
+    `<p class="spec-line"><strong>${esc(summaryLine(plan, spec))}</strong></p>`,
+    conflict ? `<p class="spec-conflict">The notice gives two different values here. We explain our choice in the details.</p>` : '',
+    `<button type="button" class="spec-toggle" aria-expanded="false" aria-controls="pt-spec-more" data-spec-toggle>Details and sources</button>`,
+    `<div class="spec-more" id="pt-spec-more" data-spec-more>${more}</div>`,
   ].join('');
 }
 

@@ -16,7 +16,7 @@ import { specPanelHtml, customPanelHtml, UPLOAD_NAMES } from './describe.ts';
 const MAX_FILE = 60 * 1024 * 1024;
 const CLEAN_EDGE = 2000;
 
-interface TrayItem { name: string; data: Uint8Array; url: string; label: string; specId: string }
+interface TrayItem { name: string; data: Uint8Array; url: string; label: string; specId: string; examId: string; examName: string }
 
 export function initPhotoTool(root: HTMLElement) {
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
@@ -56,6 +56,7 @@ export function initPhotoTool(root: HTMLElement) {
     manual: $('[data-manual]'),
     download: $<HTMLAnchorElement>('[data-download]'),
     add: $<HTMLButtonElement>('[data-add]'),
+    fix: $<HTMLButtonElement>('[data-fix]'),
     tray: $('[data-tray]'),
     trayList: $('[data-tray-list]'),
     trayCount: $('[data-tray-count]'),
@@ -128,6 +129,7 @@ export function initPhotoTool(root: HTMLElement) {
       plan = planFor(spec!);
       el.spec.innerHTML = specPanelHtml(spec!, plan);
     }
+    syncSpecToggle();
     const noun = plan.kind === 'signature' ? 'signature' : plan.kind === 'photo' || plan.kind === 'print-photo' ? 'photo' : 'scan';
     el.dropTitle.textContent = mode === 'check' ? 'Drop the file you made' : `Drop a ${noun} here`;
     el.chooseLabel.textContent = mode === 'check' ? 'Choose file to check' : `Choose ${noun}`;
@@ -136,7 +138,20 @@ export function initPhotoTool(root: HTMLElement) {
     if (!el.result.hidden && mode === 'check' && lastFile) runCheck(lastFile);
   }
 
-  el.exam.addEventListener('change', () => { if (el.exam.value !== 'custom') chipsFor(el.exam.value); applyPreset(); });
+  // Phones: the rules card shows one line until you open "Details and sources".
+  let specOpen = false;
+  function syncSpecToggle() {
+    const b = el.spec.querySelector<HTMLButtonElement>('[data-spec-toggle]');
+    b?.setAttribute('aria-expanded', String(specOpen));
+    el.spec.querySelector('[data-spec-more]')?.classList.toggle('is-open', specOpen);
+  }
+  el.spec.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-spec-toggle]')) return;
+    specOpen = !specOpen;
+    syncSpecToggle();
+  });
+
+  el.exam.addEventListener('change', () => { if (el.exam.value !== 'custom') chipsFor(el.exam.value); applyPreset(); renderTray(); });
   el.chips.addEventListener('change', applyPreset);
   el.custom.addEventListener('input', applyPreset);
   root.querySelectorAll<HTMLInputElement>('[name="pt-mode"]').forEach((r) => r.addEventListener('change', () => {
@@ -481,6 +496,8 @@ export function initPhotoTool(root: HTMLElement) {
     const manual = spec ? spec.rules.filter((r) => /background|face|ink|ears|mask|camera|shadow/i.test(r)) : [];
     el.manual.textContent = manual.length ? `Check these yourself: ${manual.join(' ')}` : '';
     el.download.hidden = el.add.hidden = !made;
+    // Check my file: one tap sends the same file to Make my file with the same exam and upload.
+    el.fix.hidden = made || !(fails || warns) || !lastFile || facts.kind === 'pdf';
     if (made) {
       el.download.href = result!.url;
       el.download.download = result!.name;
@@ -514,6 +531,19 @@ export function initPhotoTool(root: HTMLElement) {
     showResult(facts, checkFile(facts, plan), [], false);
   }
 
+  el.fix.addEventListener('click', () => {
+    const file = lastFile;
+    if (!file) return;
+    const make = root.querySelector<HTMLInputElement>('[name="pt-mode"][value="make"]')!;
+    make.checked = true;
+    mode = 'make';
+    root.dataset.mode = mode;
+    clearCurrent();
+    applyPreset();
+    announce('Opening your file in Make my file.');
+    onFile(file);
+  });
+
   // ---------------------------------------------------------------- my set and ZIP
 
   el.add.addEventListener('click', () => {
@@ -522,30 +552,56 @@ export function initPhotoTool(root: HTMLElement) {
     if (old) URL.revokeObjectURL(old.url);
     tray.set(result.name, {
       name: result.name, data: result.data, url: URL.createObjectURL(new Blob([result.data as Uint8Array<ArrayBuffer>])),
-      label: spec ? `${spec.examName}: ${UPLOAD_NAMES[spec.upload]}` : 'Custom', specId: spec?.id ?? 'custom',
+      label: spec ? UPLOAD_NAMES[spec.upload] : 'Custom size', specId: spec?.id ?? 'custom',
+      examId: spec?.examId ?? 'custom', examName: spec?.examName ?? 'Custom size',
     });
     renderTray();
     announce(`${result.name} added to your set.`);
     clearCurrent();
   });
 
+  function itemLi(t: TrayItem) {
+    const li = document.createElement('li');
+    li.className = 'item';
+    li.innerHTML = '<span class="thumb"><img alt=""></span><div class="info"><p class="name"></p><p class="state"></p></div><div class="item-actions"><a class="btn-text" download>Download</a><button type="button" class="remove">Remove</button></div>';
+    li.querySelector('img')!.src = t.url;
+    li.querySelector('.name')!.textContent = t.name;
+    li.querySelector('.state')!.textContent = `${t.label} · ${kbText(t.data.length)}`;
+    const a = li.querySelector('a')!;
+    a.href = t.url; a.download = t.name;
+    a.setAttribute('aria-label', `Download ${t.name}`);
+    const rm = li.querySelector('button')!;
+    rm.setAttribute('aria-label', `Remove ${t.name}`);
+    rm.addEventListener('click', () => { URL.revokeObjectURL(t.url); tray.delete(t.name); renderTray(); announce(`${t.name} removed.`); });
+    return li;
+  }
+
+  /** Files are grouped by exam, each group with its own ZIP, so one form's files never mix with another's. */
   function renderTray() {
     el.tray.hidden = tray.size === 0;
     el.trayCount.textContent = `(${tray.size})`;
-    el.trayList.replaceChildren(...[...tray.values()].map((t) => {
-      const li = document.createElement('li');
-      li.className = 'item';
-      li.innerHTML = '<span class="thumb"><img alt=""></span><div class="info"><p class="name"></p><p class="state"></p></div><div class="item-actions"><a class="btn-text" download>Download</a><button type="button" class="remove">Remove</button></div>';
-      li.querySelector('img')!.src = t.url;
-      li.querySelector('.name')!.textContent = t.name;
-      li.querySelector('.state')!.textContent = `${t.label} · ${kbText(t.data.length)}`;
-      const a = li.querySelector('a')!;
-      a.href = t.url; a.download = t.name;
-      a.setAttribute('aria-label', `Download ${t.name}`);
-      const rm = li.querySelector('button')!;
-      rm.setAttribute('aria-label', `Remove ${t.name}`);
-      rm.addEventListener('click', () => { URL.revokeObjectURL(t.url); tray.delete(t.name); renderTray(); announce(`${t.name} removed.`); });
-      return li;
+    const groups = new Map<string, TrayItem[]>();
+    for (const t of tray.values()) groups.set(t.examId, [...(groups.get(t.examId) ?? []), t]);
+    // The selected exam's files come first.
+    const order = [...groups.keys()].sort((a, b) => Number(b === spec?.examId) - Number(a === spec?.examId));
+    el.trayList.replaceChildren(...order.map((examId) => {
+      const items = groups.get(examId)!;
+      const g = document.createElement('section');
+      g.className = 'group';
+      g.dataset.group = examId;
+      const head = document.createElement('div');
+      head.className = 'group-head';
+      const h = Object.assign(document.createElement('h4'), { textContent: `${items[0].examName} (${items.length})` });
+      const zip = Object.assign(document.createElement('button'), { type: 'button', className: 'btn-ink zip', textContent: 'Download as ZIP' });
+      zip.dataset.zip = examId;
+      zip.setAttribute('aria-label', `Download as ZIP: ${items[0].examName} files`);
+      zip.addEventListener('click', () => downloadZip(examId, items));
+      head.append(h, zip);
+      const ul = document.createElement('ul');
+      ul.className = 'items';
+      ul.append(...items.map(itemLi));
+      g.append(head, ul);
+      return g;
     }));
     // One flow for the whole form: offer the next upload for the same exam.
     const done = new Set([...tray.values()].map((t) => t.specId));
@@ -563,14 +619,13 @@ export function initPhotoTool(root: HTMLElement) {
     }
   }
 
-  $('[data-zip]').addEventListener('click', async () => {
+  async function downloadZip(examId: string, items: TrayItem[]) {
     const { makeZip } = await import('../../lib/zip-write');
-    const blob = makeZip([...tray.values()].map((t) => ({ name: t.name, data: t.data })));
-    const exam = spec?.examId ?? 'files';
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${exam}-files.zip` });
+    const blob = makeZip(items.map((t) => ({ name: t.name, data: t.data })));
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${examId}-files.zip` });
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-  });
+  }
 
   // ---------------------------------------------------------------- start again and leaving
 

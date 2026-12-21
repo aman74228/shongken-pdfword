@@ -136,6 +136,7 @@ test('explains failures in plain English', () => {
     'Wrong type: PNG. Must be JPG.',
     'Too big: 64 KB. Must be 20 to 50 KB.',
     'Wrong size: 640 × 480 pixels. Must be 200 × 230 pixels.',
+    'Wrong shape: this picture is wide, but a photo here should be tall (200 × 230 pixels). Is this the right file?',
     'Wrong DPI: 72. Must be 200.',
   ]);
   assert.equal(summary(r), '4 problems found.');
@@ -233,4 +234,22 @@ test('a DPI we chose ourselves is not checked (SSC CGL signature)', () => {
   assert.equal(plan.dpi, 300);
   const r = checkFile({ kind: 'jpg', bytes: 15 * 1024, width: 709, height: 236 }, plan);
   assert.equal(r.find((x) => x.rule === 'dpi'), undefined);
+});
+
+test('Check my file always reports pixels and warns on a clearly wrong shape', () => {
+  // NEET signature: no pixel size in the notice, our choice 600 × 200.
+  const sig = planFor(specById('neet-ug-signature')!);
+  const portrait = checkFile({ kind: 'jpg', bytes: 20 * 1024, width: 350, height: 450 }, sig);
+  assert.match(portrait.find((r) => r.rule === 'pixels')!.message, /350 × 450 pixels\. The notice sets no pixel size/);
+  const shape = portrait.find((r) => r.rule === 'shape')!;
+  assert.equal(shape.verdict, 'warn');
+  assert.match(shape.message, /this picture is tall, but a signature here should be wide/);
+  // A wide scan that is only a bit off is fine; a very stretched one is flagged.
+  assert.equal(checkFile({ kind: 'jpg', bytes: 20 * 1024, width: 640, height: 230 }, sig).find((r) => r.rule === 'shape'), undefined);
+  assert.match(checkFile({ kind: 'jpg', bytes: 20 * 1024, width: 1200, height: 200 }, sig).find((r) => r.rule === 'shape')!.message, /Shape is off/);
+  // A square thumb impression given a signature-shaped file.
+  const thumb = planFor(specById('sbi-clerk-left-thumb')!);
+  assert.match(checkFile({ kind: 'jpg', bytes: 30 * 1024, width: 140, height: 60, dpi: 200 }, thumb).find((r) => r.rule === 'shape')!.message, /thumb impression here should be square/);
+  // Fingers sheets and printed photos keep whatever shape you crop: no shape warning.
+  assert.equal(checkFile({ kind: 'jpg', bytes: 60 * 1024, width: 2000, height: 1000 }, planFor(specById('neet-ug-fingers-thumbs')!)).find((r) => r.rule === 'shape'), undefined);
 });

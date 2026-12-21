@@ -127,9 +127,11 @@ const GATE_PAGE = {
   checked: CHECKED,
 };
 
+// The PDF is linked from SBI's careers page (Junior Associates 2026). Its direct link carries a
+// session query string, so we link the careers page and name the file.
 const SBI_GUIDE = {
-  url: 'https://ibpsreg.ibps.in/sbijajul26/uploads/loadpdf.php',
-  document: 'SBI Junior Associates 2026, Annexure-II: Guidelines for scanning and Upload of Photograph, Signature, Left Hand Thumb Impression and Hand-written Declaration',
+  url: 'https://sbi.co.in/web/careers',
+  document: 'SBI Careers, Junior Associates 2026: “photo_upload_guide.pdf” (Annexure-II, Guidelines for scanning and Upload of Photograph, Signature, Left Hand Thumb Impression and Hand-written Declaration)',
   noticeYear: 2026,
   checked: CHECKED,
 };

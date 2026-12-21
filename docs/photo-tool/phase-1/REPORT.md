@@ -17,7 +17,7 @@ Checked 21 Dec 2026. Review page (not linked, `noindex`): `/photo-tool/`.
 
 | Exam | Uploads | Source |
 |---|---|---|
-| SBI Clerk (Junior Associates) 2026 | photo, signature, left thumb, declaration | Annexure-II guide on ibpsreg.ibps.in |
+| SBI Clerk (Junior Associates) 2026 | photo, signature, left thumb, declaration | “photo_upload_guide.pdf” (Annexure-II), linked from sbi.co.in/web/careers |
 | IBPS Clerk (CRP CSA-XVI) | photo, signature, left thumb, declaration | Notification, Annexure IV, pages 52–54 |
 | SSC CGL | signature only | CGL 2025 notice, pages 13, 14, 57 |
 | India Post GDS | photo, signature | indiapostgdsonline.gov.in Registration Instructions. I re-read this page myself; the wording matches Aman's notes. |
@@ -63,7 +63,7 @@ Checked 21 Dec 2026. Review page (not linked, `noindex`): `/photo-tool/`.
     - NEET and passport: white.
     - SBI and IBPS: "light-coloured, preferably white".
     - SSC (live photo): "plain background".
-11. **Source link for SBI.** The SBI guide link (`ibpsreg.ibps.in/.../loadpdf.php`) lost its query string, so it may not open the PDF directly. The guide itself does not name the exam; we know it is SBI JA 2026 from the portal path `sbijajul26`.
+11. **Source link for SBI.** We link https://sbi.co.in/web/careers and name the PDF (“photo_upload_guide.pdf”), as Aman asked. That address now redirects to sbi.bank.in/web/careers. The guide itself does not name the exam; we know it is SBI JA 2026 from the portal path `sbijajul26`.
 
 ## Checks
 
@@ -78,10 +78,22 @@ Checked 21 Dec 2026. Review page (not linked, `noindex`): `/photo-tool/`.
 
 Screenshots: `screens/` (desktop 1440 × 900 and phone 390 × 844).
 
+## Fixes after Aman's review (21 Dec 2026)
+
+1. **Fix this file:** when Check my file finds a problem, one tap opens the same file in Make my file with the same exam and upload.
+2. **Pixels and shape:** Check my file always shows the pixel size. It warns when the shape is clearly wrong: a tall picture for a wide upload (or the other way round), or a shape more than 25% away from the size we make.
+3. **Rules card collapsed** to the summary line plus “Details and sources”, at every width. A short conflict line in normal weight stays visible.
+   - The upload area is fully visible without scrolling at 390 × 844 and 1440 × 900, for every exam. The browser test checks this.
+   - On phones, chips are tighter and the drop area is shorter. “Fingers and thumbs” is now “Fingerprints”.
+4. **Your files** are grouped by exam, with the selected exam first. Each group has its own ZIP.
+5. **Main Shongken header, nav and footer**, the same as the PDF pages (“Shongken PDF”, Home, All tools).
+6. **SBI source:** see point 11 above.
+
+Screenshots of the fixes: `fixes/`.
+
 ## What does not work yet
 
 - HEIC from iPhones is untested: there is no test file. Safari opens it; other browsers show a message.
-- Check my file has no "Fix this file" button yet. You go back to Make my file.
 - Brightness and contrast controls are not built (planned for Phase 3 with white background).
 - "Next upload" is a simple link, not a full guided form flow.
 - UPSC, RRB and PAN online presets are missing (see above).

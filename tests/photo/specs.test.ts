@@ -14,7 +14,8 @@ const OFFICIAL = [
   /^tinpan\.proteantech\.in$/,
   /^(www\.)?pan\.utiitsl\.com$/,
   /^sbi\.bank\.in$/,
-  /^(www\.|ibpsreg\.)?ibps\.in$/, // IBPS also runs the SBI application portal
+  /^(www\.)?ibps\.in$/,
+  /^(www\.)?sbi\.co\.in$/,
 ];
 
 const today = new Date().toISOString().slice(0, 10);
