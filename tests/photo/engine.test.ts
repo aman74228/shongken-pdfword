@@ -276,3 +276,23 @@ test('every photo page uses real presets and unique titles', async () => {
     assert.ok(p.description.length <= 160, `${p.path} description is ${p.description.length} characters`);
   }
 });
+
+test('print sheets: passport photos fit 6 on 4 × 6 inch and 28 on A4, inside the paper', async () => {
+  const { sheetLayout } = await import('../../src/photo/engine/sheet.ts');
+  const post = sheetLayout({ w: 35, h: 45 }, 'postcard');
+  assert.equal(post.slots.length, 6);
+  assert.deepEqual([post.photo.width, post.photo.height], [413, 531]); // 3.5 × 4.5 cm at 300 DPI
+  const a4 = sheetLayout({ w: 35, h: 45 }, 'a4');
+  assert.equal(a4.slots.length, 28);
+  for (const l of [post, a4]) for (const s of l.slots) {
+    assert.ok(s.x >= 0 && s.y >= 0 && s.x + l.photo.width <= l.width && s.y + l.photo.height <= l.height);
+  }
+  assert.deepEqual([post.width, post.height].sort((a, b) => a - b), [1200, 1800]);
+});
+
+test('name and date strip text', async () => {
+  const { stripLines, stripDate } = await import('../../src/photo/engine/strip.ts');
+  assert.equal(stripDate('2026-12-21'), '21/12/2026');
+  assert.deepEqual(stripLines('  Asha   Kumari ', '2026-12-21'), ['Asha Kumari', '21/12/2026']);
+  assert.deepEqual(stripLines('', ''), []);
+});

@@ -133,3 +133,12 @@ const fixturesOut = join(root, 'public/word-to-pdf/lab/fixtures');
 mkdirSync(fixturesOut, { recursive: true });
 for (const f of readdirSync(join(root, 'tests/fixtures'), { withFileTypes: true })) if (f.isFile()) copyFileSync(join(root, 'tests/fixtures', f.name), join(fixturesOut, f.name));
 console.log('lab fixtures: copied');
+
+// Photo tool: white background model (MediaPipe selfie segmenter, Apache-2.0) and its
+// WebAssembly, served from our own site and downloaded only when a visitor turns it on.
+const photoOut = join(root, 'public/photo-engine');
+mkdirSync(join(photoOut, 'wasm'), { recursive: true });
+for (const f of ['vision_wasm_internal.js', 'vision_wasm_internal.wasm'])
+  copyFileSync(nm(`@mediapipe/tasks-vision/wasm/${f}`), join(photoOut, 'wasm', f));
+copyFileSync(join(root, 'src/photo/models/selfie_segmenter.tflite'), join(photoOut, 'selfie_segmenter.tflite'));
+console.log('photo background model: copied');

@@ -7,6 +7,12 @@ import { planFor, planForCustom, isInk, customProblems, SCAN_LONG_EDGE, type Pla
 import { checkFile, kbText, summary, type CheckResult } from '../engine/check.ts';
 import { encodeToTarget } from '../engine/target.ts';
 import { cleanSignature, inkBounds } from '../engine/signature.ts';
+import { drawStrip, stripLines } from '../engine/strip.ts';
+import { sheetLayout, PAPER_NAMES, SHEET_DPI, type Paper } from '../engine/sheet.ts';
+import { setJpegDpi } from '../engine/bytes.ts';
+
+/** Exams whose notice forbids software edits beyond crop and size. */
+const NO_BACKGROUND_EDIT = new Set(['indian-passport']);
 import {
   openPicture, release, drawView, coverScale, turnedSize, canvasToBytes, makeCanvas, OpenError,
   type Source, type View,
@@ -43,6 +49,15 @@ export function initPhotoTool(root: HTMLElement) {
     cleanBox: $('[data-clean-box]'),
     clean: $<HTMLInputElement>('[data-clean]'),
     strength: $<HTMLInputElement>('[data-strength]'),
+    bgBox: $('[data-bg-box]'),
+    bg: $<HTMLInputElement>('[data-bg]'),
+    bgNote: $('[data-bg-note]'),
+    stripBox: $('[data-strip-box]'),
+    strip: $<HTMLInputElement>('[data-strip]'),
+    stripFields: $('[data-strip-fields]'),
+    stripName: $<HTMLInputElement>('[data-strip-name]'),
+    stripDate: $<HTMLInputElement>('[data-strip-date]'),
+    sheet: $('[data-sheet]'),
     make: $<HTMLButtonElement>('[data-make]'),
     working: $('[data-working]'),
     workingText: $('[data-working-text]'),
@@ -70,6 +85,7 @@ export function initPhotoTool(root: HTMLElement) {
 
   let original: Source | undefined;
   let cleaned: HTMLCanvasElement | undefined;
+  let whitened: HTMLCanvasElement | undefined;
   let lastFile: File | undefined;
   let view: View = { scale: 1, tx: 0, ty: 0, quarter: 0, angle: 0 };
   let frame = { w: 300, h: 300 };
@@ -77,7 +93,7 @@ export function initPhotoTool(root: HTMLElement) {
   const tray = new Map<string, TrayItem>();
   let busy = 0; // increases on every new job so late results of old jobs are dropped
 
-  const source = () => (cleaned ?? original)!;
+  const source = () => (cleaned ?? whitened ?? original)!;
   const announce = (t: string) => { el.live.textContent = ''; requestAnimationFrame(() => { el.live.textContent = t; }); };
   const show = (part: 'drop' | 'editor' | 'working' | 'result') => {
     el.drop.hidden = part !== 'drop';
@@ -197,6 +213,7 @@ export function initPhotoTool(root: HTMLElement) {
       await setupSignature();
       show('editor');
       layout();
+      if (el.bg.checked && !el.bgBox.hidden) setupBackground();
       el.stage.focus({ preventScroll: true });
       announce('Photo opened. Move and zoom it to fit the frame, then choose Make file.');
     } catch (e) {
@@ -215,6 +232,12 @@ export function initPhotoTool(root: HTMLElement) {
   async function setupSignature() {
     const isSig = isInk(plan.kind);
     el.cleanBox.hidden = !isSig;
+    // The passport guideline says photos must be "unaltered by computer software": no background edit there.
+    el.bgBox.hidden = !(plan.kind === 'photo' || plan.kind === 'print-photo') || NO_BACKGROUND_EDIT.has(spec?.examId ?? '');
+    if (el.bgBox.hidden && whitened) dropWhite();
+    el.stripBox.hidden = !(spec ? spec.nameDateStrip : plan.kind === 'photo');
+    if (el.stripBox.hidden) el.strip.checked = false;
+    el.stripFields.hidden = !el.strip.checked;
     if (cleaned) { cleaned.width = 0; cleaned = undefined; }
     if (!isSig || !el.clean.checked || !original) return;
     const k = Math.min(1, CLEAN_EDGE / Math.max(original.width, original.height));
@@ -234,6 +257,103 @@ export function initPhotoTool(root: HTMLElement) {
   };
   el.clean.addEventListener('change', reclean);
   el.strength.addEventListener('input', reclean);
+
+  // ---------------------------------------------------------------- white background
+
+  const BG_NOTE = el.bgNote.textContent || '';
+  function dropWhite() {
+    if (whitened) { whitened.width = 0; whitened = undefined; }
+  }
+  async function setupBackground() {
+    dropWhite();
+    if (!el.bg.checked || !original || el.bgBox.hidden) { el.bgNote.textContent = BG_NOTE; return; }
+    const job = busy;
+    el.bg.disabled = true;
+    el.bgNote.textContent = 'Getting the background tool ready…';
+    try {
+      const { whiteBackground } = await import('../engine/background.ts');
+      el.bgNote.textContent = 'Making the background white…';
+      const r = await whiteBackground(original);
+      if (job !== busy || !el.bg.checked) { r.canvas.width = 0; return; }
+      if (r.personShare < 0.04) {
+        r.canvas.width = 0;
+        el.bg.checked = false;
+        el.bgNote.textContent = 'We could not find a person in this photo, so the background is unchanged.';
+      } else {
+        whitened = r.canvas;
+        el.bgNote.textContent = 'Background made white. Check the edges around your hair and shoulders before you make the file.';
+        announce('Background made white.');
+      }
+    } catch (e) {
+      console.warn('White background failed', e);
+      el.bg.checked = false;
+      el.bgNote.textContent = navigator.onLine
+        ? 'Your browser could not run the background tool. Try another browser, or take the photo against a plain white wall.'
+        : 'You are offline, so we could not download the background tool. Connect and try again.';
+    } finally {
+      el.bg.disabled = false;
+      layout(true);
+    }
+  }
+  el.bg.addEventListener('change', setupBackground);
+
+  // ---------------------------------------------------------------- name and date strip
+
+  const strip = () => (el.strip.checked && !el.stripBox.hidden ? stripLines(el.stripName.value, el.stripDate.value) : []);
+  el.strip.addEventListener('change', () => {
+    el.stripFields.hidden = !el.strip.checked;
+    if (el.strip.checked && !el.stripDate.value) el.stripDate.value = new Date().toISOString().slice(0, 10);
+    if (el.strip.checked) el.stripName.focus();
+    render();
+  });
+  el.stripName.addEventListener('input', () => render());
+  el.stripDate.addEventListener('input', () => render());
+
+  // ---------------------------------------------------------------- print sheet
+
+  /** Physical size of a printed photo in mm, if this preset is one (passport, PAN). */
+  function printMm(): { w: number; h: number } | undefined {
+    const sz = spec?.size;
+    if (plan.kind !== 'print-photo' || !sz || (sz.unit !== 'cm' && sz.unit !== 'mm')) return undefined;
+    const k = sz.unit === 'cm' ? 10 : 1;
+    const mm = { w: sz.width * k, h: sz.height * k };
+    return mm.w <= 60 && mm.h <= 60 ? mm : undefined;
+  }
+  function syncSheet(made: boolean) {
+    const mm = made ? printMm() : undefined;
+    el.sheet.hidden = !mm;
+    if (!mm) return;
+    el.sheet.querySelectorAll<HTMLButtonElement>('[data-sheet-paper]').forEach((b) => {
+      const p = b.dataset.sheetPaper as Paper;
+      b.textContent = `${PAPER_NAMES[p]} sheet (${sheetLayout(mm, p).slots.length} photos)`;
+    });
+  }
+  el.sheet.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-sheet-paper]');
+    const mm = printMm();
+    if (!b || !mm || !result) return;
+    const paper = b.dataset.sheetPaper as Paper;
+    const L = sheetLayout(mm, paper);
+    const photo = await createImageBitmap(new Blob([result.data as Uint8Array<ArrayBuffer>]));
+    const { c, ctx } = makeCanvas(L.width, L.height);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, L.width, L.height);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.strokeStyle = '#b8b8b8'; ctx.lineWidth = 1;
+    for (const s of L.slots) {
+      ctx.drawImage(photo, s.x, s.y, L.photo.width, L.photo.height);
+      ctx.strokeRect(s.x - 0.5, s.y - 0.5, L.photo.width + 1, L.photo.height + 1);
+    }
+    photo.close();
+    const bytes = setJpegDpi(await canvasToBytes(c, 'jpg', 0.95), SHEET_DPI);
+    c.width = 0;
+    const a = Object.assign(document.createElement('a'), {
+      href: URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'image/jpeg' })),
+      download: result.name.replace(/\.(jpg|png)$/, '') + (paper === 'a4' ? '-sheet-a4.jpg' : '-sheet-4x6in.jpg'),
+    });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+    announce(`${PAPER_NAMES[paper]} sheet with ${L.slots.length} photos downloaded.`);
+  });
 
   // ---------------------------------------------------------------- crop stage
 
@@ -302,6 +422,7 @@ export function initPhotoTool(root: HTMLElement) {
       if (!original) return;
       const ctx = el.preview.getContext('2d')!;
       drawView(ctx, el.preview.width, el.preview.height, source(), view, frame.w);
+      drawStrip(ctx, el.preview.width, el.preview.height, strip());
     });
   }
 
@@ -425,6 +546,7 @@ export function initPhotoTool(root: HTMLElement) {
       }
       const { c, ctx } = makeCanvas(W, H);
       drawView(ctx, W, H, source(), view, frame.w);
+      drawStrip(ctx, W, H, strip());
       const scaled = new Map<number, HTMLCanvasElement>([[1, c]]);
       const at = (s: number) => {
         let out = scaled.get(s);
@@ -448,6 +570,8 @@ export function initPhotoTool(root: HTMLElement) {
       const facts = readFacts(r.data);
       const results = checkFile(facts, plan);
       const notes: string[] = [];
+      if (strip().length) notes.push('We added your name and date in a white strip at the bottom of the photo.');
+      if (whitened) notes.push('The background was made white on your device. Your face was not changed.');
       if (r.padded) notes.push(`Your file was smaller than ${plan.kb!.min} KB, so we added ${kbText(r.padded)} of empty space inside the file to reach the minimum. The picture is not changed.`);
       if (r.scale < 1) notes.push(`To fit under ${plan.kb!.max} KB we made the picture smaller: ${facts.width} × ${facts.height} pixels.`);
       if (r.problem) notes.push(r.problem);
@@ -467,6 +591,7 @@ export function initPhotoTool(root: HTMLElement) {
   function showResult(facts: ReturnType<typeof readFacts>, results: CheckResult[], notes: string[], made: boolean) {
     const fails = results.some((r) => r.verdict === 'fail');
     const warns = results.some((r) => r.verdict === 'warn');
+    syncSheet(made);
     el.resultImg.src = result?.url ?? '';
     el.resultImg.hidden = !result;
     el.resultName.textContent = made ? result!.name : lastFile?.name ?? '';
@@ -632,6 +757,8 @@ export function initPhotoTool(root: HTMLElement) {
   function releasePictures() {
     release(original); original = undefined;
     if (cleaned) { cleaned.width = 0; cleaned = undefined; }
+    dropWhite();
+    el.bgNote.textContent = BG_NOTE;
     view = { scale: 1, tx: 0, ty: 0, quarter: 0, angle: 0 };
     el.angle.value = '0'; el.angleOut.textContent = '0°';
     const ctx = el.preview.getContext('2d');
@@ -650,6 +777,8 @@ export function initPhotoTool(root: HTMLElement) {
 
   function clearAll() {
     clearCurrent();
+    el.stripName.value = ''; el.stripDate.value = ''; // the name is never kept
+    el.sheet.hidden = true;
     tray.forEach((t) => URL.revokeObjectURL(t.url));
     tray.clear();
     renderTray();

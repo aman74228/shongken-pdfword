@@ -127,6 +127,18 @@ const back = order.filter((f) => !up(f));
         <label class="check"><input type="checkbox" checked data-clean /> <span>Clean up: remove shadows and paper colour</span></label>
         <label class="slider"><span>Clean-up strength</span><input type="range" min="0" max="100" value="50" data-strength /></label>
       </div>
+      <div class="clean" data-bg-box hidden>
+        <label class="check"><input type="checkbox" data-bg /> <span>Make the background white</span></label>
+        <p class="bg-note" data-bg-note aria-live="polite">Runs on your device. Downloads about 4 MB the first time. Only the background changes, never your face.</p>
+      </div>
+      <div class="clean" data-strip-box hidden>
+        <label class="check"><input type="checkbox" data-strip /> <span>Add my name and the date below the photo</span></label>
+        <div class="strip-fields" data-strip-fields hidden>
+          <label class="field"><span class="field-label">Name</span><input type="text" maxlength="40" autocomplete="off" spellcheck="false" data-strip-name /></label>
+          <label class="field"><span class="field-label">Date photo taken</span><input type="date" data-strip-date /></label>
+        </div>
+        <p class="bg-note">Only if your notice asks for it. Nothing you type is saved.</p>
+      </div>
     </div>
     <div class="actions">
       <button type="button" class="btn btn-primary convert" data-make>Make file</button>
@@ -153,6 +165,14 @@ const back = order.filter((f) => !up(f));
     <ul class="checks" data-checks></ul>
     <ul class="notes" data-notes hidden></ul>
     <p class="manual" data-manual></p>
+    <div class="sheet" data-sheet hidden>
+      <p class="sheet-title">Print several copies</p>
+      <div class="sheet-buttons">
+        <button type="button" class="btn-ink btn-quiet-ink" data-sheet-paper="postcard"></button>
+        <button type="button" class="btn-ink btn-quiet-ink" data-sheet-paper="a4"></button>
+      </div>
+      <p class="bg-note">A JPG at 300 DPI with thin cut lines. Print it at 100% size, not “fit to page”.</p>
+    </div>
     <div class="actions">
       <a class="btn btn-primary convert" data-download download>Download</a>
       <button type="button" class="btn btn-primary convert" data-fix hidden>Fix this file</button>
@@ -281,6 +301,13 @@ const back = order.filter((f) => !up(f));
   .slider input { width: 100%; min-height: 32px; accent-color: var(--color-action); }
   .clean { display: grid; gap: var(--space-1); padding-top: var(--space-1); border-top: 1px solid var(--color-card-line); }
   .check { display: flex; gap: var(--space-1); align-items: flex-start; font-size: var(--text-small); font-weight: 600; min-height: 32px; }
+  .strip-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  @media (min-width: 640px) { .strip-fields { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+  .strip-fields :global(input) { min-width: 0; }
+  .sheet { display: grid; gap: var(--space-1); padding: var(--space-2); border-radius: 16px; background: var(--color-paper); }
+  .sheet-title { font-weight: 700; }
+  .sheet-buttons { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+  .bg-note { font-size: var(--text-small); color: var(--color-ink-muted); }
   .check input { width: 20px; height: 20px; accent-color: var(--color-action); margin: 1px 0 0; flex: none; }
 
   .spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #ddd5ec; border-top-color: var(--color-action); animation: spin 800ms linear infinite; }

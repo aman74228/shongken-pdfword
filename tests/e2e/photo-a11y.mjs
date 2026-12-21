@@ -48,6 +48,24 @@ for (const width of [390, 1440]) {
     if (!missing) console.log('ok   keyboard: every Tab stop shows focus'); bad += missing;
   }
 }
+// Phase 3 states: name and date strip open, print sheet buttons showing.
+{
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 900 } })).newPage();
+  const jpg = async () => Buffer.from(await page.evaluate(async () => { const c = document.createElement('canvas'); c.width = 600; c.height = 800;
+    const x = c.getContext('2d'); x.fillStyle = '#abc'; x.fillRect(0, 0, 600, 800);
+    return new Promise((r) => c.toBlob(async (b) => r([...new Uint8Array(await b.arrayBuffer())]), 'image/jpeg')); }));
+  await page.goto(`${base}resize-image-to-50kb/`);
+  await page.locator('[data-input]').setInputFiles({ name: 'a.jpg', mimeType: 'image/jpeg', buffer: await jpg() });
+  await page.locator('[data-editor]').waitFor({ state: 'visible' });
+  await page.locator('[data-strip]').check();
+  await axe(page, '390px strip fields');
+  await page.goto(`${base}pan-card-photo-resize/`);
+  await page.locator('[data-input]').setInputFiles({ name: 'a.jpg', mimeType: 'image/jpeg', buffer: await jpg() });
+  await page.locator('[data-editor]').waitFor({ state: 'visible' });
+  await page.locator('[data-make]').click(); await page.locator('[data-sheet]').waitFor({ state: 'visible' });
+  await axe(page, '390px print sheet');
+}
+
 // Every page (Phase 2), empty state, with the FAQ opened and the requirements table in view.
 const pages = ['exam-photo-resizer/neet/', 'exam-photo-resizer/sbi-clerk/', 'exam-photo-resizer/ssc/', 'passport-size-photo/', 'pan-card-photo-resize/',
   'resize-image-in-kb/', 'resize-image-to-20kb/', 'signature-resize/', 'photo-and-signature-resize/', 'check-photo-for-exam/'];
