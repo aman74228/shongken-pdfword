@@ -17,6 +17,8 @@ export type UploadKind =
   | 'photo' // photo uploaded with the online form
   | 'signature'
   | 'fingers-thumbs' // left and right hand fingers and thumb impressions
+  | 'left-thumb' // one left thumb impression on paper
+  | 'declaration' // a hand-written declaration on paper
   | 'print-photo'; // a printed photo to paste or carry, not uploaded
 
 export type Unit = 'px' | 'cm' | 'mm' | 'in';
@@ -52,14 +54,22 @@ export interface PhotoSpec {
   label: string;
   /** Exact size, if the source gives one. */
   size?: Box;
+  /**
+   * The notice calls the pixel size (and DPI) "preferred", not required (SBI, IBPS).
+   * We still make that size, but Check my file warns instead of failing.
+   */
+  sizePreferred?: boolean;
   /** Pixel limits, if the source gives them. */
   minPx?: Box;
   maxPx?: Box;
   /** Width ÷ height limits, if the source gives them. */
   aspect?: { min: number; max: number };
   dpi?: number;
-  /** File size in kB as written in the notice. Absent for printed photos. */
-  kb?: { min: number; max: number };
+  /**
+   * File size in kB as written in the notice. Absent for printed photos.
+   * `min` is absent when the notice gives only a limit ("not exceeding 50kb").
+   */
+  kb?: { min?: number; max: number };
   formats: Format[];
   background?: 'white' | 'light';
   colour?: 'colour' | 'colour-or-bw';
@@ -115,6 +125,38 @@ const GATE_PAGE = {
   page: 'Web page',
   noticeYear: 2027,
   checked: CHECKED,
+};
+
+const SBI_GUIDE = {
+  url: 'https://ibpsreg.ibps.in/sbijajul26/uploads/loadpdf.php',
+  document: 'SBI Junior Associates 2026, Annexure-II: Guidelines for scanning and Upload of Photograph, Signature, Left Hand Thumb Impression and Hand-written Declaration',
+  noticeYear: 2026,
+  checked: CHECKED,
+};
+const SBI_NEXT = 'Based on the 2026 notice. We will update when the next SBI Junior Associates notice is out.';
+
+const IBPS_NOTICE = {
+  url: 'https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf',
+  document: 'IBPS Notification CRP CSA-XVI (Customer Service Associates, vacancies of 2027-28), Annexure IV',
+  noticeYear: 2026,
+  checked: CHECKED,
+};
+const IBPS_NEXT = 'Based on the 2026 notice (CRP CSA-XVI). We will update when the next IBPS Clerk notice is out.';
+
+const SSC_CGL = {
+  url: 'https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CGLE_2025%20Notice_Approved%20final_09062025.pdf',
+  document: 'Combined Graduate Level Examination, 2025, Staff Selection Commission notice',
+  noticeYear: 2025,
+  checked: CHECKED,
+};
+
+const GDS_PAGE = {
+  url: 'https://indiapostgdsonline.gov.in/',
+  document: 'India Post GDS Online Engagement, “Registration Instructions”',
+  page: 'Web page, items 14 and 15',
+  noticeYear: 'undated' as const,
+  checked: CHECKED,
+  quote: '14 & 15. Candidate needs to upload his/her latest photo and signature in jpg/jpeg format with the following specifications. Photo: size – not exceeding 50kb Signature: size – not exceeding 20kb',
 };
 
 export const photoSpecs: PhotoSpec[] = [
@@ -496,6 +538,280 @@ export const photoSpecs: PhotoSpec[] = [
           'Table 1: DOs and DON’Ts concerning Photograph to be submitted at DPC/SPC/CSC … Paste your recent passport size photograph (4.5 cm length x 3.5 cm width) in colour in the box meant for affixing the photograph … Background of the photograph should be plain white … Photograph in computer print will not be accepted',
       },
     ],
+  },
+  // ---------------------------------------------------------------- SBI Clerk (Junior Associates)
+  {
+    id: 'sbi-clerk-photo',
+    examId: 'sbi-clerk',
+    examName: 'SBI Clerk (Junior Associates)',
+    upload: 'photo',
+    label: 'Photo',
+    size: { width: 200, height: 230, unit: 'px' },
+    sizePreferred: true,
+    kb: { min: 20, max: 50 },
+    formats: ['jpg'],
+    background: 'light',
+    colour: 'colour',
+    nameDateStrip: false,
+    rules: [
+      'Recent passport style photo in colour.',
+      'Light-coloured, preferably white, background.',
+      'Look straight at the camera with a relaxed face.',
+      'No caps, hats or dark glasses. Religious headwear is fine if it does not cover your face.',
+      'If you wear glasses, no reflections: your eyes must be clearly seen.',
+      'Keep about 8 prints of the same photo for later stages.',
+    ],
+    liveCapture: true,
+    status: 'confirmed',
+    nextNotice: SBI_NEXT,
+    sources: [{
+      ...SBI_GUIDE, page: 'Page 1',
+      quote: 'Photograph must be a recent passport style colour picture. … taken against a light-coloured, preferably white, background. … Caps, hats and dark glasses are not acceptable. Religious headwear is allowed but it must not cover your face. … Dimensions 200 x 230 pixels (preferred) … Size of file should be between 20 kb–50 kb … candidates will also be required to capture and upload their live photograph either by using webcam or mobile phone.',
+    }],
+  },
+  {
+    id: 'sbi-clerk-signature',
+    examId: 'sbi-clerk',
+    examName: 'SBI Clerk (Junior Associates)',
+    upload: 'signature',
+    label: 'Signature',
+    size: { width: 140, height: 60, unit: 'px' },
+    sizePreferred: true,
+    kb: { min: 10, max: 20 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: [
+      'Sign on white paper with a black ink pen.',
+      'Do not sign in CAPITAL LETTERS.',
+      'Your signature at the exam must match this one.',
+    ],
+    status: 'confirmed',
+    nextNotice: SBI_NEXT,
+    sources: [{
+      ...SBI_GUIDE, page: 'Page 2',
+      quote: 'The applicant has to sign on white paper with Black Ink pen. … Dimensions 140 x 60 pixels (preferred) … Size of file should be between 10 kb – 20 kb … Signature/ Hand-written declaration in CAPITAL LETTERS shall NOT be accepted.',
+    }],
+  },
+  {
+    id: 'sbi-clerk-left-thumb',
+    examId: 'sbi-clerk',
+    examName: 'SBI Clerk (Junior Associates)',
+    upload: 'left-thumb',
+    label: 'Left thumb impression',
+    size: { width: 240, height: 240, unit: 'px' },
+    sizePreferred: true,
+    dpi: 200,
+    kb: { min: 20, max: 50 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: [
+      'Put your left thumb impression on white paper with black or blue ink.',
+      'No left thumb? Use your right thumb. The notice lists what to do if both are missing.',
+      'Scan at 200 DPI or more.',
+    ],
+    status: 'confirmed',
+    nextNotice: SBI_NEXT,
+    sources: [{
+      ...SBI_GUIDE, page: 'Page 2',
+      quote: 'The applicant has to put his left thumb impression on a white paper with black or blue ink. … File type: jpg / jpeg … Dimensions: 240 x 240 pixels in 200 DPI (Preferred for required quality) i.e. 3 cm x 3 cm (Width x Height). … File Size: 20 kb – 50 kb',
+    }],
+  },
+  {
+    id: 'sbi-clerk-declaration',
+    examId: 'sbi-clerk',
+    examName: 'SBI Clerk (Junior Associates)',
+    upload: 'declaration',
+    label: 'Hand-written declaration',
+    size: { width: 800, height: 400, unit: 'px' },
+    sizePreferred: true,
+    dpi: 200,
+    kb: { min: 50, max: 100 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: [
+      'Write it yourself in English on white paper with black ink.',
+      'Do not write in CAPITAL LETTERS.',
+      'Copy this text: “I, ______ (Name of the candidate), Date of Birth ______, hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required. The signature, photograph and left thumb impression is of mine.”',
+    ],
+    status: 'confirmed',
+    nextNotice: SBI_NEXT,
+    sources: [{
+      ...SBI_GUIDE, page: 'Page 2',
+      quote: 'The applicant has to write the declaration in English clearly on a white paper with black ink. … File type: jpg / jpeg … Dimensions: 800 x 400 pixels in 200 DPI (Preferred for required quality) i.e. 10cm x 5 cm (Width x Height) … File size: 50 kb- 100 kb',
+    }, {
+      ...SBI_GUIDE, page: 'Page 1',
+      quote: 'The text for the hand-written declaration is as follows: “I,______(Name of the candidate), Date of Birth ______, hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required. The signature, photograph and left thumb impression is of mine”.',
+    }],
+  },
+  // ---------------------------------------------------------------- IBPS Clerk (CSA)
+  {
+    id: 'ibps-clerk-photo',
+    examId: 'ibps-clerk',
+    examName: 'IBPS Clerk (CSA)',
+    upload: 'photo',
+    label: 'Photo',
+    size: { width: 200, height: 230, unit: 'px' },
+    sizePreferred: true,
+    kb: { min: 20, max: 50 },
+    formats: ['jpg'],
+    background: 'light',
+    colour: 'colour',
+    nameDateStrip: false,
+    rules: [
+      'Recent passport style photo in colour.',
+      'Light-coloured, preferably white, background.',
+      'Look straight at the camera with a relaxed face.',
+      'No caps, hats or dark glasses. Religious headwear is fine if it does not cover your face.',
+      'If you wear glasses, no reflections: your eyes must be clearly seen.',
+      'Small photos are rejected: it must be clearly visible.',
+    ],
+    liveCapture: true,
+    status: 'confirmed',
+    nextNotice: IBPS_NEXT,
+    sources: [{
+      ...IBPS_NOTICE, page: 'Page 52 (PDF page 55)',
+      quote: 'Photograph must be a recent passport style colour picture. … taken against a light-coloured, preferably white, background. … Caps, hats and dark glasses are not acceptable. Religious headwear is allowed but it must not cover your face. … Dimensions 200 x 230 pixels (preferred). … Size of file should be between 20kb–50 kb. … candidates will also be required to capture and upload their live photograph either by using webcam or mobile phone.',
+    }],
+  },
+  {
+    id: 'ibps-clerk-signature',
+    examId: 'ibps-clerk',
+    examName: 'IBPS Clerk (CSA)',
+    upload: 'signature',
+    label: 'Signature',
+    size: { width: 140, height: 60, unit: 'px' },
+    sizePreferred: true,
+    kb: { min: 10, max: 20 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: [
+      'Sign on white paper with a black ink pen.',
+      'Do not sign in CAPITAL LETTERS.',
+      'Your signature at the exam must match this one.',
+    ],
+    status: 'confirmed',
+    nextNotice: IBPS_NEXT,
+    sources: [{
+      ...IBPS_NOTICE, page: 'Page 53 (PDF page 56)',
+      quote: 'The applicant has to sign on white paper with Black Ink pen. … Dimensions 140 x 60 pixels (preferred) … Size of file should be between 10kb – 20kb … Signature (Not in CAPITAL LETTERS) uploaded should be of appropriate size and clearly visible.',
+    }],
+  },
+  {
+    id: 'ibps-clerk-left-thumb',
+    examId: 'ibps-clerk',
+    examName: 'IBPS Clerk (CSA)',
+    upload: 'left-thumb',
+    label: 'Left thumb impression',
+    size: { width: 240, height: 240, unit: 'px' },
+    sizePreferred: true,
+    dpi: 200,
+    kb: { min: 20, max: 50 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: [
+      'Put your left thumb impression on white paper with black or blue ink.',
+      'No left thumb? Use your right thumb. The notice lists what to do if both are missing.',
+      'Scan at 200 DPI or more.',
+    ],
+    status: 'confirmed',
+    nextNotice: IBPS_NEXT,
+    sources: [{
+      ...IBPS_NOTICE, page: 'Page 53 (PDF page 56)',
+      quote: 'The applicant has to put his left thumb impression on a white paper with black or blue ink. … File type: jpg / jpeg … Dimensions: 240 x 240 pixels in 200 DPI (Preferred for required quality) i.e 3 cm * 3 cm (Width * Height) … File Size: 20 KB – 50 KB',
+    }],
+  },
+  {
+    id: 'ibps-clerk-declaration',
+    examId: 'ibps-clerk',
+    examName: 'IBPS Clerk (CSA)',
+    upload: 'declaration',
+    label: 'Hand-written declaration',
+    size: { width: 800, height: 400, unit: 'px' },
+    sizePreferred: true,
+    dpi: 200,
+    kb: { min: 50, max: 100 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: [
+      'Write it yourself in English on white paper with black ink.',
+      'Do not write in CAPITAL LETTERS.',
+      'Copy this text: “I, _______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”',
+    ],
+    status: 'confirmed',
+    nextNotice: IBPS_NEXT,
+    sources: [{
+      ...IBPS_NOTICE, page: 'Page 53 (PDF page 56)',
+      quote: 'The applicant has to write the declaration in English only clearly on a white paper with black ink. … File type: jpg / jpeg … Dimensions: 800 x 400 pixels in 200 DPI (Preferred for required quality) i.e. 10 cm * 5 cm (Width * Height) … File Size: 50 KB – 100 KB',
+    }, {
+      ...IBPS_NOTICE, page: 'Page 54 (PDF page 57)',
+      quote: 'The text should NOT BE IN CAPITAL LETTERS. … The text for the hand written declaration is as follows – “I, _______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”',
+    }],
+  },
+  // ---------------------------------------------------------------- SSC CGL
+  {
+    id: 'ssc-cgl-signature',
+    examId: 'ssc-cgl',
+    examName: 'SSC CGL',
+    upload: 'signature',
+    label: 'Signature',
+    size: { width: 6, height: 2, unit: 'cm' },
+    kb: { min: 10, max: 20 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: [
+      'Blurred or very small signatures are rejected.',
+    ],
+    status: 'conflict',
+    notes: [
+      'The notice gives two signature sizes: “about 6.0 cm (width) x 2.0 cm (height)” on pages 14 and 37, and “about 4.0 cm (Width) x 2.0 cm (Height)” on page 57.',
+      'We use 6.0 × 2.0 cm because it appears twice. Both say “about”, and the 10 to 20 KB limit is the same in all three places.',
+      'There is no photo file for SSC CGL: the form takes your photo live with your camera.',
+    ],
+    nextNotice: 'Based on the 2025 notice. We will update when we have checked the 2026 notice.',
+    sources: [
+      {
+        ...SSC_CGL, page: 'Page 14',
+        quote: '9.6 Candidates are required to upload the scanned signature in JPEG/JPG format (10 to 20 KB). Image dimension of the signature should be about 6.0 cm (width) x 2.0 cm (height). Applications with inappropriate photographs or blurred/miniature signatures, not meeting the above requirements, will be rejected summarily.',
+      },
+      {
+        ...SSC_CGL, page: 'Page 57 (Annexure-IV)',
+        quote: 'b. The scanned signature in JPEG/JPG format (10 to 20 KB). The image dimension of signature should be about 4.0 cm (Width) x 2.0 cm (Height). The applications with blurred signature will be rejected summarily.',
+      },
+      {
+        ...SSC_CGL, page: 'Page 13',
+        quote: '9.4 For applying, the candidate is not required to have a pre-existing photograph of himself/ herself. The application module has been designed to capture a photograph of the candidate filling up the application form.',
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- India Post GDS
+  {
+    id: 'india-post-gds-photo',
+    examId: 'india-post-gds',
+    examName: 'India Post GDS',
+    upload: 'photo',
+    label: 'Photo',
+    kb: { max: 50 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: ['A recent photo.'],
+    status: 'confirmed',
+    notes: ['The portal gives only a top limit (50 KB), with no minimum and no pixel size.'],
+    sources: [GDS_PAGE],
+  },
+  {
+    id: 'india-post-gds-signature',
+    examId: 'india-post-gds',
+    examName: 'India Post GDS',
+    upload: 'signature',
+    label: 'Signature',
+    kb: { max: 20 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: [],
+    status: 'confirmed',
+    notes: ['The portal gives only a top limit (20 KB), with no minimum and no pixel size.'],
+    sources: [GDS_PAGE],
   },
 ];
 

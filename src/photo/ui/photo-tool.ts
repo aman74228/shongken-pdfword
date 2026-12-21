@@ -1,0 +1,608 @@
+// Drives the photo tool: choose a preset, open a picture, crop and turn it, clean a signature,
+// make a file inside the KB range, check a finished file, and collect files into a ZIP.
+// Nothing here sends data anywhere. Pictures are released when you start again or leave.
+import type { PhotoSpec } from '../../data/photo-specs';
+import { readFacts, sniff } from '../engine/bytes.ts';
+import { planFor, planForCustom, isInk, customProblems, SCAN_LONG_EDGE, type Plan, type CustomSettings } from '../engine/plan.ts';
+import { checkFile, kbText, summary, type CheckResult } from '../engine/check.ts';
+import { encodeToTarget } from '../engine/target.ts';
+import { cleanSignature, inkBounds } from '../engine/signature.ts';
+import {
+  openPicture, release, drawView, coverScale, turnedSize, canvasToBytes, makeCanvas, OpenError,
+  type Source, type View,
+} from '../engine/image.ts';
+import { specPanelHtml, customPanelHtml, UPLOAD_NAMES } from './describe.ts';
+
+const MAX_FILE = 60 * 1024 * 1024;
+const CLEAN_EDGE = 2000;
+
+interface TrayItem { name: string; data: Uint8Array; url: string; label: string; specId: string }
+
+export function initPhotoTool(root: HTMLElement) {
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+  const specs: PhotoSpec[] = JSON.parse($('[data-specs]').textContent || '[]');
+  const el = {
+    exam: $<HTMLSelectElement>('[data-exam]'),
+    chips: $('[data-upload-chips]'),
+    uploads: $('[data-uploads]'),
+    custom: $('[data-custom]'),
+    customProblems: $('[data-custom-problems]'),
+    spec: $('[data-spec]'),
+    drop: $('[data-drop]'),
+    dropTitle: $('[data-drop-title]'),
+    chooseLabel: $('[data-choose-label]'),
+    input: $<HTMLInputElement>('[data-input]'),
+    editor: $('[data-editor]'),
+    stage: $('[data-stage]'),
+    preview: $<HTMLCanvasElement>('[data-preview]'),
+    guide: $<SVGSVGElement>('[data-guide]'),
+    guideText: $('[data-guide-text]'),
+    zoom: $<HTMLInputElement>('[data-zoom]'),
+    angle: $<HTMLInputElement>('[data-angle]'),
+    angleOut: $('[data-angle-out]'),
+    cleanBox: $('[data-clean-box]'),
+    clean: $<HTMLInputElement>('[data-clean]'),
+    strength: $<HTMLInputElement>('[data-strength]'),
+    make: $<HTMLButtonElement>('[data-make]'),
+    working: $('[data-working]'),
+    workingText: $('[data-working-text]'),
+    result: $('[data-result]'),
+    resultImg: $<HTMLImageElement>('[data-result-img]'),
+    resultName: $('[data-result-name]'),
+    resultFacts: $('[data-result-facts]'),
+    verdict: $('[data-verdict]'),
+    checks: $('[data-checks]'),
+    notes: $('[data-notes]'),
+    manual: $('[data-manual]'),
+    download: $<HTMLAnchorElement>('[data-download]'),
+    add: $<HTMLButtonElement>('[data-add]'),
+    tray: $('[data-tray]'),
+    trayList: $('[data-tray-list]'),
+    trayCount: $('[data-tray-count]'),
+    next: $('[data-next]'),
+    live: $('[data-live]'),
+  };
+
+  let mode = (root.dataset.mode as 'make' | 'check') || 'make';
+  let spec: PhotoSpec | undefined = specs.find((s) => s.id === (root.querySelector<HTMLInputElement>('[name="pt-upload"]:checked')?.value));
+  let plan: Plan = spec ? planFor(spec) : planForCustom(readCustom());
+
+  let original: Source | undefined;
+  let cleaned: HTMLCanvasElement | undefined;
+  let lastFile: File | undefined;
+  let view: View = { scale: 1, tx: 0, ty: 0, quarter: 0, angle: 0 };
+  let frame = { w: 300, h: 300 };
+  let result: { data: Uint8Array; url: string; name: string } | undefined;
+  const tray = new Map<string, TrayItem>();
+  let busy = 0; // increases on every new job so late results of old jobs are dropped
+
+  const source = () => (cleaned ?? original)!;
+  const announce = (t: string) => { el.live.textContent = ''; requestAnimationFrame(() => { el.live.textContent = t; }); };
+  const show = (part: 'drop' | 'editor' | 'working' | 'result') => {
+    el.drop.hidden = part !== 'drop';
+    el.editor.hidden = part !== 'editor';
+    el.working.hidden = part !== 'working';
+    el.result.hidden = part !== 'result';
+  };
+
+  // ---------------------------------------------------------------- presets
+
+  function readCustom(): CustomSettings {
+    const v = (k: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-c="${k}"]`)!.value;
+    const num = (k: string) => (v(k).trim() === '' ? undefined : Number(v(k)));
+    return {
+      width: Number(v('width')), height: Number(v('height')), unit: v('unit') as CustomSettings['unit'],
+      dpi: Number(v('dpi')), kbMin: num('kbMin'), kbMax: num('kbMax'),
+      format: v('format') as CustomSettings['format'], kind: v('kind') as CustomSettings['kind'],
+    };
+  }
+
+  function chipsFor(examId: string, selectedId?: string) {
+    const list = specs.filter((s) => s.examId === examId);
+    el.chips.replaceChildren(...list.map((s) => {
+      const label = document.createElement('label');
+      const input = Object.assign(document.createElement('input'), { type: 'radio', name: 'pt-upload', value: s.id });
+      input.checked = s.id === (selectedId ?? list[0].id);
+      const span = document.createElement('span');
+      span.textContent = UPLOAD_NAMES[s.upload];
+      label.append(input, span);
+      return label;
+    }));
+  }
+
+  function applyPreset() {
+    const isCustom = el.exam.value === 'custom';
+    el.custom.hidden = !isCustom;
+    el.uploads.hidden = isCustom;
+    if (isCustom) {
+      spec = undefined;
+      const c = readCustom();
+      const problems = customProblems(c);
+      el.customProblems.hidden = problems.length === 0;
+      el.customProblems.textContent = problems.join(' ');
+      if (!problems.length) plan = planForCustom(c);
+      el.spec.innerHTML = customPanelHtml();
+    } else {
+      const id = root.querySelector<HTMLInputElement>('[name="pt-upload"]:checked')?.value;
+      spec = specs.find((s) => s.id === id) ?? specs.find((s) => s.examId === el.exam.value);
+      plan = planFor(spec!);
+      el.spec.innerHTML = specPanelHtml(spec!, plan);
+    }
+    const noun = plan.kind === 'signature' ? 'signature' : plan.kind === 'photo' || plan.kind === 'print-photo' ? 'photo' : 'scan';
+    el.dropTitle.textContent = mode === 'check' ? 'Drop the file you made' : `Drop a ${noun} here`;
+    el.chooseLabel.textContent = mode === 'check' ? 'Choose file to check' : `Choose ${noun}`;
+    root.querySelector('[data-reset-label]')!.textContent = `Choose another ${noun}`;
+    if (!el.editor.hidden && original) { setupSignature().then(() => layout()); }
+    if (!el.result.hidden && mode === 'check' && lastFile) runCheck(lastFile);
+  }
+
+  el.exam.addEventListener('change', () => { if (el.exam.value !== 'custom') chipsFor(el.exam.value); applyPreset(); });
+  el.chips.addEventListener('change', applyPreset);
+  el.custom.addEventListener('input', applyPreset);
+  root.querySelectorAll<HTMLInputElement>('[name="pt-mode"]').forEach((r) => r.addEventListener('change', () => {
+    mode = r.value as 'make' | 'check';
+    root.dataset.mode = mode;
+    clearCurrent();
+    applyPreset();
+  }));
+
+  // ---------------------------------------------------------------- choose a file
+
+  function showError(message: string) {
+    let p = el.drop.querySelector<HTMLElement>('[data-error]');
+    if (!p) {
+      p = Object.assign(document.createElement('p'), { className: 'notice' });
+      p.dataset.error = '';
+      p.setAttribute('role', 'alert');
+      el.drop.querySelector('.empty')!.append(p);
+    }
+    p.textContent = message;
+    p.hidden = !message;
+  }
+
+  async function onFile(file: File | undefined) {
+    if (!file) return;
+    showError('');
+    if (file.size > MAX_FILE) return showError('This file is larger than 60 MB. Choose a smaller photo.');
+    if (file.size === 0) return showError('This file is empty. Choose another one.');
+    const head = new Uint8Array(await file.slice(0, 64).arrayBuffer());
+    const kind = sniff(head);
+    if (kind === 'pdf') return showError('This is a PDF. Choose a picture file (JPG, PNG, WebP or HEIC). To turn a PDF page into a picture, use our PDF to JPG tool.');
+    if (kind === 'unknown' && !/^image\//.test(file.type)) return showError('This is not a picture we can open. Choose a JPG, PNG, WebP or HEIC file.');
+    lastFile = file;
+    if (mode === 'check') return runCheck(file);
+    const job = ++busy;
+    show('working');
+    el.workingText.textContent = 'Opening your photo';
+    try {
+      const pic = await openPicture(file, kind);
+      if (job !== busy) return release(pic);
+      releasePictures();
+      original = pic;
+      await setupSignature();
+      show('editor');
+      layout();
+      el.stage.focus({ preventScroll: true });
+      announce('Photo opened. Move and zoom it to fit the frame, then choose Make file.');
+    } catch (e) {
+      show('drop');
+      showError(e instanceof OpenError ? e.message : 'We could not open this picture. Try another file.');
+    }
+  }
+
+  el.input.addEventListener('change', () => { onFile(el.input.files?.[0]); el.input.value = ''; });
+  el.drop.addEventListener('dragover', (e) => { e.preventDefault(); el.drop.classList.add('is-over'); });
+  el.drop.addEventListener('dragleave', () => el.drop.classList.remove('is-over'));
+  el.drop.addEventListener('drop', (e) => { e.preventDefault(); el.drop.classList.remove('is-over'); onFile(e.dataTransfer?.files[0]); });
+
+  // ---------------------------------------------------------------- signature cleanup
+
+  async function setupSignature() {
+    const isSig = isInk(plan.kind);
+    el.cleanBox.hidden = !isSig;
+    if (cleaned) { cleaned.width = 0; cleaned = undefined; }
+    if (!isSig || !el.clean.checked || !original) return;
+    const k = Math.min(1, CLEAN_EDGE / Math.max(original.width, original.height));
+    const { c, ctx } = makeCanvas(original.width * k, original.height * k);
+    ctx.drawImage(original, 0, 0, c.width, c.height);
+    const img = ctx.getImageData(0, 0, c.width, c.height);
+    const out = cleanSignature(img.data, c.width, c.height, { strength: Number(el.strength.value) / 100 });
+    img.data.set(out);
+    ctx.putImageData(img, 0, 0);
+    cleaned = c;
+  }
+
+  let cleanTimer = 0;
+  const reclean = () => {
+    clearTimeout(cleanTimer);
+    cleanTimer = window.setTimeout(async () => { await setupSignature(); layout(); }, 120);
+  };
+  el.clean.addEventListener('change', reclean);
+  el.strength.addEventListener('input', reclean);
+
+  // ---------------------------------------------------------------- crop stage
+
+  function frameAspect() {
+    if (plan.keepAspect) { const t = turnedSize(source(), view.quarter); return t.w / t.h; }
+    return plan.width / plan.height;
+  }
+
+  /** Lowest zoom: photos must fill the frame; signatures and scans may sit on white. */
+  const minScale = () => coverScale(source(), view, frame.w, frame.h) * (plan.kind === 'photo' || plan.kind === 'print-photo' ? 1 : 0.25);
+  const maxScale = () => coverScale(source(), view, frame.w, frame.h) * 6;
+
+  function layout(keepView = false) {
+    if (!original) return;
+    const aspect = frameAspect();
+    const avail = Math.min(el.stage.parentElement!.clientWidth || 320, aspect > 1.5 ? 440 : 320);
+    let w = avail, h = w / aspect;
+    if (h > 400) { h = 400; w = h * aspect; }
+    el.stage.style.width = `${Math.round(w)}px`;
+    el.stage.style.height = `${Math.round(h)}px`;
+    frame = { w, h };
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    el.preview.width = Math.round(w * dpr);
+    el.preview.height = Math.round(h * dpr);
+    if (!keepView) fit();
+    drawGuide(aspect);
+    render();
+  }
+
+  function fit() {
+    view.tx = view.ty = 0;
+    view.scale = coverScale(source(), view, frame.w, frame.h);
+    if (isInk(plan.kind) && cleaned) {
+      const box = inkBounds(readPixels(cleaned), cleaned.width, cleaned.height);
+      if (box && view.quarter === 0 && view.angle === 0) {
+        const cover = plan.coverage ? (plan.coverage.min + plan.coverage.max) / 200 : 0.8;
+        view.scale = Math.min((frame.w * cover) / box.width, (frame.h * cover) / box.height, maxScale());
+        view.tx = -(box.x + box.width / 2 - cleaned.width / 2) * view.scale;
+        view.ty = -(box.y + box.height / 2 - cleaned.height / 2) * view.scale;
+      }
+    }
+    syncZoom();
+  }
+
+  function readPixels(c: HTMLCanvasElement) {
+    return c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+  }
+
+  function clamp() {
+    view.scale = Math.min(maxScale(), Math.max(minScale(), view.scale));
+    const t = turnedSize(source(), view.quarter);
+    const lim = (pic: number, fr: number) => Math.abs(pic * view.scale - fr) / 2 + (plan.kind === 'photo' || plan.kind === 'print-photo' ? 0 : fr / 2);
+    view.tx = Math.max(-lim(t.w, frame.w), Math.min(lim(t.w, frame.w), view.tx));
+    view.ty = Math.max(-lim(t.h, frame.h), Math.min(lim(t.h, frame.h), view.ty));
+  }
+
+  function syncZoom() {
+    const lo = Math.log(minScale()), hi = Math.log(maxScale());
+    el.zoom.value = String(Math.round(((Math.log(view.scale) - lo) / (hi - lo)) * 100));
+  }
+
+  let frameReq = 0;
+  function render() {
+    cancelAnimationFrame(frameReq);
+    frameReq = requestAnimationFrame(() => {
+      if (!original) return;
+      const ctx = el.preview.getContext('2d')!;
+      drawView(ctx, el.preview.width, el.preview.height, source(), view, frame.w);
+    });
+  }
+
+  function drawGuide(aspect: number) {
+    const W = 100 * aspect, H = 100;
+    el.guide.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const line = 'fill="none" stroke="#7b3ff2" stroke-width="0.8" vector-effect="non-scaling-stroke"';
+    const dash = 'stroke-dasharray="5 4"';
+    let svg = '';
+    if (plan.kind === 'photo' || plan.kind === 'print-photo') {
+      const cov = plan.coverage ? (plan.coverage.min + plan.coverage.max) / 2 / 100 : 0.7;
+      const faceH = H * Math.min(0.85, Math.max(0.5, cov * 0.92));
+      const faceW = faceH * 0.74;
+      const cy = H * 0.08 + faceH / 2;
+      svg += `<ellipse cx="${W / 2}" cy="${cy}" rx="${faceW / 2}" ry="${faceH / 2}" ${line} ${dash}/>`;
+      const sh = cy + faceH / 2;
+      svg += `<path d="M ${W / 2 - faceW * 1.25} ${H + 2} C ${W / 2 - faceW * 1.1} ${sh + 4}, ${W / 2 - faceW * 0.45} ${sh + 2}, ${W / 2 - faceW * 0.3} ${sh - 2} M ${W / 2 + faceW * 1.25} ${H + 2} C ${W / 2 + faceW * 1.1} ${sh + 4}, ${W / 2 + faceW * 0.45} ${sh + 2}, ${W / 2 + faceW * 0.3} ${sh - 2}" ${line} ${dash}/>`;
+      el.guideText.textContent = plan.coverage
+        ? `Fit your face inside the oval. The notice asks for the face to cover ${plan.coverage.min === plan.coverage.max ? plan.coverage.min : `${plan.coverage.min} to ${plan.coverage.max}`}% of the photo.`
+        : 'Fit your face inside the oval, with your shoulders at the bottom.';
+    } else if (isInk(plan.kind)) {
+      const c = plan.coverage ? (plan.coverage.min + plan.coverage.max) / 200 : 0.8;
+      svg += `<rect x="${(W * (1 - c)) / 2}" y="${(H * (1 - c)) / 2}" width="${W * c}" height="${H * c}" rx="2" ${line} ${dash}/>`;
+      el.guideText.textContent = plan.kind === 'signature' ? 'Keep the whole signature inside the dashed box.'
+        : plan.kind === 'left-thumb' ? 'Keep the whole thumb impression inside the dashed box.'
+        : 'Keep all the lines of your declaration inside the dashed box.';
+    } else {
+      el.guideText.textContent = 'Crop to the sheet with all the impressions.';
+    }
+    el.guide.innerHTML = svg;
+  }
+
+  // Drag, pinch, wheel and keys.
+  const pointers = new Map<number, { x: number; y: number }>();
+  let pinch = 0;
+  el.stage.addEventListener('pointerdown', (e) => {
+    el.stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
+  });
+  el.stage.addEventListener('pointermove', (e) => {
+    const p = pointers.get(e.pointerId);
+    if (!p || !original) return;
+    if (pointers.size === 1) {
+      view.tx += e.clientX - p.x;
+      view.ty += e.clientY - p.y;
+    }
+    p.x = e.clientX; p.y = e.clientY;
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch) view.scale *= d / pinch;
+      pinch = d;
+      syncZoom();
+    }
+    clamp(); render();
+  });
+  const up = (e: PointerEvent) => { pointers.delete(e.pointerId); pinch = 0; };
+  el.stage.addEventListener('pointerup', up);
+  el.stage.addEventListener('pointercancel', up);
+  el.stage.addEventListener('wheel', (e) => {
+    if (!original) return;
+    e.preventDefault();
+    view.scale *= Math.exp(-e.deltaY * 0.0015);
+    clamp(); syncZoom(); render();
+  }, { passive: false });
+  el.stage.addEventListener('keydown', (e) => {
+    if (!original) return;
+    const step = e.shiftKey ? 20 : 4;
+    const k = e.key;
+    if (k === 'ArrowLeft') view.tx -= step;
+    else if (k === 'ArrowRight') view.tx += step;
+    else if (k === 'ArrowUp') view.ty -= step;
+    else if (k === 'ArrowDown') view.ty += step;
+    else if (k === '+' || k === '=') view.scale *= 1.05;
+    else if (k === '-' || k === '_') view.scale /= 1.05;
+    else return;
+    e.preventDefault();
+    clamp(); syncZoom(); render();
+  });
+  el.zoom.addEventListener('input', () => {
+    const lo = Math.log(minScale()), hi = Math.log(maxScale());
+    view.scale = Math.exp(lo + (Number(el.zoom.value) / 100) * (hi - lo));
+    clamp(); render();
+  });
+  el.angle.addEventListener('input', () => {
+    view.angle = Number(el.angle.value);
+    el.angleOut.textContent = `${view.angle}°`;
+    clamp(); syncZoom(); render();
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach((b) => b.addEventListener('click', () => {
+    if (!original) return;
+    view.quarter = (view.quarter + Number(b.dataset.turn) + 4) % 4;
+    layout(plan.keepAspect ? false : true);
+    clamp(); syncZoom(); render();
+    announce(`Turned ${b.dataset.turn === '1' ? 'right' : 'left'}.`);
+  }));
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => { if (!el.editor.hidden) layout(); }, 150);
+  });
+
+  // ---------------------------------------------------------------- make the file
+
+  el.make.addEventListener('click', async () => {
+    if (!original) return;
+    if (el.exam.value === 'custom' && customProblems(readCustom()).length) {
+      el.customProblems.focus?.();
+      return announce('Fix the custom size first.');
+    }
+    const job = ++busy;
+    show('working');
+    el.workingText.textContent = 'Making your file';
+    try {
+      let W = plan.width, H = plan.height;
+      if (plan.keepAspect) {
+        const long = Math.min(SCAN_LONG_EDGE, Math.max(frame.w, frame.h) / view.scale);
+        const k = long / Math.max(frame.w, frame.h);
+        W = Math.round(frame.w * k); H = Math.round(frame.h * k);
+      }
+      const { c, ctx } = makeCanvas(W, H);
+      drawView(ctx, W, H, source(), view, frame.w);
+      const scaled = new Map<number, HTMLCanvasElement>([[1, c]]);
+      const at = (s: number) => {
+        let out = scaled.get(s);
+        if (!out) {
+          const m = makeCanvas(W * s, H * s);
+          m.ctx.imageSmoothingQuality = 'high';
+          m.ctx.drawImage(c, 0, 0, m.c.width, m.c.height);
+          out = m.c;
+          scaled.set(s, out);
+        }
+        return out;
+      };
+      let minScale = 1;
+      if (plan.keepAspect) minScale = 0.25;
+      else if (!plan.exactPx && plan.minPx) minScale = Math.min(1, Math.max(plan.minPx.width / W, plan.minPx.height / H));
+      const r = await encodeToTarget((q, s) => canvasToBytes(at(s), plan.format, q), { format: plan.format, kb: plan.kb, dpi: plan.dpi, minScale });
+      scaled.forEach((x) => { x.width = 0; });
+      if (job !== busy) return;
+      const name = plan.fileName;
+      setResult(r.data, name);
+      const facts = readFacts(r.data);
+      const results = checkFile(facts, plan);
+      const notes: string[] = [];
+      if (r.padded) notes.push(`Your file was smaller than ${plan.kb!.min} KB, so we added ${kbText(r.padded)} of empty space inside the file to reach the minimum. The picture is not changed.`);
+      if (r.scale < 1) notes.push(`To fit under ${plan.kb!.max} KB we made the picture smaller: ${facts.width} × ${facts.height} pixels.`);
+      if (r.problem) notes.push(r.problem);
+      showResult(facts, results, notes, true);
+    } catch (e) {
+      show('editor');
+      announce(e instanceof OpenError ? e.message : 'Something went wrong while making the file. Try again.');
+    }
+  });
+
+  function setResult(data: Uint8Array, name: string) {
+    if (result) URL.revokeObjectURL(result.url);
+    const url = URL.createObjectURL(new Blob([data as Uint8Array<ArrayBuffer>], { type: data[0] === 0x89 ? 'image/png' : 'image/jpeg' }));
+    result = { data, url, name };
+  }
+
+  function showResult(facts: ReturnType<typeof readFacts>, results: CheckResult[], notes: string[], made: boolean) {
+    const fails = results.some((r) => r.verdict === 'fail');
+    const warns = results.some((r) => r.verdict === 'warn');
+    el.resultImg.src = result?.url ?? '';
+    el.resultImg.hidden = !result;
+    el.resultName.textContent = made ? result!.name : lastFile?.name ?? '';
+    el.resultFacts.textContent = [
+      kbText(facts.bytes),
+      facts.width && facts.height ? `${facts.width} × ${facts.height} pixels` : '',
+      facts.dpi ? `${facts.dpi} DPI` : '',
+    ].filter(Boolean).join(' · ');
+    el.verdict.dataset.tone = fails ? 'fail' : warns ? 'warn' : 'pass';
+    el.verdict.textContent = made
+      ? (fails ? 'Made, but it does not meet every rule' : 'Your file is ready') + '. ' + summary(results)
+      : summary(results);
+    el.checks.replaceChildren(...results.map((r) => {
+      const li = document.createElement('li');
+      li.dataset.v = r.verdict;
+      const mark = document.createElement('span');
+      mark.className = 'mark';
+      mark.textContent = r.verdict === 'pass' ? '✓' : r.verdict === 'fail' ? '✕' : '!';
+      mark.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span');
+      text.textContent = `${r.verdict === 'pass' ? 'Pass' : r.verdict === 'fail' ? 'Fail' : 'Check'}: ${r.message}`;
+      li.append(mark, text);
+      return li;
+    }));
+    el.notes.replaceChildren(...notes.map((n) => Object.assign(document.createElement('li'), { textContent: n })));
+    el.notes.hidden = notes.length === 0;
+    const manual = spec ? spec.rules.filter((r) => /background|face|ink|ears|mask|camera|shadow/i.test(r)) : [];
+    el.manual.textContent = manual.length ? `Check these yourself: ${manual.join(' ')}` : '';
+    el.download.hidden = el.add.hidden = !made;
+    if (made) {
+      el.download.href = result!.url;
+      el.download.download = result!.name;
+      el.add.textContent = tray.has(result!.name) ? 'Replace in my set' : 'Add to my set';
+    }
+    show('result');
+    el.verdict.setAttribute('tabindex', '-1');
+    el.verdict.focus({ preventScroll: false });
+    announce(el.verdict.textContent);
+  }
+
+  // ---------------------------------------------------------------- check my file
+
+  async function runCheck(file: File) {
+    const job = ++busy;
+    show('working');
+    el.workingText.textContent = 'Checking your file';
+    const data = new Uint8Array(await file.arrayBuffer());
+    const facts = readFacts(data);
+    if (!facts.width && facts.kind !== 'pdf') {
+      try {
+        const b = await createImageBitmap(new Blob([data]));
+        facts.width = b.width; facts.height = b.height;
+        b.close();
+      } catch { /* leave unknown */ }
+    }
+    if (job !== busy) return;
+    if (result) { URL.revokeObjectURL(result.url); result = undefined; }
+    const url = URL.createObjectURL(new Blob([data]));
+    result = { data, url, name: file.name };
+    showResult(facts, checkFile(facts, plan), [], false);
+  }
+
+  // ---------------------------------------------------------------- my set and ZIP
+
+  el.add.addEventListener('click', () => {
+    if (!result) return;
+    const old = tray.get(result.name);
+    if (old) URL.revokeObjectURL(old.url);
+    tray.set(result.name, {
+      name: result.name, data: result.data, url: URL.createObjectURL(new Blob([result.data as Uint8Array<ArrayBuffer>])),
+      label: spec ? `${spec.examName}: ${UPLOAD_NAMES[spec.upload]}` : 'Custom', specId: spec?.id ?? 'custom',
+    });
+    renderTray();
+    announce(`${result.name} added to your set.`);
+    clearCurrent();
+  });
+
+  function renderTray() {
+    el.tray.hidden = tray.size === 0;
+    el.trayCount.textContent = `(${tray.size})`;
+    el.trayList.replaceChildren(...[...tray.values()].map((t) => {
+      const li = document.createElement('li');
+      li.className = 'item';
+      li.innerHTML = '<span class="thumb"><img alt=""></span><div class="info"><p class="name"></p><p class="state"></p></div><div class="item-actions"><a class="btn-text" download>Download</a><button type="button" class="remove">Remove</button></div>';
+      li.querySelector('img')!.src = t.url;
+      li.querySelector('.name')!.textContent = t.name;
+      li.querySelector('.state')!.textContent = `${t.label} · ${kbText(t.data.length)}`;
+      const a = li.querySelector('a')!;
+      a.href = t.url; a.download = t.name;
+      a.setAttribute('aria-label', `Download ${t.name}`);
+      const rm = li.querySelector('button')!;
+      rm.setAttribute('aria-label', `Remove ${t.name}`);
+      rm.addEventListener('click', () => { URL.revokeObjectURL(t.url); tray.delete(t.name); renderTray(); announce(`${t.name} removed.`); });
+      return li;
+    }));
+    // One flow for the whole form: offer the next upload for the same exam.
+    const done = new Set([...tray.values()].map((t) => t.specId));
+    const nextSpec = spec && specs.find((s) => s.examId === spec!.examId && !done.has(s.id) && s.upload !== 'print-photo');
+    el.next.hidden = !nextSpec || tray.size === 0;
+    if (nextSpec) {
+      el.next.replaceChildren('Next for ' + nextSpec.examName + ': ');
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: UPLOAD_NAMES[nextSpec.upload] });
+      b.addEventListener('click', () => {
+        const input = root.querySelector<HTMLInputElement>(`[name="pt-upload"][value="${nextSpec.id}"]`);
+        if (input) { input.checked = true; applyPreset(); }
+        el.input.click();
+      });
+      el.next.append(b);
+    }
+  }
+
+  $('[data-zip]').addEventListener('click', async () => {
+    const { makeZip } = await import('../../lib/zip-write');
+    const blob = makeZip([...tray.values()].map((t) => ({ name: t.name, data: t.data })));
+    const exam = spec?.examId ?? 'files';
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${exam}-files.zip` });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+  });
+
+  // ---------------------------------------------------------------- start again and leaving
+
+  function releasePictures() {
+    release(original); original = undefined;
+    if (cleaned) { cleaned.width = 0; cleaned = undefined; }
+    view = { scale: 1, tx: 0, ty: 0, quarter: 0, angle: 0 };
+    el.angle.value = '0'; el.angleOut.textContent = '0°';
+    const ctx = el.preview.getContext('2d');
+    ctx?.clearRect(0, 0, el.preview.width, el.preview.height);
+  }
+
+  function clearCurrent() {
+    busy++;
+    releasePictures();
+    if (result) { URL.revokeObjectURL(result.url); result = undefined; }
+    el.resultImg.removeAttribute('src');
+    lastFile = undefined;
+    showError('');
+    show('drop');
+  }
+
+  function clearAll() {
+    clearCurrent();
+    tray.forEach((t) => URL.revokeObjectURL(t.url));
+    tray.clear();
+    renderTray();
+  }
+
+  $('[data-reset]').addEventListener('click', () => { clearCurrent(); el.input.click(); });
+  $('[data-again]').addEventListener('click', () => { clearAll(); announce('Cleared. Nothing is kept.'); el.input.focus(); });
+  window.addEventListener('pagehide', clearAll);
+
+  applyPreset();
+}

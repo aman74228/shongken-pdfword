@@ -14,7 +14,7 @@ const OFFICIAL = [
   /^tinpan\.proteantech\.in$/,
   /^(www\.)?pan\.utiitsl\.com$/,
   /^sbi\.bank\.in$/,
-  /^(www\.)?ibps\.in$/,
+  /^(www\.|ibpsreg\.)?ibps\.in$/, // IBPS also runs the SBI application portal
 ];
 
 const today = new Date().toISOString().slice(0, 10);
@@ -51,7 +51,7 @@ for (const s of photoSpecs) {
     if (s.upload !== 'print-photo') {
       assert.ok(s.kb || s.size?.unit === 'px', 'uploads need a kB range or an exact pixel size');
     }
-    if (s.kb) assert.ok(s.kb.min > 0 && s.kb.min < s.kb.max, 'kB range is wrong');
+    if (s.kb) assert.ok(s.kb.max > 0 && (s.kb.min === undefined || (s.kb.min > 0 && s.kb.min < s.kb.max)), 'kB range is wrong');
     if (s.minPx && s.maxPx) {
       assert.ok(s.minPx.width <= s.maxPx.width && s.minPx.height <= s.maxPx.height, 'pixel range is wrong');
     }
@@ -63,7 +63,7 @@ for (const s of photoSpecs) {
   test(`${s.id}: every kB number appears in a quote`, () => {
     if (!s.kb) return;
     const text = s.sources.map((x) => x.quote).join(' ');
-    for (const n of [s.kb.min, s.kb.max]) {
+    for (const n of [s.kb.min, s.kb.max].filter((n): n is number => n !== undefined)) {
       assert.ok(new RegExp(`\\b${n}\\s*k[bB]`).test(text) || new RegExp(`\\b${n}\\b`).test(text), `${n} kB not found in any quote`);
     }
   });
