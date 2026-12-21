@@ -12,9 +12,10 @@
     "engines": "node scripts/prepare-engines.mjs",
     "fixtures": "node scripts/make-fixtures.mjs",
     "dev": "npm run engines && astro dev",
-    "build": "npm run engines && astro check && astro build",
+    "build": "npm run engines && astro check && astro build && node scripts/write-headers.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "build:cloudflare": "node -e \"if(!process.env.SITE_URL){console.error('Set SITE_URL to the domain, for example https://example.com');process.exit(1)}\" && BASE_PATH=/ INDEXABLE=true npm run build"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
@@ -28,6 +29,7 @@
     "typescript": "5.9.3"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "docx": "9.5.1",
     "pdfjs-dist": "4.10.38"
   }

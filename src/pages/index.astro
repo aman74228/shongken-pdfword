@@ -366,10 +366,17 @@ const jsonLd = [
   /* Hero */
   .hero { padding-top: var(--space-2); }
   .hero-panel {
-    display: grid; gap: var(--space-3); grid-template-areas: 'copy' 'tool' 'chips';
+    display: grid; gap: var(--space-3); grid-template-areas: 'copy' 'tool' 'lede' 'chips';
     padding: var(--space-3) var(--space-2) var(--space-2);
   }
   .hero-copy { grid-area: copy; }
+  /* Below desktop, the intro text moves under the file picker, so the picker is in view on a
+     phone even with the browser bars showing (iPhone Safari leaves about 660 px). */
+  @media (max-width: 1023px) {
+    .hero-copy { display: contents; }
+    .hero-copy > h1 { grid-area: copy; }
+    .hero-copy > .lede { grid-area: lede; margin-top: 0; }
+  }
   .hero-tool { grid-area: tool; }
   .hero-chips { grid-area: chips; display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
   @media (min-width: 768px) { .hero-panel { padding: var(--space-5); } }
