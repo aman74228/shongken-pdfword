@@ -92,7 +92,7 @@ export function initPhotoTool(root: HTMLElement) {
     const v = (k: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-c="${k}"]`)!.value;
     const num = (k: string) => (v(k).trim() === '' ? undefined : Number(v(k)));
     return {
-      width: Number(v('width')), height: Number(v('height')), unit: v('unit') as CustomSettings['unit'],
+      width: num('width'), height: num('height'), unit: v('unit') as CustomSettings['unit'],
       dpi: Number(v('dpi')), kbMin: num('kbMin'), kbMax: num('kbMax'),
       format: v('format') as CustomSettings['format'], kind: v('kind') as CustomSettings['kind'],
     };
@@ -122,7 +122,7 @@ export function initPhotoTool(root: HTMLElement) {
       el.customProblems.hidden = problems.length === 0;
       el.customProblems.textContent = problems.join(' ');
       if (!problems.length) plan = planForCustom(c);
-      el.spec.innerHTML = customPanelHtml();
+      el.spec.innerHTML = customPanelHtml(problems.length ? undefined : plan);
     } else {
       const id = root.querySelector<HTMLInputElement>('[name="pt-upload"]:checked')?.value;
       spec = specs.find((s) => s.id === id) ?? specs.find((s) => s.examId === el.exam.value);
@@ -438,7 +438,7 @@ export function initPhotoTool(root: HTMLElement) {
         return out;
       };
       let minScale = 1;
-      if (plan.keepAspect) minScale = 0.25;
+      if (plan.keepAspect) minScale = 0.125; // no pixel rule: down to a 200-pixel long edge before giving up
       else if (!plan.exactPx && plan.minPx) minScale = Math.min(1, Math.max(plan.minPx.width / W, plan.minPx.height / H));
       const r = await encodeToTarget((q, s) => canvasToBytes(at(s), plan.format, q), { format: plan.format, kb: plan.kb, dpi: plan.dpi, minScale });
       scaled.forEach((x) => { x.width = 0; });

@@ -64,6 +64,10 @@ export function specPanelHtml(spec: PhotoSpec, plan: Plan): string {
   ].join('');
 }
 
-export function customPanelHtml(): string {
-  return '<p class="spec-line"><strong>Set your own size below.</strong></p><p class="spec-note">Use the numbers from your official notice.</p>';
+export function customPanelHtml(plan?: Plan): string {
+  const line = plan
+    ? [plan.formats.map((f) => f.toUpperCase()).join(' or '), plan.kb ? kbRangeText(plan.kb) : 'any file size',
+      plan.keepAspect ? 'keeps your picture’s shape' : `${plan.width} × ${plan.height} pixels`].join(' · ')
+    : 'Set your own size below.';
+  return `<p class="spec-line"><strong>${esc(line)}</strong></p><p class="spec-note">Use the numbers from your official notice.</p>`;
 }

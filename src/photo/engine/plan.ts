@@ -31,8 +31,9 @@ export interface Plan {
 }
 
 export interface CustomSettings {
-  width: number;
-  height: number;
+  /** Leave both out to keep the picture's own shape (the "resize to 20 KB" pages). */
+  width?: number;
+  height?: number;
   unit: Unit;
   dpi: number;
   kbMin?: number;
@@ -154,11 +155,20 @@ export function planFor(spec: PhotoSpec): Plan {
 }
 
 export function planForCustom(c: CustomSettings): Plan {
-  const width = toPx(c.width, c.unit, c.dpi);
-  const height = toPx(c.height, c.unit, c.dpi);
-  const kb = c.kbMin !== undefined || c.kbMax !== undefined
-    ? { min: c.kbMin ?? 1, max: c.kbMax ?? 100000 }
-    : undefined;
+  const kb = c.kbMax !== undefined
+    ? { min: c.kbMin, max: c.kbMax }
+    : c.kbMin !== undefined ? { min: c.kbMin, max: 100000 } : undefined;
+  const free = c.width === undefined && c.height === undefined;
+  if (free) {
+    // Keep the shape you crop, up to SCAN_LONG_EDGE pixels on the long side.
+    return {
+      id: 'custom', kind: c.kind, width: SCAN_LONG_EDGE, height: SCAN_LONG_EDGE, keepAspect: true,
+      format: c.format, kb, dpi: c.dpi, dpiRequired: true, formats: [c.format], ourChoice: [],
+      fileName: `${c.kind}${kb ? `-${kb.max < 100000 ? `under-${kb.max}kb` : 'resized'}` : '-resized'}.${c.format}`,
+    };
+  }
+  const width = toPx(c.width ?? 0, c.unit, c.dpi);
+  const height = toPx(c.height ?? 0, c.unit, c.dpi);
   return {
     id: 'custom',
     kind: c.kind,
@@ -179,11 +189,15 @@ export function planForCustom(c: CustomSettings): Plan {
 /** Problems with custom settings, in plain English. Empty when they are fine. */
 export function customProblems(c: CustomSettings): string[] {
   const out: string[] = [];
-  const w = toPx(c.width, c.unit, c.dpi);
-  const h = toPx(c.height, c.unit, c.dpi);
   if (!(c.dpi >= 30 && c.dpi <= 1200)) out.push('DPI must be between 30 and 1200.');
-  if (!(w >= 20 && h >= 20)) out.push('Width and height must each be at least 20 pixels.');
-  if (w * h > 25_000_000) out.push('That is too large. Keep it under 25 megapixels.');
+  if ((c.width === undefined) !== (c.height === undefined)) {
+    out.push('Fill in both width and height, or leave both empty to keep your picture’s shape.');
+  } else if (c.width !== undefined && c.height !== undefined) {
+    const w = toPx(c.width, c.unit, c.dpi);
+    const h = toPx(c.height, c.unit, c.dpi);
+    if (!(w >= 20 && h >= 20)) out.push('Width and height must each be at least 20 pixels.');
+    if (w * h > 25_000_000) out.push('That is too large. Keep it under 25 megapixels.');
+  }
   if (c.kbMin !== undefined && !(c.kbMin > 0)) out.push('Minimum KB must be more than 0.');
   if (c.kbMax !== undefined && !(c.kbMax > 0)) out.push('Maximum KB must be more than 0.');
   if (c.kbMin !== undefined && c.kbMax !== undefined && c.kbMin >= c.kbMax) out.push('Minimum KB must be less than maximum KB.');

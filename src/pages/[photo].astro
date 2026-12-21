@@ -1,0 +1,14 @@
+---
+// Photo tool pages at the top level (hub, passport, PAN, KB, signature, check), from src/photo/pages.ts.
+import PhotoPage from '../photo/components/PhotoPage.astro';
+import { PHOTO_PAGES } from '../photo/pages';
+
+export function getStaticPaths() {
+  return PHOTO_PAGES.filter((p) => !p.parent).map((page) => ({
+    params: { photo: page.path.replace(/\/$/, '') },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+---
+<PhotoPage page={page} />

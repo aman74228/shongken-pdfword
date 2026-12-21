@@ -34,7 +34,7 @@ page.on('pageerror', (e) => errors.push(e.message));
 let failures = 0;
 const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) failures++; };
 
-await page.goto(`${base}photo-tool/`);
+await page.goto(`${base}exam-photo-resizer/`);
 
 // ------------------------------------------------------------------ test pictures, drawn in the page
 const pictures = await page.evaluate(async () => {
@@ -235,7 +235,7 @@ ok(stored === 0, 'nothing is kept in browser storage');
 // ------------------------------------------------------------------ picker above the fold
 for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
   const p2 = await (await browser.newContext({ viewport: vp })).newPage();
-  await p2.goto(`${base}photo-tool/`);
+  await p2.goto(`${base}exam-photo-resizer/`);
   const low = [];
   for (const exam of [...new Set(photoSpecs.map((s) => s.examId))]) {
     await p2.locator('[data-exam]').selectOption(exam);

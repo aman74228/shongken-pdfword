@@ -18,7 +18,7 @@ async function axe(page, label) {
 }
 for (const width of [390, 1440]) {
   const page = await (await browser.newContext({ viewport: { width, height: 900 } })).newPage();
-  await page.goto(`${base}photo-tool/`);
+  await page.goto(`${base}exam-photo-resizer/`);
   await axe(page, `${width}px empty`);
   const jpg = await page.evaluate(async () => { const c = document.createElement('canvas'); c.width = 600; c.height = 800;
     const x = c.getContext('2d'); x.fillStyle = '#abc'; x.fillRect(0, 0, 600, 800);
@@ -35,7 +35,7 @@ for (const width of [390, 1440]) {
   await page.locator('[data-result]').waitFor({ state: 'visible' });
   await axe(page, `${width}px check result + set`);
   if (width === 1440) {
-    await page.goto(`${base}photo-tool/`);
+    await page.goto(`${base}exam-photo-resizer/`);
     let missing = 0;
     for (let i = 0; i < 25; i++) {
       await page.keyboard.press('Tab');
@@ -46,6 +46,17 @@ for (const width of [390, 1440]) {
       if (f && !f.ok) { missing++; console.log(`FAIL no focus ring on ${f.tag}`); }
     }
     if (!missing) console.log('ok   keyboard: every Tab stop shows focus'); bad += missing;
+  }
+}
+// Every page (Phase 2), empty state, with the FAQ opened and the requirements table in view.
+const pages = ['exam-photo-resizer/neet/', 'exam-photo-resizer/sbi-clerk/', 'exam-photo-resizer/ssc/', 'passport-size-photo/', 'pan-card-photo-resize/',
+  'resize-image-in-kb/', 'resize-image-to-20kb/', 'signature-resize/', 'photo-and-signature-resize/', 'check-photo-for-exam/'];
+for (const width of [390, 1440]) {
+  const page = await (await browser.newContext({ viewport: { width, height: 900 } })).newPage();
+  for (const path of pages) {
+    await page.goto(base + path);
+    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    await axe(page, `${width}px ${path}`);
   }
 }
 await browser.close();

@@ -33,11 +33,21 @@ export const INFO_PAGES = [
   { slug: 'licenses', name: 'Licences' },
 ];
 
+/** Shongken Photo pages in the footer (shared footer, approved by Aman). Full list: src/photo/pages.ts. */
+export const PHOTO_LINKS = [
+  { slug: 'exam-photo-resizer', name: 'Exam photo resizer' },
+  { slug: 'passport-size-photo', name: 'Passport size photo' },
+  { slug: 'signature-resize', name: 'Signature resize' },
+  { slug: 'resize-image-in-kb', name: 'Resize image in KB' },
+  { slug: 'check-photo-for-exam', name: 'Check photo for exam' },
+];
+
 export function footerGroups(): LinkGroup[] {
   const link = (t: { slug: string; name: string }) => ({ href: url(`${t.slug}/`), label: t.name });
   return [
     { title: 'Convert', links: [...CONVERTERS, ...PAGE_TOOLS.filter((t) => /jpg/.test(t.slug))].map(link) },
     { title: 'Edit pages', links: PAGE_TOOLS.filter((t) => !/jpg/.test(t.slug)).map(link) },
+    { title: 'Photo and signature', links: PHOTO_LINKS.map(link) },
     { title: 'Shongken PDF', links: INFO_PAGES.map(link) },
   ];
 }

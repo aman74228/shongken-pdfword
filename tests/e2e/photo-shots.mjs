@@ -8,7 +8,7 @@ const browser = await chromium.launch();
 
 async function open(vp) {
   const page = await (await browser.newContext({ viewport: vp, deviceScaleFactor: 2 })).newPage();
-  await page.goto(`${base}photo-tool/`);
+  await page.goto(`${base}exam-photo-resizer/`);
   await page.addStyleTag({ content: '*{animation:none!important;transition:none!important}' });
   const pics = await page.evaluate(async () => {
     const draw = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h);

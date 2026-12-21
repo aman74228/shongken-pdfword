@@ -253,3 +253,26 @@ test('Check my file always reports pixels and warns on a clearly wrong shape', (
   // Fingers sheets and printed photos keep whatever shape you crop: no shape warning.
   assert.equal(checkFile({ kind: 'jpg', bytes: 60 * 1024, width: 2000, height: 1000 }, planFor(specById('neet-ug-fingers-thumbs')!)).find((r) => r.rule === 'shape'), undefined);
 });
+
+test('custom size with no width and height keeps the picture’s shape (resize-in-KB pages)', () => {
+  const c = { width: undefined, height: undefined, unit: 'px' as const, dpi: 200, kbMin: undefined, kbMax: 20, format: 'jpg' as const, kind: 'photo' as const };
+  const plan = planForCustom(c);
+  assert.equal(plan.keepAspect, true);
+  assert.equal(plan.fileName, 'photo-under-20kb.jpg');
+  assert.deepEqual(plan.kb, { min: undefined, max: 20 });
+  assert.deepEqual(customProblems(c), []);
+  assert.equal(customProblems({ ...c, width: 300 }).length, 1, 'width without height is a problem');
+});
+
+test('every photo page uses real presets and unique titles', async () => {
+  const { PHOTO_PAGES } = await import('../../src/photo/pages.ts');
+  const titles = new Set(PHOTO_PAGES.map((p) => p.pageTitle));
+  assert.equal(titles.size, PHOTO_PAGES.length);
+  for (const p of PHOTO_PAGES) {
+    if (p.tool.exam) assert.ok(photoSpecs.some((s) => s.examId === p.tool.exam), p.path);
+    for (const id of p.tableExams ?? []) assert.ok(photoSpecs.some((s) => s.examId === id), p.path);
+    assert.ok(p.faqs.length >= 4 && p.faqs.length <= 6, `${p.path} has 4 to 6 questions`);
+    assert.ok(p.steps.length >= 4 && p.steps.length <= 6, `${p.path} has 4 to 6 steps`);
+    assert.ok(p.description.length <= 160, `${p.path} description is ${p.description.length} characters`);
+  }
+});

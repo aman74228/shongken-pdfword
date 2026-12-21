@@ -7,23 +7,54 @@
  */
 import '../../pdf/components/tool-card.css';
 import { photoSpecs, type UploadKind } from '../../data/photo-specs';
-import { planFor } from '../engine/plan.ts';
-import { specPanelHtml, UPLOAD_NAMES } from '../ui/describe.ts';
+import { planFor, planForCustom, type CustomSettings } from '../engine/plan.ts';
+import { specPanelHtml, customPanelHtml, UPLOAD_NAMES } from '../ui/describe.ts';
 
+type CustomField = 'width' | 'height' | 'unit' | 'dpi' | 'kbMin' | 'kbMax' | 'format' | 'kind';
 interface Props {
   exam?: string;
   upload?: UploadKind;
   mode?: 'make' | 'check';
-  /** Show only this exam's presets (exam pages). */
+  /** Show only this exam's presets (exam pages). The exam picker is hidden. */
   lockExam?: boolean;
+  /** Start in custom size with these values (resize-in-KB, signature pages). */
+  custom?: Partial<CustomSettings>;
+  /** Custom fields shown up front; the rest sit under "More settings". Default: all. */
+  customFields?: CustomField[];
 }
-const { exam = 'neet-ug', upload, mode = 'make', lockExam = false } = Astro.props;
+const { exam = 'neet-ug', upload, mode = 'make', lockExam = false, custom, customFields } = Astro.props;
+const startCustom = !!custom;
+const c: CustomSettings = {
+  width: 3.5, height: 4.5, unit: 'cm', dpi: 200, kbMin: undefined, kbMax: undefined, format: 'jpg', kind: 'photo',
+  ...(custom ?? {}),
+};
+const up = (f: CustomField) => !customFields || customFields.includes(f);
+const val = (v: number | undefined) => (v === undefined ? '' : String(v));
 
 const exams = [...new Map(photoSpecs.map((s) => [s.examId, s.examName])).entries()];
 const shown = lockExam ? exams.filter(([id]) => id === exam) : exams;
 const first = photoSpecs.find((s) => s.examId === exam && (!upload || s.upload === upload)) ?? photoSpecs[0];
 const uploads = photoSpecs.filter((s) => s.examId === first.examId);
 const data = JSON.stringify(photoSpecs).replace(/</g, '\\u003c');
+const fields: Record<CustomField, string> = {
+  width: 'Width', height: 'Height', unit: 'Unit', dpi: 'DPI', kbMin: 'Min KB', kbMax: 'Max KB', format: 'Format', kind: 'Type',
+};
+function fieldHtml(f: CustomField): string {
+  const label = `<span class="field-label">${fields[f]}</span>`;
+  const sel = (opts: [string, string][], v: string) =>
+    `<select data-c="${f}">${opts.map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+  const num = (v: string, extra: string) => `<input type="number" ${extra} value="${v}" data-c="${f}" />`;
+  const body =
+    f === 'unit' ? sel([['px', 'pixels'], ['cm', 'cm'], ['mm', 'mm'], ['in', 'inches']], c.unit)
+    : f === 'format' ? sel([['jpg', 'JPG'], ['png', 'PNG']], c.format)
+    : f === 'kind' ? sel([['photo', 'Photo'], ['signature', 'Signature']], c.kind)
+    : f === 'dpi' ? num(String(c.dpi), 'inputmode="numeric" min="30" max="1200"')
+    : num(val(c[f]), `inputmode="decimal" min="0" step="any" placeholder="${f === 'width' || f === 'height' ? 'keep shape' : 'none'}"`);
+  return `<label class="field">${label}${body}</label>`;
+}
+const order: CustomField[] = ['kbMax', 'kbMin', 'kind', 'width', 'height', 'unit', 'dpi', 'format'];
+const front = order.filter(up);
+const back = order.filter((f) => !up(f));
 ---
 <section class="tool-card photo-tool" data-photo-tool data-mode={mode} aria-label="Photo and signature tool">
   <script type="application/json" data-specs set:html={data} />
@@ -34,15 +65,15 @@ const data = JSON.stringify(photoSpecs).replace(/</g, '\\u003c');
     <label><input type="radio" name="pt-mode" value="check" checked={mode === 'check'} /><span>Check my file</span></label>
   </fieldset>
 
-  <div class="pick">
-    <label class="field">
+  <div class={`pick${lockExam ? ' is-locked' : ''}`}>
+    <label class="field" hidden={lockExam && shown.length === 1}>
       <span class="field-label">Exam or document</span>
-      <select data-exam disabled={lockExam && shown.length === 1}>
-        {shown.map(([id, name]) => <option value={id} selected={id === first.examId}>{name}</option>)}
-        {!lockExam && <option value="custom">Custom size</option>}
+      <select data-exam>
+        {shown.map(([id, name]) => <option value={id} selected={!startCustom && id === first.examId}>{name}</option>)}
+        {!lockExam && <option value="custom" selected={startCustom}>Custom size</option>}
       </select>
     </label>
-    <fieldset class="uploads" data-uploads>
+    <fieldset class="uploads" data-uploads hidden={startCustom}>
       <legend class="field-label">What to upload</legend>
       <div class="chips" data-upload-chips>
         {uploads.map((s) => (
@@ -52,27 +83,16 @@ const data = JSON.stringify(photoSpecs).replace(/</g, '\\u003c');
     </fieldset>
   </div>
 
-  <div class="custom" data-custom hidden>
-    <div class="custom-grid">
-      <label class="field"><span class="field-label">Width</span><input type="number" inputmode="decimal" min="0" step="any" value="3.5" data-c="width" /></label>
-      <label class="field"><span class="field-label">Height</span><input type="number" inputmode="decimal" min="0" step="any" value="4.5" data-c="height" /></label>
-      <label class="field"><span class="field-label">Unit</span>
-        <select data-c="unit"><option value="px">pixels</option><option value="cm" selected>cm</option><option value="mm">mm</option><option value="in">inches</option></select>
-      </label>
-      <label class="field"><span class="field-label">DPI</span><input type="number" inputmode="numeric" min="30" max="1200" value="200" data-c="dpi" /></label>
-      <label class="field"><span class="field-label">Min KB</span><input type="number" inputmode="decimal" min="0" step="any" placeholder="none" data-c="kbMin" /></label>
-      <label class="field"><span class="field-label">Max KB</span><input type="number" inputmode="decimal" min="0" step="any" placeholder="none" data-c="kbMax" /></label>
-      <label class="field"><span class="field-label">Format</span>
-        <select data-c="format"><option value="jpg">JPG</option><option value="png">PNG</option></select>
-      </label>
-      <label class="field"><span class="field-label">Type</span>
-        <select data-c="kind"><option value="photo">Photo</option><option value="signature">Signature</option></select>
-      </label>
-    </div>
+  <div class="custom" data-custom hidden={!startCustom}>
+    {[front, back].map((list, i) => list.length > 0 && (
+      i === 0
+        ? <div class="custom-grid">{list.map((f) => <Fragment set:html={fieldHtml(f)} />)}</div>
+        : <details class="more-settings"><summary>More settings</summary><div class="custom-grid">{list.map((f) => <Fragment set:html={fieldHtml(f)} />)}</div></details>
+    ))}
     <p class="custom-problems" data-custom-problems role="alert" hidden></p>
   </div>
 
-  <div class="spec" data-spec set:html={specPanelHtml(first, planFor(first))} />
+  <div class="spec" data-spec set:html={startCustom ? customPanelHtml(planForCustom(c)) : specPanelHtml(first, planFor(first))} />
 
   <!-- Empty: choose a picture -->
   <div class="drop" data-drop>
@@ -177,13 +197,13 @@ const data = JSON.stringify(photoSpecs).replace(/</g, '\\u003c');
 
   .pick { display: grid; gap: var(--space-2); }
   @media (min-width: 640px) { .pick { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: end; } }
-  .field { display: grid; gap: 6px; min-width: 0; }
-  .field-label { font-size: var(--text-small); font-weight: 700; color: var(--color-ink); padding: 0; }
-  .field select, .field input {
+  .photo-tool :global(.field) { display: grid; gap: 6px; min-width: 0; }
+  .photo-tool :global(.field-label) { font-size: var(--text-small); font-weight: 700; color: var(--color-ink); padding: 0; }
+  .photo-tool :global(.field select), .photo-tool :global(.field input) {
     min-height: 48px; width: 100%; padding: 0 var(--space-2); border-radius: 14px; border: 1px solid #cfc5e4;
     background: #fff; color: var(--color-ink); font: inherit; font-size: 16px;
   }
-  .field select:focus-visible, .field input:focus-visible { outline: 3px solid var(--color-action); outline-offset: 1px; }
+  .photo-tool :global(.field select:focus-visible), .photo-tool :global(.field input:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 1px; }
   .uploads { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
   .chips :global(label) { position: relative; }
@@ -194,10 +214,19 @@ const data = JSON.stringify(photoSpecs).replace(/</g, '\\u003c');
 
   .custom-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1) var(--space-2); }
   @media (min-width: 640px) { .custom-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .more-settings { margin-top: var(--space-1); }
+  .more-settings summary { cursor: pointer; font-weight: 700; font-size: var(--text-small); min-height: 44px; display: list-item; padding-top: 12px; color: var(--color-action); }
+  .more-settings summary:focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
   .custom-problems { margin-top: var(--space-1); color: var(--color-pdf-ink); font-weight: 600; font-size: var(--text-small); }
 
   .spec { background: #f7f4fc; border-radius: var(--radius-inner); padding: var(--space-2); display: grid; gap: 10px; font-size: var(--text-small); color: var(--color-ink-muted); }
   .spec :global(.spec-line) { color: var(--color-ink); font-size: var(--text-body); }
+  .spec :global(.spec-note) { color: var(--color-ink-muted); font-size: var(--text-small); margin-top: 4px; }
+  @media (max-width: 639px) {
+    .spec :global(.spec-note) { display: none; }
+    .photo-tool :global(.custom-grid .field input), .photo-tool :global(.custom-grid .field select) { min-height: 44px; }
+    .photo-tool :global(.custom-grid .field) { gap: 2px; }
+  }
   .spec :global(.spec-rules) { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
   .spec :global(.tag) { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--color-word-tint); color: var(--color-word-ink); font-weight: 700; font-size: 0.8125rem; margin-right: 4px; }
   .spec :global(.spec-warn) { background: #fff4e0; color: #5c3800; border-radius: 10px; padding: 8px 12px; }
