@@ -186,3 +186,40 @@ Begin with Phase 0.
 - **Cloudflare (Phase 6):** `SITE_URL=https://domain npm run build:cloudflare` builds at the root with indexing on. Every build runs `scripts/write-headers.mjs` → `dist/_headers` (strict CSP; COOP/COEP only on `/word-to-pdf/*`). LibreOffice needs `'unsafe-eval'`, so `/word-to-pdf/*` detaches the main CSP (`! Content-Security-Policy`) and sets its own. Loosen the CSP before adding ads. Test locally with `npx wrangler pages dev dist`. Move guide: `docs/phase-6/CHECKLIST.md`.
 - **Contact:** Aman approved showing aman74228@gmail.com on `/contact/`.
 - **Extra checks:** `node tests/e2e/a11y.mjs <url> <browser>` (axe + keyboard) and `node tests/e2e/phones.mjs <url>` (iPhone 15 / Pixel 7 emulation). Results: `docs/phase-6/REPORT.md`.
+
+---
+
+## Photo tool rules
+
+From the photo tool brief (`docs/photo-tool-brief.md`). Work on branch `photo-tool`; never push to `main` or the PDF branch.
+
+
+### Privacy
+1. **Nothing leaves the user's device.** All image work runs in the browser. No uploads, no server, no database, no accounts.
+2. **Store nothing.** No saving photos, names or dates of birth in browser storage. Clear image data from memory when the user leaves or clicks "Start again".
+3. No analytics, trackers or third-party scripts for now. Every library is bundled and served from our own site.
+4. Never commit real people's photos to the repo, including mine or my family's. Test images must be generated or clearly licensed for this use, and listed in `/licenses/`.
+
+### Legal and trust
+5. **Never look official.** Do not use the Government of India emblem, state emblems, or any exam body's logo, colours or seal. Never use words such as "official", "government approved" or "NTA tool". Every page says: "Shongken is independent and not linked to any exam body or government."
+6. **Never promise acceptance.** Do not say "guaranteed", "100% accepted" or "will pass verification". Say what the tool checks, and tell users to confirm with the official notice.
+7. **Honest edits only.** Crop, resize, rotate, compress, brightness, contrast, white background, and adding the name and date only when a notice asks for it. Never change a face, skin, age or features, never smooth or beautify, and never edit text or numbers on ID documents.
+8. Never invent proof: no fake reviews, ratings, user counts, testimonials or "trusted by" claims.
+9. Do not copy competitors' text, layouts, images, icons or code. Learn from their features only.
+10. Licences must allow commercial use (MIT, Apache-2.0, BSD, MPL-2.0, OFL). **No AGPL or GPL**, which rules out `@imgly/background-removal`. Add every package to `/licenses/`.
+
+### Accuracy of exam rules
+11. **Only take requirements from official sources:** the exam body's own notice, information bulletin or website (for example nta.ac.in, ssc.gov.in, upsc.gov.in, ibps.in, indiapost.gov.in), or for visas the government's own page.
+12. **Never take requirements from memory, blogs, coaching sites or competitor tools.** If the official source is not found, the preset does not ship.
+13. Every preset records: the source link, document name, page number, the exact wording quoted, the year of the notice, and the date checked.
+14. If this year's notice is not out yet, say so on the page: "Based on the 2026 notice. We will update when the 2027 notice is out."
+15. Requirements are fetched by you **while building**, never by visitors' browsers. Read only public pages, slowly, one at a time; obey robots.txt, do not log in, and do not bypass captchas or blocks. If a site blocks you, stop and give me the link to download myself.
+
+### Content and SEO
+16. One search intent per page. No doorway pages: a page exists only if its tool is preset to exactly that job and its text is unique to it.
+17. No keyword stuffing. Write for people first.
+
+### Scope
+18. Do not change the PDF tools, their URLs or the domain setup in this branch, except shared components I approve.
+19. Do not add a paywall, watermark or download limit. Full quality is free.
+
