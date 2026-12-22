@@ -28,6 +28,10 @@ export interface Plan {
   fileName: string;
   /** Share of the frame the face or signature should cover, for the crop guide. */
   coverage?: { min: number; max: number; of: 'face' | 'signature' };
+  /** Share of the height the name and date strip takes. Absent: STRIP_SHARE. */
+  stripShare?: number;
+  /** Pixels come from a printed size at our DPI, so they may shrink (with the DPI) to meet the KB limit. */
+  printSize?: boolean;
 }
 
 export interface CustomSettings {
@@ -112,6 +116,11 @@ export function planFor(spec: PhotoSpec): Plan {
     width = toPx(spec.size.width, spec.size.unit, dpi);
     height = toPx(spec.size.height, spec.size.unit, dpi);
     if (!spec.dpi) ourChoice.push(`${dpi} DPI, a normal print quality, so it prints at ${spec.size.width} × ${spec.size.height} ${unitName[spec.size.unit]}.`);
+  } else if (spec.minPx && spec.maxPx && spec.compressionMax) {
+    // US visa: the smallest allowed size leaves the most room between the compression floor and the kB cap.
+    width = spec.minPx.width;
+    height = spec.minPx.height;
+    ourChoice.push(`${width} × ${height} pixels: the smallest size allowed, which keeps the file under the size limit without heavy compression.`);
   } else if (spec.maxPx && spec.aspect) {
     // A pixel range and a shape range (GATE signature): the middle shape at the largest size.
     const ratio = (spec.aspect.min + spec.aspect.max) / 2;
@@ -137,6 +146,15 @@ export function planFor(spec: PhotoSpec): Plan {
   }
 
   const year = yearOf(spec);
+  let kb = spec.kb;
+  if (spec.compressionMax && kb) {
+    // A 24-bit picture holds 3 bytes a pixel; the ratio sets how small the file may get.
+    const minKb = Math.ceil((width * height * 3) / spec.compressionMax / 1024);
+    if (!kb.min || kb.min < minKb) {
+      kb = { min: minKb, max: kb.max };
+      ourChoice.push(`At least ${minKb} KB, so the compression stays at or under ${spec.compressionMax}:1 at ${width} × ${height} pixels.`);
+    }
+  }
   return {
     id: spec.id,
     kind: spec.upload,
@@ -144,7 +162,7 @@ export function planFor(spec: PhotoSpec): Plan {
     height,
     keepAspect,
     format,
-    kb: spec.kb,
+    kb,
     dpi,
     exactPx,
     sizePreferred: spec.sizePreferred,
@@ -154,8 +172,10 @@ export function planFor(spec: PhotoSpec): Plan {
     aspect: spec.aspect,
     formats: spec.formats,
     ourChoice,
-    fileName: `${spec.examId}${year ? `-${year}` : ''}-${fileKind[spec.upload]}.${format === 'jpg' ? 'jpg' : format}`,
+    fileName: spec.fileName ?? `${spec.examId}${year ? `-${year}` : ''}-${fileKind[spec.upload]}.${format === 'jpg' ? 'jpg' : format}`,
     coverage: spec.coverage,
+    stripShare: spec.stripShare,
+    printSize: !!spec.size && spec.size.unit !== 'px' && !spec.dpi && !spec.maxPx,
   };
 }
 

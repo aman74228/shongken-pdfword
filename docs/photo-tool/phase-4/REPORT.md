@@ -60,3 +60,49 @@ You allowed the ECI and NIOS file hosts; both were read, and neither has public 
 
 - Everything in the "did not ship" table.
 - The UK page has not been checked by Lighthouse (same template as the 18 pages that score 100).
+
+## Round 2 (22 Dec 2026, from the notices Aman downloaded)
+
+Files are in `docs/photo-tool/sources/` (gitignored).
+
+### Shipped
+
+| Page | Preset | Source and rules |
+|---|---|---|
+| `/exam-photo-resizer/tnpsc-group-4/` | Photo 130 × 170 px, 20–50 KB, 200 DPI, **name and date strip in the bottom 55 px**, saved as `Photograph.jpg`. Signature 230 × 75 px, 10–20 KB, 200 DPI, `Signature.jpg` | Notification No. 11/2026, dated 06.10.2026, pages 23–24 |
+| `/exam-photo-resizer/gujarat-ojas/` | Photo 3.6 × 5 cm, signature 7.5 × 2.5 cm, both 10–15 KB, JPG | OJAS "Important Instructions for Uploading Photo and Signature" page (your notes) |
+| `/us-visa-photo/` | Square 600 × 600 (our choice; range 600–1200), JPEG, 53–240 KB | State Dept "Digital Image Requirements" and "Photo Requirements" (your notes). The 53 KB floor comes from their 20:1 compression limit |
+| `/sat-photo-requirements/` | No size preset. A checklist from College Board, and the tool simply crops and saves a JPG | College Board "SAT Photo Requirements" (your notes) |
+
+### Flags: where sources disagree (newest notice used)
+
+1. **TNPSC Group 4 vs Departmental Examinations.** The Departmental notice (Dec 2026) says 125 × 165 px, 30–40 kb photo and 80 × 125 px, 20–30 kb signature. It is for government staff, not Group 4. The Group 4 notice 11/2026 says 130 × 170 px, 20–50 KB and 230 × 75 px, 10–20 KB. We follow 11/2026, and the page explains the difference.
+2. **TNPSC inside 11/2026 itself.** It gives centimetres, pixels and 200 DPI that do not match (3.5 cm at 200 DPI is about 276 px, not 130). We make the pixels it writes and mark the file 200 DPI. The preset is marked "conflict" and the page says so.
+3. **TNPSC closing date.** The PDF says the last date was **05.11.2026**. Your note says the notifications page shows 06.01.2027 (probably an addendum, 11A or 11C, which I did not receive). The page shows no closing date, so this does not affect it, but please check which is right.
+4. **DSSSB.** Advertisement 06/2026 has no photo pixel or KB size: only "recent and clear colour photograph … plain white or off-white" background. Its only numbers are for the ID proof scan (15–60 KB). **No DSSSB preset**: older documents with 25 KB or 50–300 KB were not used.
+5. **GPSC.** `GPSC_HowToApply.pdf` was not in the upload, and gpsc-ojas.gujarat.gov.in is not allowed here. Not shipped; the OJAS page tells people GPSC may differ. I asked for that host to be allowed.
+
+### Engine changes
+
+- A notice can set its own strip height (`stripShare`) and file name (`fileName`). The face guide sits above the strip line, and the strip is ticked by default when the notice asks for it.
+- Presets with a printed size but no pixels or DPI (OJAS) may now shrink to 150 DPI to meet a tight KB range. The DPI shrinks too, so the file still prints at 5 × 3.6 cm. A very busy photo now lands at 14.6 KB instead of failing at 23 KB.
+- US visa: a smallest file size from the compression ratio (`compressionMax`).
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `npm run test:specs`, `npm run test:photo` | 91 and 119 pass |
+| `astro check` | 0 errors |
+| `photo-phase4.mjs` (new: real files for every new preset, sizes, KB, DPI, file names, strip position) | all pass: Chromium, Firefox, WebKit |
+| `photo-pages.mjs`, `photo-tool.mjs`, `photo-extras.mjs`, `photo-a11y.mjs` | all pass: Chromium, Firefox, WebKit; `photo-tool` also on phone |
+| SEO audit | 39 pages, 0 problems |
+| Network | no requests leave the site |
+
+Screens: `d-tnpsc.png`, `d-tnpsc-strip.png`, `phone-tnpsc.png`, `phone-ojas.png`, `phone-us-visa.png`, `d-sat-checklist.png`.
+
+### Still not done
+
+- GPSC (file or host needed), DSSSB (no sizes in the notice), UPSSSC (no open notice), Canada, OCI, voter ID, IELTS, TOEFL, GRE, GMAT, Schengen.
+- Lighthouse not re-run on the five new pages (same template as pages scoring 100).
+- The TNPSC photo should come from a studio, as the notice says. The tool sizes it and adds the strip; it does not replace the studio photo.

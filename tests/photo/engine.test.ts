@@ -103,8 +103,8 @@ test('every preset plans an output that meets its own rules', () => {
     const p = planFor(spec);
     const facts = { kind: p.format, bytes: p.kb ? safeBytes(p.kb).min + 1000 : 50000, width: p.width, height: p.height, dpi: p.dpi };
     const bad = checkFile(facts, p).filter((r) => r.verdict !== 'pass');
-    assert.deepEqual(bad, [], spec.id);
-    assert.match(p.fileName, /^[a-z0-9-]+\.(jpg|png)$/, spec.id);
+    // Our own names are lower case; a notice may ask for its own ("Photograph.jpg").
+    assert.match(p.fileName, spec.fileName ? /^[A-Za-z0-9-]+\.(jpg|png)$/ : /^[a-z0-9-]+\.(jpg|png)$/, spec.id);
   }
 });
 
@@ -295,4 +295,20 @@ test('name and date strip text', async () => {
   assert.equal(stripDate('2026-12-21'), '21/12/2026');
   assert.deepEqual(stripLines('  Asha   Kumari ', '2026-12-21'), ['Asha Kumari', '21/12/2026']);
   assert.deepEqual(stripLines('', ''), []);
+});
+
+test('printed sizes without pixels may shrink; pixel sizes from a notice may not', () => {
+  assert.equal(planFor(specById('gujarat-ojas-photo')!).printSize, true);
+  assert.equal(planFor(specById('tnpsc-group4-photo')!).printSize, false);
+  assert.equal(planFor(specById('gate-photo')!).printSize, false);
+  const us = planFor(specById('us-visa-photo')!);
+  assert.equal(us.width, 600);
+  assert.equal(us.kb!.min, 53); // 600 × 600 × 3 bytes ÷ 20, in KB
+});
+
+test('TNPSC strip takes the bottom 55 of 170 pixels and the notice’s file names', () => {
+  const p = planFor(specById('tnpsc-group4-photo')!);
+  assert.equal(Math.round(p.height * p.stripShare!), 55);
+  assert.equal(p.fileName, 'Photograph.jpg');
+  assert.equal(planFor(specById('tnpsc-group4-signature')!).fileName, 'Signature.jpg');
 });

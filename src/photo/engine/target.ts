@@ -13,6 +13,11 @@ export interface TargetOptions {
   dpi?: number;
   /** Smallest scale we may shrink to when even low quality is too big. 1 = never shrink. */
   minScale: number;
+  /**
+   * The notice sets a printed size (cm) but no pixels or DPI: when we shrink, the DPI
+   * shrinks with it, so the file still prints at the same size.
+   */
+  dpiFollowsScale?: boolean;
 }
 
 export interface TargetResult {
@@ -46,8 +51,10 @@ async function bestUnder(encode: Encoder, max: number, scale: number) {
 }
 
 export async function encodeToTarget(encode: Encoder, o: TargetOptions): Promise<TargetResult> {
-  const withDpi = (d: Uint8Array) =>
-    o.dpi ? (o.format === 'png' ? setPngDpi(d, o.dpi) : setJpegDpi(d, o.dpi)) : d;
+  const withDpi = (d: Uint8Array, scale = 1) => {
+    const dpi = o.dpi && (o.dpiFollowsScale ? Math.round(o.dpi * scale) : o.dpi);
+    return dpi ? (o.format === 'png' ? setPngDpi(d, dpi) : setJpegDpi(d, dpi)) : d;
+  };
   const pad = (d: Uint8Array, n: number) => (o.format === 'png' ? padPng(d, n) : padJpeg(d, n));
 
   if (!o.kb) {
@@ -77,12 +84,12 @@ export async function encodeToTarget(encode: Encoder, o: TargetOptions): Promise
   if (!found) {
     const smallest = await encode(o.format === 'png' ? 1 : LOWEST_QUALITY, scale);
     return {
-      data: withDpi(smallest), quality: LOWEST_QUALITY, scale, padded: 0,
+      data: withDpi(smallest, scale), quality: LOWEST_QUALITY, scale, padded: 0,
       problem: `We could not make it ${o.kb.max} KB or smaller without spoiling the picture.${o.minScale < 1 ? '' : ' The pixel size is fixed, so we cannot shrink it.'} Try a tighter crop or a plainer background.`,
     };
   }
 
-  let data = withDpi(found.data);
+  let data = withDpi(found.data, scale);
   let padded = 0;
   if (data.length < min) {
     const before = data.length;

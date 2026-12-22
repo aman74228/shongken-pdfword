@@ -170,12 +170,19 @@ const jsonLd = [
       <section class="band-light reject" aria-labelledby="reject-title">
         <div class="wrap how-grid">
           <div class="section-head">
-            <p class="eyebrow">Avoid these</p>
+            <p class="eyebrow">{p.rejectEyebrow ?? 'Avoid these'}</p>
             <h2 id="reject-title">{p.rejectTitle}</h2>
           </div>
-          <ul class="reject-list">
-            {p.rejections.map((r) => <li>{r}</li>)}
-          </ul>
+          <div>
+            <ul class:list={['reject-list', { 'is-checklist': p.rejectSource }]}>
+              {p.rejections.map((r) => <li>{r}</li>)}
+            </ul>
+            {p.rejectSource && (
+              <p class="reject-source">
+                From <a href={p.rejectSource.url} rel="noopener">{p.rejectSource.label}</a>, checked {p.rejectSource.checked}.
+              </p>
+            )}
+          </div>
         </div>
       </section>
     )}
@@ -277,6 +284,8 @@ const jsonLd = [
   .band-dark .steps p, .band-dark details p { color: var(--color-text-muted); }
   .band-light .steps p { color: var(--color-ink-muted); }
 
+  .reject-source { margin: var(--space-3) 0 0; font-size: var(--text-small); color: var(--color-ink-muted); }
+  .reject-list.is-checklist li { background: var(--color-lavender); }
   .reject-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
   .reject-list li {
     padding: var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--color-pdf-tint, #ffe1db); color: var(--color-ink);

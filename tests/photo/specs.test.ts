@@ -17,6 +17,7 @@ const OFFICIAL = [
   /^(www\.)?ibps\.in$/,
   /^(www\.)?sbi\.co\.in$/,
   /^www\.gov\.uk$/, // UK government (visa photo rules)
+  /^travel\.state\.gov$/, // US Department of State (visa photo rules)
 ];
 
 const today = new Date().toISOString().slice(0, 10);

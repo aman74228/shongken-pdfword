@@ -236,7 +236,10 @@ export function initPhotoTool(root: HTMLElement) {
     // The passport guideline says photos must be "unaltered by computer software": no background edit there.
     el.bgBox.hidden = !(plan.kind === 'photo' || plan.kind === 'print-photo') || NO_BACKGROUND_EDIT.has(spec?.examId ?? '');
     if (el.bgBox.hidden && whitened) dropWhite();
+    const stripWasHidden = el.stripBox.hidden;
     el.stripBox.hidden = !(spec ? spec.nameDateStrip : plan.kind === 'photo');
+    // A notice that asks for the strip gets it ticked; Custom size leaves it off.
+    if (stripWasHidden && !el.stripBox.hidden && spec?.nameDateStrip) el.strip.checked = true;
     if (el.stripBox.hidden) el.strip.checked = false;
     el.stripFields.hidden = !el.strip.checked;
     if (cleaned) { cleaned.width = 0; cleaned = undefined; }
@@ -423,7 +426,7 @@ export function initPhotoTool(root: HTMLElement) {
       if (!original) return;
       const ctx = el.preview.getContext('2d')!;
       drawView(ctx, el.preview.width, el.preview.height, source(), view, frame.w);
-      drawStrip(ctx, el.preview.width, el.preview.height, strip());
+      drawStrip(ctx, el.preview.width, el.preview.height, strip(), plan.stripShare);
     });
   }
 
@@ -435,13 +438,17 @@ export function initPhotoTool(root: HTMLElement) {
     let svg = '';
     if (plan.kind === 'photo' || plan.kind === 'print-photo') {
       const cov = plan.coverage ? (plan.coverage.min + plan.coverage.max) / 2 / 100 : 0.7;
-      const faceH = H * Math.min(0.85, Math.max(0.5, cov * 0.92));
+      // When the notice sets a name and date strip, the face sits in the part above it.
+      const room = H * (1 - (plan.stripShare ?? 0));
+      const faceH = room * Math.min(0.85, Math.max(0.5, cov * 0.92));
       const faceW = faceH * 0.74;
-      const cy = H * 0.08 + faceH / 2;
+      const cy = room * 0.08 + faceH / 2;
       svg += `<ellipse cx="${W / 2}" cy="${cy}" rx="${faceW / 2}" ry="${faceH / 2}" ${line} ${dash}/>`;
       const sh = cy + faceH / 2;
-      svg += `<path d="M ${W / 2 - faceW * 1.25} ${H + 2} C ${W / 2 - faceW * 1.1} ${sh + 4}, ${W / 2 - faceW * 0.45} ${sh + 2}, ${W / 2 - faceW * 0.3} ${sh - 2} M ${W / 2 + faceW * 1.25} ${H + 2} C ${W / 2 + faceW * 1.1} ${sh + 4}, ${W / 2 + faceW * 0.45} ${sh + 2}, ${W / 2 + faceW * 0.3} ${sh - 2}" ${line} ${dash}/>`;
-      el.guideText.textContent = plan.coverage
+      if (plan.stripShare) svg += `<line x1="0" x2="${W}" y1="${room}" y2="${room}" ${line} ${dash}/>`;
+      svg += `<path d="M ${W / 2 - faceW * 1.25} ${room + 2} C ${W / 2 - faceW * 1.1} ${sh + 4}, ${W / 2 - faceW * 0.45} ${sh + 2}, ${W / 2 - faceW * 0.3} ${sh - 2} M ${W / 2 + faceW * 1.25} ${room + 2} C ${W / 2 + faceW * 1.1} ${sh + 4}, ${W / 2 + faceW * 0.45} ${sh + 2}, ${W / 2 + faceW * 0.3} ${sh - 2}" ${line} ${dash}/>`;
+      if (plan.stripShare) el.guideText.textContent = 'Fit your face inside the oval. Your name and date go in the strip below the line.';
+      if (!plan.stripShare) el.guideText.textContent = plan.coverage
         ? `Fit your face inside the oval. The notice asks for the face to cover ${plan.coverage.min === plan.coverage.max ? plan.coverage.min : `${plan.coverage.min} to ${plan.coverage.max}`}% of the photo.`
         : 'Fit your face inside the oval, with your shoulders at the bottom.';
     } else if (isInk(plan.kind)) {
@@ -547,7 +554,7 @@ export function initPhotoTool(root: HTMLElement) {
       }
       const { c, ctx } = makeCanvas(W, H);
       drawView(ctx, W, H, source(), view, frame.w);
-      drawStrip(ctx, W, H, strip());
+      drawStrip(ctx, W, H, strip(), plan.stripShare);
       const scaled = new Map<number, HTMLCanvasElement>([[1, c]]);
       const at = (s: number) => {
         let out = scaled.get(s);
@@ -563,7 +570,8 @@ export function initPhotoTool(root: HTMLElement) {
       let minScale = 1;
       if (plan.keepAspect) minScale = 0.125; // no pixel rule: down to a 200-pixel long edge before giving up
       else if (!plan.exactPx && plan.minPx) minScale = Math.min(1, Math.max(plan.minPx.width / W, plan.minPx.height / H));
-      const r = await encodeToTarget((q, s) => canvasToBytes(at(s), plan.format, q), { format: plan.format, kb: plan.kb, dpi: plan.dpi, minScale });
+      else if (plan.printSize) minScale = 0.5; // down to 150 DPI; the DPI follows, so the print size stays
+      const r = await encodeToTarget((q, s) => canvasToBytes(at(s), plan.format, q), { format: plan.format, kb: plan.kb, dpi: plan.dpi, minScale, dpiFollowsScale: plan.printSize });
       scaled.forEach((x) => { x.width = 0; });
       if (job !== busy) return;
       const name = plan.fileName;
@@ -574,7 +582,7 @@ export function initPhotoTool(root: HTMLElement) {
       if (strip().length) notes.push('We added your name and date in a white strip at the bottom of the photo.');
       if (whitened) notes.push('The background was made white on your device. Your face was not changed.');
       if (r.padded) notes.push(`Your file was smaller than ${plan.kb!.min} KB, so we added ${kbText(r.padded)} of empty space inside the file to reach the minimum. The picture is not changed.`);
-      if (r.scale < 1) notes.push(`To fit under ${plan.kb!.max} KB we made the picture smaller: ${facts.width} × ${facts.height} pixels.`);
+      if (r.scale < 1) notes.push(`To fit under ${plan.kb!.max} KB we made the picture smaller: ${facts.width} × ${facts.height} pixels${plan.printSize && facts.dpi ? ` at ${facts.dpi} DPI, so it still prints at the same size` : ''}.`);
       if (r.problem) notes.push(r.problem);
       showResult(facts, results, notes, true);
     } catch (e) {

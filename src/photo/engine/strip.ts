@@ -13,9 +13,9 @@ export function stripLines(name: string, isoDate: string): string[] {
 }
 
 /** Draws the strip on a canvas of W × H (the whole photo). */
-export function drawStrip(ctx: CanvasRenderingContext2D, W: number, H: number, lines: string[]) {
+export function drawStrip(ctx: CanvasRenderingContext2D, W: number, H: number, lines: string[], share = STRIP_SHARE) {
   if (!lines.length) return;
-  const h = Math.round(H * STRIP_SHARE), top = H - h;
+  const h = Math.round(H * share), top = H - h;
   ctx.save();
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, top, W, h);

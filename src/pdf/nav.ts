@@ -38,6 +38,7 @@ export const PHOTO_LINKS = [
   { slug: 'exam-photo-resizer', name: 'Exam photo resizer' },
   { slug: 'passport-size-photo', name: 'Passport size photo' },
   { slug: 'uk-visa-photo', name: 'UK visa photo' },
+  { slug: 'us-visa-photo', name: 'US visa photo' },
   { slug: 'signature-resize', name: 'Signature resize' },
   { slug: 'resize-image-in-kb', name: 'Resize image in KB' },
   { slug: 'check-photo-for-exam', name: 'Check photo for exam' },

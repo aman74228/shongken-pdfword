@@ -31,7 +31,11 @@ export interface PhotoPage {
   howTitle: string;
   steps: { title: string; text: string }[];
   rejectTitle?: string;
+  /** Small label above rejectTitle. Default "Avoid these". */
+  rejectEyebrow?: string;
   rejections?: string[];
+  /** Where the list comes from, when no requirements table shows it (SAT). */
+  rejectSource?: { label: string; url: string; checked: string };
   faqs: { q: string; a: string }[];
   related: string[];
   /** Exam pages sit under the hub in the breadcrumb. */
@@ -60,6 +64,8 @@ export const EXAM_PAGES: { slug: string; examId: string }[] = [
   { slug: 'gds', examId: 'india-post-gds' },
   { slug: 'sbi-clerk', examId: 'sbi-clerk' },
   { slug: 'ibps-clerk', examId: 'ibps-clerk' },
+  { slug: 'tnpsc-group-4', examId: 'tnpsc-group4' },
+  { slug: 'gujarat-ojas', examId: 'gujarat-ojas' },
 ];
 const HUB = 'exam-photo-resizer/';
 const examPath = (slug: string) => `${HUB}${slug}/`;
@@ -431,6 +437,146 @@ const ukVisa: PhotoPage = {
   related: ['passport-size-photo/', 'check-photo-for-exam/', 'resize-image-in-kb/', 'jpg-to-pdf/'],
 };
 
+// ---------------------------------------------------------------- Phase 4: TNPSC, OJAS, US visa, SAT
+
+const tnStrip = (() => { const s = S('tnpsc-group4-photo'); const h = s.size!.height; const strip = Math.round(h * s.stripShare!); return { strip, face: h - strip }; })();
+const tnpsc: PhotoPage = {
+  path: examPath('tnpsc-group-4'),
+  parent: HUB,
+  name: 'TNPSC Group 4',
+  pageTitle: `TNPSC Group 4 photo with name and date: ${px('tnpsc-group4-photo')} | Shongken`,
+  description: `TNPSC Group 4 photo (${px('tnpsc-group4-photo')}, ${kb('tnpsc-group4-photo')}) with your name and date, and signature (${px('tnpsc-group4-signature')}). Free.`,
+  h1: 'TNPSC Group 4 photo and signature size',
+  lede: `TNPSC Group 4 asks for a photo of ${px('tnpsc-group4-photo')} (${kb('tnpsc-group4-photo')}) with your name and the photo date printed at the bottom, and a signature of ${px('tnpsc-group4-signature')} (${kb('tnpsc-group4-signature')}). Make both here.`,
+  tool: { exam: 'tnpsc-group4', lockExam: true },
+  tableExams: ['tnpsc-group4'],
+  howTitle: 'Make your TNPSC Group 4 files in five steps',
+  steps: [
+    { title: 'Get a studio photo', text: 'The notice asks for a colour photo taken in a photo studio on or after 06.10.2026, with a white background. Ask the studio for the digital file, or scan the print at 200 DPI.' },
+    { title: 'Choose Photo and add it', text: 'JPG, PNG, WebP and HEIC all work.' },
+    { title: 'Fit your face above the line', text: `The notice splits the photo: ${tnStrip.face} pixels for you and ${tnStrip.strip} pixels for your name and the photo date. Keep both ears and part of your neck in view.` },
+    { title: 'Type your name and the photo date', text: 'If your studio print already has them, untick the box instead. We save it as Photograph.jpg, as the notice asks.' },
+    { title: 'Then the signature', text: 'Sign inside a 6.0 × 2.0 cm box on white paper with a blue or black pen, scan it, choose Signature and crop to the box. We save it as Signature.jpg.' },
+  ],
+  rejectTitle: 'Why TNPSC Group 4 uploads get rejected',
+  rejections: [
+    'No name and photo date at the bottom of the photo, or a photo taken before the notification date.',
+    'A phone photo, selfie, photocopy, or a photo from a family function or tourist place.',
+    `A photo outside ${kb('tnpsc-group4-photo')} or a signature outside ${kb('tnpsc-group4-signature')}.`,
+    'An unclear photo or signature, or the whole sheet of paper scanned instead of the cropped part.',
+  ],
+  faqs: [
+    { q: 'What is the TNPSC Group 4 photo size?', a: `${px('tnpsc-group4-photo')} (3.5 × 4.5 cm), ${kb('tnpsc-group4-photo')}, JPG at 200 DPI, saved as Photograph.jpg. The bottom ${tnStrip.strip} pixels hold your name and the date of photography.` },
+    { q: 'What is the TNPSC Group 4 signature size?', a: `${px('tnpsc-group4-signature')} (6.0 × 2.0 cm), ${kb('tnpsc-group4-signature')}, JPG at 200 DPI, saved as Signature.jpg.` },
+    { q: 'Which date goes on the photo?', a: 'The date the photo was taken. The notice says it must be on or after the date of notification, 06.10.2026.' },
+    { q: 'Other TNPSC pages say 165 × 125 pixels and 30–40 KB. Which is right?', a: 'Those numbers are from TNPSC’s Departmental Examinations notice, which is for government staff. The Group 4 notice, No. 11/2026, says 130 × 170 pixels and 20–50 KB. We follow the Group 4 notice.' },
+    { q: 'Can I use a selfie?', a: 'No. The notice says photos taken on mobile phones and selfies should not be uploaded, and asks for a studio photo. This tool sizes the studio photo; it does not replace it.' },
+    privacyFaq,
+  ],
+  related: [examPath('ssc'), 'signature-resize/', 'resize-image-to-50kb/', 'check-photo-for-exam/'],
+};
+
+const cm = (id: string) => { const b = S(id).size!; return `${b.width} cm wide and ${b.height} cm tall`; };
+const ojas: PhotoPage = {
+  path: examPath('gujarat-ojas'),
+  parent: HUB,
+  name: 'Gujarat OJAS',
+  pageTitle: `OJAS photo and signature size: ${kb('gujarat-ojas-photo')} | Shongken`,
+  description: `Gujarat OJAS photo (${cm('gujarat-ojas-photo')}) and signature (${cm('gujarat-ojas-signature')}), both ${kb('gujarat-ojas-photo')}, JPG. Resize them free in your browser.`,
+  h1: 'Gujarat OJAS photo and signature size',
+  lede: `OJAS asks for a JPG photo ${cm('gujarat-ojas-photo')} and a signature ${cm('gujarat-ojas-signature')}, each ${kb('gujarat-ojas-photo')}. That is a narrow range, so we aim inside it for you.`,
+  tool: { exam: 'gujarat-ojas', lockExam: true },
+  tableExams: ['gujarat-ojas'],
+  howTitle: 'Make your OJAS files in five steps',
+  steps: examSteps('Gujarat OJAS', 'Photo or Signature'),
+  rejectTitle: 'Why OJAS uploads get rejected',
+  rejections: [
+    `A file under ${S('gujarat-ojas-photo').kb!.min} KB or over ${S('gujarat-ojas-photo').kb!.max} KB.`,
+    'A file that is not JPG.',
+    'A signature not signed in black or blue on white paper.',
+  ],
+  faqs: [
+    { q: 'What is the OJAS photo size?', a: `${cm('gujarat-ojas-photo')}, JPG, ${kb('gujarat-ojas-photo')}. The page gives no pixels; we make it ${px('gujarat-ojas-photo')}, which prints at that size at 300 DPI.` },
+    { q: 'What is the OJAS signature size?', a: `${cm('gujarat-ojas-signature')}, JPG, ${kb('gujarat-ojas-signature')}. We make it ${px('gujarat-ojas-signature')}.` },
+    { q: 'Why is 10 to 15 KB hard to hit?', a: 'The range is only 5 KB wide. Most apps overshoot or undershoot. We try JPG qualities until the file lands inside it, and make the picture slightly smaller only if we must.' },
+    { q: 'Does GPSC use the same sizes?', a: 'Not always. GPSC applications run on a separate system with their own instructions. Check the GPSC advertisement for your post.' },
+    privacyFaq,
+  ],
+  related: [examPath('tnpsc-group-4'), 'signature-resize/', 'resize-image-to-20kb/', 'check-photo-for-exam/'],
+};
+
+const usRange = (() => { const s = S('us-visa-photo'); return `${s.minPx!.width} × ${s.minPx!.height} to ${s.maxPx!.width} × ${s.maxPx!.height} pixels`; })();
+const usVisa: PhotoPage = {
+  path: 'us-visa-photo/',
+  name: 'US visa photo',
+  pageTitle: `US visa photo size: ${px('us-visa-photo')}, up to ${S('us-visa-photo').kb!.max} KB | Shongken`,
+  description: `US visa digital photo: square, ${usRange}, JPEG, ${kb('us-visa-photo')}. Make yours free in your browser.`,
+  h1: 'US visa photo size and resizer',
+  lede: `A US visa photo is square, ${usRange}, a colour JPEG of ${kb('us-visa-photo')}. We make it ${px('us-visa-photo')}.`,
+  tool: { exam: 'us-visa', lockExam: true },
+  tableExams: ['us-visa'],
+  howTitle: 'Make your US visa photo in five steps',
+  steps: [
+    { title: 'Take a new photo', text: 'Within the last 6 months, against a plain white or off-white wall. Take your glasses off. No headphones.' },
+    { title: 'Choose it here', text: 'JPG, PNG, WebP and HEIC all work.' },
+    { title: 'Fit your head to the oval', text: 'Chin to the top of your head should be 50% to 69% of the photo’s height. Face the camera, both eyes open, neutral expression.' },
+    { title: 'Make the file', text: 'We crop it square and size it. We do not change the background or your face.' },
+    { title: 'Upload it to your DS-160', text: 'The embassy or consulate decides whether it accepts the photo.' },
+  ],
+  rejectTitle: 'Why US visa photos get rejected',
+  rejections: [
+    'Glasses, headphones or a hands-free device.',
+    'A head too small or too large: it must be 50% to 69% of the height.',
+    'A photo older than 6 months, or a background that is not white or off-white.',
+    `A file over ${S('us-visa-photo').kb!.max} kB, not square, or squeezed so hard that the compression is over ${S('us-visa-photo').compressionMax}:1.`,
+  ],
+  faqs: [
+    { q: 'What size is a US visa photo in pixels?', a: `Square, ${usRange}. We make it ${px('us-visa-photo')}.` },
+    { q: 'What is the file size limit?', a: `${S('us-visa-photo').kb!.max} kB or less, as a JPEG. The State Department also says compression should be ${S('us-visa-photo').compressionMax}:1 or less, so a very small file can fail too. We aim for ${kb('us-visa-photo')}.` },
+    { q: 'Can I wear glasses?', a: 'No, except in rare medical cases where they cannot be removed.' },
+    { q: 'Does the State Department have its own photo tool?', a: 'Yes, a free photo cropping tool on travel.state.gov. You can use either one.' },
+    { q: 'Can you make the background white?', a: 'Not on this page. For visa photos we only crop and size. Take the photo against a plain white or off-white wall.' },
+    privacyFaq,
+  ],
+  related: ['uk-visa-photo/', 'passport-size-photo/', 'check-photo-for-exam/', 'jpg-to-pdf/'],
+};
+
+const sat: PhotoPage = {
+  path: 'sat-photo-requirements/',
+  name: 'SAT photo',
+  pageTitle: 'SAT photo requirements: checklist before you upload | Shongken',
+  description: 'SAT photo requirements in plain words: file types, what must show, and what gets a photo refused. Crop yours free in your browser.',
+  h1: 'SAT photo requirements',
+  lede: 'College Board sets no pixel or KB size for the SAT photo. It must be a JPG, GIF or PNG, and you can crop it on their site. What matters is what the photo shows, so check the list below before you upload.',
+  tool: { custom: { width: undefined, height: undefined, kind: 'photo', format: 'jpg', unit: 'px' }, customFields: [] },
+  howTitle: 'Get your SAT photo ready in five steps',
+  steps: [
+    { title: 'Take a clear photo', text: 'Only you in the picture, facing the camera, head and shoulders in view, in focus, no shadows.' },
+    { title: 'Choose it here', text: 'JPG, PNG, WebP and HEIC all work. Photos from iPhones (HEIC) become JPG.' },
+    { title: 'Crop to head and shoulders', text: 'Keep your whole face, both eyes and your hair in view. Religious head coverings are fine.' },
+    { title: 'Make the file', text: 'We save a JPG. There is no size limit to meet.' },
+    { title: 'Upload it while you register', text: 'Check it against the list below. A “successful upload” message does not mean it meets the rules.' },
+  ],
+  rejectEyebrow: 'Check before you upload',
+  rejectTitle: 'SAT photo checklist',
+  rejections: [
+    'You are the only person in the photo.',
+    'You face the camera, with your head and shoulders in view.',
+    'Your whole face, both eyes and your hair are visible. Religious head coverings are okay.',
+    'The photo is in focus, with no shadows. Black and white is okay.',
+    'The file is .jpg, .gif or .png.',
+  ],
+  rejectSource: { label: 'SAT Photo Requirements, College Board', url: 'https://satsuite.collegeboard.org/sat/registration/online-registration/photo-requirements', checked: '22 Dec 2026' },
+  faqs: [
+    { q: 'What size should my SAT photo be?', a: 'College Board gives no pixel or KB size. It asks for a .jpg, .gif or .png file, and lets you crop and move the photo after you upload it.' },
+    { q: 'What happens if my photo does not meet the rules?', a: 'College Board says you won’t be allowed to test. A message that your upload worked does not mean the photo meets the rules.' },
+    { q: 'Can I wear a head covering?', a: 'Religious head coverings are okay, as long as your face is fully visible.' },
+    { q: 'Can the photo be black and white?', a: 'Yes, College Board says black-and-white photos are acceptable.' },
+    privacyFaq,
+  ],
+  related: ['us-visa-photo/', 'passport-size-photo/', 'check-photo-for-exam/', 'resize-image-in-kb/'],
+};
+
 // ---------------------------------------------------------------- KB pages, signature, photo + signature, check
 
 const kbSteps = (n?: number) => [
@@ -558,8 +704,8 @@ const check: PhotoPage = {
 };
 
 export const PHOTO_PAGES: PhotoPage[] = [
-  hub, neet, jee, cuet, gate, ssc, gds, sbi, ibps,
-  passport, pan, ukVisa, kbAny, kbPage(20, 'Good for signatures and bank exam photos.'), kbPage(50, 'Good for most exam photos.'), kbPage(100, 'Good for NEET and JEE signatures and larger photos.'),
+  hub, neet, jee, cuet, gate, ssc, gds, sbi, ibps, tnpsc, ojas,
+  passport, pan, ukVisa, usVisa, sat, kbAny, kbPage(20, 'Good for signatures and bank exam photos.'), kbPage(50, 'Good for most exam photos.'), kbPage(100, 'Good for NEET and JEE signatures and larger photos.'),
   signature, photoSig, check,
 ];
 

@@ -77,6 +77,12 @@ export interface PhotoSpec {
   coverage?: { min: number; max: number; of: 'face' | 'signature' };
   /** Name and date printed on the photo. */
   nameDateStrip: boolean;
+  /** Share of the photo's height the name and date strip takes, when the notice sets it (TNPSC: 55 of 170 pixels). */
+  stripShare?: number;
+  /** File name the notice asks for ("Photograph.jpg"). */
+  fileName?: string;
+  /** Largest compression ratio the notice allows (US visa: 20:1). Sets a smallest file size. */
+  compressionMax?: number;
   /** Other rules in plain English, each one backed by a source quote. */
   rules: string[];
   /** The form also takes a live webcam photo; our file is still needed. */
@@ -93,6 +99,38 @@ export interface PhotoSpec {
 }
 
 const CHECKED = '2026-12-21';
+
+const TNPSC_G4 = {
+  url: 'https://www.tnpsc.gov.in/Document/english/group_english.pdf',
+  document: 'TNPSC Notification No. 11/2026, Combined Civil Services Examination-IV (Group-IV Services), dated 06.10.2026',
+  noticeYear: 2026,
+  checked: '2026-12-22',
+};
+const TNPSC_NOTES = [
+  'The notice gives both centimetres and pixels, and they do not match at 200 DPI (3.5 cm at 200 DPI is about 276 pixels, not 130). We make the pixel size the notice writes and mark the file 200 DPI.',
+  'TNPSC’s Departmental Examinations notice (December 2026) asks for 125 × 165 pixels and 30–40 kb. That notice is for government staff, not Group 4. We follow the Group 4 notice, 11/2026.',
+];
+const OJAS_PAGE = {
+  url: 'https://ojas.gujarat.gov.in/jobupload.aspx',
+  document: 'OJAS “Important Instructions for Uploading Photo and Signature” (Upload Photo/Signature page), Government of Gujarat',
+  page: 'Web page',
+  noticeYear: 'undated' as const,
+  checked: '2026-12-22',
+};
+const US_DIGITAL = {
+  url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html',
+  document: 'Digital Image Requirements, U.S. Department of State (travel.state.gov)',
+  page: 'Web page',
+  noticeYear: 'undated' as const,
+  checked: '2026-12-22',
+};
+const US_PHOTOS = {
+  url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html',
+  document: 'Photo Requirements, U.S. Department of State (travel.state.gov)',
+  page: 'Web page',
+  noticeYear: 'undated' as const,
+  checked: '2026-12-22',
+};
 
 const NEET_IB = {
   url: 'https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf',
@@ -846,6 +884,147 @@ export const photoSpecs: PhotoSpec[] = [
         checked: '2026-12-22',
         quote:
           'Your photo must not be altered by computer software or through other means (for example, by adding a filter). … Your photo must be: at least 600 pixels wide and 750 pixels tall at least 50KB and no more than 6MB a jpg or jpeg file vertically orientated Your photo must not be mirrored or flipped. … be taken against a plain light-coloured background be in clear contrast to the background not have ‘red eye’ show your whole head and the top of your shoulders only … be the same photo of you that is in your passport or identity card',
+      },
+    ],
+  },
+  // ---------------------------------------------------------------- TNPSC Group 4
+  {
+    id: 'tnpsc-group4-photo',
+    examId: 'tnpsc-group4',
+    examName: 'TNPSC Group 4',
+    upload: 'photo',
+    label: 'Photo with name and date',
+    size: { width: 130, height: 170, unit: 'px' },
+    dpi: 200,
+    kb: { min: 20, max: 50 },
+    formats: ['jpg'],
+    background: 'white',
+    colour: 'colour',
+    nameDateStrip: true,
+    stripShare: 55 / 170,
+    fileName: 'Photograph.jpg',
+    rules: [
+      'Colour photo, 3.5 cm wide and 4.5 cm tall (130 × 170 pixels), white background, saved as Photograph.jpg.',
+      'Your name and the date the photo was taken are printed at the bottom: the photo part is 115 pixels tall and the name and date 55 pixels.',
+      'Taken on or after the date of the notification, 06.10.2026, in a photo studio. Front view, both ears and part of the neck visible.',
+      'The notice says not to upload phone photos, selfies, photocopies, or photos from family functions or tourist places.',
+      '20 KB to 50 KB, 200 DPI.',
+    ],
+    status: 'conflict',
+    notes: TNPSC_NOTES,
+    sources: [
+      {
+        ...TNPSC_G4,
+        page: 'Pages 23 and 24 of 85',
+        quote:
+          'During One Time Registration, the candidates should keep ready the scanned image of their photograph, taken within the last 3 months of size 20 KB – 50 KB and saved as “Photograph.jpg” and signature of size 10 KB – 20 KB and saved as ‘Signature.jpg’. Both photograph and signature, of 200 DPI resolution … The photograph should be in colour, of passport size, against a white background and taken in a photo studio. The candidate should be photographed in frontal view showing both ears and part of the neck. The candidate should ensure that the name of the candidate and the date of photography (i.e., on or after the date of notification) are printed at the bottom of the photograph. … visible in the photograph of height 4.5 cm (170 pixels) and width 3.5 cm (130 pixels). Of the total height of the photograph, the image of the candidate shall be 3.0 cm (115 pixels) and the candidate‘s name and date of photography shall be 1.5 cm (55 pixels) … Photographs taken using cellular phones, selfies, photocopies (Xerox) of photographs, photographs taken during family functions, at tourist places, or against a backdrop of plants or buildings should not be uploaded.',
+      },
+    ],
+  },
+  {
+    id: 'tnpsc-group4-signature',
+    examId: 'tnpsc-group4',
+    examName: 'TNPSC Group 4',
+    upload: 'signature',
+    label: 'Signature',
+    size: { width: 230, height: 75, unit: 'px' },
+    dpi: 200,
+    kb: { min: 10, max: 20 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    fileName: 'Signature.jpg',
+    rules: [
+      'Draw a 6.0 × 2.0 cm box on white paper and sign inside it with a blue or black ink pen.',
+      'Scan at 200 DPI and crop to the box only: 230 × 75 pixels, 10 KB to 20 KB, saved as Signature.jpg.',
+    ],
+    status: 'conflict',
+    notes: [TNPSC_NOTES[0].replace('3.5 cm at 200 DPI is about 276 pixels, not 130', '6.0 cm at 200 DPI is about 472 pixels, not 230')],
+    sources: [
+      {
+        ...TNPSC_G4,
+        page: 'Page 24 of 85',
+        quote:
+          'Before uploading of signature, the candidate shall draw a box of dimension 6.0 x 2.0 cm (230 pixels x 75 pixels) on white paper and sign within the box, using a blue or black ink pen. The paper should then be scanned to obtain a resolution of 200 DPI. The image should then be cropped to show only the box with the signature, of size 10 KB –20KB, and saved as “Signature.jpg” and uploaded.',
+      },
+    ],
+  },
+  // ---------------------------------------------------------------- Gujarat OJAS
+  {
+    id: 'gujarat-ojas-photo',
+    examId: 'gujarat-ojas',
+    examName: 'Gujarat OJAS',
+    upload: 'photo',
+    label: 'Photo',
+    size: { width: 3.6, height: 5, unit: 'cm' },
+    kb: { min: 10, max: 15 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: ['Photo 5 cm tall and 3.6 cm wide, JPG.', 'At least 10 KB and no more than 15 KB.'],
+    status: 'confirmed',
+    notes: ['The page gives no pixel size or DPI. Each post’s advertisement can add its own rules: check it too.'],
+    sources: [
+      {
+        ...OJAS_PAGE,
+        quote:
+          '(i) Scan the photo and upload it in JPG format. (ii) Size of photo should be 5 cm. in length and 3.6 cm. width. (iii) The size of the photograph and signature should not be less than 10 KB and should not exceed 15 KB.',
+      },
+    ],
+  },
+  {
+    id: 'gujarat-ojas-signature',
+    examId: 'gujarat-ojas',
+    examName: 'Gujarat OJAS',
+    upload: 'signature',
+    label: 'Signature',
+    size: { width: 7.5, height: 2.5, unit: 'cm' },
+    kb: { min: 10, max: 15 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: ['Sign in black or blue on white paper, then scan.', 'Signature 7.5 cm wide and 2.5 cm tall, JPG, 10 KB to 15 KB.'],
+    status: 'confirmed',
+    sources: [
+      {
+        ...OJAS_PAGE,
+        quote:
+          '(iii) The size of the photograph and signature should not be less than 10 KB and should not exceed 15 KB. … (v) For signature, sign in black/blue color on white paper and scan it and upload it in JPG format. (vi) Size of Signature should be 2.5 cm. in length and 7.5 cm. width.',
+      },
+    ],
+  },
+  // ---------------------------------------------------------------- US visa
+  {
+    id: 'us-visa-photo',
+    examId: 'us-visa',
+    examName: 'US visa',
+    upload: 'photo',
+    label: 'Digital photo',
+    minPx: { width: 600, height: 600, unit: 'px' },
+    maxPx: { width: 1200, height: 1200, unit: 'px' },
+    aspect: { min: 1, max: 1 },
+    kb: { max: 240 },
+    compressionMax: 20,
+    formats: ['jpg'],
+    background: 'white',
+    colour: 'colour',
+    nameDateStrip: false,
+    rules: [
+      'Square: 600 × 600 to 1200 × 1200 pixels, colour, JPEG, 240 kB or less, compression 20:1 or less.',
+      'Head 50% to 69% of the photo’s height, chin to top of the head. Full face, facing the camera, neutral expression, both eyes open.',
+      'Plain white or off-white background. Taken within the last 6 months.',
+      'No glasses (except rare medical cases), no headphones or hands-free devices.',
+      'The embassy or consulate decides whether to accept the photo.',
+    ],
+    status: 'confirmed',
+    notes: ['The State Department also offers its own free photo cropping tool on travel.state.gov.'],
+    sources: [
+      {
+        ...US_DIGITAL,
+        quote:
+          'Dimensions: The image dimensions must be in a square aspect ratio (the height must be equal to the width). Minimum acceptable dimensions are 600 x 600 pixels. Maximum acceptable dimensions are 1200 x 1200 pixels. … Color: The image must be in color (24 bits per pixel) in sRGB color space … File Format: The image must be in JPEG file format … File Size: The image must be less than or equal to 240 kB (kilobytes). … The compression ratio should be less than or equal to 20:1.',
+      },
+      {
+        ...US_PHOTOS,
+        quote:
+          'Sized such that the head is between 1 inch and 1 3/8 inches (22 mm and 35 mm) or 50% and 69% of the image’s total height from the bottom of the chin to the top of the head. … Taken within the last 6 months … Taken in front of a plain white or off-white background … Eyeglasses are no longer allowed in new visa photos, except in rare circumstances when eyeglasses cannot be removed for medical reasons … The acceptance of your digital image or photo is at the discretion of the U.S. embassy or consulate where you apply.',
       },
     ],
   },
