@@ -30,12 +30,12 @@ Rule 12: no official source, no preset. Results with the newly allowed hosts:
 | TNPSC Group 4 | tnpsc.gov.in | Connection reset | Download the Group 4 notification |
 | UPSSSC | upsssc.gov.in | Connection reset | Download the latest PET notice |
 | DSSSB | dsssb.delhi.gov.in | Home page opens, then "upstream request failed" / 403 | Download the latest advertisement |
-| NIOS | sdmis.nios.ac.in | Page opens; the prospectus PDF sits on a separate file host we cannot reach | Download "Academic Prospectus 2026-27" from sdmis.nios.ac.in |
-| Voter ID (Form 6) | voters.eci.gov.in | Photo rules are inside the form, behind login. Its data host and www.eci.gov.in are not allowed | Copy the photo rules shown in Form 6 |
+| NIOS | sdmis.nios.ac.in | Read "Academic Prospectus 2026-27" (page 25): it asks only for a "Recent Passport size colour Photograph" and a signature, with no pixel or KB limits | Nothing to do: there are no numbers to preset. Users can pick Custom size |
+| Voter ID (Form 6) | voters.eci.gov.in, www.eci.gov.in | Both open now, but the photo rules appear only inside Form 6, after login (we do not log in) | Copy the photo rules shown in Form 6 into a note |
 | IELTS, TOEFL, GRE, GMAT, SAT | test owners' sites | Not allowed in this environment | Save each test's photo/ID page |
 | Schengen | each embassy | Rules differ by country | Tell me which countries matter most |
 
-Claude asked to allow the missing data hosts (www.eci.gov.in, gateway-voters.eci.gov.in and NIOS's file host). Sites that reset or block us need you to download the files.
+You allowed the ECI and NIOS file hosts; both were read, and neither has public numbers. Sites that reset or block us need you to download the files.
 
 ## Checks
 
