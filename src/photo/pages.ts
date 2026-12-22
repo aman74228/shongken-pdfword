@@ -531,3 +531,6 @@ export const pageByPath = (path: string) => PHOTO_PAGES.find((p) => p.path === p
 
 
 export { confirmLine, examPath, HUB, photoSpecs };
+
+/** Share picture name under public/og/ (made by scripts/make-photo-og.mjs). */
+export const ogName = (path: string) => 'photo-' + (path.replace(/\/$/, '').replace(/\//g, '-') || 'home');

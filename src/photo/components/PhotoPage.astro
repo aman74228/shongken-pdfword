@@ -14,7 +14,7 @@ import { footerGroups, TOOLS } from '../../pdf/nav';
 import { photoSpecs, type PhotoSpec } from '../../data/photo-specs';
 import { planFor, kbRangeText } from '../engine/plan';
 import { shortDate } from '../ui/describe';
-import { PHOTO_PAGES, pageByPath, type PhotoPage } from '../pages';
+import { PHOTO_PAGES, pageByPath, ogName, type PhotoPage } from '../pages';
 
 interface Props { page: PhotoPage }
 const { page: p } = Astro.props;
@@ -69,7 +69,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title={p.pageTitle} description={p.description}>
+<Base title={p.pageTitle} description={p.description} ogImage={ogName(p.path)}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Header product="Shongken" links={nav} />
 
