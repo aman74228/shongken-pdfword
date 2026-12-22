@@ -66,6 +66,7 @@ export const EXAM_PAGES: { slug: string; examId: string }[] = [
   { slug: 'ibps-clerk', examId: 'ibps-clerk' },
   { slug: 'tnpsc-group-4', examId: 'tnpsc-group4' },
   { slug: 'gujarat-ojas', examId: 'gujarat-ojas' },
+  { slug: 'gpsc', examId: 'gpsc' },
 ];
 const HUB = 'exam-photo-resizer/';
 const examPath = (slug: string) => `${HUB}${slug}/`;
@@ -499,10 +500,38 @@ const ojas: PhotoPage = {
     { q: 'What is the OJAS photo size?', a: `${cm('gujarat-ojas-photo')}, JPG, ${kb('gujarat-ojas-photo')}. The page gives no pixels; we make it ${px('gujarat-ojas-photo')}, which prints at that size at 300 DPI.` },
     { q: 'What is the OJAS signature size?', a: `${cm('gujarat-ojas-signature')}, JPG, ${kb('gujarat-ojas-signature')}. We make it ${px('gujarat-ojas-signature')}.` },
     { q: 'Why is 10 to 15 KB hard to hit?', a: 'The range is only 5 KB wide. Most apps overshoot or undershoot. We try JPG qualities until the file lands inside it, and make the picture slightly smaller only if we must.' },
-    { q: 'Does GPSC use the same sizes?', a: 'Not always. GPSC applications run on a separate system with their own instructions. Check the GPSC advertisement for your post.' },
+    { q: 'Does GPSC use the same sizes?', a: `The same centimetres, but GPSC’s own guide says ${kb('gpsc-photo')} with no minimum. GPSC runs on a separate system, so use the GPSC page for GPSC posts.` },
     privacyFaq,
   ],
-  related: [examPath('tnpsc-group-4'), 'signature-resize/', 'resize-image-to-20kb/', 'check-photo-for-exam/'],
+  related: [examPath('gpsc'), examPath('tnpsc-group-4'), 'signature-resize/', 'check-photo-for-exam/'],
+};
+
+const gpsc: PhotoPage = {
+  path: examPath('gpsc'),
+  parent: HUB,
+  name: 'GPSC',
+  pageTitle: `GPSC photo and signature size: ${kb('gpsc-photo')} | Shongken`,
+  description: `GPSC (GPSC-OJAS) photo ${cm('gpsc-photo')} and signature ${cm('gpsc-signature')}, each ${kb('gpsc-photo')}. Resize them free in your browser.`,
+  h1: 'GPSC photo and signature size',
+  lede: `GPSC’s application guide asks for a photo ${cm('gpsc-photo')} and a signature ${cm('gpsc-signature')}, each ${kb('gpsc-photo')}. Make both here.`,
+  tool: { exam: 'gpsc', lockExam: true },
+  tableExams: ['gpsc'],
+  howTitle: 'Make your GPSC files in five steps',
+  steps: examSteps('GPSC', 'Photo or Signature'),
+  rejectTitle: 'Why GPSC uploads get rejected',
+  rejections: [
+    `A photo or signature over ${S('gpsc-photo').kb!.max} KB.`,
+    'A photo or signature in the wrong shape: the photo is upright, the signature wide.',
+    'Rules in your post’s advertisement that differ from the general guide.',
+  ],
+  faqs: [
+    { q: 'What is the GPSC photo size?', a: `${cm('gpsc-photo')}, ${kb('gpsc-photo')}, as the GPSC-OJAS “how to apply” guide says. It gives no pixels; we make it ${px('gpsc-photo')} and make it smaller only if needed to fit.` },
+    { q: 'What is the GPSC signature size?', a: `${cm('gpsc-signature')}, ${kb('gpsc-signature')}. We make it ${px('gpsc-signature')}.` },
+    { q: 'The guide says the file “must be 15 KB”. Exactly 15?', a: 'It gives no minimum, so we read it as up to 15 KB. A file of exactly 15 KB is very hard to make, and no portal we know checks for an exact size. If your advertisement says otherwise, use Custom size.' },
+    { q: 'Is GPSC the same as Gujarat OJAS?', a: `The centimetres are the same. OJAS asks for ${kb('gujarat-ojas-photo')}; GPSC’s guide says ${kb('gpsc-photo')}. They run on separate systems.` },
+    privacyFaq,
+  ],
+  related: [examPath('gujarat-ojas'), examPath('tnpsc-group-4'), 'signature-resize/', 'check-photo-for-exam/'],
 };
 
 const usRange = (() => { const s = S('us-visa-photo'); return `${s.minPx!.width} × ${s.minPx!.height} to ${s.maxPx!.width} × ${s.maxPx!.height} pixels`; })();
@@ -532,7 +561,7 @@ const usVisa: PhotoPage = {
   ],
   faqs: [
     { q: 'What size is a US visa photo in pixels?', a: `Square, ${usRange}. We make it ${px('us-visa-photo')}.` },
-    { q: 'What is the file size limit?', a: `${S('us-visa-photo').kb!.max} kB or less, as a JPEG. The State Department also says compression should be ${S('us-visa-photo').compressionMax}:1 or less, so a very small file can fail too. We aim for ${kb('us-visa-photo')}.` },
+    { q: 'What is the file size limit?', a: `${S('us-visa-photo').kb!.max} kB or less, as a JPEG. The State Department also says compression should be ${S('us-visa-photo').compressionMax}:1 or less, so a very small file can fail too. Our choice is at least ${planFor(S('us-visa-photo')).kb!.min} KB, so the picture is not squeezed that hard.` },
     { q: 'Can I wear glasses?', a: 'No, except in rare medical cases where they cannot be removed.' },
     { q: 'Does the State Department have its own photo tool?', a: 'Yes, a free photo cropping tool on travel.state.gov. You can use either one.' },
     { q: 'Can you make the background white?', a: 'Not on this page. For visa photos we only crop and size. Take the photo against a plain white or off-white wall.' },
@@ -704,7 +733,7 @@ const check: PhotoPage = {
 };
 
 export const PHOTO_PAGES: PhotoPage[] = [
-  hub, neet, jee, cuet, gate, ssc, gds, sbi, ibps, tnpsc, ojas,
+  hub, neet, jee, cuet, gate, ssc, gds, sbi, ibps, tnpsc, ojas, gpsc,
   passport, pan, ukVisa, usVisa, sat, kbAny, kbPage(20, 'Good for signatures and bank exam photos.'), kbPage(50, 'Good for most exam photos.'), kbPage(100, 'Good for NEET and JEE signatures and larger photos.'),
   signature, photoSig, check,
 ];

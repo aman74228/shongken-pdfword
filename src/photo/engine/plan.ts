@@ -32,6 +32,8 @@ export interface Plan {
   stripShare?: number;
   /** Pixels come from a printed size at our DPI, so they may shrink (with the DPI) to meet the KB limit. */
   printSize?: boolean;
+  /** `kb.min` is our choice, not the notice's (US visa compression floor): Check my file warns, never fails. */
+  kbMinOurs?: boolean;
 }
 
 export interface CustomSettings {
@@ -52,6 +54,8 @@ export const PRINT_DPI = 300;
 export const NTA_PHOTO = { width: 350, height: 450 };
 /** Our default for signatures when the notice gives no pixels: 3 : 1. */
 export const PLAIN_SIGNATURE = { width: 600, height: 200 };
+/** Narrowest a printed-size photo or signature may shrink to when meeting a KB limit (Aman, Phase 4). */
+export const MIN_PRINT_WIDTH = 200;
 /** Longest side for scans such as fingerprint sheets when no size is given. */
 export const SCAN_LONG_EDGE = 1600;
 
@@ -147,11 +151,13 @@ export function planFor(spec: PhotoSpec): Plan {
 
   const year = yearOf(spec);
   let kb = spec.kb;
+  let kbMinOurs = false;
   if (spec.compressionMax && kb) {
     // A 24-bit picture holds 3 bytes a pixel; the ratio sets how small the file may get.
     const minKb = Math.ceil((width * height * 3) / spec.compressionMax / 1024);
     if (!kb.min || kb.min < minKb) {
       kb = { min: minKb, max: kb.max };
+      kbMinOurs = true;
       ourChoice.push(`At least ${minKb} KB, so the compression stays at or under ${spec.compressionMax}:1 at ${width} × ${height} pixels.`);
     }
   }
@@ -175,6 +181,7 @@ export function planFor(spec: PhotoSpec): Plan {
     fileName: spec.fileName ?? `${spec.examId}${year ? `-${year}` : ''}-${fileKind[spec.upload]}.${format === 'jpg' ? 'jpg' : format}`,
     coverage: spec.coverage,
     stripShare: spec.stripShare,
+    kbMinOurs,
     printSize: !!spec.size && spec.size.unit !== 'px' && !spec.dpi && !spec.maxPx,
   };
 }

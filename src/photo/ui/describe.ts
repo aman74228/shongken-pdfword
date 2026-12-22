@@ -24,7 +24,7 @@ export const UPLOAD_NAMES: Record<UploadKind, string> = {
 /** "JPG · 10 to 200 KB · 350 × 450 pixels" */
 export function summaryLine(plan: Plan, spec?: PhotoSpec): string {
   const parts: string[] = [plan.formats.map((f) => f.toUpperCase()).join(' or ')];
-  if (plan.kb) parts.push(kbRangeText(plan.kb));
+  if (plan.kb) parts.push(plan.kbMinOurs ? `up to ${plan.kb.max} KB` : kbRangeText(plan.kb)); // our own floor is shown under "Our choice"
   if (spec?.size && spec.size.unit !== 'px') {
     const u = spec.size.unit === 'in' ? ' inch' : ` ${spec.size.unit}`;
     parts.push(`${spec.size.width} × ${spec.size.height}${u}`);

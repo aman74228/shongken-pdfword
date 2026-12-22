@@ -58,6 +58,7 @@ function meets(specId, f, file) {
   if (p.printSize) {
     // May shrink to fit the KB range; the DPI follows so the printed size stays.
     const s = specById(specId).size, cm = (px) => (px / f.dpi) * 2.54;
+    ok(f.width >= 200, `${specId}: at least 200 pixels wide (${f.width})`);
     ok(Math.abs(cm(f.width) - s.width) < 0.1 && Math.abs(cm(f.height) - s.height) < 0.1, `${specId}: ${f.width} × ${f.height} at ${f.dpi} DPI prints at ${cm(f.width).toFixed(2)} × ${cm(f.height).toFixed(2)} cm`);
   } else ok(f.width === p.width && f.height === p.height, `${specId}: ${f.width} × ${f.height} (want ${p.width} × ${p.height})`);
   if (b) ok(f.bytes >= b.min && f.bytes <= b.max, `${specId}: ${f.bytes} bytes, inside ${b.min}–${b.max}`);
@@ -87,6 +88,7 @@ meets('tnpsc-group4-signature', ...Object.values(await make('exam-photo-resizer/
 
 // OJAS: the narrow 10–15 KB range.
 for (const id of ['gujarat-ojas-photo', 'gujarat-ojas-signature']) meets(id, ...Object.values(await make('exam-photo-resizer/gujarat-ojas/', id)));
+for (const id of ['gpsc-photo', 'gpsc-signature']) meets(id, ...Object.values(await make('exam-photo-resizer/gpsc/', id)));
 
 // Visas: square US photo inside the compression floor and 240 kB; no background edit.
 meets('us-visa-photo', ...Object.values(await make('us-visa-photo/', 'us-visa-photo')));

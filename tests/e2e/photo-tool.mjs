@@ -195,6 +195,8 @@ await page.locator('[data-result]').waitFor({ state: 'visible' });
 const checkText = await page.locator('[data-checks]').innerText();
 ok(/Too big: [\d.]+ KB\. Must be 10 to 200 KB\./.test(checkText), `Check my file explains a big file: ${checkText.split('\n').find((l) => /Too big/.test(l))}`);
 ok((await page.locator('[data-verdict]').getAttribute('data-tone')) === 'fail', 'the verdict says fail');
+// The live region is written just after the result shows; wait for it rather than race it.
+await page.waitForFunction(() => /problem/.test(document.querySelector('[data-live]')?.textContent ?? ''), null, { timeout: 5000 }).catch(() => {});
 ok(/problem/.test(await page.locator('[data-live]').innerText()), 'the result is announced to screen readers');
 ok(/Pixels: 4000 × 3000 pixels/.test(checkText), 'Check my file reports the pixel size');
 ok(/Wrong shape: this picture is wide, but a photo here should be tall/.test(checkText), 'Check my file flags a landscape picture given as a photo');

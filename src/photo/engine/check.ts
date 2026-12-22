@@ -1,7 +1,7 @@
 // "Check my file": compares a finished file with the rules and explains each result in plain English.
 import type { ImageFacts } from './bytes.ts';
 import type { Plan } from './plan.ts';
-import { safeBytes, kbRangeText } from './plan.ts';
+import { safeBytes, kbRangeText, MIN_PRINT_WIDTH } from './plan.ts';
 
 export type Verdict = 'pass' | 'fail' | 'warn';
 
@@ -37,10 +37,13 @@ export function checkFile(facts: ImageFacts, plan: Plan): CheckResult[] {
     const { max } = plan.kb;
     const min = plan.kb.min ?? 0;
     const safe = safeBytes(plan.kb);
-    const must = `Must be ${kbRangeText(plan.kb)}.`;
+    const must = plan.kbMinOurs ? `Must be up to ${max} KB.` : `Must be ${kbRangeText(plan.kb)}.`;
     const size = kbText(facts.bytes);
     if (facts.bytes > max * 1024) {
       out.push({ rule: 'size', verdict: 'fail', message: `Too big: ${size}. ${must}` });
+    } else if (facts.bytes < min * 1000 && plan.kbMinOurs) {
+      // Our own floor (US visa: 20:1 compression at the planned size), not the notice's number.
+      out.push({ rule: 'size', verdict: 'warn', message: `Small: ${size}. Our choice is at least ${min} KB, so the picture is not squeezed past the compression limit. It may still be accepted. ${must}` });
     } else if (facts.bytes < min * 1000) {
       out.push({ rule: 'size', verdict: 'fail', message: `Too small: ${size}. ${must}` });
     } else if (facts.bytes > safe.max || facts.bytes < safe.min) {
@@ -53,6 +56,10 @@ export function checkFile(facts: ImageFacts, plan: Plan): CheckResult[] {
     } else {
       out.push({ rule: 'size', verdict: 'pass', message: min ? `Size: ${size}, inside ${kbRangeText(plan.kb)}.` : `Size: ${size}, under ${max} KB.` });
     }
+  }
+
+  if (plan.printSize && facts.width && facts.width < MIN_PRINT_WIDTH) {
+    out.push({ rule: 'pixels', verdict: 'warn', message: `Narrow: ${facts.width} pixels wide. Under ${MIN_PRINT_WIDTH} pixels, details may be hard to see. The notice sets no pixel size.` });
   }
 
   const w = facts.width, h = facts.height;

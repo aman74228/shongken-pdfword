@@ -3,7 +3,7 @@
 // Nothing here sends data anywhere. Pictures are released when you start again or leave.
 import type { PhotoSpec } from '../../data/photo-specs';
 import { readFacts, sniff } from '../engine/bytes.ts';
-import { planFor, planForCustom, isInk, customProblems, SCAN_LONG_EDGE, type Plan, type CustomSettings } from '../engine/plan.ts';
+import { planFor, planForCustom, isInk, customProblems, SCAN_LONG_EDGE, MIN_PRINT_WIDTH, type Plan, type CustomSettings } from '../engine/plan.ts';
 import { checkFile, kbText, summary, type CheckResult } from '../engine/check.ts';
 import { encodeToTarget } from '../engine/target.ts';
 import { cleanSignature, inkBounds } from '../engine/signature.ts';
@@ -570,7 +570,8 @@ export function initPhotoTool(root: HTMLElement) {
       let minScale = 1;
       if (plan.keepAspect) minScale = 0.125; // no pixel rule: down to a 200-pixel long edge before giving up
       else if (!plan.exactPx && plan.minPx) minScale = Math.min(1, Math.max(plan.minPx.width / W, plan.minPx.height / H));
-      else if (plan.printSize) minScale = 0.5; // down to 150 DPI; the DPI follows, so the print size stays
+      // Down to 150 DPI and never under 200 pixels wide; the DPI follows, so the print size stays.
+      else if (plan.printSize) minScale = Math.min(1, Math.max(0.5, MIN_PRINT_WIDTH / W));
       const r = await encodeToTarget((q, s) => canvasToBytes(at(s), plan.format, q), { format: plan.format, kb: plan.kb, dpi: plan.dpi, minScale, dpiFollowsScale: plan.printSize });
       scaled.forEach((x) => { x.width = 0; });
       if (job !== busy) return;

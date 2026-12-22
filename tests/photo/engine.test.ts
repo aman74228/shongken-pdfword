@@ -312,3 +312,21 @@ test('TNPSC strip takes the bottom 55 of 170 pixels and the notice’s file name
   assert.equal(p.fileName, 'Photograph.jpg');
   assert.equal(planFor(specById('tnpsc-group4-signature')!).fileName, 'Signature.jpg');
 });
+
+test('US visa: a file under our compression floor is a warning, not a fail', () => {
+  const p = planFor(specById('us-visa-photo')!);
+  assert.equal(p.kbMinOurs, true);
+  const r = checkFile({ kind: 'jpg', bytes: 40_000, width: 600, height: 600 }, p).find((x) => x.rule === 'size')!;
+  assert.equal(r.verdict, 'warn');
+  assert.match(r.message, /Our choice/);
+  const big = checkFile({ kind: 'jpg', bytes: 250_000, width: 600, height: 600 }, p).find((x) => x.rule === 'size')!;
+  assert.equal(big.verdict, 'fail');
+});
+
+test('printed-size presets warn under 200 pixels wide', () => {
+  const p = planFor(specById('gujarat-ojas-photo')!);
+  const narrow = checkFile({ kind: 'jpg', bytes: 12_000, width: 180, height: 250 }, p);
+  assert.ok(narrow.some((x) => x.rule === 'pixels' && x.verdict === 'warn'));
+  const fine = checkFile({ kind: 'jpg', bytes: 12_000, width: 307, height: 427 }, p);
+  assert.ok(!fine.some((x) => x.verdict !== 'pass'), JSON.stringify(fine));
+});

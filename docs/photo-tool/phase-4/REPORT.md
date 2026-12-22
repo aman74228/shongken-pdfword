@@ -106,3 +106,45 @@ Screens: `d-tnpsc.png`, `d-tnpsc-strip.png`, `phone-tnpsc.png`, `phone-ojas.png`
 - GPSC (file or host needed), DSSSB (no sizes in the notice), UPSSSC (no open notice), Canada, OCI, voter ID, IELTS, TOEFL, GRE, GMAT, Schengen.
 - Lighthouse not re-run on the five new pages (same template as pages scoring 100).
 - The TNPSC photo should come from a studio, as the notice says. The tool sizes it and adds the strip; it does not replace the studio photo.
+
+## Round 3 (22 Dec 2026)
+
+### GPSC shipped
+
+`/exam-photo-resizer/gpsc/`, from GPSC-OJAS "Instructions and process for how to apply" (`HowToApply.pdf`, page 11): photo 5 × 3.6 cm, signature 2.5 × 7.5 cm, "file size must be 15 KB".
+
+Flags:
+- "Must be 15 KB" with no minimum: we read it as **up to 15 KB** (an exact 15 KB file is not practical). The page explains this.
+- The guide is undated; its screenshots show a 2017-18 advertisement.
+- It names no file type. We make a JPG, as OJAS asks.
+- Same centimetres as OJAS, but OJAS asks for 10–15 KB. Each page points to the other.
+
+### TNPSC addenda
+
+11A and 11C read: no change to dates or photo rules. Applications closed on 05.11.2026. The page stays live with no closing date, for the next Group 4 notice.
+
+### Fixes
+
+- **US visa 53 KB floor** is now labelled "Our choice" and only **warns** in Check my file. The summary shows the State Department's own limit, "up to 240 KB". Over 240 KB still fails.
+- **Printed-size presets (OJAS, GPSC)** never shrink below **200 pixels wide**, and Check my file warns under 200.
+- WebKit test: the screen-reader check now waits for the announcement instead of racing it.
+
+### Lighthouse, mobile, Cloudflare build with indexing on
+
+| Page | Perf | A11y | Best practices | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| uk-visa-photo | 100 | 100 | 100 | 100 | 1.1 s | 0 |
+| us-visa-photo | 100 | 100 | 100 | 100 | 1.1 s | 0 |
+| sat-photo-requirements | 100 | 100 | 100 | 100 | 1.1 s | 0 |
+| tnpsc-group-4 | 100 | 100 | 100 | 100 | 1.1 s | 0 |
+| gujarat-ojas | 100 | 100 | 100 | 100 | 1.1 s | 0 |
+| gpsc | 100 | 100 | 100 | 100 | 1.1 s | 0 |
+
+### Checks
+
+Specs 97 pass, unit 127 pass, `astro check` 0 errors, SEO audit 40 pages 0 problems. `photo-phase4`, `photo-pages`, `photo-tool`, `photo-extras` and `photo-a11y` all pass in Chromium, Firefox and WebKit, plus phone. No requests leave the site.
+
+### Still not done
+
+DSSSB (no sizes in 06/2026), UPSSSC (no open notice), Canada, OCI, voter ID, IELTS, TOEFL, GRE, GMAT, Schengen.
+

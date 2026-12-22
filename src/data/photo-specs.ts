@@ -117,6 +117,18 @@ const OJAS_PAGE = {
   noticeYear: 'undated' as const,
   checked: '2026-12-22',
 };
+const GPSC_GUIDE = {
+  url: 'https://gpsc-ojas.gujarat.gov.in/Images/HowToApply.pdf',
+  document: 'GPSC-OJAS “Instructions and process for how to apply”, Gujarat Public Service Commission',
+  page: 'Page 11 of 21',
+  noticeYear: 'undated' as const,
+  checked: '2026-12-22',
+};
+const GPSC_NOTES = [
+  'The guide says the file size “must be 15 KB” and gives no minimum. We read it as up to 15 KB.',
+  'The guide carries no date; its screenshots show a 2017-18 advertisement. Check the advertisement for your post too.',
+  'The guide names no file type. We make a JPG, the type the OJAS upload page asks for.',
+];
 const US_DIGITAL = {
   url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html',
   document: 'Digital Image Requirements, U.S. Department of State (travel.state.gov)',
@@ -1027,6 +1039,37 @@ export const photoSpecs: PhotoSpec[] = [
           'Sized such that the head is between 1 inch and 1 3/8 inches (22 mm and 35 mm) or 50% and 69% of the image’s total height from the bottom of the chin to the top of the head. … Taken within the last 6 months … Taken in front of a plain white or off-white background … Eyeglasses are no longer allowed in new visa photos, except in rare circumstances when eyeglasses cannot be removed for medical reasons … The acceptance of your digital image or photo is at the discretion of the U.S. embassy or consulate where you apply.',
       },
     ],
+  },
+  // ---------------------------------------------------------------- GPSC
+  {
+    id: 'gpsc-photo',
+    examId: 'gpsc',
+    examName: 'GPSC',
+    upload: 'photo',
+    label: 'Photo',
+    size: { width: 3.6, height: 5, unit: 'cm' },
+    kb: { max: 15 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: ['Photo 5 cm tall and 3.6 cm wide.', 'File size up to 15 KB.'],
+    status: 'confirmed',
+    notes: GPSC_NOTES,
+    sources: [{ ...GPSC_GUIDE, quote: '28. Please upload the photograph in this section with the given dimension i.e. 5 cm x 3.6 cm and file size must be 15 KB.' }],
+  },
+  {
+    id: 'gpsc-signature',
+    examId: 'gpsc',
+    examName: 'GPSC',
+    upload: 'signature',
+    label: 'Signature',
+    size: { width: 7.5, height: 2.5, unit: 'cm' },
+    kb: { max: 15 },
+    formats: ['jpg'],
+    nameDateStrip: false,
+    rules: ['Signature 7.5 cm wide and 2.5 cm tall.', 'File size up to 15 KB.'],
+    status: 'confirmed',
+    notes: GPSC_NOTES,
+    sources: [{ ...GPSC_GUIDE, quote: '29. In the upload Signature section upload your signature in the given dimension of 2.5 cm x 7.5 cm with file size must be 15 KB.' }],
   },
 ];
 
