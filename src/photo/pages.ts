@@ -567,7 +567,7 @@ const usVisa: PhotoPage = {
     { q: 'Can you make the background white?', a: 'Not on this page. For visa photos we only crop and size. Take the photo against a plain white or off-white wall.' },
     privacyFaq,
   ],
-  related: ['uk-visa-photo/', 'passport-size-photo/', 'check-photo-for-exam/', 'jpg-to-pdf/'],
+  related: ['uk-visa-photo/', 'sat-photo-requirements/', 'passport-size-photo/', 'check-photo-for-exam/'],
 };
 
 const sat: PhotoPage = {

@@ -67,8 +67,8 @@ for (const width of [390, 1440]) {
 }
 
 // Every page (Phase 2), empty state, with the FAQ opened and the requirements table in view.
-const pages = ['exam-photo-resizer/neet/', 'exam-photo-resizer/sbi-clerk/', 'exam-photo-resizer/ssc/', 'passport-size-photo/', 'pan-card-photo-resize/',
-  'resize-image-in-kb/', 'resize-image-to-20kb/', 'signature-resize/', 'photo-and-signature-resize/', 'check-photo-for-exam/'];
+const { PHOTO_PAGES } = await import('../../src/photo/pages.ts');
+const pages = PHOTO_PAGES.map((p) => p.path); // every photo page (Phase 5)
 for (const width of [390, 1440]) {
   const page = await (await browser.newContext({ viewport: { width, height: 900 } })).newPage();
   for (const path of pages) {

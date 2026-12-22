@@ -66,3 +66,25 @@ One fix came from this: the Download button had no `href`, so SEO scored 92. It 
 - Print sheet not test-printed at a photo lab.
 
 Merge plan for after the domain move: `CHECKLIST.md` in this folder.
+
+## Full checks (22 Dec 2026)
+
+No new presets in this round. All checks below pass.
+
+| Check | What it proves | Result |
+|---|---|---|
+| `tests/e2e/photo-all-presets.mjs` (new) | Every one of the 32 presets, from its own page, makes a file that opens as a picture and passes Check my file against the notice | 32 of 32, in Chromium, Firefox and WebKit |
+| Network log (same test) | No request goes to another site. No POST, PUT, beacon or request body. After a picture is chosen, only the site's own script and engine files load | 288 requests, all clean, in all three browsers |
+| `tests/e2e/photo-a11y.mjs` (now all 24 photo pages, was 10) | axe WCAG 2.2 AA at 390 and 1440 px, keyboard use, focus, screen-reader announcements | pass, in all three browsers |
+| `tests/photo-site-audit.py` (new) | The sitemap lists every public page and only built pages. `robots.txt` is right for INDEXABLE on and off. Every photo page has WebApplication (free), HowTo, BreadcrumbList and FAQPage data, its breadcrumbs resolve, its FAQ data matches the questions shown, and it has no rating markup. Every photo page has the independence line and source links, and is reachable from the home page | pass on the GitHub build and the Cloudflare build |
+| `tests/seo-audit.py` | Unique titles, descriptions, H1s and canonicals. Internal links and assets resolve. Link text says where it goes | 40 pages, 0 problems |
+| `photo-pages`, `photo-tool` (and phone), `photo-extras`, `photo-phase4` | Page content and the full tool flow | pass, in all three browsers |
+| PDF site: `a11y`, `phones`, `page-tools` | Shared header and footer did not break the PDF site | pass |
+| Unit and spec tests, `astro check` | Engine rules; every preset has an official source, quote and check date | 127 + 97 pass, 0 errors |
+| Lighthouse, mobile, Cloudflare build | Six newest pages | 100 / 100 / 100 / 100 (run on 22 Dec) |
+
+Found and fixed:
+- `/sat-photo-requirements/` was an orphan: no other page linked to it. It is now linked from the US visa page.
+- `photo-tool.mjs` on WebKit read the screen-reader message a moment too early. It now waits.
+
+Merge plan: `CHECKLIST.md`. Important: `deploy.yml` deploys every push to `main` to GitHub Pages. It must be switched off or changed before merging, or the merge will rebuild the old github.io copy over its redirect pages.
