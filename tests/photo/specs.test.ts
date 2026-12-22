@@ -16,6 +16,7 @@ const OFFICIAL = [
   /^sbi\.bank\.in$/,
   /^(www\.)?ibps\.in$/,
   /^(www\.)?sbi\.co\.in$/,
+  /^www\.gov\.uk$/, // UK government (visa photo rules)
 ];
 
 const today = new Date().toISOString().slice(0, 10);
@@ -65,7 +66,9 @@ for (const s of photoSpecs) {
     if (!s.kb) return;
     const text = s.sources.map((x) => x.quote).join(' ');
     for (const n of [s.kb.min, s.kb.max].filter((n): n is number => n !== undefined)) {
-      assert.ok(new RegExp(`\\b${n}\\s*k[bB]`).test(text) || new RegExp(`\\b${n}\\b`).test(text), `${n} kB not found in any quote`);
+      // A limit written in MB ("6MB") is stored as kB × 1000.
+      const mb = n % 1000 === 0 && new RegExp(`\\b${n / 1000}\\s*MB`).test(text);
+      assert.ok(mb || new RegExp(`\\b${n}\\s*[kK][bB]`).test(text) || new RegExp(`\\b${n}\\b`).test(text), `${n} kB not found in any quote`);
     }
   });
 }

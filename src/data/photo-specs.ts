@@ -815,6 +815,40 @@ export const photoSpecs: PhotoSpec[] = [
     notes: ['The portal gives only a top limit (20 KB), with no minimum and no pixel size.'],
     sources: [GDS_PAGE],
   },
+  // ---------------------------------------------------------------- UK visa
+  {
+    id: 'uk-visa-photo',
+    examId: 'uk-visa',
+    examName: 'UK visa',
+    upload: 'photo',
+    label: 'Digital photo',
+    minPx: { width: 600, height: 750, unit: 'px' },
+    kb: { min: 50, max: 6000 },
+    formats: ['jpg'],
+    background: 'light',
+    colour: 'colour',
+    nameDateStrip: false,
+    rules: [
+      'Colour photo, at least 600 pixels wide and 750 pixels tall, upright (portrait).',
+      'At least 50 KB and no more than 6 MB, JPG or JPEG.',
+      'Plain light-coloured background, in clear contrast to you. Whole head and the top of your shoulders only.',
+      'Face the camera, eyes open, mouth closed, plain expression. No shadows, no red eye.',
+      'Not mirrored or flipped, and not changed by software or filters. Not the photo from your passport.',
+    ],
+    status: 'confirmed',
+    notes: ['The UK page writes the top limit as 6MB. We count it as 6,000 KB.'],
+    sources: [
+      {
+        url: 'https://www.gov.uk/guidance/how-to-take-a-photo-for-a-visa-application-or-permission',
+        document: 'Take a photo of your face for a visa application or permission, GOV.UK (UK Visas and Immigration)',
+        page: 'Web page',
+        noticeYear: 2026,
+        checked: '2026-12-22',
+        quote:
+          'Your photo must not be altered by computer software or through other means (for example, by adding a filter). … Your photo must be: at least 600 pixels wide and 750 pixels tall at least 50KB and no more than 6MB a jpg or jpeg file vertically orientated Your photo must not be mirrored or flipped. … be taken against a plain light-coloured background be in clear contrast to the background not have ‘red eye’ show your whole head and the top of your shoulders only … be the same photo of you that is in your passport or identity card',
+      },
+    ],
+  },
 ];
 
 export function specsForExam(examId: string): PhotoSpec[] {

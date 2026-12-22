@@ -17,7 +17,7 @@ Plain-English wrap-up for Aman. Branch `photo-tool` (not merged into `main`).
 4. Print sheets only for paper photos (passport, PAN).
 5. White background uses MediaPipe (Apache-2.0), not the AGPL library.
 6. Rejection reasons list only what the notices say; unsourced ones were removed.
-7. Wave 2 and Wave 3 presets were **not** shipped: no official source could be reached (rule 12).
+7. Phase 4: only the UK visa preset shipped. The other Wave 2 and Wave 3 sites block us or need login, so those presets wait (rule 12). See `phase-4/REPORT.md`.
 
 ## Results
 
@@ -25,7 +25,7 @@ All tests pass in Chromium, Firefox and WebKit. Lighthouse mobile 100 in all fou
 
 ## What does not work yet
 
-- Wave 2 and Wave 3 presets (network blocked; how to unblock is in `phase-5/REPORT.md`).
+- Wave 2 and Wave 3 presets other than UK visa (sites block us; list in `phase-4/REPORT.md`).
 - White background untested in real Firefox and on low-end Android.
 - No real-phone or photo-lab print test yet.
 - No UPSC or RRB page.

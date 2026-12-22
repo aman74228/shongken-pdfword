@@ -119,6 +119,11 @@ export function planFor(spec: PhotoSpec): Plan {
     height = Math.round(width / ratio);
     if (height > spec.maxPx.height) { height = spec.maxPx.height; width = Math.round(height * ratio); }
     ourChoice.push(`${width} × ${height} pixels: the largest size allowed, in the middle of the allowed shape.`);
+  } else if (spec.minPx && !spec.maxPx && spec.upload === 'photo') {
+    // Only a minimum (UK visa): one and a half times the minimum, in the same shape.
+    width = Math.round(spec.minPx.width * 1.5);
+    height = Math.round(spec.minPx.height * 1.5);
+    ourChoice.push(`${width} × ${height} pixels: above the minimum of ${spec.minPx.width} × ${spec.minPx.height}, in the same shape. The notice sets no exact size, so this is our choice.`);
   } else if (spec.upload === 'photo') {
     ({ width, height } = NTA_PHOTO);
     ourChoice.push(`${width} × ${height} pixels (passport shape, 3.5 : 4.5). The notice gives no pixel size, so this is our choice.`);

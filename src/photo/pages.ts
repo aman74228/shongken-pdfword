@@ -395,6 +395,42 @@ const pan: PhotoPage = {
   related: ['passport-size-photo/', 'resize-image-in-kb/', 'signature-resize/', HUB],
 };
 
+const ukMin = (() => { const m = S('uk-visa-photo').minPx!; return `${m.width} × ${m.height} pixels`; })();
+const ukVisa: PhotoPage = {
+  path: 'uk-visa-photo/',
+  name: 'UK visa photo',
+  pageTitle: 'UK visa photo size: pixels, KB and rules | Shongken',
+  description: `UK visa digital photo: at least ${ukMin}, ${kb('uk-visa-photo')}, JPG, light background. Size yours free in your browser.`,
+  h1: 'UK visa photo size and resizer',
+  lede: `For a UK visa application, the digital photo must be at least ${ukMin}, ${kb('uk-visa-photo')}, as a JPG. We make it ${px('uk-visa-photo')}.`,
+  tool: { exam: 'uk-visa', lockExam: true },
+  tableExams: ['uk-visa'],
+  howTitle: 'Make your UK visa photo in five steps',
+  steps: [
+    { title: 'Ask someone to take it', text: 'The UK guidance says another person taking the photo lowers the chance of rejection. Use a plain light-coloured wall and even light.' },
+    { title: 'Choose it here', text: 'JPG, PNG, WebP and HEIC all work. Use a new photo, not the one in your passport.' },
+    { title: 'Fit your head and shoulders', text: 'Your whole head and the top of your shoulders only, facing the camera.' },
+    { title: 'Make the file', text: 'We crop and size it. We do not add filters, flip it or change the background, because the guidance says the photo must not be altered.' },
+    { title: 'Upload it to your application', text: 'Check the photo on the application screen before you continue.' },
+  ],
+  rejectTitle: 'Why UK visa photos get rejected',
+  rejections: [
+    `Smaller than ${ukMin}, or a file size outside ${kb('uk-visa-photo')}.`,
+    'A filter, editing, or a mirrored or flipped photo.',
+    'A background that is not plain and light, or shadows on your face or behind you.',
+    'The same photo as in your passport, or a photo of a photo.',
+  ],
+  faqs: [
+    { q: 'What size is a UK visa photo in pixels?', a: `At least ${ukMin}, upright. The guidance sets no exact size, so we make it ${px('uk-visa-photo')}, in the same shape as the minimum.` },
+    { q: 'What file size does a UK visa photo need?', a: `The file must be ${kb('uk-visa-photo')}, as a JPG or JPEG. The guidance writes the top limit as 6MB.` },
+    { q: 'Can I make the background white here?', a: 'Not on this page. The UK guidance says the photo must not be altered by software, so we only crop and size it. Take the photo against a plain light-coloured wall instead.' },
+    { q: 'Can I wear glasses?', a: 'Only if you have to. They cannot be sunglasses or tinted, and your eyes must be clear, with no glare, reflection or shadow.' },
+    { q: 'Is the UK passport photo the same?', a: 'This page is for visa and permission applications only. UK passport photos have their own rules on GOV.UK.' },
+    privacyFaq,
+  ],
+  related: ['passport-size-photo/', 'check-photo-for-exam/', 'resize-image-in-kb/', 'jpg-to-pdf/'],
+};
+
 // ---------------------------------------------------------------- KB pages, signature, photo + signature, check
 
 const kbSteps = (n?: number) => [
@@ -523,7 +559,7 @@ const check: PhotoPage = {
 
 export const PHOTO_PAGES: PhotoPage[] = [
   hub, neet, jee, cuet, gate, ssc, gds, sbi, ibps,
-  passport, pan, kbAny, kbPage(20, 'Good for signatures and bank exam photos.'), kbPage(50, 'Good for most exam photos.'), kbPage(100, 'Good for NEET and JEE signatures and larger photos.'),
+  passport, pan, ukVisa, kbAny, kbPage(20, 'Good for signatures and bank exam photos.'), kbPage(50, 'Good for most exam photos.'), kbPage(100, 'Good for NEET and JEE signatures and larger photos.'),
   signature, photoSig, check,
 ];
 

@@ -12,7 +12,8 @@ import { sheetLayout, PAPER_NAMES, SHEET_DPI, type Paper } from '../engine/sheet
 import { setJpegDpi } from '../engine/bytes.ts';
 
 /** Exams whose notice forbids software edits beyond crop and size. */
-const NO_BACKGROUND_EDIT = new Set(['indian-passport']);
+// Their rules say the photo must not be altered by software.
+const NO_BACKGROUND_EDIT = new Set(['indian-passport', 'uk-visa']);
 import {
   openPicture, release, drawView, coverScale, turnedSize, canvasToBytes, makeCanvas, OpenError,
   type Source, type View,

@@ -45,6 +45,14 @@ ok(await page.locator('[data-bg-box]').isVisible(), 'white background is offered
 await page.goto(base + 'passport-size-photo/');
 await open('passport-size-photo/');
 ok(!(await page.locator('[data-bg-box]').isVisible()), 'white background is not offered for the passport photo');
+// UK visa: no background edit (its guidance forbids software edits); the file meets the minimums.
+await open('uk-visa-photo/');
+ok(!(await page.locator('[data-bg-box]').isVisible()), 'white background is not offered for the UK visa photo');
+{
+  const f = readFacts(await make());
+  ok(f.kind === 'jpg' && f.width >= 600 && f.height >= 750 && f.width < f.height, `UK visa photo is an upright JPG of at least 600 × 750 (${f.width} × ${f.height})`);
+  ok(f.bytes >= 50 * 1024 && f.bytes <= 6_000_000, `UK visa photo is 50 KB to 6 MB (${f.bytes} bytes)`);
+}
 await open('exam-photo-resizer/neet/', realPhoto);
 await page.locator('[data-bg]').check();
 await page.waitForFunction(() => !document.querySelector('[data-bg]').disabled, null, { timeout: 60000 });
