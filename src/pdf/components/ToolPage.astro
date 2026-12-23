@@ -29,11 +29,6 @@ interface Props {
   faqs: { q: string; a: string }[];
 }
 const p = Astro.props;
-const nav = [
-  { href: url(''), label: 'Home' },
-  { href: '#how', label: 'How to use' },
-  { href: '#questions', label: 'Questions' },
-];
 const pageUrl = new URL(url(p.path), SITE_URL).href;
 const homeUrl = new URL(url(''), SITE_URL).href;
 const jsonLd = [
@@ -67,7 +62,7 @@ const jsonLd = [
   <slot name="head" slot="head" />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <Header product="Shongken" links={nav} />
+  <Header questions={'#questions'} />
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">

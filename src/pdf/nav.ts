@@ -44,6 +44,25 @@ export const PHOTO_LINKS = [
   { slug: 'check-photo-for-exam', name: 'Check photo for exam' },
 ];
 
+/** The shared header's "Photo tools" menu (Aman, 23 Dec 2026). Every slug must be a page in src/photo/pages.ts. */
+export const HEADER_PHOTO_TOOLS = [
+  { slug: 'exam-photo-resizer', name: 'Exam photo resizer' },
+  { slug: 'passport-size-photo', name: 'Passport size photo' },
+  { slug: 'signature-resize', name: 'Signature resize' },
+  { slug: 'resize-image-in-kb', name: 'Resize image in KB' },
+  { slug: 'check-photo-for-exam', name: 'Check my photo' },
+];
+export const HEADER_POPULAR = [
+  { slug: 'exam-photo-resizer/neet', name: 'NEET' },
+  { slug: 'exam-photo-resizer/jee-main', name: 'JEE Main' },
+  { slug: 'exam-photo-resizer/ssc', name: 'SSC' },
+  { slug: 'exam-photo-resizer/gds', name: 'GDS' },
+  { slug: 'exam-photo-resizer/tnpsc-group-4', name: 'TNPSC Group 4' },
+  { slug: 'exam-photo-resizer/gujarat-ojas', name: 'OJAS' },
+  { slug: 'us-visa-photo', name: 'US visa' },
+  { slug: 'uk-visa-photo', name: 'UK visa' },
+];
+
 export function footerGroups(): LinkGroup[] {
   const link = (t: { slug: string; name: string }) => ({ href: url(`${t.slug}/`), label: t.name });
   return [

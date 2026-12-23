@@ -7,13 +7,16 @@ import FilePicker from '../pdf/components/FilePicker.astro';
 import RouteDiagram from '../pdf/components/RouteDiagram.astro';
 import { url } from '../lib/url';
 import { SITE_URL } from '../../site.config.mjs';
-import { PAGE_TOOLS, footerGroups } from '../pdf/nav';
+import { PAGE_TOOLS, HEADER_POPULAR, footerGroups } from '../pdf/nav';
 
-const nav = [
-  { href: '#tools', label: 'Tools' },
-  { href: '#privacy', label: 'Privacy' },
-  { href: '#questions', label: 'Questions' },
+// "Photos and signatures for forms" (Aman, 23 Dec 2026): the four main photo tools.
+const photoTools = [
+  { slug: 'exam-photo-resizer', name: 'Exam photo resizer', tag: 'Exams', tone: 'lavender', blurb: 'Make the photo and signature each exam form asks for: the right pixels, KB and shape.' },
+  { slug: 'passport-size-photo', name: 'Passport size photo', tag: 'Print', tone: 'word', blurb: 'Crop to the passport size, then print a sheet of copies at any photo shop.' },
+  { slug: 'signature-resize', name: 'Signature resize', tag: 'Ink', tone: 'pdf', blurb: 'Turn a photo of your signature on paper into a clean, sharp file for a form.' },
+  { slug: 'resize-image-in-kb', name: 'Resize image in KB', tag: 'KB', tone: 'lavender', blurb: 'Bring any picture under a KB limit without squashing or stretching it.' },
 ];
+
 
 const keeps = [
   { text: 'हिन्दी', lang: 'hi', tone: 'pdf' },
@@ -53,7 +56,7 @@ const faqs = [
 
 const home = new URL(url(''), SITE_URL).href;
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shongken PDF', url: home, inLanguage: 'en', description: 'Free Word and PDF tools that run in your browser. Files never leave your device.' },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shongken', url: home, inLanguage: 'en', description: 'Free Word, PDF and photo tools that run in your browser. Files never leave your device.' },
   {
     '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Shongken PDF', url: home,
     applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in a web browser)',
@@ -64,11 +67,11 @@ const jsonLd = [
 ];
 ---
 <Base
-  title="Shongken PDF: Word to PDF and PDF to Word in your browser"
-  description="Convert Word to PDF and PDF to Word right in your browser. Free, no sign-up, and your file never leaves your device."
+  title="Shongken: free Word to PDF, PDF and photo tools"
+  description="Convert Word to PDF and back, edit PDF pages, and resize photos and signatures for exam forms, right in your browser. Free, and your files never leave your device."
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <Header product="Shongken" links={nav} />
+  <Header questions={'#questions'} />
 
   <main id="main">
     <!-- Hero: dark -->
@@ -92,6 +95,39 @@ const jsonLd = [
           <li class="chip chip--word" data-reveal="pop">No sign-up</li>
           <li class="chip chip--pdf" data-reveal="pop">Hindi, Gujarati and ₹</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Photo tools: dark -->
+    <section class="band-dark photos" id="photo-tools" aria-labelledby="photos-title">
+      <div class="wrap">
+        <div class="section-head split" data-reveal-group>
+          <div>
+            <p class="eyebrow" data-reveal>Photo tools</p>
+            <h2 id="photos-title" data-reveal>Photos and signatures for forms</h2>
+          </div>
+          <p class="section-lead muted" data-reveal>
+            Get your photo, signature or thumb impression to the size an exam, ID or visa form asks for. It all happens in your browser, so nothing is uploaded.
+          </p>
+        </div>
+        <ul class="mini-grid photo-grid" data-reveal-group>
+          {photoTools.map((t) => (
+            <li data-reveal="rise">
+              <a class={`mini mini--${t.tone}`} href={url(`${t.slug}/`)}>
+                <span class="mini-types" aria-hidden="true">{t.tag}</span>
+                <span class="mini-name">{t.name}</span>
+                <span class="mini-desc">{t.blurb}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="exam-row" data-reveal-group>
+          <p class="exam-label" id="popular-label" data-reveal>Popular</p>
+          <ul class="exam-chips" aria-labelledby="popular-label">
+            {HEADER_POPULAR.map((e) => <li data-reveal="pop"><a href={url(`${e.slug}/`)}>{e.name}</a></li>)}
+            <li data-reveal="pop"><a class="all" href={url('exam-photo-resizer/')}>All exams <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -424,6 +460,20 @@ const jsonLd = [
   }
   .tool-go span { transition: transform var(--motion-slow) var(--ease); }
   .tool:hover .tool-go span { transform: translateX(4px); }
+
+  .photos { padding-top: var(--space-6); padding-bottom: var(--space-8); }
+  @media (min-width: 1024px) { .mini-grid.photo-grid { grid-template-columns: repeat(4, 1fr); } }
+  .photo-grid .mini { align-content: start; } /* titles line up across cards of different heights */
+  .exam-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); }
+  .exam-label { margin: 0; font-weight: 800; color: var(--color-text); }
+  .exam-chips { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+  .exam-chips a {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--space-2); border-radius: var(--radius-pill);
+    background: var(--color-panel); color: var(--color-text); text-decoration: none; font-weight: 600; font-size: var(--text-small);
+    box-shadow: inset 0 0 0 1px var(--color-panel-line); transition: background-color var(--motion-fast) var(--ease);
+  }
+  .exam-chips a:hover { background: #2a1a48; }
+  .exam-chips a.all { color: var(--color-accent); }
 
   .more-title { margin-top: var(--space-6); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
   .mini-grid { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }

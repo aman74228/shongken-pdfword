@@ -19,11 +19,6 @@ import { PHOTO_PAGES, pageByPath, ogName, type PhotoPage } from '../pages';
 interface Props { page: PhotoPage }
 const { page: p } = Astro.props;
 
-const nav = [
-  { href: url(''), label: 'Home' },
-  { href: url('exam-photo-resizer/'), label: 'Exams' },
-  { href: '#questions', label: 'Questions' },
-];
 const abs = (path: string) => new URL(url(path), SITE_URL).href;
 const parent = p.parent ? pageByPath(p.parent) : undefined;
 const crumbs = [{ name: 'Home', path: '' }, ...(parent ? [{ name: parent.name, path: parent.path }] : []), { name: p.name, path: p.path }];
@@ -71,7 +66,7 @@ const jsonLd = [
 ---
 <Base title={p.pageTitle} description={p.description} ogImage={ogName(p.path)}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <Header product="Shongken" links={nav} />
+  <Header questions={'#questions'} />
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">

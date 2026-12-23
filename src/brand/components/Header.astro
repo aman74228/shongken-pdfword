@@ -1,41 +1,214 @@
 ---
-// Shongken header: product name as plain text in the site font (no logo), in a floating pill.
+// The one Shongken header, on every page (Aman, 23 Dec 2026).
+// Desktop: name · "PDF tools" and "Photo tools" menus · Questions.
+// Phones: name · "Menu", which opens the same links as a full-screen list.
+// The menus are disclosure buttons over plain links (not ARIA menus), so keyboards, screen
+// readers and search engines all see ordinary links. Every link is in the HTML at load.
 import { url } from '../../lib/url';
-interface Props { product: string; links?: { href: string; label: string }[] }
-const { product, links = [] } = Astro.props;
+import { TOOLS, HEADER_PHOTO_TOOLS, HEADER_POPULAR } from '../../pdf/nav';
+
+interface Props {
+  /** Where "Questions" goes: '#questions' on pages with their own FAQ, else the homepage FAQ. */
+  questions?: string;
+}
+const { questions = `${url('')}#questions` } = Astro.props;
+const here = Astro.url.pathname;
+const link = (slug: string, name: string) => ({ href: url(`${slug}/`), name });
+const pdf = TOOLS.map((t) => link(t.slug, t.name));
+const photoTools = HEADER_PHOTO_TOOLS.map((t) => link(t.slug, t.name));
+const popular = HEADER_POPULAR.map((t) => link(t.slug, t.name));
+const cur = (href: string) => (href === here ? 'page' : undefined);
 ---
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="wrap">
     <nav class="pill" aria-label="Main">
-      <a class="name" href={url('')} translate="no">{product}</a>
-      {links.length > 0 && (
-        <ul>
-          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      <a class="name" href={url('')} translate="no">Shongken</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>Menu</button>
+
+      <div class="menu" id="site-menu" data-menu>
+        <div class="menu-top">
+          <a class="name" href={url('')} translate="no">Shongken</a>
+          <button class="close-btn" type="button" data-menu-close>Close</button>
+        </div>
+        <ul class="groups">
+          <li class="group" data-group>
+            <button class="trigger" type="button" aria-expanded="false" aria-controls="menu-pdf" data-trigger>
+              PDF tools <span class="caret" aria-hidden="true"></span>
+            </button>
+            <p class="group-title" aria-hidden="true">PDF tools</p>
+            <div class="drop drop--pdf" id="menu-pdf" hidden data-drop>
+              <ul class="links two" aria-label="PDF tools">
+                {pdf.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.name}</a></li>)}
+              </ul>
+            </div>
+          </li>
+          <li class="group" data-group>
+            <button class="trigger" type="button" aria-expanded="false" aria-controls="menu-photo" data-trigger>
+              Photo tools <span class="caret" aria-hidden="true"></span>
+            </button>
+            <p class="group-title" aria-hidden="true">Photo tools</p>
+            <div class="drop drop--photo" id="menu-photo" hidden data-drop>
+              <div class="cols">
+                <div>
+                  <p class="sub" id="menu-photo-tools">Tools</p>
+                  <ul class="links" aria-labelledby="menu-photo-tools">
+                    {photoTools.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.name}</a></li>)}
+                  </ul>
+                </div>
+                <div>
+                  <p class="sub" id="menu-photo-popular">Popular</p>
+                  <ul class="links chips" aria-labelledby="menu-photo-popular">
+                    {popular.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.name}</a></li>)}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="group group--plain"><a class="plain" href={questions} data-close-on-click>Questions</a></li>
         </ul>
-      )}
+      </div>
     </nav>
   </div>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    const groups = [...header.querySelectorAll<HTMLElement>('[data-group]')];
+    const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+    const openBtn = header.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+    const closeBtn = header.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+    const phone = matchMedia('(max-width: 759.98px)');
+
+    // ---- Desktop dropdowns
+    const setDrop = (g: HTMLElement, open: boolean) => {
+      const t = g.querySelector<HTMLButtonElement>('[data-trigger]');
+      const d = g.querySelector<HTMLElement>('[data-drop]');
+      if (!t || !d) return;
+      t.setAttribute('aria-expanded', String(open));
+      d.hidden = !open;
+    };
+    const closeDrops = (except?: HTMLElement) => groups.forEach((g) => g !== except && setDrop(g, false));
+    for (const g of groups) {
+      const t = g.querySelector<HTMLButtonElement>('[data-trigger]');
+      if (!t) continue;
+      t.addEventListener('click', () => {
+        const open = t.getAttribute('aria-expanded') !== 'true';
+        closeDrops(g);
+        setDrop(g, open);
+      });
+      // Tabbing out of a menu closes it.
+      g.addEventListener('focusout', (e) => {
+        if (!phone.matches && !g.contains(e.relatedTarget as Node | null)) setDrop(g, false);
+      });
+    }
+    document.addEventListener('pointerdown', (e) => {
+      if (!phone.matches && !groups.some((g) => g.contains(e.target as Node))) closeDrops();
+    });
+
+    // ---- Phone: full-screen list
+    let others: Element[] = [];
+    const setMenu = (open: boolean) => {
+      header.toggleAttribute('data-open', open);
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('menu-open', open);
+      // Everything outside the list is out of reach while it is open.
+      if (open) {
+        others = [...document.body.children, ...header.querySelectorAll('.pill > .name, .menu-btn')].filter((el) => el !== header && !el.contains(menu));
+        others.forEach((el) => el.setAttribute('inert', ''));
+        closeBtn.focus();
+      } else {
+        others.forEach((el) => el.removeAttribute('inert'));
+        others = [];
+      }
+    };
+    openBtn.addEventListener('click', () => setMenu(true));
+    closeBtn.addEventListener('click', () => { setMenu(false); openBtn.focus(); });
+    // An on-page link (Questions) closes the list so the page can scroll to it.
+    for (const a of header.querySelectorAll('[data-close-on-click]')) a.addEventListener('click', () => header.hasAttribute('data-open') && setMenu(false));
+    phone.addEventListener('change', () => { closeDrops(); if (header.hasAttribute('data-open')) setMenu(false); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (header.hasAttribute('data-open')) { setMenu(false); openBtn.focus(); return; }
+      const g = groups.find((x) => x.querySelector('[data-trigger]')?.getAttribute('aria-expanded') === 'true');
+      if (g) { setDrop(g, false); g.querySelector<HTMLButtonElement>('[data-trigger]')!.focus(); }
+    });
+  }
+</script>
+
 <style>
-  .site-header { padding-top: var(--space-2); position: relative; z-index: 2; }
+  .site-header { padding-top: var(--space-2); position: relative; z-index: 20; }
   .pill {
+    position: relative;
     display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
     min-height: 56px; padding: 0 var(--space-1) 0 var(--space-3);
     background: var(--color-panel); border-radius: var(--radius-pill);
   }
   .name { color: var(--color-text); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
-  ul { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; }
-  ul a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2);
-    color: var(--color-text-muted); text-decoration: none; font-weight: 500; font-size: var(--text-small);
+  ul { margin: 0; padding: 0; list-style: none; }
+  .groups { display: flex; align-items: center; }
+  .trigger, .plain, .menu-btn, .close-btn {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--space-2);
+    border: 0; background: none; font: inherit; cursor: pointer;
+    color: var(--color-text-muted); text-decoration: none; font-weight: 600; font-size: var(--text-small);
     border-radius: var(--radius-pill); transition: color var(--motion-fast) var(--ease), background-color var(--motion-fast) var(--ease);
   }
-  ul a:hover { color: var(--color-text); background: #2a1a48; }
-  @media (max-width: 480px) {
-    .pill { padding-left: var(--space-2); }
-    ul a { padding: 0 10px; }
-    /* The tools are right below on a phone; keep only the links that fit. */
-    li:first-child { display: none; }
+  .trigger:hover, .plain:hover, .trigger[aria-expanded='true'] { color: var(--color-text); background: #2a1a48; }
+  .caret { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform var(--motion-fast) var(--ease); }
+  .trigger[aria-expanded='true'] .caret { transform: translateY(1px) rotate(-135deg); }
+  .group-title, .menu-top, .menu-btn { display: none; }
+
+  /* Dropdown cards: white, like the file picker, anchored to the right of the pill. */
+  .drop {
+    position: absolute; top: calc(100% + var(--space-1)); right: 0;
+    padding: var(--space-3); border-radius: 24px;
+    background: var(--color-card); color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-card-line), 0 16px 40px rgb(11 9 16 / 0.35);
   }
+  .drop--pdf { width: 420px; }
+  .drop--photo { width: 560px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .sub { margin: 0 0 var(--space-1); padding-left: 12px; font-size: 0.8125rem; font-weight: 800; color: var(--color-ink-muted); }
+  .links.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-1); }
+  .links a {
+    display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px;
+    color: var(--color-ink); text-decoration: none; font-weight: 600; font-size: var(--text-small);
+  }
+  .links a:hover { background: var(--color-lavender); }
+  .links a[aria-current='page'] { background: var(--color-lavender); }
+  .links a:focus-visible { outline-color: var(--color-action); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-1); padding-top: 4px; }
+  .chips a { min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-paper-line); }
+  .chips a:hover, .chips a[aria-current='page'] { background: var(--color-lavender); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .drop:not([hidden]) { animation: drop-in 180ms var(--ease); }
+    @keyframes drop-in { from { opacity: 0; transform: translateY(-6px); } }
+  }
+
+  /* ---- Phones: one Menu button, full-screen list */
+  @media (max-width: 759.98px) {
+    .pill { padding-left: var(--space-2); }
+    .menu-btn { display: inline-flex; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-panel-line); }
+    .menu { display: none; }
+    [data-open] .menu {
+      display: block; position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain;
+      padding: var(--space-2) var(--space-2) var(--space-6); background: var(--color-bg);
+    }
+    .menu-top {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 56px; padding: 0 var(--space-1) 0 var(--space-2); margin-bottom: var(--space-2);
+      background: var(--color-panel); border-radius: var(--radius-pill);
+    }
+    .close-btn { color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-panel-line); }
+    .groups { display: grid; gap: var(--space-2); }
+    .trigger { display: none; }
+    .group-title { display: block; margin: 0 0 var(--space-1); padding-left: var(--space-1); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--color-text); }
+    .drop, .drop[hidden] { display: block; position: static; width: auto; padding: var(--space-2); box-shadow: none; animation: none; }
+    .cols { grid-template-columns: 1fr; gap: var(--space-2); }
+    .links a { min-height: 48px; font-size: var(--text-body); }
+    .chips a { min-height: 44px; }
+    .group--plain .plain { width: 100%; min-height: 56px; padding: 0 var(--space-3); background: var(--color-panel); color: var(--color-text); font-size: var(--text-body); border-radius: 24px; }
+  }
+  :global(html.menu-open) { overflow: hidden; }
 </style>
