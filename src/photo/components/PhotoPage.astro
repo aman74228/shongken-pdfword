@@ -1,0 +1,316 @@
+---
+/**
+ * The layout every photo tool page shares: hero with the preset tool, the requirements table
+ * (from the data file), how-to, rejection reasons, questions, related links and the disclaimer.
+ * Writes WebApplication, HowTo, FAQPage and BreadcrumbList data. No rating markup.
+ */
+import Base from '../../layouts/Base.astro';
+import Header from '../../brand/components/Header.astro';
+import Footer from '../../brand/components/Footer.astro';
+import PhotoTool from './PhotoTool.astro';
+import { url } from '../../lib/url';
+import { SITE_URL } from '../../../site.config.mjs';
+import { footerGroups, TOOLS } from '../../pdf/nav';
+import { photoSpecs, type PhotoSpec } from '../../data/photo-specs';
+import { planFor, kbRangeText } from '../engine/plan';
+import { shortDate } from '../ui/describe';
+import { PHOTO_PAGES, pageByPath, ogName, type PhotoPage } from '../pages';
+
+interface Props { page: PhotoPage }
+const { page: p } = Astro.props;
+
+const nav = [
+  { href: url(''), label: 'Home' },
+  { href: url('exam-photo-resizer/'), label: 'Exams' },
+  { href: '#questions', label: 'Questions' },
+];
+const abs = (path: string) => new URL(url(path), SITE_URL).href;
+const parent = p.parent ? pageByPath(p.parent) : undefined;
+const crumbs = [{ name: 'Home', path: '' }, ...(parent ? [{ name: parent.name, path: parent.path }] : []), { name: p.name, path: p.path }];
+
+// Requirements table rows, straight from the data file.
+const rows = (p.tableExams ?? []).flatMap((id) => photoSpecs.filter((s) => s.examId === id));
+const sizeText = (s: PhotoSpec) => {
+  const plan = planFor(s);
+  const u = (b: { width: number; height: number; unit: string }) => `${b.width} × ${b.height} ${b.unit === 'px' ? 'pixels' : b.unit === 'in' ? 'inch' : b.unit}`;
+  if (s.minPx && s.maxPx) return `${u(s.minPx)} to ${u(s.maxPx)}`;
+  if (s.size) return `${u(s.size)}${s.sizePreferred ? ' (preferred)' : ''}${s.dpi ? ` at ${s.dpi} DPI` : ''}`;
+  return `Not set. We make ${plan.width} × ${plan.height} pixels.`;
+};
+const notices = [...new Set(rows.map((s) => s.nextNotice).filter(Boolean))] as string[];
+
+const link = (path: string) => {
+  const ph = pageByPath(path);
+  if (ph) return { href: url(path), label: ph.name };
+  const t = TOOLS.find((x) => `${x.slug}/` === path);
+  return t ? { href: url(path), label: `${t.name} (Shongken PDF)` } : undefined;
+};
+const related = [...new Set([...p.related, 'jpg-to-pdf/', 'merge-pdf/'])].map(link).filter(Boolean) as { href: string; label: string }[];
+const examLinks = PHOTO_PAGES.filter((x) => x.parent === 'exam-photo-resizer/');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: p.h1, url: abs(p.path),
+    applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (runs in a web browser)',
+    browserRequirements: 'Requires a recent web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    description: p.description,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'HowTo', name: p.howTitle,
+    step: p.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base title={p.pageTitle} description={p.description} ogImage={ogName(p.path)}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header product="Shongken" links={nav} />
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-panel panel">
+        <div class="hero-copy">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            {crumbs.map((c, i) => i < crumbs.length - 1
+              ? <><a href={url(c.path)}>{c.name}</a> <span aria-hidden="true">/</span> </>
+              : <span aria-current="page">{c.name}</span>)}
+          </nav>
+          <h1 id="hero-title" class="title">{p.h1}</h1>
+        </div>
+        <p class="lede">{p.lede}</p>
+        <div class="hero-tool">
+          <PhotoTool {...p.tool} />
+        </div>
+      </div>
+    </section>
+
+    {p.path === 'exam-photo-resizer/' && (
+      <section class="band-light exams" aria-labelledby="exams-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Exams</p>
+            <h2 id="exams-title">Every exam we cover</h2>
+            <p class="muted-ink">Each page has the tool set for that exam, its rules in a table with the source, and its own questions.</p>
+          </div>
+          <ul class="exam-list">
+            {examLinks.map((x) => {
+              const specs = photoSpecs.filter((s) => s.examId === x.tool.exam && s.kb);
+              return (
+                <li>
+                  <a href={url(x.path)}>
+                    <strong>{x.name}</strong>
+                    <span>{specs.map((s) => `${s.label}: ${kbRangeText(s.kb!)}`).join(' · ')}</span>
+                  </a>
+                </li>
+              );
+            })}
+            <li><a href={url('passport-size-photo/')}><strong>Indian passport</strong><span>Photo: 630 × 810 pixels · Print: 3.5 × 4.5 cm</span></a></li>
+            <li><a href={url('pan-card-photo-resize/')}><strong>PAN card</strong><span>Print: 3.5 × 4.5 cm, white background</span></a></li>
+          </ul>
+          <p class="muted-ink small">Not listed: UPSC and RRB. Their upload rules are not on a public page we can read, so we have not added them. Use Custom size with the numbers from your notice.</p>
+        </div>
+      </section>
+    )}
+
+    {rows.length > 0 && (
+      <section class="band-light reqs" id="requirements" aria-labelledby="req-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Requirements</p>
+            <h2 id="req-title">{rows[0].examName} upload rules</h2>
+            {notices.map((n) => <p class="muted-ink">{n}</p>)}
+          </div>
+          <div class="table-wrap" role="region" aria-labelledby="req-title" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Size</th><th scope="col">KB</th><th scope="col">Format</th><th scope="col">Other rules</th><th scope="col">Source</th><th scope="col">Checked</th></tr>
+              </thead>
+              <tbody>
+                {rows.map((s) => (
+                  <tr>
+                    <th scope="row">{s.label}</th>
+                    <td>{sizeText(s)}</td>
+                    <td>{s.kb ? kbRangeText(s.kb) : 'Printed, no file'}</td>
+                    <td>{s.formats.map((f) => f.toUpperCase()).join(', ')}</td>
+                    <td><ul>{[...s.rules, ...(s.notes ?? [])].map((r) => <li>{r}</li>)}</ul></td>
+                    <td>{s.sources.map((src) => <p><a href={src.url} rel="noopener">{src.document}</a>, {src.page}</p>)}</td>
+                    <td>{shortDate(s.sources[0].checked)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class={rows.length || p.path === 'exam-photo-resizer/' ? 'band-dark how' : 'band-light how'} id="how" aria-labelledby="how-title">
+      <div class="wrap how-grid">
+        <div class="section-head">
+          <p class="eyebrow">How to use</p>
+          <h2 id="how-title">{p.howTitle}</h2>
+          <p class="muted">Your picture is worked on inside your browser. It is never uploaded.</p>
+        </div>
+        <ol class="steps">
+          {p.steps.map((s, i) => (
+            <li><span class="num" aria-hidden="true">{i + 1}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {p.rejections && (
+      <section class="band-light reject" aria-labelledby="reject-title">
+        <div class="wrap how-grid">
+          <div class="section-head">
+            <p class="eyebrow">{p.rejectEyebrow ?? 'Avoid these'}</p>
+            <h2 id="reject-title">{p.rejectTitle}</h2>
+          </div>
+          <div>
+            <ul class:list={['reject-list', { 'is-checklist': p.rejectSource }]}>
+              {p.rejections.map((r) => <li>{r}</li>)}
+            </ul>
+            {p.rejectSource && (
+              <p class="reject-source">
+                From <a href={p.rejectSource.url} rel="noopener">{p.rejectSource.label}</a>, checked {p.rejectSource.checked}.
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="band-dark faq" id="questions" aria-labelledby="faq-title">
+      <div class="wrap how-grid">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Questions people ask</h2>
+        </div>
+        <div class="faq-list">
+          {p.faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light more" aria-labelledby="more-title">
+      <div class="wrap how-grid">
+        <div class="section-head">
+          <h2 id="more-title">Related tools</h2>
+        </div>
+        <ul class="related">
+          {related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
+        </ul>
+      </div>
+      <p class="wrap disclaimer">Shongken is independent and not linked to any exam body or government. We take every rule from the exam body’s own notice or website, but notices change: confirm the rules in the official notice before you apply.</p>
+    </section>
+  </main>
+
+  <Footer product="Shongken" groups={footerGroups()} />
+</Base>
+
+<style>
+  section { scroll-margin-top: var(--space-3); }
+  section h2 { font-size: var(--text-h2); line-height: 1.04; letter-spacing: var(--tracking-heading); }
+  .section-head { display: grid; gap: var(--space-2); max-width: 40rem; align-content: start; }
+  .muted-ink { color: var(--color-ink-muted); }
+  .small { font-size: var(--text-small); margin-top: var(--space-3); }
+
+  .hero { padding-top: var(--space-2); }
+  .hero-panel {
+    display: grid; gap: var(--space-2); padding: var(--space-2);
+    grid-template-areas: 'copy' 'tool' 'lede';
+  }
+  .hero-copy { grid-area: copy; }
+  .hero-tool { grid-area: tool; min-width: 0; }
+  .lede { grid-area: lede; color: var(--color-text-muted); max-width: 32em; padding: 0 var(--space-1) var(--space-1); }
+  @media (min-width: 768px) { .hero-panel { padding: var(--space-5); gap: var(--space-3); } .lede { font-size: var(--text-body-lg); padding: 0; } }
+  @media (min-width: 1100px) {
+    .hero-panel {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); grid-template-rows: auto 1fr;
+      grid-template-areas: 'copy tool' 'lede tool'; column-gap: var(--space-6); row-gap: var(--space-3);
+      padding: var(--space-6); align-items: start;
+    }
+    .hero-copy { padding-top: var(--space-3); }
+  }
+  .crumbs { font-size: var(--text-small); color: var(--color-text-muted); margin-bottom: var(--space-1); }
+  @media (max-width: 767px) { .crumbs { display: none; } }
+  .title { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem); line-height: 1; letter-spacing: -0.035em; font-weight: 800; }
+  @media (max-width: 767px) { .title { font-size: 1.75rem; line-height: 1.05; padding: var(--space-1) var(--space-1) 0; } }
+
+  .exams, .reqs { margin-top: var(--space-8); }
+  .how-grid { display: grid; gap: var(--space-5); }
+  @media (min-width: 1024px) { .how-grid { grid-template-columns: 1fr 1.3fr; gap: var(--space-8); } }
+
+  .exam-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); }
+  @media (min-width: 768px) { .exam-list { grid-template-columns: 1fr 1fr; } }
+  .exam-list a {
+    display: grid; gap: 4px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-card);
+    background: #fff; color: var(--color-ink); text-decoration: none; border: 1px solid var(--color-paper-line);
+  }
+  .exam-list a:hover strong { text-decoration: underline; }
+  .exam-list strong { font-size: 1.125rem; }
+  .exam-list span { color: var(--color-ink-muted); font-size: var(--text-small); }
+
+  .table-wrap { margin-top: var(--space-4); overflow-x: auto; border-radius: var(--radius-card); background: #fff; border: 1px solid var(--color-paper-line); }
+  .table-wrap:focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
+  table { border-collapse: collapse; width: 100%; min-width: 960px; font-size: var(--text-small); color: var(--color-ink); }
+  th, td { text-align: left; vertical-align: top; padding: var(--space-2); border-bottom: 1px solid var(--color-paper-line); }
+  thead th { background: var(--color-lavender); font-weight: 700; }
+  tbody th { font-weight: 700; width: 9rem; }
+  td ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+  td p + p { margin-top: 6px; }
+  td a { color: var(--color-action); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .steps li { display: grid; grid-template-columns: 48px 1fr; gap: var(--space-2); }
+  .num {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--color-lavender); color: var(--color-action); font-weight: 800; font-size: 1.25rem;
+  }
+  .steps h3 { font-size: var(--text-h3); padding-top: 8px; }
+  .steps p { margin-top: 4px; }
+  .band-dark .steps p, .band-dark details p { color: var(--color-text-muted); }
+  .band-light .steps p { color: var(--color-ink-muted); }
+
+  .reject-source { margin: var(--space-3) 0 0; font-size: var(--text-small); color: var(--color-ink-muted); }
+  .reject-list.is-checklist li { background: var(--color-lavender); }
+  .reject-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+  .reject-list li {
+    padding: var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--color-pdf-tint, #ffe1db); color: var(--color-ink);
+  }
+
+  .faq-list { border-top: 1px solid var(--color-panel-line); }
+  details { border-bottom: 1px solid var(--color-panel-line); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
+    min-height: 72px; padding: var(--space-2) 0; font-weight: 700; font-size: 1.125rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+'; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--color-lavender); color: var(--color-action); font-size: 1.375rem; font-weight: 500; line-height: 1;
+    transition: transform var(--motion-slow) var(--ease);
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding-bottom: var(--space-3); max-width: 40em; }
+
+  .related { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); align-content: start; }
+  .related a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2); border-radius: 999px;
+    background: #fff; color: var(--color-ink); border: 1px solid var(--color-paper-line); text-decoration: none; font-weight: 600;
+  }
+  .related a:hover { border-color: var(--color-action); }
+  .disclaimer { margin-top: var(--space-5); color: var(--color-ink-muted); font-size: var(--text-small); }
+</style>

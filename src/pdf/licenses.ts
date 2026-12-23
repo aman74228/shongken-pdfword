@@ -62,6 +62,13 @@ export function licences(): { code: Licence[]; fonts: Licence[] } {
     ...tree('coi-serviceworker', 'Lets the Word to PDF converter run in its own isolated space'),
     ...tree('docx-to-pdf-wasm', 'Light Word to PDF engine on the engine test page'),
     ...tree('motion', 'Page animations'),
+    ...tree('@mediapipe/tasks-vision', 'Photo tool: finds the person so the background can be made white, inside your browser'),
+    {
+      name: 'MediaPipe Selfie Segmentation model (selfie_segmenter.tflite)', licence: 'Apache-2.0',
+      use: 'Photo tool: the small model that finds the person in a photo for the white background option',
+      url: 'https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Selfie%20Segmentation.pdf',
+      note: 'By Google (Tingbo Hou, Karthik Raveendran and others), May 2021. Used without changes and served from our own site. The model card states the Apache License, Version 2.0.',
+    },
     ...tree('astro', 'Builds the site', Object.keys(JSON.parse(readFileSync(join(root, 'node_modules/astro/package.json'), 'utf8')).dependencies ?? {})),
   ];
   // jszip is offered under MIT or GPL-3.0; we use it under MIT.

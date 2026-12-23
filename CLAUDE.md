@@ -186,3 +186,59 @@ Begin with Phase 0.
 - **Cloudflare (Phase 6):** `SITE_URL=https://domain npm run build:cloudflare` builds at the root with indexing on. Every build runs `scripts/write-headers.mjs` → `dist/_headers` (strict CSP; COOP/COEP only on `/word-to-pdf/*`). LibreOffice needs `'unsafe-eval'`, so `/word-to-pdf/*` detaches the main CSP (`! Content-Security-Policy`) and sets its own. Loosen the CSP before adding ads. Test locally with `npx wrangler pages dev dist`. Move guide: `docs/phase-6/CHECKLIST.md`.
 - **Contact:** Aman approved showing aman74228@gmail.com on `/contact/`.
 - **Extra checks:** `node tests/e2e/a11y.mjs <url> <browser>` (axe + keyboard) and `node tests/e2e/phones.mjs <url>` (iPhone 15 / Pixel 7 emulation). Results: `docs/phase-6/REPORT.md`.
+
+---
+
+## Photo tool rules
+
+From the photo tool brief (`docs/photo-tool-brief.md`). Work on branch `photo-tool`; never push to `main` or the PDF branch.
+
+
+### Privacy
+1. **Nothing leaves the user's device.** All image work runs in the browser. No uploads, no server, no database, no accounts.
+2. **Store nothing.** No saving photos, names or dates of birth in browser storage. Clear image data from memory when the user leaves or clicks "Start again".
+3. No analytics, trackers or third-party scripts for now. Every library is bundled and served from our own site.
+4. Never commit real people's photos to the repo, including mine or my family's. Test images must be generated or clearly licensed for this use, and listed in `/licenses/`.
+
+### Legal and trust
+5. **Never look official.** Do not use the Government of India emblem, state emblems, or any exam body's logo, colours or seal. Never use words such as "official", "government approved" or "NTA tool". Every page says: "Shongken is independent and not linked to any exam body or government."
+6. **Never promise acceptance.** Do not say "guaranteed", "100% accepted" or "will pass verification". Say what the tool checks, and tell users to confirm with the official notice.
+7. **Honest edits only.** Crop, resize, rotate, compress, brightness, contrast, white background, and adding the name and date only when a notice asks for it. Never change a face, skin, age or features, never smooth or beautify, and never edit text or numbers on ID documents.
+8. Never invent proof: no fake reviews, ratings, user counts, testimonials or "trusted by" claims.
+9. Do not copy competitors' text, layouts, images, icons or code. Learn from their features only.
+10. Licences must allow commercial use (MIT, Apache-2.0, BSD, MPL-2.0, OFL). **No AGPL or GPL**, which rules out `@imgly/background-removal`. Add every package to `/licenses/`.
+
+### Accuracy of exam rules
+11. **Only take requirements from official sources:** the exam body's own notice, information bulletin or website (for example nta.ac.in, ssc.gov.in, upsc.gov.in, ibps.in, indiapost.gov.in), or for visas the government's own page.
+12. **Never take requirements from memory, blogs, coaching sites or competitor tools.** If the official source is not found, the preset does not ship.
+13. Every preset records: the source link, document name, page number, the exact wording quoted, the year of the notice, and the date checked.
+14. If this year's notice is not out yet, say so on the page: "Based on the 2026 notice. We will update when the 2027 notice is out."
+15. Requirements are fetched by you **while building**, never by visitors' browsers. Read only public pages, slowly, one at a time; obey robots.txt, do not log in, and do not bypass captchas or blocks. If a site blocks you, stop and give me the link to download myself.
+
+### Content and SEO
+16. One search intent per page. No doorway pages: a page exists only if its tool is preset to exactly that job and its text is unique to it.
+17. No keyword stuffing. Write for people first.
+
+### Scope
+18. Do not change the PDF tools, their URLs or the domain setup in this branch, except shared components I approve.
+19. Do not add a paywall, watermark or download limit. Full quality is free.
+
+
+### Photo tool working notes (kept up to date by Claude)
+
+- **Branch:** `photo-tool`, created from the PDF work. Never push to `main` or other branches.
+- **Requirements data:** `src/data/photo-specs.ts`. `npm run test:specs` fails if an entry lacks an official source, quote or check date, or cites a non-official domain. Keep kB numbers exactly as the notice writes them.
+- **Fetching notices:** use plain `curl` (a custom User-Agent gets blocked by NTA's CDN). NTA, SSC and UPSC PDFs live on `cdnbbsr.s3waas.gov.in`. GATE and Passport Seva pages need a headless browser to render. SSC, IBPS and RRB reset connections from this server; SBI refuses non-browser downloads: ask Aman for the PDFs.
+- Phase 0 results: `docs/photo-tool/phase-0/REPORT.md`.
+- **Sources folder:** Aman's downloaded notices go in `docs/photo-tool/sources/` (gitignored, never committed). UPSC sizes are behind the upsconline.nic.in login; RRB notices are on regional RRB sites that reset our connection.
+- **Phase 1 code:** engine in `src/photo/engine/` (bytes, plan, check, target, signature, image), UI in `src/photo/ui/` and `src/photo/components/PhotoTool.astro`.
+- **Spec fields:** `sizePreferred` (SBI/IBPS "preferred" pixels and DPI: we make them, Check my file only warns); `kb.min` may be absent (GDS "not exceeding"); DPI is checked only when the notice sets it (`dpiRequired`). Ink uploads (signature, left-thumb, declaration) get the paper clean-up (`isInk`).
+- **Styles for script-built elements** (chips, spec panel) need `:global(...)` in the component's scoped CSS.
+- **Photo checks:** `npm run test:photo`; `node tests/e2e/photo-all-presets.mjs <url> <browser>` (every preset + network log); `python3 -I tests/photo-site-audit.py [dist] [base] [site]` (sitemap, robots, structured data, orphans); `node tests/e2e/photo-tool.mjs <url> <browser> [--phone]`; `node tests/e2e/photo-a11y.mjs <url> <browser>`; screenshots `node tests/e2e/photo-shots.mjs <url> <out-dir>`. Firefox/WebKit may need `node /opt/node22/lib/node_modules/playwright/cli.js install --with-deps firefox webkit` in a fresh container.
+- Phase 1 results and the cross-exam differences: `docs/photo-tool/phase-1/REPORT.md`.
+- **Photo pages (Phase 2):** every page is defined in `src/photo/pages.ts` (text, preset, FAQ, related links) and drawn by `src/photo/components/PhotoPage.astro` via `src/pages/[photo].astro` and `src/pages/exam-photo-resizer/[slug].astro`. Page text takes numbers from the data file through helpers (`kb()`, `px()`, `year()`); never type a number by hand. Footer column: `PHOTO_LINKS` in `src/pdf/nav.ts`. Test: `node tests/e2e/photo-pages.mjs <url> <browser>`. Results: `docs/photo-tool/phase-2/REPORT.md`.
+- **Autonomy (Aman, 21 Dec 2026):** carry on through the remaining photo phases, take decisions alone, and write a report. Push only to `photo-tool`.
+- **Photo extras (Phase 3):** white background in `src/photo/engine/background.ts` (MediaPipe files copied to `public/photo-engine/` by `prepare-engines.mjs`; model committed in `src/photo/models/`), print sheets `sheet.ts`, strip `strip.ts`. Test: `node tests/e2e/photo-extras.mjs <url> <browser> [--photo file.jpg]` (headless Firefox has no WebGL, so the background part is skipped there).
+- **Photo share pictures:** `node scripts/make-photo-og.mjs` → `public/og/photo-*.png` (re-run after changing page titles or data).
+- **Lighthouse:** not in package.json; `npx lighthouse <url> --chrome-flags="--headless=new --no-sandbox"` on the Cloudflare build.
+- **Phase 4:** UK visa, US visa, TNPSC Group 4, Gujarat OJAS, GPSC presets and a SAT checklist page (no preset). Status, flags and missing sources in `docs/photo-tool/phase-4/REPORT.md`. Spec extras: `stripShare` and `fileName` (TNPSC), `compressionMax` (US). A spec with only `minPx` gets 1.5 × the minimum; a cm-only spec (`plan.printSize`) may shrink to 150 DPI (never under `MIN_PRINT_WIDTH`, 200 px) with the DPI following. A kB floor we derive ourselves (`plan.kbMinOurs`, US visa) only warns in Check my file. Test: `node tests/e2e/photo-phase4.mjs <url> <browser>`. Merge plan: `docs/photo-tool/phase-5/CHECKLIST.md`. Summary: `docs/photo-tool/REPORT.md`.

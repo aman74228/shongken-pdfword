@@ -12,3 +12,8 @@ playwright-report/
 .DS_Store
 public/word-to-pdf/lab/fixtures/
 tests/p2w/.nc.mjs
+
+# Official notices Aman downloads for photo-tool research (not published)
+docs/photo-tool/sources/
+public/photo-engine/
+.wrangler/
