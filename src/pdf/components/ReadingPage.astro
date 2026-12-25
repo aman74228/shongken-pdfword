@@ -20,10 +20,6 @@ interface Props {
   updated?: string;
 }
 const p = Astro.props;
-const nav = [
-  { href: url(''), label: 'Home' },
-  { href: `${url('')}#tools`, label: 'Tools' },
-];
 const pageUrl = new URL(url(p.path), SITE_URL).href;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -36,7 +32,7 @@ const jsonLd = {
 ---
 <Base title={p.pageTitle} description={p.description}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <Header product="Shongken" links={nav} />
+  <Header />
   <main id="main">
     <section class="wrap head">
       <div class="panel head-panel">
