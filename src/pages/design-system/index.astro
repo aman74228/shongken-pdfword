@@ -1,0 +1,393 @@
+---
+// The Shongken design system, shown on one page (UI refresh, Phase A). Not for search engines.
+// Sample content on this page is marked as a sample; no real exam rule is shown or implied.
+import Shell from '../../layouts/Shell.astro';
+import Header from '../../brand/ui/Header.astro';
+import Footer from '../../brand/ui/Footer.astro';
+import Icon from '../../brand/ui/Icon.astro';
+import FoldMark from '../../brand/ui/FoldMark.astro';
+import ToolGrid from '../../brand/ui/ToolGrid.astro';
+import PrivacyStrip from '../../brand/ui/PrivacyStrip.astro';
+import Faq from '../../brand/ui/Faq.astro';
+import { TOOLS, GRID_PHOTO_TOOLS, HEADER_POPULAR, TOOL_ICONS } from '../../pdf/nav';
+import { url } from '../../lib/url';
+
+const colours = [
+  { token: 'bg', hex: '#FFFFFF', use: 'Page', on: 'text 17.6:1' },
+  { token: 'surface', hex: '#F7F7F5', use: 'Soft bands, tool options', on: 'text 16.4:1 · muted 5.0:1' },
+  { token: 'surface-2', hex: '#F1F1EF', use: 'Hover, selected chips', on: 'muted 4.7:1' },
+  { token: 'border', hex: '#E9E9E7', use: 'Dividers, card borders', on: 'decorative' },
+  { token: 'border-strong', hex: '#D3D3CF', use: 'Drop zone, hover borders', on: 'decorative' },
+  { token: 'border-input', hex: '#8C8C88', use: 'Text fields (added)', on: '3.4:1 on white' },
+  { token: 'text', hex: '#191919', use: 'Headings, body', on: '17.6:1 on white' },
+  { token: 'text-muted', hex: '#6B6B6B', use: 'Secondary text', on: '5.3:1 on white' },
+  { token: 'accent', hex: '#6E3BEA', use: 'Buttons, links, focus', on: 'white on it 6.0:1' },
+  { token: 'accent-hover', hex: '#5B2BD6', use: 'Button hover', on: 'white on it 7.6:1' },
+  { token: 'accent-tint', hex: '#F3EEFF', use: 'Selected, badges', on: 'accent 5.3:1' },
+];
+const status = [
+  { token: 'success', fg: '#0F7B3F', bg: '#E8F5EE', ratio: '4.8:1' },
+  { token: 'warning', fg: '#8A5A00', bg: '#FFF6E0', ratio: '5.5:1' },
+  { token: 'error', fg: '#B42318', bg: '#FDECEA', ratio: '5.8:1' },
+];
+const space = [8, 16, 24, 32, 40, 48, 64, 80, 96];
+const iconNames: Record<string, string> = Object.fromEntries([...TOOLS, ...GRID_PHOTO_TOOLS].map((t) => [t.slug, t.name]));
+const faqs = [
+  { q: 'Are my files uploaded?', a: 'No. Every tool runs in your browser, so your file stays on your device. You can turn off the internet after the page loads and it still works.' },
+  { q: 'Do I need an account?', a: 'No. There is no sign-up and nothing to install.' },
+  { q: 'Is it free?', a: 'Yes. Every tool is free to use.' },
+];
+---
+<Shell title="Design system · Shongken" description="Colours, type, icons and components used across Shongken." noindex>
+  <Header questions="#faq" />
+  <main id="main">
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Phase A · UI refresh</p>
+        <h1 class="ds-title">Shongken design system</h1>
+        <p class="lead ds-lead">Calm white pages, warm greys and near-black text. Purple is a thin thread: buttons, links, focus rings and small highlights. Everything on this page is a live component.</p>
+      </div>
+    </section>
+
+    <!-- Colour -->
+    <section class="band" aria-labelledby="colour">
+      <div class="wrap">
+        <div class="section-head"><h2 id="colour">Colour</h2><p class="muted">Every text pair passes WCAG 2.2 AA. One token was added: text fields need a 3:1 outline, and <code>border-strong</code> is only 1.5:1, so inputs use <code>border-input</code>.</p></div>
+        <ul class="swatches">
+          {colours.map((c) => (
+            <li class="swatch card">
+              <span class="chip-colour" style={`background:${c.hex}`}></span>
+              <span class="sw-name">{c.token}</span>
+              <span class="sw-hex num">{c.hex}</span>
+              <span class="sw-use">{c.use}</span>
+              <span class="sw-on num">{c.on}</span>
+            </li>
+          ))}
+        </ul>
+        <ul class="status-swatches">
+          {status.map((s) => (
+            <li class="card status-sw"><span class="status-sample num" style={`color:${s.fg};background:${s.bg}`}>Aa {s.ratio}</span><span class="sw-name">{s.token}</span><span class="sw-hex num">{s.fg} on {s.bg}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Type -->
+    <section class="section" aria-labelledby="type">
+      <div class="wrap">
+        <div class="section-head"><h2 id="type">Type</h2><p class="muted">Inter, self-hosted, one family. Large headings use Inter's display cut automatically.</p></div>
+        <div class="type-rows">
+          <div class="type-row"><span class="type-meta num">H1 · 64 / 36 px · 600 · −0.03em</span><p class="type-h1">Free PDF and photo tools</p></div>
+          <div class="type-row"><span class="type-meta num">H2 · 40 / 28 px · 600</span><p class="type-h2">Everything stays on your device</p></div>
+          <div class="type-row"><span class="type-meta num">H3 · 22 / 20 px · 600</span><p class="type-h3">Choose a file, convert, download</p></div>
+          <div class="type-row"><span class="type-meta num">Lead · 19 px</span><p class="lead">Your file is converted in your browser, so it is never uploaded.</p></div>
+          <div class="type-row"><span class="type-meta num">Body · 17 px · 1.6</span><p>Word to PDF keeps your fonts, tables and page numbers. Complex layouts may need a quick check before you send them.</p></div>
+          <div class="type-row"><span class="type-meta num">Small · 14 px</span><p class="small muted">Accepted: .docx or .doc, up to 30 MB.</p></div>
+          <div class="type-row"><span class="type-meta num">Tabular numbers</span><p class="num type-nums">1,048 KB<br/>200 × 230 px<br/>10.4 MB</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shape and space -->
+    <section class="band" aria-labelledby="shape">
+      <div class="wrap">
+        <div class="section-head"><h2 id="shape">Shape and space</h2><p class="muted">Spacing in multiples of 8. Borders do the work; one soft shadow only for menus and the tool card on desktop.</p></div>
+        <div class="shape-grid">
+          <ul class="space-scale">
+            {space.map((s) => <li><span class="num">{s}</span><span class="bar-sp" style={`width:${s * 2}px`}></span></li>)}
+          </ul>
+          <ul class="radii">
+            <li><span class="r-box card" style="border-radius:12px"></span><span>Cards · 12 px</span></li>
+            <li><span class="r-box card" style="border-radius:10px"></span><span>Buttons, inputs · 10 px</span></li>
+            <li><span class="r-box card" style="border-radius:999px"></span><span>Chips · round</span></li>
+            <li><span class="r-box card shadowed"></span><span>The one shadow</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icons -->
+    <section class="section" aria-labelledby="icons">
+      <div class="wrap">
+        <div class="section-head"><h2 id="icons">Icons</h2><p class="muted">Lucide (ISC licence), bundled into the page. 20 px, 1.5 px line. One icon per tool, used in the menu, the tool grid and the tool page header.</p></div>
+        <ul class="icon-grid">
+          {Object.entries(TOOL_ICONS).filter(([s]) => iconNames[s]).map(([slug, name]) => (
+            <li><span class="tool-tile-icon"><Icon name={name} /></span><span class="small">{iconNames[slug]}</span><span class="tiny muted">{name}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="band" aria-labelledby="controls">
+      <div class="wrap">
+        <div class="section-head"><h2 id="controls">Buttons, fields and chips</h2><p class="muted">One purple button per state. Tab through them to see the focus ring.</p></div>
+        <div class="controls">
+          <div class="row">
+            <button class="btn btn-primary btn-lg" type="button">Convert to PDF</button>
+            <button class="btn btn-primary" type="button">Download PDF</button>
+            <button class="btn btn-secondary" type="button">Convert another</button>
+            <button class="btn btn-quiet" type="button">Cancel</button>
+          </div>
+          <div class="row fields">
+            <div class="field"><label for="ds-name">Name on the photo</label><input class="input" id="ds-name" type="text" placeholder="As on your form" /></div>
+            <div class="field"><label for="ds-kb">Largest size (KB)</label><input class="input" id="ds-kb" type="text" inputmode="numeric" value="50" /><span class="hint">Most forms ask for 10 to 50 KB.</span></div>
+          </div>
+          <div class="row">
+            <ul class="chips">
+              <li><a class="chip" href="#controls" aria-current="page">Selected</a></li>
+              <li><a class="chip" href="#controls">Chip link</a></li>
+              <li><span class="badge">New</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool card -->
+    <section class="section" aria-labelledby="toolcard">
+      <div class="wrap">
+        <div class="section-head"><h2 id="toolcard">Tool card</h2><p class="muted">One card, changing state in place. The drop zone turns purple while a file is dragged over it.</p></div>
+        <div class="states">
+          <figure class="state">
+            <figcaption class="state-cap">Empty</figcaption>
+            <div class="card tool-card tool-card--raised">
+              <fieldset class="segmented"><legend>Conversion</legend>
+                <input type="radio" name="ds-mode" id="ds-m1" checked /><label for="ds-m1">Word to PDF</label>
+                <input type="radio" name="ds-mode" id="ds-m2" /><label for="ds-m2">PDF to Word</label>
+              </fieldset>
+              <div class="dropzone" data-ds-drop>
+                <span class="dropzone-icon"><Icon name="file-up" /></span>
+                <p class="dropzone-title">Drop a Word file here</p>
+                <button class="btn btn-primary btn-lg" type="button">Choose Word file</button>
+                <p class="dropzone-types">.docx or .doc, up to 30 MB</p>
+              </div>
+              <p class="privacy-note"><Icon name="lock" size="sm" /> Your file stays on your device</p>
+            </div>
+          </figure>
+
+          <figure class="state">
+            <figcaption class="state-cap">Drag over</figcaption>
+            <div class="card tool-card">
+              <fieldset class="segmented"><legend>Photo tool</legend>
+                <input type="radio" name="ds-mode2" id="ds-p1" checked /><label for="ds-p1">Make my file</label>
+                <input type="radio" name="ds-mode2" id="ds-p2" /><label for="ds-p2">Check my file</label>
+              </fieldset>
+              <div class="dropzone is-over">
+                <span class="dropzone-icon"><Icon name="file-up" /></span>
+                <p class="dropzone-title">Drop to add your photo</p>
+                <p class="dropzone-types">JPG, PNG or HEIC</p>
+              </div>
+              <p class="privacy-note"><Icon name="lock" size="sm" /> Your photo stays on your device</p>
+            </div>
+          </figure>
+
+          <figure class="state">
+            <figcaption class="state-cap">Selected</figcaption>
+            <div class="card tool-card">
+              <div class="file-row">
+                <span class="type-mark" data-type="docx">DOCX</span>
+                <span class="file-info"><span class="file-name">Annual-report-2026.docx</span><span class="file-meta">2.4 MB</span></span>
+                <button class="icon-btn" type="button" aria-label="Remove Annual-report-2026.docx"><Icon name="x" /></button>
+              </div>
+              <button class="btn btn-primary btn-lg" type="button">Convert to PDF</button>
+            </div>
+          </figure>
+
+          <figure class="state">
+            <figcaption class="state-cap">Working</figcaption>
+            <div class="card tool-card">
+              <div class="working">
+                <FoldMark mode="progress" bg="var(--bg)" class="working-fold" />
+                <div class="working-text">
+                  <div class="stage-text" role="status"><strong>Getting the converter ready</strong><span class="num">34%</span></div>
+                  <div class="progress" style="--p:0.34"><span></span></div>
+                </div>
+              </div>
+              <button class="btn btn-secondary" type="button">Cancel</button>
+            </div>
+          </figure>
+
+          <figure class="state">
+            <figcaption class="state-cap">Done</figcaption>
+            <div class="card tool-card">
+              <div class="notice notice--pass"><Icon name="circle-check" /><span><strong>Your PDF is ready.</strong> The download started.</span></div>
+              <div class="file-row">
+                <span class="type-mark" data-type="pdf">PDF</span>
+                <span class="file-info"><span class="file-name">Annual-report-2026.pdf</span><span class="file-meta">1.1 MB · 14 pages</span></span>
+                <span></span>
+              </div>
+              <div class="row"><button class="btn btn-primary btn-lg" type="button"><Icon name="download" /> Download PDF</button><button class="btn btn-secondary btn-lg" type="button">Convert another</button></div>
+            </div>
+          </figure>
+
+          <figure class="state">
+            <figcaption class="state-cap">Error</figcaption>
+            <div class="card tool-card">
+              <div class="notice notice--fail"><Icon name="circle-x" /><span><strong>This file is locked.</strong> Type its password to convert it. We never try to break a password.</span></div>
+              <div class="field"><label for="ds-pw">Password</label><input class="input" id="ds-pw" type="password" /></div>
+              <button class="btn btn-primary btn-lg" type="button">Unlock and convert</button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spec summary and results -->
+    <section class="band" aria-labelledby="spec">
+      <div class="wrap">
+        <div class="section-head"><h2 id="spec">Spec summary and results</h2><p class="muted">Key facts on one line in tabular numbers; details stay folded. The values below are a sample, not any exam's rules.</p></div>
+        <div class="two-col">
+          <div class="card pad spec">
+            <p class="small muted">Sample preset · photo</p>
+            <p class="spec-line"><span>200 × 230 px</span><span>10 to 100 KB</span><span>JPG</span><span>White background</span></p>
+            <div class="notice notice--warn"><Icon name="info" /><span>Our choice: the notice gives no pixel size, so we use 200 × 230 px, which meets every rule it does give.</span></div>
+            <details class="disclosure">
+              <summary>Details and sources <Icon name="chevron-down" size="sm" /></summary>
+              <div class="disclosure-body">
+                <table class="table"><tbody>
+                  <tr><th scope="row">Size</th><td>10 to 100 KB</td></tr>
+                  <tr><th scope="row">Pixels</th><td>200 × 230 px (our choice)</td></tr>
+                  <tr><th scope="row">Source</th><td>The exam body's information bulletin, checked on the date shown</td></tr>
+                </tbody></table>
+              </div>
+            </details>
+          </div>
+          <div class="results-demo">
+            <ul class="results" aria-label="Check results (sample)">
+              <li class="result" data-tone="pass"><span class="result-mark"><Icon name="check" size="sm" /></span><span><span class="result-title">File size is 46 KB</span><br/><span class="result-detail">Allowed: 10 to 100 KB</span></span></li>
+              <li class="result" data-tone="warn"><span class="result-mark"><Icon name="triangle-alert" size="sm" /></span><span><span class="result-title">Background is light grey, not white</span><br/><span class="result-detail">Many forms reject this. Use “Make my file” to fix it.</span></span></li>
+              <li class="result" data-tone="fail"><span class="result-mark"><Icon name="x" size="sm" /></span><span><span class="result-title">Picture is 640 × 480 px, sideways</span><br/><span class="result-detail">Needed: taller than wide, 200 × 230 px</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool grid -->
+    <section class="section" aria-labelledby="grid">
+      <div class="wrap">
+        <div class="section-head"><h2 id="grid">Tool grid</h2><p class="muted">The whole card is the link. On hover the border darkens and the arrow moves 2 px.</p></div>
+        <ToolGrid groups={[{ title: 'PDF tools', tools: TOOLS }, { title: 'Photo and signature tools', tools: GRID_PHOTO_TOOLS }]} />
+        <h3 class="tool-group-title chips-title">Popular exams and visas</h3>
+        <ul class="chips">{HEADER_POPULAR.map((p) => <li><a class="chip" href={url(`${p.slug}/`)}>{p.name}</a></li>)}</ul>
+      </div>
+    </section>
+
+    <!-- Privacy strip -->
+    <section class="band" aria-label="Privacy">
+      <div class="wrap"><PrivacyStrip /></div>
+    </section>
+
+    <!-- Steps and fold -->
+    <section class="section" aria-labelledby="steps">
+      <div class="wrap">
+        <div class="section-head"><h2 id="steps">Three steps</h2></div>
+        <ol class="steps">
+          <li class="step"><span class="step-num">01</span><h3>Choose a file</h3><p class="muted">Drop it on the card or pick it from your phone or computer.</p></li>
+          <li class="step"><span class="step-num">02</span><h3>We process it in your browser</h3><p class="muted">Nothing is uploaded. The work happens on your device.</p></li>
+          <li class="step"><span class="step-num">03</span><h3>Download</h3><p class="muted">Your new file saves with the same name and a new ending.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="fold">
+      <div class="wrap">
+        <div class="section-head"><h2 id="fold">Signature moment</h2><p class="muted">The only thing that moves on its own: a Word page folds its corner and turns into a PDF. Hover to replay. The same motion shows conversion progress.</p></div>
+        <div class="fold-row">
+          <div class="fold-tile card"><FoldMark class="fold-big" bg="var(--bg)" /><span class="small muted">Plays once</span></div>
+          <div class="fold-tile card"><FoldMark mode="progress" class="fold-mid" bg="var(--bg)" /><span class="small muted num">Progress 0%</span></div>
+          <div class="fold-tile card"><FoldMark mode="progress" class="fold-mid p50" bg="var(--bg)" /><span class="small muted num">Progress 60%</span></div>
+          <div class="fold-tile card"><FoldMark mode="progress" class="fold-mid p100" bg="var(--bg)" /><span class="small muted num">Progress 100%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" aria-labelledby="faq">
+      <div class="wrap"><div class="faq-wrap">
+        <h2 id="faq">Questions</h2>
+        <Faq items={faqs} />
+      </div></div>
+    </section>
+  </main>
+  <Footer />
+</Shell>
+
+<script>
+  // Demo only: show the drag-over state on the first drop zone.
+  const dz = document.querySelector<HTMLElement>('[data-ds-drop]');
+  if (dz) {
+    let n = 0;
+    dz.addEventListener('dragenter', (e) => { e.preventDefault(); n++; dz.classList.add('is-over'); });
+    dz.addEventListener('dragover', (e) => e.preventDefault());
+    dz.addEventListener('dragleave', () => { if (--n <= 0) { n = 0; dz.classList.remove('is-over'); } });
+    dz.addEventListener('drop', (e) => { e.preventDefault(); n = 0; dz.classList.remove('is-over'); });
+  }
+</script>
+
+<style>
+  .ds-title { margin-top: var(--space-2); max-width: 14ch; }
+  .ds-lead { margin-top: var(--space-3); max-width: 60ch; }
+  code { font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+  .swatches { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .swatch { display: grid; align-content: start; gap: 2px; padding: 12px; }
+  .chip-colour { height: 56px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; }
+  .sw-name { font-weight: 600; font-size: var(--text-small); }
+  .sw-hex, .sw-use, .sw-on { font-size: var(--text-tiny); color: var(--text-muted); }
+  .status-swatches { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 12px; }
+  .status-sw { display: grid; align-content: start; gap: 2px; padding: 12px; }
+  .status-sample { display: block; padding: 14px 12px; border-radius: 8px; font-weight: 600; margin-bottom: 8px; }
+
+  .type-rows { display: grid; }
+  .type-row { display: grid; gap: 8px; padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+  @media (min-width: 900px) { .type-row { grid-template-columns: 240px 1fr; align-items: baseline; gap: var(--space-4); } }
+  .type-meta { font-size: var(--text-tiny); color: var(--text-muted); }
+  .type-h1 { font-size: var(--text-h1); line-height: var(--leading-h1); letter-spacing: var(--tracking-h1); font-weight: 600; }
+  .type-h2 { font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); font-weight: 600; }
+  .type-h3 { font-size: var(--text-h3); font-weight: 600; letter-spacing: -0.01em; }
+  .type-nums { font-size: 1.25rem; font-weight: 500; text-align: right; width: max-content; }
+
+  .shape-grid { display: grid; gap: var(--space-5); }
+  @media (min-width: 900px) { .shape-grid { grid-template-columns: 1fr 1fr; } }
+  .space-scale { list-style: none; display: grid; gap: 8px; }
+  .space-scale li { display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 12px; font-size: var(--text-tiny); color: var(--text-muted); }
+  .bar-sp { height: 12px; background: var(--accent-tint); border: 1px solid #d9cbff; border-radius: 3px; max-width: 100%; }
+  .radii { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .radii li { display: grid; gap: 8px; font-size: var(--text-small); color: var(--text-muted); }
+  .r-box { display: block; height: 72px; }
+  .shadowed { box-shadow: var(--shadow-pop); }
+
+  .icon-grid { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .icon-grid li { display: grid; gap: 6px; justify-items: start; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+  .tiny { font-size: var(--text-tiny); }
+
+  .controls { display: grid; gap: var(--space-4); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .fields { align-items: start; }
+  .fields .field { width: min(100%, 300px); }
+
+  .states { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+  .state { margin: 0; display: grid; gap: 12px; }
+  .state-cap { font-size: var(--text-small); font-weight: 500; color: var(--text-muted); }
+  .working { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: center; padding: var(--space-2) 0; }
+  :global(.working-fold) { --w: 48px; }
+  .working-text { display: grid; gap: 10px; }
+  .tool-card .row .btn { flex: 1 1 auto; }
+
+  .two-col { display: grid; gap: var(--space-3); align-items: start; }
+  @media (min-width: 900px) { .two-col { grid-template-columns: 1fr 1fr; } }
+  .pad { padding: var(--space-3); }
+
+  .chips-title { margin-top: var(--space-6); }
+
+  .fold-row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .fold-tile { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-2) var(--space-3); }
+  :global(.fold-big) { --w: 96px; }
+  :global(.fold-mid) { --w: 72px; }
+  :global(.p50) { --p: 0.6; }
+  :global(.p100) { --p: 0.999; }
+
+  .faq-wrap { display: grid; gap: var(--space-4); max-width: 800px; }
+</style>

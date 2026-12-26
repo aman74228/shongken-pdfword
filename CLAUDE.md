@@ -76,32 +76,74 @@ Plan:
 
 ## Design direction
 
-My references, for feel only:
-- https://overtake-wbs.framer.website/ : big rounded panels, large tight headline, an icon pill set inside the headline
-- https://buzzy-marketing.framer.website/ : floating white nav pill, warm off-white background, friendly and bold
-- https://growth-agency-website.framer.website/ : restraint, quiet secondary text, precise spacing, clean dark theme
+**UI refresh (Aman, Dec 2026): Notion's calm plus Stripe's polish.** This replaces the earlier dark purple and black direction, Schibsted Grotesk and the "do not swap the hues" rule. Full brief: `docs/ui-redesign-brief.md`.
 
-**Make an original design.** Do not copy their layouts, text, images, logos or code.
+- **From Notion:** a white page, warm greys, near-black text, quiet surfaces and lots of space. Calm and trustworthy.
+- **From Stripe:** confident large headlines, precise alignment, crisp detail, the sense of a serious global company.
+- **Result:** professional, modern and clean; simple enough for a student or parent on a cheap phone.
+- **Purple stays only as a thin thread:** buttons, links, focus rings and small highlights. Everything else is white, warm grey and near-black.
+- Look at stripe.com and notion.com for feel only. **Do not copy** their layouts, text, illustrations, icons or code.
+- **The tool comes first.** The file picker is fully visible without scrolling at 1440x900 and 390x844.
 
-The palette is **dark purple, black and purple**. This is my decision, so do not swap the hues. You may fine-tune the shades if you can explain why.
-- Page background, black `#0B0910`
-- Large panels, dark purple `#1F1136`
-- Main action, purple `#7B3FF2` with white text. Use it for one main action per screen.
-- Text `#F6F3FB`, secondary text `#B5ABC6`
-- Links, focus rings and small highlights on dark, light purple `#C9B6FF`. Do not use `#7B3FF2` for small text or thin lines on dark: the contrast is too low.
-- File picker card, white `#FFFFFF`, with ink `#0B0910` and secondary text `#5D5470`. It is the brightest thing on the page, so the eye goes straight to it.
-- Word tint `#DCE8FF`, PDF tint `#FFE1DB`, used only on that white card to identify file types
-- Keep all colours flat. Purple on black easily looks like a generic AI or crypto site, so no purple gradients, neon glows, blurred orbs, grid backgrounds or gradient text.
-- Font: Schibsted Grotesk, self-hosted. Headline 72 to 88px on desktop, 40 to 44px on mobile, tight letter spacing. Body 17 to 18px.
-- Panels 28 to 32px radius, buttons fully rounded, spacing in multiples of 8
+## Design system
 
-**Signature moment:** the homepage headline holds a small pill in which a Word page folds and becomes a PDF page. Use the same motion as the conversion progress state, so the brand idea and the product are one thing. This is the only showy animation.
+### Colour
+| Token | Value | Use |
+|---|---|---|
+| `bg` | `#FFFFFF` | Page |
+| `surface` | `#F7F7F5` | Soft section bands, tool option backgrounds |
+| `surface-2` | `#F1F1EF` | Hover on surfaces, selected chips |
+| `border` | `#E9E9E7` | All dividers and card borders |
+| `border-strong` | `#D3D3CF` | Inputs, drop zone outline |
+| `text` | `#191919` | Headings and body |
+| `text-muted` | `#6B6B6B` | Secondary text |
+| `accent` | `#6E3BEA` | Primary buttons (white text), links |
+| `accent-hover` | `#5B2BD6` | Button hover |
+| `accent-tint` | `#F3EEFF` | Selected states, small badges |
+| `success` | `#0F7B3F` on `#E8F5EE` | Pass messages |
+| `warning` | `#8A5A00` on `#FFF6E0` | Warnings, "Our choice" notes |
+| `error` | `#B42318` on `#FDECEA` | Fail messages |
 
-Rules:
-- The tool comes first. The file picker is fully visible without scrolling at 1440x900 and 390x844.
-- No stock photos, gradient blobs, glass effects, emoji icons or rows of identical feature cards.
-- Other motion is 150 to 250ms and explains a change. Respect `prefers-reduced-motion`.
-- One dark theme for launch. No theme switch. Long reading pages (Privacy, Terms, guides) may use a white content panel.
+Check every text and background pair for WCAG 2.2 AA contrast and adjust shades if one fails. Explain any change.
+
+### Type
+- **Inter**, self-hosted (SIL OFL), one family for everything. Use tabular numbers for sizes and KB values.
+- Desktop: H1 56 to 64 px, weight 600, letter spacing -0.03em, line height 1.05. H2 36 to 40 px. H3 20 to 22 px.
+- Phone: H1 36 to 40 px, H2 28 px.
+- Body 17 px, line height 1.6. Small text 14 px. Never below 13 px.
+- Keep the Devanagari and Gujarati fonts the Word to PDF engine needs; this change is only for the site's own text.
+
+### Shape and space
+- Spacing in multiples of 8. Page width 1200 px max, 24 px side padding on phones.
+- Radius: cards 12 px, inputs and buttons 10 px, chips fully rounded.
+- Borders do the work, not shadows. One soft shadow is allowed only for dropdown menus and the tool card on desktop.
+- Section rhythm: white section, soft grey band, white section. Never two grey bands in a row.
+
+### Icons
+- One open-source line icon set (Lucide, ISC licence), bundled locally, 1.5 px stroke, 20 px. List it in `/licenses/`.
+- One icon per tool, used the same way everywhere (menu, tool grid, tool page header).
+
+### Motion
+- Hovers and state changes 150 to 200 ms, ease-out. Respect `prefers-reduced-motion`.
+- Keep one signature moment: the Word page folding into a PDF in the homepage hero, redrawn in the new style (line art, near-black with one purple accent). Nothing else animates on its own.
+
+### Never
+- No dark sections, purple backgrounds, gradients, glows, blurred blobs, glass effects or gradient text.
+- No stock photos, emoji icons or illustrations of people.
+- No fake proof: no ratings, user counts, testimonials or "trusted by" logos.
+
+Added after the contrast check: `border-input` `#8C8C88` for text fields and checkboxes (3.4:1 on white; `border-strong` is only 1.5:1, and WCAG 1.4.11 needs 3:1 for a field's outline). The drop zone keeps `border-strong`, because its button is the control.
+
+### Components
+
+1. **Header:** white, sticky, thin bottom border. "Shongken" wordmark in Inter 600. "PDF tools" and "Photo tools" dropdown menus with an icon and one-line description per tool, plus "Questions". On phones, one "Menu" button opening a full-screen list. Keyboard and screen reader accessible, closes on Escape and outside click, real links.
+2. **Tool card:** white, 12 px radius, thin border. Segmented control for modes (Word to PDF / PDF to Word, Make my file / Check my file). Drop zone with a dashed `border-strong` outline that turns purple on drag-over. One purple primary button per state.
+3. **Spec summary:** one line of key facts in tabular numbers, then "Details and sources" collapsed. The "Our choice" and conflict notes use the warning style, normal weight.
+4. **Result states:** pass, warning and fail rows with an icon and plain text, using the status colours above.
+5. **Tool grid:** cards with icon, name and one line, grouped under "PDF tools" and "Photo and signature tools". The whole card is the link; on hover the border darkens and the arrow moves 2 px.
+6. **Privacy strip:** a soft grey band with a lock icon and three short facts: "Files never leave your device", "No sign-up", "Free".
+7. **FAQ:** accordion with thin dividers, plus and minus icons.
+8. **Footer:** white with a top border, four columns (PDF tools, Photo tools, Exams and visas, Company), the independence disclaimer, and the licences link.
 
 ## Tool page flow
 
@@ -171,7 +213,7 @@ Begin with Phase 0.
 - Phase 0 results: `docs/phase-0/REPORT.md`.
 - **Deploys:** GitHub Pages source is "GitHub Actions"; every merge into `main` deploys. Claude cannot re-run or dispatch workflows here, so a failed deploy is restarted by a new commit to `main` or by Aman clicking "Re-run failed jobs".
 - **coi-serviceworker on iPhone:** always set `window.coi = { coepCredentialless: () => false }` before loading it. Its default asks Safari for COEP "credentialless", which iOS Safari lacks, so the page never isolates (seen on iPhone 15, iOS 26.6.2).
-- **Design changes Aman approved after Phase 1 (these override the brief):**
+- **Superseded by the UI refresh (Dec 2026); kept for history.** Design changes Aman approved after Phase 1:
   - The page mixes dark and light sections. Light bands use `--color-paper` #F5F2FB. There is no theme switch.
   - The Word, PDF and lavender tints may be used anywhere, not only on the white card.
   - More motion is fine: entrance and scroll reveals with Motion (MIT, `motion` package). Always respect reduced motion: `html.motion-on` hides reveal items only while the script runs.
@@ -184,6 +226,7 @@ Begin with Phase 0.
 - **Site pages (Phase 5):** reading pages use `src/pdf/components/ReadingPage.astro`; footer columns come from `footerGroups()` in `src/pdf/nav.ts` (also feeds `sitemap.xml`). `/licenses/` is generated from node_modules by `src/pdf/licenses.ts`: add any new client-side package there. Share pictures: `node scripts/make-og.mjs` → `public/og/`. SEO check: `python3 tests/seo-audit.py` after a build. Results: `docs/phase-5/REPORT.md`.
 - **Autonomy ended after Phase 5.** From Phase 6 on, ask Aman before big decisions again.
 - **Cloudflare (Phase 6):** `SITE_URL=https://domain npm run build:cloudflare` builds at the root with indexing on. Every build runs `scripts/write-headers.mjs` → `dist/_headers` (strict CSP; COOP/COEP only on `/word-to-pdf/*`). LibreOffice needs `'unsafe-eval'`, so `/word-to-pdf/*` detaches the main CSP (`! Content-Security-Policy`) and sets its own. Loosen the CSP before adding ads. Test locally with `npx wrangler pages dev dist`. Move guide: `docs/phase-6/CHECKLIST.md`.
+- **UI refresh:** branch `ui-refresh` (never push to `main`; the domain move is 7–10 January). New system in `src/brand/ui/` (tokens.css, base.css, components.css, Icon, Header, Footer, FoldMark, ToolGrid, PrivacyStrip, Faq) with layout `src/layouts/Shell.astro`; shown on `/design-system/` (noindex, not in the sitemap). Old `src/brand/styles/` + `Base.astro` stay until Phase B switches pages over. Icons: Lucide via `Icon.astro` (inlined at build, 1.5 px non-scaling line); one icon per tool in `TOOL_ICONS` (`src/pdf/nav.ts`). Test: `node tests/e2e/ui-system.mjs <url> <browser> [--update]` (screenshot baselines in `tests/visual/baseline/`, Chromium). Results: `docs/ui-refresh/`.
 - **Contact:** Aman approved showing aman74228@gmail.com on `/contact/`.
 - **Extra checks:** `node tests/e2e/a11y.mjs <url> <browser>` (axe + keyboard) and `node tests/e2e/phones.mjs <url>` (iPhone 15 / Pixel 7 emulation). Results: `docs/phase-6/REPORT.md`.
 

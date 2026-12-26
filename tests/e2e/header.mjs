@@ -16,6 +16,8 @@ const isMac = name === 'webkit';
 
 const PAGES = ['', 'word-to-pdf/', 'merge-pdf/', 'exam-photo-resizer/neet/', 'passport-size-photo/', 'privacy/', 'licenses/', 'nope-404/'];
 const axe = async (page, label) => {
+  // Let fades finish first: mid-fade text is half transparent and reads as low contrast.
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.finished.catch(() => {}))));
   await page.addScriptTag({ content: axeSrc });
   const r = await page.evaluate(() => window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }));
   for (const v of r.violations) console.log(`FAIL ${label}: ${v.id} – ${v.help} ${v.nodes[0]?.target}`);

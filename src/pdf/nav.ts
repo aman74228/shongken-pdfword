@@ -46,11 +46,11 @@ export const PHOTO_LINKS = [
 
 /** The shared header's "Photo tools" menu (Aman, 23 Dec 2026). Every slug must be a page in src/photo/pages.ts. */
 export const HEADER_PHOTO_TOOLS = [
-  { slug: 'exam-photo-resizer', name: 'Exam photo resizer' },
-  { slug: 'passport-size-photo', name: 'Passport size photo' },
-  { slug: 'signature-resize', name: 'Signature resize' },
-  { slug: 'resize-image-in-kb', name: 'Resize image in KB' },
-  { slug: 'check-photo-for-exam', name: 'Check my photo' },
+  { slug: 'exam-photo-resizer', name: 'Exam photo resizer', blurb: 'Fit a photo to an exam form’s size and KB limit.' },
+  { slug: 'passport-size-photo', name: 'Passport size photo', blurb: 'Make a passport photo on a white background.' },
+  { slug: 'signature-resize', name: 'Signature resize', blurb: 'Clean up a photo of your signature and fit it to a form.' },
+  { slug: 'resize-image-in-kb', name: 'Resize image in KB', blurb: 'Bring any picture under a KB limit.' },
+  { slug: 'check-photo-for-exam', name: 'Check my photo', blurb: 'See if a photo or signature meets your exam’s rules.' },
 ];
 export const HEADER_POPULAR = [
   { slug: 'exam-photo-resizer/neet', name: 'NEET' },
@@ -72,3 +72,31 @@ export function footerGroups(): LinkGroup[] {
     { title: 'Shongken PDF', links: INFO_PAGES.map(link) },
   ];
 }
+
+/** One Lucide icon per tool, used the same way in the menu, the tool grid and the tool page header (UI refresh). */
+export const TOOL_ICONS: Record<string, string> = {
+  'word-to-pdf': 'file-output',
+  'pdf-to-word': 'file-pen-line',
+  'merge-pdf': 'combine',
+  'split-pdf': 'scissors',
+  'organize-pdf': 'layout-grid',
+  'rotate-pdf': 'rotate-cw',
+  'jpg-to-pdf': 'file-image',
+  'pdf-to-jpg': 'images',
+  'exam-photo-resizer': 'crop',
+  'passport-size-photo': 'id-card',
+  'signature-resize': 'signature',
+  'resize-image-in-kb': 'file-down',
+  'check-photo-for-exam': 'badge-check',
+  'us-visa-photo': 'plane',
+  'uk-visa-photo': 'plane',
+  'photo-and-signature-resize': 'layers',
+  'pan-card-photo-resize': 'credit-card',
+};
+export const iconFor = (slug: string) => TOOL_ICONS[slug] ?? (slug.startsWith('exam-photo-resizer/') ? 'graduation-cap' : 'file');
+
+/** The homepage tool grid's photo group (UI refresh). */
+export const GRID_PHOTO_TOOLS = [
+  ...HEADER_PHOTO_TOOLS,
+  { slug: 'photo-and-signature-resize', name: 'Photo and signature', blurb: 'Make both files for one form in one go.' },
+];

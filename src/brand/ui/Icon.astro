@@ -1,0 +1,13 @@
+---
+// A Lucide icon (ISC licence), inlined at build time: no script, no extra request.
+// 20px with a 1.5px line by default. Decorative unless given a label.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+interface Props { name: string; size?: 'sm' | 'md' | 'lg'; label?: string; class?: string }
+const { name, size = 'md', label, class: cls = '' } = Astro.props;
+const require = createRequire(import.meta.url);
+const file = require.resolve(`lucide-static/icons/${name}.svg`);
+const inner = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+const classes = ['icon', size !== 'md' && `icon--${size}`, cls].filter(Boolean).join(' ');
+---
+<svg class={classes} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label} set:html={inner} />

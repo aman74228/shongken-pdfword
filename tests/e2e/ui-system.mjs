@@ -1,0 +1,158 @@
+// UI refresh checks on the design system page (/design-system/).
+// - Header menus: open by click and keyboard, close on Escape and outside click, focus returns; phone Menu.
+// - axe (WCAG 2.0–2.2 AA) at 390 and 1440 px with menus, FAQ and details open.
+// - Focus rings are purple (the accent) and at least 2 px.
+// - Section rhythm: never two grey bands in a row. No sideways scroll at 360–1440 px.
+// - Reduced motion: the fold does not move.
+// - Visual checks: screenshots of the header menus, tool card states and result states are compared
+//   with tests/visual/baseline/ (Chromium only; fonts render differently in other engines).
+//   Run with --update to replace the baselines after an approved change.
+// Usage: node tests/e2e/ui-system.mjs <base-url> [chromium|firefox|webkit] [--update]
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+const require = createRequire(import.meta.url);
+const { chromium, firefox, webkit } = require('playwright');
+const axeSrc = readFileSync(require.resolve('axe-core/axe.min.js', { paths: [process.cwd()] }), 'utf8');
+
+const args = process.argv.slice(2);
+const update = args.includes('--update');
+const [baseArg, name = 'chromium'] = args.filter((a) => !a.startsWith('--'));
+const base = (baseArg || 'http://localhost:4321/shongken-pdfword/').replace(/\/?$/, '/');
+const pageUrl = base + 'design-system/';
+const browser = await { chromium, firefox, webkit }[name].launch();
+const shotsDir = 'tests/visual/baseline/';
+const outDir = 'tests/output/visual/';
+mkdirSync(outDir, { recursive: true });
+let failures = 0;
+const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) failures++; };
+
+const axe = async (page, label) => {
+  // Let fades finish first: mid-fade text is half transparent and reads as low contrast.
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.finished.catch(() => {}))));
+  await page.addScriptTag({ content: axeSrc });
+  const r = await page.evaluate(() => window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }));
+  for (const v of r.violations) console.log(`FAIL ${label}: ${v.id} – ${v.help} ${v.nodes[0]?.target}`);
+  ok(r.violations.length === 0, `${label}: no axe problems`);
+};
+
+// Compare a screenshot with its baseline in the browser (share of pixels that differ clearly).
+const compare = async (page, file, buf) => {
+  const path = shotsDir + file;
+  writeFileSync(outDir + file, buf);
+  if (update || !existsSync(path)) { mkdirSync(shotsDir, { recursive: true }); writeFileSync(path, buf); console.log(`new  baseline ${file}`); return; }
+  const base64 = readFileSync(path).toString('base64');
+  const diff = await page.evaluate(async ([a, b]) => {
+    const load = (s) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = 'data:image/png;base64,' + s; });
+    const [x, y] = await Promise.all([load(a), load(b)]);
+    if (x.width !== y.width || x.height !== y.height) return { size: `${x.width}×${x.height} vs ${y.width}×${y.height}` };
+    const px = (img) => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
+    const p = px(x), q = px(y); let n = 0;
+    for (let i = 0; i < p.length; i += 4) if (Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]) > 48) n++;
+    return { share: n / (p.length / 4) };
+  }, [buf.toString('base64'), base64]);
+  if (diff.size) ok(false, `${file}: size changed (${diff.size})`);
+  else ok(diff.share < 0.002, `${file}: matches the baseline (${(diff.share * 100).toFixed(3)}% of pixels differ)`);
+};
+
+// ---------------------------------------------------------------- desktop
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(pageUrl, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+
+  // Menus by mouse
+  const pdfBtn = page.locator('button[aria-controls="menu-pdf"]');
+  const photoBtn = page.locator('button[aria-controls="menu-photo"]');
+  await pdfBtn.click();
+  ok(await page.locator('#menu-pdf').isVisible(), 'PDF tools menu opens on click');
+  ok((await page.locator('#menu-pdf a.item').count()) === 8, 'PDF tools menu lists 8 tools, each a real link');
+  ok((await page.locator('#menu-pdf .item-icon svg').count()) === 8 && (await page.locator('#menu-pdf .item-blurb').count()) === 8, 'every PDF tool has an icon and a one-line description');
+  if (name === 'chromium') await compare(page, 'header-pdf-menu.png', await page.screenshot({ clip: { x: 0, y: 0, width: 900, height: 430 } }));
+  await axe(page, 'desktop, PDF menu open');
+  await page.mouse.click(1300, 700);
+  ok(await page.locator('#menu-pdf').isHidden(), 'outside click closes the menu');
+
+  await photoBtn.click();
+  ok(await page.locator('#menu-photo').isVisible(), 'Photo tools menu opens');
+  if (name === 'chromium') await compare(page, 'header-photo-menu.png', await page.screenshot({ clip: { x: 0, y: 0, width: 900, height: 660 } }));
+  await page.keyboard.press('Escape');
+  ok(await page.locator('#menu-photo').isHidden(), 'Escape closes the menu');
+  ok(await photoBtn.evaluate((b) => b === document.activeElement), 'focus returns to the menu button after Escape');
+
+  // Menus by keyboard
+  await pdfBtn.focus();
+  await page.keyboard.press('Enter');
+  ok((await pdfBtn.getAttribute('aria-expanded')) === 'true', 'Enter opens the menu and sets aria-expanded');
+  await page.keyboard.press('Tab');
+  ok(await page.evaluate(() => document.activeElement?.closest('#menu-pdf') !== null), 'Tab moves into the open menu');
+  for (let i = 0; i < 8; i++) await page.keyboard.press('Tab');
+  ok(await page.locator('#menu-pdf').isHidden(), 'tabbing out of the menu closes it');
+
+  // Focus ring: purple and at least 2 px
+  await page.locator('.btn-primary').first().focus();
+  await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab');
+  const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return { w: parseFloat(s.outlineWidth), c: s.outlineColor, style: s.outlineStyle }; });
+  ok(ring.style !== 'none' && ring.w >= 2 && /110, 59, 234|6e3bea/i.test(ring.c), `focus ring is purple and ${ring.w}px (${ring.c})`);
+
+  // Section rhythm
+  const twoBands = await page.evaluate(() => [...document.querySelectorAll('main > .band')].some((b) => b.nextElementSibling?.classList.contains('band')));
+  ok(!twoBands, 'never two grey bands in a row');
+
+  // Reduced motion: the fold shows its last frame and does not move
+  const moving = await page.evaluate(() => getComputedStyle(document.querySelector('.foldmark--play .turn')).animationName);
+  ok(moving === 'none', 'reduced motion: the fold does not animate');
+
+  // Open everything for axe
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+  await axe(page, 'desktop, FAQ and details open');
+
+  // Tool card states and result states
+  if (name === 'chromium') {
+    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = false)));
+    await compare(page, 'tool-card-states.png', await page.locator('.states').screenshot());
+    await compare(page, 'result-states.png', await page.locator('#spec').locator('xpath=ancestor::section').screenshot());
+  }
+
+  // Script before a file is chosen
+  const js = await page.evaluate(() => performance.getEntriesByType('resource').filter((r) => /\.m?js(\?|$)/.test(r.name)).reduce((a, r) => a + (r.encodedBodySize || 0), 0));
+  ok(js < 100 * 1024, `JavaScript on the page: ${Math.round(js / 1024)} KB (limit 100 KB)`);
+  await ctx.close();
+}
+
+// ---------------------------------------------------------------- widths
+for (const w of [360, 390, 768, 1024, 1440]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(pageUrl, { waitUntil: 'networkidle' });
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  ok(sw <= w, `${w}px: no sideways scroll (${sw})`);
+  await ctx.close();
+}
+
+// ---------------------------------------------------------------- phone
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto(pageUrl, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  ok(await page.locator('button[aria-controls="menu-pdf"]').isHidden(), 'phone: desktop menu buttons are hidden');
+  const openBtn = page.locator('[data-menu-open]');
+  await openBtn.click();
+  ok(await page.locator('#site-menu').isVisible(), 'phone: Menu opens the full-screen list');
+  ok((await page.locator('#site-menu a').count()) >= 8 + 5 + 8 + 1, 'phone: every menu link is in the list');
+  ok(await page.locator('[data-menu-close]').evaluate((b) => b === document.activeElement), 'phone: focus moves to Close');
+  ok(await page.locator('main').evaluate((m) => m.inert), 'phone: the page behind the list is out of reach');
+  if (name === 'chromium') await compare(page, 'header-phone-menu.png', await page.screenshot());
+  await axe(page, 'phone, menu open');
+  await page.keyboard.press('Escape');
+  ok(await page.locator('#site-menu').isHidden(), 'phone: Escape closes the list');
+  ok(await openBtn.evaluate((b) => b === document.activeElement), 'phone: focus returns to Menu');
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+  await axe(page, 'phone, FAQ and details open');
+  await ctx.close();
+}
+
+await browser.close();
+console.log(failures ? `${failures} FAILED` : 'ALL PASSED');
+process.exit(failures ? 1 : 0);

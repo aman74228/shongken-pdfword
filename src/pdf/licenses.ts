@@ -62,6 +62,7 @@ export function licences(): { code: Licence[]; fonts: Licence[] } {
     ...tree('coi-serviceworker', 'Lets the Word to PDF converter run in its own isolated space'),
     ...tree('docx-to-pdf-wasm', 'Light Word to PDF engine on the engine test page'),
     ...tree('motion', 'Page animations'),
+    ...tree('lucide-static', 'The line icons (drawn into the pages when the site is built)'),
     ...tree('@mediapipe/tasks-vision', 'Photo tool: finds the person so the background can be made white, inside your browser'),
     {
       name: 'MediaPipe Selfie Segmentation model (selfie_segmenter.tflite)', licence: 'Apache-2.0',
@@ -74,7 +75,9 @@ export function licences(): { code: Licence[]; fonts: Licence[] } {
   // jszip is offered under MIT or GPL-3.0; we use it under MIT.
   for (const l of code) if (l.name === 'jszip') l.note = 'Offered under MIT or GPL-3.0-or-later. We use it under MIT.';
   const fontDir = findPkg('@fontsource-variable/schibsted-grotesk', root)!;
+  const interDir = findPkg('@fontsource-variable/inter', root)!;
   const fonts: Licence[] = [
+    { name: 'Inter', licence: 'OFL-1.1', use: 'The site font (refreshed design)', url: 'https://rsms.me/inter/', text: readText(interDir) },
     { name: 'Schibsted Grotesk', licence: 'OFL-1.1', use: 'The site font', url: 'https://github.com/schibsted/schibsted-grotesk', text: readText(fontDir) },
     { name: 'Noto Sans Devanagari and Noto Sans Gujarati', licence: 'OFL-1.1', use: 'Added to Word to PDF so Hindi and Gujarati show correctly', url: 'https://notofonts.github.io/', text: readFileSync(join(root, 'public/fonts/noto/OFL.txt'), 'utf8').trim() },
     {

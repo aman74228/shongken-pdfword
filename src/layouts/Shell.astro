@@ -1,0 +1,51 @@
+---
+// The page shell for the refreshed design (UI refresh, Dec 2026). Replaces Base.astro in Phase B.
+import { INDEXABLE, SITE_URL } from '../../site.config.mjs';
+import { url } from '../lib/url';
+import '../brand/ui/tokens.css';
+import '../brand/ui/base.css';
+import '../brand/ui/components.css';
+import fontLatin from '../brand/fonts/Inter-latin.woff2?url';
+interface Props {
+  title: string;
+  description: string;
+  /** Picture shown when the page is shared, under public/og/ (1200×630). */
+  ogImage?: string;
+  /** Keep this page out of search results even when the site is indexable. */
+  noindex?: boolean;
+}
+const { title, description, ogImage = 'default', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogUrl = new URL(url(`og/${ogImage}.png`), SITE_URL).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(!INDEXABLE || noindex) && <meta name="robots" content={noindex ? 'noindex' : 'noindex, nofollow'} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shongken" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

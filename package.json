@@ -22,11 +22,13 @@
   "dependencies": {
     "@astrojs/check": "0.9.12",
     "@bentopdf/libreoffice-wasm": "2.3.1",
+    "@fontsource-variable/inter": "5.3.2",
     "@fontsource-variable/schibsted-grotesk": "5.3.1",
     "@mediapipe/tasks-vision": "1.5.0",
     "astro": "5.18.2",
     "coi-serviceworker": "0.1.7",
     "docx-to-pdf-wasm": "0.1.0",
+    "lucide-static": "1.96.0",
     "motion": "^15.0.3",
     "pdf-lib": "1.17.1",
     "typescript": "5.9.3"

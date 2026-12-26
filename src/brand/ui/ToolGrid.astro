@@ -1,0 +1,26 @@
+---
+// Tool grid: cards with icon, name and one line, in named groups. The whole card is the link.
+import { url } from '../../lib/url';
+import { iconFor } from '../../pdf/nav';
+import Icon from './Icon.astro';
+interface Tool { slug: string; name: string; blurb: string }
+interface Props { groups: { title: string; tools: Tool[] }[]; headingLevel?: 'h2' | 'h3' }
+const { groups, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+{groups.map((g) => (
+  <div class="tool-group">
+    <H class="tool-group-title">{g.title}</H>
+    <ul class="tool-grid">
+      {g.tools.map((t) => (
+        <li>
+          <a class="tool-tile" href={url(`${t.slug}/`)}>
+            <span class="tool-tile-icon"><Icon name={iconFor(t.slug)} /></span>
+            <span class="tool-tile-name">{t.name} <Icon name="arrow-right" size="sm" /></span>
+            <span class="tool-tile-blurb">{t.blurb}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+))}
