@@ -1,12 +1,6 @@
 /* Shongken components. Global classes, because tool scripts also build some of this HTML.
    Borders do the work, not shadows. */
 
-/* ---------- Icons (Lucide, drawn by Icon.astro) */
-.icon { width: 20px; height: 20px; flex: none; stroke-width: 1.5; }
-.icon * { vector-effect: non-scaling-stroke; } /* a true 1.5px line at any size */
-.icon--sm { width: 16px; height: 16px; }
-.icon--lg { width: 24px; height: 24px; }
-
 /* ---------- Buttons: 10px radius, one primary per state */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);

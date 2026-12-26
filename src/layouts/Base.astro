@@ -3,7 +3,11 @@ import { INDEXABLE, SITE_URL } from '../../site.config.mjs';
 import { url } from '../lib/url';
 import '../brand/styles/tokens.css';
 import '../brand/styles/base.css';
+// The new header and footer sit on old-design pages too (UI refresh Phase B).
+import '../brand/ui/palette.css';
+import '../brand/ui/core.css';
 import fontLatin from '../brand/fonts/SchibstedGrotesk-latin.woff2?url';
+import interLatin from '../brand/fonts/Inter-latin.woff2?url';
 interface Props {
   title: string;
   description: string;
@@ -40,6 +44,7 @@ const ogUrl = new URL(url(`og/${ogImage}.png`), SITE_URL).href;
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <script is:inline>
       // Hide scroll-reveal items only when motion will run them; show everything if the script never arrives.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

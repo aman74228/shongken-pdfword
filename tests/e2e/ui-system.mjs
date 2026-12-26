@@ -1,4 +1,5 @@
-// UI refresh checks on the design system page (/design-system/).
+// UI refresh checks on the design system page (/design-system/), the homepage (Phase B)
+// and the new header on pages that still use the old design.
 // - Header menus: open by click and keyboard, close on Escape and outside click, focus returns; phone Menu.
 // - axe (WCAG 2.0–2.2 AA) at 390 and 1440 px with menus, FAQ and details open.
 // - Focus rings are purple (the accent) and at least 2 px.
@@ -28,7 +29,8 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) failu
 
 const axe = async (page, label) => {
   // Let fades finish first: mid-fade text is half transparent and reads as low contrast.
-  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.finished.catch(() => {}))));
+  // Capped at 1 s: Firefox never advances transitions inside closed <details>.
+  await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1000))]));
   await page.addScriptTag({ content: axeSrc });
   const r = await page.evaluate(() => window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }));
   for (const v of r.violations) console.log(`FAIL ${label}: ${v.id} – ${v.help} ${v.nodes[0]?.target}`);
@@ -66,8 +68,8 @@ const compare = async (page, file, buf) => {
   const photoBtn = page.locator('button[aria-controls="menu-photo"]');
   await pdfBtn.click();
   ok(await page.locator('#menu-pdf').isVisible(), 'PDF tools menu opens on click');
-  ok((await page.locator('#menu-pdf a.item').count()) === 8, 'PDF tools menu lists 8 tools, each a real link');
-  ok((await page.locator('#menu-pdf .item-icon svg').count()) === 8 && (await page.locator('#menu-pdf .item-blurb').count()) === 8, 'every PDF tool has an icon and a one-line description');
+  ok((await page.locator('#menu-pdf a.nav-item').count()) === 8, 'PDF tools menu lists 8 tools, each a real link');
+  ok((await page.locator('#menu-pdf .nav-item-icon svg').count()) === 8 && (await page.locator('#menu-pdf .nav-item-blurb').count()) === 8, 'every PDF tool has an icon and a one-line description');
   if (name === 'chromium') await compare(page, 'header-pdf-menu.png', await page.screenshot({ clip: { x: 0, y: 0, width: 900, height: 430 } }));
   await axe(page, 'desktop, PDF menu open');
   await page.mouse.click(1300, 700);
@@ -150,6 +152,65 @@ for (const w of [360, 390, 768, 1024, 1440]) {
   ok(await openBtn.evaluate((b) => b === document.activeElement), 'phone: focus returns to Menu');
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
   await axe(page, 'phone, FAQ and details open');
+  await ctx.close();
+}
+
+// ---------------------------------------------------------------- homepage (Phase B)
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  const box = await page.locator('#picker .choose').first().boundingBox();
+  ok(box && box.y + box.height <= h, `home ${w}px: "Choose Word file" is in view without scrolling (bottom ${Math.round(box.y + box.height)} of ${h})`);
+  const twoBands = await page.evaluate(() => [...document.querySelectorAll('main > .band')].some((b) => b.nextElementSibling?.classList.contains('band')));
+  ok(!twoBands, `home ${w}px: never two grey bands in a row`);
+  const dark = await page.evaluate(() => [...document.querySelectorAll('main section, header, footer')].filter((el) => {
+    const m = getComputedStyle(el).backgroundColor.match(/\d+/g); if (!m || (m[3] !== undefined && +m[3] === 0)) return false;
+    return (+m[0] + +m[1] + +m[2]) / 3 < 200;
+  }).length);
+  ok(dark === 0, `home ${w}px: no dark sections`);
+  // The switch changes the card and the fold together
+  await page.locator('#picker .switch label', { hasText: 'PDF to Word' }).click();
+  ok(await page.locator('#picker label.choose.for-pdf').isVisible() && await page.locator('#picker label.choose.for-word').isHidden(), `home ${w}px: PDF to Word shows "Choose PDF file"`);
+  ok(await page.locator('.hero-fold .foldmark.fold-pdf').isVisible() && await page.locator('.hero-fold .foldmark.fold-word').isHidden(), `home ${w}px: the fold turns the other way`);
+  await page.locator('#picker .switch label', { hasText: 'Word to PDF' }).click();
+  // Selected state
+  await page.locator('#picker input[data-input="word"]').setInputFiles({ name: 'Report.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.alloc(2048) });
+  ok((await page.locator('#picker [data-convert]').innerText()) === 'Convert to PDF' && await page.locator('#picker [data-convert]').evaluate((b) => b === document.activeElement), `home ${w}px: selected file shows "Convert to PDF", focused`);
+  ok((await page.locator('#picker [data-remove]').getAttribute('aria-label')) === 'Remove Report.docx', `home ${w}px: Remove names the file`);
+  if (name === 'chromium') await compare(page, `home-hero-${w}.png`, await page.locator('.hero').screenshot());
+  await page.locator('#picker [data-remove]').click();
+  ok(await page.locator('#picker .empty').isVisible(), `home ${w}px: Remove goes back to the empty card`);
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+  await axe(page, `home ${w}px, FAQ open`);
+  if (w === 1440) {
+    const js = await page.evaluate(() => performance.getEntriesByType('resource').filter((r) => /\.m?js(\?|$)/.test(r.name)).reduce((a, r) => a + (r.encodedBodySize || 0), 0));
+    ok(js < 100 * 1024, `home: JavaScript before a file is chosen: ${Math.round(js / 1024)} KB (limit 100 KB)`);
+  }
+  await ctx.close();
+}
+for (const w of [360, 390, 768, 1024, 1440]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(base, { waitUntil: 'networkidle' });
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  ok(sw <= w, `home ${w}px: no sideways scroll (${sw})`);
+  await ctx.close();
+}
+
+// ---------------------------------------------------------------- new header on old-design pages
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  for (const slug of ['word-to-pdf/', 'merge-pdf/', 'exam-photo-resizer/neet/', 'privacy/', 'not-a-page/']) {
+    await page.goto(base + slug, { waitUntil: 'networkidle' });
+    const hd = await page.locator('.site-header').evaluate((el) => {
+      const s = getComputedStyle(el), w = getComputedStyle(el.querySelector('.wordmark'));
+      return { bg: s.backgroundColor, font: w.fontFamily, h: Math.round(el.getBoundingClientRect().height), pos: s.position };
+    });
+    ok(hd.bg === 'rgb(255, 255, 255)' && /^"?Inter/.test(hd.font) && hd.h === 65 && hd.pos === 'sticky', `/${slug}: new header, white, Inter, 65 px, sticky (${hd.bg}, ${hd.font.split(',')[0]}, ${hd.h}px)`);
+  }
   await ctx.close();
 }
 

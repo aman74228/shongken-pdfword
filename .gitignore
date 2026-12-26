@@ -17,3 +17,4 @@ tests/p2w/.nc.mjs
 docs/photo-tool/sources/
 public/photo-engine/
 .wrangler/
+dist-lh/

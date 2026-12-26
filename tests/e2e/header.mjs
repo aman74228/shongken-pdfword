@@ -17,7 +17,8 @@ const isMac = name === 'webkit';
 const PAGES = ['', 'word-to-pdf/', 'merge-pdf/', 'exam-photo-resizer/neet/', 'passport-size-photo/', 'privacy/', 'licenses/', 'nope-404/'];
 const axe = async (page, label) => {
   // Let fades finish first: mid-fade text is half transparent and reads as low contrast.
-  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.finished.catch(() => {}))));
+  // Capped at 1 s: Firefox never advances transitions inside closed <details>.
+  await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1000))]));
   await page.addScriptTag({ content: axeSrc });
   const r = await page.evaluate(() => window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }));
   for (const v of r.violations) console.log(`FAIL ${label}: ${v.id} – ${v.help} ${v.nodes[0]?.target}`);
@@ -48,7 +49,7 @@ const axe = async (page, label) => {
   await pdfT.click();
   ok(await page.locator('#menu-pdf').isVisible() && (await pdfT.getAttribute('aria-expanded')) === 'true', 'click opens PDF tools, aria-expanded true');
   ok(await page.locator('#menu-pdf a').count() === 8, 'PDF tools lists 8 tools');
-  ok((await page.locator('#menu-pdf a[aria-current="page"]').innerText()) === 'Merge PDF', 'the current page is marked');
+  ok((await page.locator('#menu-pdf a[aria-current="page"] .nav-item-name').innerText()) === 'Merge PDF', 'the current page is marked');
   await photoT.click();
   ok(await page.locator('#menu-pdf').isHidden() && await page.locator('#menu-photo').isVisible(), 'opening Photo tools closes PDF tools');
   ok(await page.locator('#menu-photo a').count() === 13, 'Photo tools lists 5 tools and 8 popular');
@@ -58,7 +59,7 @@ const axe = async (page, label) => {
 
   // Keyboard: Tab to the trigger, Enter opens, Tab reaches the links, Escape closes and returns focus.
   await page.goto(base + 'merge-pdf/');
-  await page.locator('[data-header] .name').first().focus();
+  await page.locator('[data-header] .wordmark').first().focus();
   await page.keyboard.press(isMac ? 'Alt+Tab' : 'Tab');
   ok(await pdfT.evaluate((el) => el === document.activeElement), 'Tab reaches PDF tools');
   await page.keyboard.press('Enter');
