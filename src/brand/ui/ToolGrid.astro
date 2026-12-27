@@ -10,7 +10,7 @@ const H = headingLevel;
 ---
 {groups.map((g) => (
   <div class="tool-group">
-    <H class="tool-group-title">{g.title}</H>
+    {g.title && <H class="tool-group-title">{g.title}</H>}
     <ul class="tool-grid">
       {g.tools.map((t) => (
         <li>

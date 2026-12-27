@@ -1,4 +1,5 @@
 ---
+import Icon from '../../brand/ui/Icon.astro';
 /**
  * An ordered list of files that become one PDF. Used by:
  *  - merge:  several PDFs joined in the order shown
@@ -11,12 +12,12 @@ const { kind } = Astro.props;
 const isMerge = kind === 'merge';
 const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif,image/*';
 ---
-<section class="tool-card list-tool" data-list-tool data-kind={kind} aria-labelledby="lt-title">
+<section class="card tool-card tool-card--raised list-tool" data-list-tool data-kind={kind} aria-labelledby="lt-title">
   <h2 class="visually-hidden" id="lt-title">{isMerge ? 'Merge PDF files' : 'Turn pictures into a PDF'}</h2>
 
   <div class="drop" data-drop>
     <div class="empty" data-empty>
-      <span class={`chip ${isMerge ? 'chip--pdf' : 'chip--img'}`}>{isMerge ? 'PDF' : 'JPG'}</span>
+      <span class="drop-icon"><Icon name="file-up" /></span>
       <p class="drop-title">{isMerge ? 'Drop PDF files here' : 'Drop pictures here'}</p>
       <label class="btn btn-primary choose">
         <input class="visually-hidden" type="file" multiple accept={accept} data-input />
@@ -50,7 +51,7 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
 
       <div class="actions">
         <button type="button" class="btn btn-primary convert" data-go>{isMerge ? 'Merge PDF' : 'Convert to PDF'}</button>
-        <button type="button" class="btn btn-ink download" data-download hidden>Download PDF</button>
+        <button type="button" class="btn btn-primary download" data-download hidden>Download PDF</button>
         <label class="btn-text add" data-add>
           <input class="visually-hidden" type="file" multiple accept={accept} data-input />
           Add more files
@@ -62,7 +63,7 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
   </div>
 
   <p class="private">
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z"/></svg>
+    <Icon name="lock" size="sm" />
     Your files stay on your device
   </p>
   <p class="visually-hidden" role="status" aria-live="polite" data-live></p>
@@ -84,26 +85,25 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
 </template>
 
 <style>
-  .options { border: 0; margin: 0; padding: var(--space-2); border-radius: var(--radius-inner); background: #f1edf8; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; }
-  .opt, .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
-  .opt input, .check input { width: 20px; height: 20px; accent-color: var(--color-action); }
-  .opt-label { font-weight: 700; float: left; padding: 0; margin-right: var(--space-1); }
-  .hint { color: var(--color-ink-muted); font-size: var(--text-small); }
-  .chip--img { background: var(--color-lavender); }
-  .list-tool :global(.chip--img) { background: var(--color-lavender); }
+  .options { border: 1px solid var(--border); margin: 0; padding: var(--space-2); border-radius: var(--radius-control); background: var(--surface); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; }
+  .opt, .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; cursor: pointer; }
+  .opt input, .check input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .opt-label { font-weight: 500; float: left; padding: 0; margin-right: var(--space-1); }
+  .hint { color: var(--text-muted); font-size: var(--text-small); }
+  .list-tool :global(.chip--img) { color: var(--success); }
   .list-tool .status { grid-template-columns: 1fr; }
   .items :global(.item) { touch-action: pan-y; }
   .items :global(.item.is-dragging) { opacity: 0.4; }
-  .items :global(.item.is-drop-before) { box-shadow: inset 0 3px 0 var(--color-action); }
+  .items :global(.item.is-drop-before) { box-shadow: inset 0 3px 0 var(--accent); }
   .icon-btn {
-    all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 50%;
-    display: grid; place-items: center; background: #f1edf8; color: var(--color-ink);
+    all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: var(--radius-control);
+    display: grid; place-items: center; background: var(--bg); color: var(--text); border: 1px solid var(--border);
   }
-  .icon-btn:hover { background: var(--color-lavender); }
-  .icon-btn:focus-visible { outline: 3px solid var(--color-action); outline-offset: 1px; }
+  .icon-btn:hover { background: var(--surface); border-color: var(--border-strong); }
+  .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .icon-btn:disabled { opacity: 0.35; cursor: default; }
   .icon-btn svg { width: 20px; height: 20px; }
-  .result { color: #1d6b3a; font-weight: 600; }
+  .result { color: var(--success); font-weight: 500; }
   .result[hidden], .notice[hidden] { display: none; }
   .notice.inline { max-width: none; }
   .thumb :global(img) { max-height: 72px; object-fit: contain; }
@@ -343,7 +343,7 @@ const accept = isMerge ? '.pdf,application/pdf' : '.jpg,.jpeg,.png,.webp,.gif,.b
       dl.focus();
     } catch (e) {
       const p = e instanceof PageError ? e.problem : 'failed';
-      result.textContent = problemText(p); result.style.color = 'var(--color-pdf-ink)'; result.hidden = false;
+      result.textContent = problemText(p); result.style.color = 'var(--error)'; result.hidden = false;
       announce(result.textContent);
     } finally {
       busy = false; status.hidden = true; render();

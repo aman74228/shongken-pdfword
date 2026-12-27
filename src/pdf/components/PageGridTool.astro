@@ -1,4 +1,5 @@
 ---
+import Icon from '../../brand/ui/Icon.astro';
 /**
  * One PDF, shown as a grid of its pages. Used by four tools:
  *  - split:    pick pages or ranges, get them as a new PDF (or one PDF per range, in a zip)
@@ -13,12 +14,12 @@ const { kind } = Astro.props;
 const action = { split: 'Split PDF', rotate: 'Save rotated PDF', organize: 'Save PDF', 'to-jpg': 'Convert to JPG' }[kind];
 const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reorder PDF pages', 'to-jpg': 'Convert PDF to JPG' }[kind];
 ---
-<section class="tool-card grid-tool" data-grid-tool data-kind={kind} aria-labelledby="gt-title">
+<section class="card tool-card tool-card--raised grid-tool" data-grid-tool data-kind={kind} aria-labelledby="gt-title">
   <h2 class="visually-hidden" id="gt-title">{title}</h2>
 
   <div class="drop" data-drop>
     <div class="empty" data-empty>
-      <span class="chip chip--pdf">PDF</span>
+      <span class="drop-icon"><Icon name="file-up" /></span>
       <p class="drop-title">Drop a PDF here</p>
       <label class="btn btn-primary choose">
         <input class="visually-hidden" type="file" accept=".pdf,application/pdf" data-input />
@@ -78,14 +79,14 @@ const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reo
 
       <div class="actions">
         <button type="button" class="btn btn-primary convert" data-go>{action}</button>
-        <button type="button" class="btn btn-ink download" data-download hidden>Download</button>
+        <button type="button" class="btn btn-primary download" data-download hidden>Download</button>
         <p class="result" data-result hidden></p>
       </div>
     </div>
   </div>
 
   <p class="private">
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z"/></svg>
+    <Icon name="lock" size="sm" />
     Your file stays on your device
   </p>
   <p class="visually-hidden" role="status" aria-live="polite" data-live></p>
@@ -105,46 +106,46 @@ const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reo
   .work { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; }
   .work[hidden] { display: none; }
   .file-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-1) var(--space-2); }
-  .options { border: 0; margin: 0; padding: var(--space-2); border-radius: var(--radius-inner); background: #f1edf8; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; }
-  .opt, .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
-  .opt input, .check input { width: 20px; height: 20px; accent-color: var(--color-action); }
-  .opt-label { font-weight: 700; float: left; padding: 0; margin-right: var(--space-1); }
+  .options { border: 1px solid var(--border); margin: 0; padding: var(--space-2); border-radius: var(--radius-control); background: var(--surface); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; }
+  .opt, .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; cursor: pointer; }
+  .opt input, .check input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .opt-label { font-weight: 500; float: left; padding: 0; margin-right: var(--space-1); }
   .ranges { flex-basis: 100%; display: grid; gap: 6px; }
   .ranges[hidden] { display: none; }
-  .ranges label[for] { font-weight: 700; }
+  .ranges label[for] { font-weight: 500; }
   .ranges input[type='text'] {
-    min-height: 48px; padding: 0 var(--space-2); border-radius: var(--radius-pill); border: 1px solid #cfc5e4;
-    font: inherit; font-size: 16px; color: var(--color-ink); background: #fff; max-width: 24rem;
+    min-height: 48px; padding: 0 var(--space-2); border-radius: var(--radius-control); border: 1px solid var(--border-input);
+    font: inherit; font-size: 16px; color: var(--text); background: #fff; max-width: 24rem;
   }
-  .ranges input[aria-invalid='true'] { border-color: var(--color-pdf-ink); box-shadow: 0 0 0 1px var(--color-pdf-ink); }
-  .hint { color: var(--color-ink-muted); font-size: var(--text-small); }
+  .ranges input[aria-invalid='true'] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+  .hint { color: var(--text-muted); font-size: var(--text-small); }
   .small { min-height: 40px; padding: 0 var(--space-2); font-size: var(--text-small); }
 
   .pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-2); max-height: 560px; overflow: auto; padding: 4px; }
-  .pg { display: grid; gap: 6px; justify-items: center; position: relative; transition: transform var(--motion-fast) var(--ease), opacity var(--motion-fast) var(--ease); }
+  .pg { display: grid; gap: 6px; justify-items: center; position: relative; transition: transform var(--motion-fast) var(--ease-out), opacity var(--motion-fast) var(--ease-out); }
   .pg.is-dragging { opacity: 0.4; }
-  .pg.is-drop-before::before { content: ''; position: absolute; left: -9px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--color-action); }
+  .pg.is-drop-before::before { content: ''; position: absolute; left: -9px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--accent); }
   .pg-face {
     all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; gap: 4px; width: 100%;
-    padding: 6px; border-radius: 12px; border: 2px solid transparent;
+    padding: 6px; border-radius: var(--radius-control); border: 1.5px solid transparent;
   }
-  .pg-face:focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
+  .pg-face:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .pg-img { width: 100%; aspect-ratio: 1 / 1.3; display: grid; place-items: center; }
-  .pg-img :global(canvas) { max-width: 100%; max-height: 100%; box-shadow: 0 0 0 1px var(--color-card-line), 0 2px 6px rgba(11, 9, 16, 0.08); background: #fff; border-radius: 3px; transition: transform var(--motion-slow) var(--ease); }
-  .pg-num { font-size: var(--text-small); font-weight: 700; color: var(--color-ink-muted); }
-  .pg[data-selected='true'] .pg-face { border-color: var(--color-action); background: #f3eeff; }
-  .pg[data-selected='true'] .pg-num { color: var(--color-action); }
+  .pg-img :global(canvas) { max-width: 100%; max-height: 100%; box-shadow: 0 0 0 1px var(--border), 0 2px 6px rgba(25, 25, 25, 0.06); background: #fff; border-radius: 3px; transition: transform var(--motion-base) var(--ease-out); }
+  .pg-num { font-size: var(--text-small); font-weight: 500; color: var(--text-muted); }
+  .pg[data-selected='true'] .pg-face { border-color: var(--accent); background: var(--accent-tint); }
+  .pg[data-selected='true'] .pg-num { color: var(--accent); }
   .pg[data-excluded='true'] .pg-img { opacity: 0.3; }
   .pg-tools { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
   .pg-tools :global(button) {
-    all: unset; box-sizing: border-box; cursor: pointer; width: 36px; height: 36px; border-radius: 50%;
-    display: grid; place-items: center; background: #f1edf8; color: var(--color-ink);
+    all: unset; box-sizing: border-box; cursor: pointer; width: 36px; height: 36px; border-radius: var(--radius-control);
+    display: grid; place-items: center; background: var(--bg); color: var(--text); border: 1px solid var(--border);
   }
-  .pg-tools :global(button:hover) { background: var(--color-lavender); }
-  .pg-tools :global(button:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 1px; }
+  .pg-tools :global(button:hover) { background: var(--surface); border-color: var(--border-strong); }
+  .pg-tools :global(button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
   .pg-tools :global(button:disabled) { opacity: 0.35; cursor: default; }
   .pg-tools :global(svg) { width: 18px; height: 18px; }
-  .result { color: #1d6b3a; font-weight: 600; }
+  .result { color: var(--success); font-weight: 500; }
   .result[hidden] { display: none; }
   [data-kind='split'] .pg-face, [data-kind='to-jpg'] .pg-face { cursor: pointer; }
   [data-kind='rotate'] .pg-face, [data-kind='organize'] .pg-face { cursor: grab; }
@@ -459,7 +460,7 @@ const title = { split: 'Split a PDF', rotate: 'Rotate PDF pages', organize: 'Reo
     } catch (e) {
       const problem = e instanceof PageError ? e.problem : 'failed';
       const m = PROBLEM_TEXT[problem];
-      result.textContent = `${m.title} ${m.next}`; result.hidden = false; result.style.color = 'var(--color-pdf-ink)';
+      result.textContent = `${m.title} ${m.next}`; result.hidden = false; result.style.color = 'var(--error)';
       announce(result.textContent);
     } finally {
       status.hidden = true;

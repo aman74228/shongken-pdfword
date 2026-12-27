@@ -113,13 +113,13 @@ a.chip:hover { background: var(--surface-2); border-color: var(--border-strong);
 .progress > span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--accent); border-radius: inherit; transition: width var(--motion-base) var(--ease-out); }
 
 /* ---------- Status: pass, warning, fail */
-.results { display: grid; list-style: none; border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
-.result { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 16px; background: var(--bg); }
-.result + .result { border-top: 1px solid var(--border); }
-.result .result-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--radius-pill); margin-top: 1px; }
-.result[data-tone='pass'] .result-mark { color: var(--success); background: var(--success-bg); }
-.result[data-tone='warn'] .result-mark { color: var(--warning); background: var(--warning-bg); }
-.result[data-tone='fail'] .result-mark { color: var(--error); background: var(--error-bg); }
+.result-list { display: grid; list-style: none; border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+.result-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 16px; background: var(--bg); }
+.result-row + .result-row { border-top: 1px solid var(--border); }
+.result-row .result-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--radius-pill); margin-top: 1px; }
+.result-row[data-tone='pass'] .result-mark { color: var(--success); background: var(--success-bg); }
+.result-row[data-tone='warn'] .result-mark { color: var(--warning); background: var(--warning-bg); }
+.result-row[data-tone='fail'] .result-mark { color: var(--error); background: var(--error-bg); }
 .result-title { font-weight: 500; }
 .result-detail { font-size: var(--text-small); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 

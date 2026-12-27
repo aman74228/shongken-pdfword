@@ -1,20 +1,21 @@
 ---
+import Icon from '../../brand/ui/Icon.astro';
 /**
  * The Word to PDF tool: a white card that changes state in place.
  * Empty → files listed (with any warnings) → working (fold pill shows progress) → done, or a clear error.
  * Several files form a queue; each PDF downloads as soon as it is ready.
  */
-import FoldPill from './FoldPill.astro';
+import FoldMark from '../../brand/ui/FoldMark.astro';
 import './tool-card.css';
 import { MAX_BYTES } from '../word/inspect';
 const maxMb = Math.round(MAX_BYTES / 1024 / 1024);
 ---
-<section class="tool-card w2p" data-w2p aria-labelledby="w2p-title">
+<section class="card tool-card tool-card--raised w2p" data-w2p aria-labelledby="w2p-title">
   <h2 class="visually-hidden" id="w2p-title">Convert Word to PDF</h2>
 
   <div class="drop" data-drop>
     <div class="empty" data-empty>
-      <span class="chip chip--word">DOCX</span>
+      <span class="drop-icon"><Icon name="file-up" /></span>
       <p class="drop-title">Drop Word files here</p>
       <label class="btn btn-primary choose">
         <input class="visually-hidden" type="file" multiple accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" data-input />
@@ -26,7 +27,7 @@ const maxMb = Math.round(MAX_BYTES / 1024 / 1024);
 
     <div class="queue" data-queue hidden>
       <div class="status" data-status hidden>
-        <span class="status-pill"><FoldPill mode="progress" /></span>
+        <span class="status-pill"><FoldMark mode="progress" class="fold" bg="var(--surface)" /></span>
         <div class="status-text">
           <p class="stage" data-stage>Getting the converter ready</p>
           <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><span data-bar-fill></span></div>
@@ -56,7 +57,7 @@ const maxMb = Math.round(MAX_BYTES / 1024 / 1024);
   </div>
 
   <p class="private">
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z"/></svg>
+    <Icon name="lock" size="sm" />
     Your file stays on your device
   </p>
   <p class="visually-hidden" role="status" aria-live="polite" data-live></p>
@@ -70,7 +71,7 @@ const maxMb = Math.round(MAX_BYTES / 1024 / 1024);
       <p class="state" data-state></p>
     </div>
     <div class="item-actions">
-      <a class="btn btn-ink download" data-download hidden>Download PDF</a>
+      <a class="btn btn-primary download" data-download hidden>Download PDF</a>
       <button type="button" class="remove" data-remove>Remove</button>
     </div>
     <ul class="notes" data-notes hidden></ul>
