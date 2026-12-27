@@ -1,5 +1,5 @@
-// UI refresh checks on the design system page (/design-system/), the homepage (Phase B)
-// and the new header on pages that still use the old design.
+// UI refresh checks on the design system page (/design-system/), the homepage (Phase B),
+// every page in the sitemap (Phase D) and the header on every kind of page.
 // - Header menus: open by click and keyboard, close on Escape and outside click, focus returns; phone Menu.
 // - axe (WCAG 2.0–2.2 AA) at 390 and 1440 px with menus, FAQ and details open.
 // - Focus rings are purple (the accent) and at least 2 px.
@@ -199,7 +199,59 @@ for (const w of [360, 390, 768, 1024, 1440]) {
   await ctx.close();
 }
 
-// ---------------------------------------------------------------- new header on old-design pages
+// ---------------------------------------------------------------- every page (Phase D)
+// Every page in the sitemap, plus the 404 and the engine lab: one design throughout.
+{
+  const xml = await (await fetch(base + 'sitemap.xml')).text();
+  const slugs = [...xml.matchAll(/<loc>[^<]*?\/shongken-pdfword\/([^<]*)<\/loc>|<loc>https?:\/\/[^/]+\/([^<]*)<\/loc>/g)].map((m) => m[1] ?? m[2]);
+  slugs.push('not-a-page/', 'word-to-pdf/lab/');
+  ok(slugs.length > 30, `sitemap lists ${slugs.length - 2} pages`);
+  for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844], [360, 740]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    const bad = [];
+    for (const slug of slugs) {
+      await page.goto(base + slug, { waitUntil: 'load' });
+      // Word to PDF reloads itself once to turn on isolation; wait for that before reading the page.
+      if (slug.startsWith('word-to-pdf')) await page.waitForFunction(() => self.crossOriginIsolated, null, { timeout: 15000 }).catch(() => {});
+      await page.evaluate(() => document.fonts.ready);
+      const r = await page.evaluate(() => {
+        const out = [];
+        const font = getComputedStyle(document.body).fontFamily;
+        if (!/^"?Inter/.test(font)) out.push(`font ${font.split(',')[0]}`);
+        const dark = [...document.querySelectorAll('body, main, main section, header, footer')].filter((el) => {
+          const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] === 0)) return false;
+          return (+m[0] + +m[1] + +m[2]) / 3 < 200;
+        });
+        if (dark.length) out.push(`dark ${dark[0].tagName.toLowerCase()}.${dark[0].className}`);
+        if ([...document.querySelectorAll('main > .band')].some((b) => b.nextElementSibling?.classList.contains('band'))) out.push('two bands in a row');
+        if ([...document.querySelectorAll('*')].some((el) => /gradient\(/.test(getComputedStyle(el).backgroundImage))) out.push('gradient');
+        if (document.documentElement.scrollWidth > innerWidth) out.push(`sideways scroll ${document.documentElement.scrollWidth}`);
+        if (!document.querySelector('.site-header') && !location.pathname.includes('/lab/')) out.push('no header');
+        if (!document.querySelector('footer') && !location.pathname.includes('/lab/')) out.push('no footer');
+        return out;
+      });
+      if (r.length) bad.push(`/${slug}: ${r.join(', ')}`);
+    }
+    for (const b of bad) console.log('FAIL ' + b);
+    ok(bad.length === 0, `${w}px: all ${slugs.length} pages use Inter, no dark sections or gradients, never two bands in a row, no sideways scroll`);
+    await ctx.close();
+  }
+  // axe on the reading pages and the 404 (tool pages are covered by a11y.mjs and photo-a11y.mjs)
+  for (const w of [390, 1440]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+    const page = await ctx.newPage();
+    for (const slug of ['about/', 'privacy/', 'terms/', 'contact/', 'licenses/', 'not-a-page/']) {
+      await page.goto(base + slug, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+      await axe(page, `/${slug} ${w}px`);
+    }
+    await ctx.close();
+  }
+}
+
+// ---------------------------------------------------------------- the header on every kind of page
+
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
