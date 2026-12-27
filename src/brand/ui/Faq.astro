@@ -1,0 +1,14 @@
+---
+// FAQ accordion: native <details>, thin dividers, plus and minus icons. No script.
+import Icon from './Icon.astro';
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((f) => (
+    <details class="faq-item">
+      <summary><span>{f.q}</span><span class="faq-sign"><Icon name="plus" /><Icon name="minus" /></span></summary>
+      <p class="faq-answer" set:html={f.a} />
+    </details>
+  ))}
+</div>

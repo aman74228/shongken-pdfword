@@ -1,14 +1,13 @@
 ---
 /**
- * Layout for reading pages (About, Privacy, Terms, Contact, Licences): a dark title panel, then
- * the text on a white panel so long reading is comfortable. Writes BreadcrumbList structured data.
+ * Layout for reading pages (About, Privacy, Terms, Contact, Licences), UI refresh: breadcrumb,
+ * headline and intro, then one comfortable reading column. Writes BreadcrumbList structured data.
  */
-import Base from '../../layouts/Base.astro';
-import Header from '../../brand/components/Header.astro';
-import Footer from '../../brand/components/Footer.astro';
+import Shell from '../../layouts/Shell.astro';
+import Header from '../../brand/ui/Header.astro';
+import Footer from '../../brand/ui/Footer.astro';
 import { url } from '../../lib/url';
 import { SITE_URL } from '../../../site.config.mjs';
-import { footerGroups } from '../nav';
 
 interface Props {
   path: string;
@@ -30,54 +29,52 @@ const jsonLd = {
   ],
 };
 ---
-<Base title={p.pageTitle} description={p.description}>
+<Shell title={p.pageTitle} description={p.description}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Header />
   <main id="main">
-    <section class="wrap head">
-      <div class="panel head-panel">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href={url('')}>Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{p.crumb}</span>
+    <section class="read-head">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href={url('')}>Home</a></li><li aria-current="page">{p.crumb}</li></ol>
         </nav>
         <h1 class="title">{p.title}</h1>
-        {p.lede && <p class="lede">{p.lede}</p>}
-        {p.updated && <p class="updated">Last updated {p.updated}</p>}
+        {p.lede && <p class="lead muted lede">{p.lede}</p>}
+        {p.updated && <p class="updated muted">Last updated {p.updated}</p>}
       </div>
     </section>
-    <div class="paper">
-      <article class="wrap prose">
+    <div class="wrap read-body">
+      <article class="prose read">
         <slot />
       </article>
     </div>
   </main>
-  <Footer product="Shongken PDF" groups={footerGroups()} />
-</Base>
+  <Footer />
+</Shell>
 
 <style>
-  .head { padding-top: var(--space-2); }
-  .head-panel { padding: var(--space-4) var(--space-3); }
-  @media (min-width: 768px) { .head-panel { padding: var(--space-6); } }
-  .crumbs { font-size: var(--text-small); color: var(--color-text-muted); margin-bottom: var(--space-2); }
-  .crumbs a { color: var(--color-accent); }
-  .title { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); line-height: 1; letter-spacing: -0.035em; max-width: 16em; }
-  .lede { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-body-lg); max-width: 36em; }
-  .updated { margin-top: var(--space-2); color: var(--color-text-muted); font-size: var(--text-small); }
+  .read-head { padding: var(--space-4) 0 var(--space-5); border-bottom: 1px solid var(--border); }
+  @media (min-width: 768px) { .read-head { padding: var(--space-8) 0 var(--space-6); } }
+  .breadcrumb { margin-bottom: var(--space-3); }
+  .title { max-width: 16em; }
+  .lede { margin-top: var(--space-2); max-width: 36em; }
+  .updated { margin-top: var(--space-2); font-size: var(--text-small); }
+  .read-body { padding-block: var(--space-5) var(--space-10); }
+  @media (min-width: 768px) { .read-body { padding-block: var(--space-6) var(--space-12); } }
 
-  .paper {
-    background: var(--color-card); color: var(--color-ink); color-scheme: light;
-    border-radius: var(--radius-panel); margin: var(--space-2) var(--space-1) 0; padding-block: var(--space-6) var(--space-8);
-  }
-  @media (min-width: 768px) { .paper { margin-inline: var(--space-2); padding-block: var(--space-8) var(--space-10); } }
-  .prose { max-width: 44rem; font-size: var(--text-body-lg); line-height: 1.65; }
-  .prose :global(h2) { font-size: 1.75rem; letter-spacing: -0.025em; margin-top: var(--space-6); }
-  .prose > :global(:first-child), .prose :global(section > h2:first-child) { margin-top: 0; }
-  .prose :global(section) { margin-top: var(--space-6); }
-  .prose :global(h3) { font-size: 1.25rem; margin-top: var(--space-4); }
-  .prose :global(p), .prose :global(ul), .prose :global(ol), .prose :global(table), .prose :global(details) { margin-top: var(--space-2); }
-  .prose :global(ul), .prose :global(ol) { padding-left: 1.25em; display: grid; gap: 6px; }
-  .prose :global(a) { color: var(--color-action); text-underline-offset: 0.2em; }
-  .prose :global(:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 2px; }
-  .prose :global(strong) { font-weight: 700; }
-  .prose :global(.muted) { color: var(--color-ink-muted); }
-  .prose :global(.note) { background: var(--color-lavender); border-radius: var(--radius-inner); padding: var(--space-2) var(--space-3); }
+  .read { line-height: 1.65; }
+  .read :global(h2) { font-size: 1.75rem; margin-top: var(--space-6); }
+  .read > :global(:first-child), .read :global(section > h2:first-child) { margin-top: 0; }
+  .read :global(section) { margin-top: var(--space-6); }
+  .read :global(h3) { font-size: 1.25rem; margin-top: var(--space-4); }
+  .read :global(p), .read :global(ul), .read :global(ol), .read :global(table), .read :global(details) { margin-top: var(--space-2); }
+  .read :global(ul), .read :global(ol) { padding-left: 1.25em; display: grid; gap: 6px; }
+  .read :global(li + li) { margin-top: 0; }
+  .read :global(a) { color: var(--accent); text-underline-offset: 0.2em; }
+  .read :global(a:hover) { color: var(--accent-hover); }
+  .read :global(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .read :global(strong) { font-weight: 600; }
+  .read :global(.muted) { color: var(--text-muted); }
+  .read :global(.note) { background: var(--warning-bg); color: var(--warning); border-radius: var(--radius-control); padding: 12px var(--space-2); }
+  .read :global(.note strong) { color: inherit; }
 </style>

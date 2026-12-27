@@ -1,0 +1,47 @@
+---
+// The Shongken footer (UI refresh): white, top border, four columns, the independence line
+// and the licences link.
+import { url } from '../../lib/url';
+import { TOOLS, HEADER_PHOTO_TOOLS, HEADER_POPULAR, INFO_PAGES } from '../../pdf/nav';
+
+const link = (slug: string, label: string) => ({ href: url(`${slug}/`), label });
+const cols = [
+  { title: 'PDF tools', links: TOOLS.map((t) => link(t.slug, t.name)) },
+  { title: 'Photo tools', links: [...HEADER_PHOTO_TOOLS.map((t) => link(t.slug, t.name)), link('pan-card-photo-resize', 'PAN card photo'), link('photo-and-signature-resize', 'Photo and signature')] },
+  { title: 'Exams and visas', links: [...HEADER_POPULAR.map((t) => link(t.slug, t.name)), link('exam-photo-resizer', 'All exams')] },
+  { title: 'Company', links: INFO_PAGES.filter((p) => p.slug !== 'licenses').map((p) => link(p.slug, p.name)) },
+];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="cols" aria-label="Footer">
+      {cols.map((c) => (
+        <div class="col">
+          <h2 class="col-title">{c.title}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+    <div class="base">
+      <p class="wordmark" translate="no">Shongken</p>
+      <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
+      <p class="fine">Shongken is independent and not linked to any exam body or government.</p>
+      <p class="fine">© {year} <span translate="no">Shongken</span> · <a href={url('licenses/')}>Open-source licences</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--border); background: var(--bg); padding: var(--space-8) 0 var(--space-5); }
+  .cols { display: grid; gap: var(--space-5) var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 900px) { .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .col-title { font-size: var(--text-small); font-weight: 600; letter-spacing: 0; line-height: 1.4; margin-bottom: 12px; }
+  ul { list-style: none; display: grid; gap: 2px; }
+  a { color: var(--text-muted); text-decoration: none; font-size: var(--text-small); display: inline-block; padding: 4px 0; transition: color var(--motion-fast) var(--ease-out); }
+  a:hover { color: var(--text); text-decoration: underline; }
+  .base { display: grid; gap: 6px; margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+  .wordmark { font-weight: 600; letter-spacing: -0.025em; font-size: 1.0625rem; margin-bottom: 4px; }
+  .fine { font-size: var(--text-small); color: var(--text-muted); }
+  .fine a { padding: 0; text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

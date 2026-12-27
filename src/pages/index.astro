@@ -1,35 +1,15 @@
 ---
-import Base from '../layouts/Base.astro';
-import Header from '../brand/components/Header.astro';
-import Footer from '../brand/components/Footer.astro';
-import FoldPill from '../pdf/components/FoldPill.astro';
+import Shell from '../layouts/Shell.astro';
+import Header from '../brand/ui/Header.astro';
+import Footer from '../brand/ui/Footer.astro';
+import FoldMark from '../brand/ui/FoldMark.astro';
+import ToolGrid from '../brand/ui/ToolGrid.astro';
+import PrivacyStrip from '../brand/ui/PrivacyStrip.astro';
+import Faq from '../brand/ui/Faq.astro';
 import FilePicker from '../pdf/components/FilePicker.astro';
-import RouteDiagram from '../pdf/components/RouteDiagram.astro';
 import { url } from '../lib/url';
 import { SITE_URL } from '../../site.config.mjs';
-import { PAGE_TOOLS, HEADER_POPULAR, footerGroups } from '../pdf/nav';
-
-// "Photos and signatures for forms" (Aman, 23 Dec 2026): the four main photo tools.
-const photoTools = [
-  { slug: 'exam-photo-resizer', name: 'Exam photo resizer', tag: 'Exams', tone: 'lavender', blurb: 'Make the photo and signature each exam form asks for: the right pixels, KB and shape.' },
-  { slug: 'passport-size-photo', name: 'Passport size photo', tag: 'Print', tone: 'word', blurb: 'Crop to the passport size, then print a sheet of copies at any photo shop.' },
-  { slug: 'signature-resize', name: 'Signature resize', tag: 'Ink', tone: 'pdf', blurb: 'Turn a photo of your signature on paper into a clean, sharp file for a form.' },
-  { slug: 'resize-image-in-kb', name: 'Resize image in KB', tag: 'KB', tone: 'lavender', blurb: 'Bring any picture under a KB limit without squashing or stretching it.' },
-];
-
-
-const keeps = [
-  { text: 'हिन्दी', lang: 'hi', tone: 'pdf' },
-  { text: 'ગુજરાતી', lang: 'gu', tone: 'word' },
-  { text: '₹ 1,24,500', tone: 'lavender' },
-  { text: 'Tables', tone: 'word' },
-  { text: 'Images', tone: 'lavender' },
-  { text: 'Headers and footers', tone: 'pdf' },
-  { text: 'Page 3 of 10', tone: 'word' },
-  { text: 'Landscape pages', tone: 'lavender' },
-  { text: 'Bold, italic and colour', tone: 'pdf' },
-  { text: 'Old .doc files', tone: 'word' },
-];
+import { TOOLS, GRID_PHOTO_TOOLS, HEADER_POPULAR } from '../pdf/nav';
 
 const faqs = [
   {
@@ -52,6 +32,14 @@ const faqs = [
     q: 'Does it work on my phone?',
     a: 'Yes, in recent versions of Safari, Chrome, Edge and Firefox. Word to PDF needs about 1 GB of memory, so a very old phone may not manage it. If that happens, you will see a message, not a broken file.',
   },
+  {
+    q: 'Where do the exam photo sizes come from?',
+    a: 'From each exam’s own notice. Every exam page names the notice, quotes its wording and says when we last checked it. Always confirm with the latest notice before you submit.',
+  },
+  {
+    q: 'Will PDF to Word keep my layout?',
+    a: 'It rebuilds real paragraphs, headings, lists and simple tables you can edit. A complex layout, like a magazine page, may need a few touch-ups. If a PDF is a scan, we tell you there is no text to convert.',
+  },
 ];
 
 const home = new URL(url(''), SITE_URL).href;
@@ -66,7 +54,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base
+<Shell
   title="Shongken: free Word to PDF, PDF and photo tools"
   description="Convert Word to PDF and back, edit PDF pages, and resize photos and signatures for exam forms, right in your browser. Free, and your files never leave your device."
 >
@@ -74,502 +62,105 @@ const jsonLd = [
   <Header questions={'#questions'} />
 
   <main id="main">
-    <!-- Hero: dark -->
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-panel panel" data-reveal-group>
-        <div class="hero-copy">
-          <h1 id="hero-title" class="display">
-            <span class="line line-1" data-reveal>Word <span class="visually-hidden">to</span><FoldPill /> PDF,</span>
-            <span class="line line-2" data-reveal>and back.</span>
-            <span class="line line-3" data-reveal>Your file never leaves your device.</span>
-          </h1>
-          <p class="lede" data-reveal>
-            Convert Word to PDF and PDF to Word right here in your browser. It’s free, there’s nothing to sign up for, and nothing is uploaded.
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <h1 id="hero-title" class="hero-title">Free PDF and photo tools that never upload your files.</h1>
+        <p class="lead hero-lead">Convert Word and PDF, fix PDF pages, and make photos and signatures for exam forms. It all runs in your browser.</p>
+        <div class="hero-tool"><FilePicker id="picker" /></div>
+        <div class="hero-fold" aria-hidden="true">
+          <FoldMark class="fold-word" dir="word" bg="var(--bg)" />
+          <FoldMark class="fold-pdf" dir="pdf" bg="var(--bg)" />
+          <p class="fold-cap small muted">
+            <span class="fold-word">Word in, PDF out, on your own device.</span>
+            <span class="fold-pdf">PDF in, Word out, on your own device.</span>
           </p>
         </div>
-        <div class="hero-tool" data-reveal="rise">
-          <FilePicker id="picker" />
-        </div>
-        <ul class="hero-chips" aria-label="At a glance">
-          <li class="chip chip--lavender" data-reveal="pop">Free</li>
-          <li class="chip chip--word" data-reveal="pop">No sign-up</li>
-          <li class="chip chip--pdf" data-reveal="pop">Hindi, Gujarati and ₹</li>
-        </ul>
       </div>
     </section>
 
-    <!-- Photo tools: dark -->
-    <section class="band-dark photos" id="photo-tools" aria-labelledby="photos-title">
+    <section class="section tools" id="tools" aria-labelledby="tools-title">
       <div class="wrap">
-        <div class="section-head split" data-reveal-group>
-          <div>
-            <p class="eyebrow" data-reveal>Photo tools</p>
-            <h2 id="photos-title" data-reveal>Photos and signatures for forms</h2>
-          </div>
-          <p class="section-lead muted" data-reveal>
-            Get your photo, signature or thumb impression to the size an exam, ID or visa form asks for. It all happens in your browser, so nothing is uploaded.
-          </p>
+        <div class="section-head">
+          <h2 id="tools-title">Every tool runs on your device</h2>
+          <p class="lead muted">Pick a tool. Each one opens with the file picker ready.</p>
         </div>
-        <ul class="mini-grid photo-grid" data-reveal-group>
-          {photoTools.map((t) => (
-            <li data-reveal="rise">
-              <a class={`mini mini--${t.tone}`} href={url(`${t.slug}/`)}>
-                <span class="mini-types" aria-hidden="true">{t.tag}</span>
-                <span class="mini-name">{t.name}</span>
-                <span class="mini-desc">{t.blurb}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div class="exam-row" data-reveal-group>
-          <p class="exam-label" id="popular-label" data-reveal>Popular</p>
-          <ul class="exam-chips" aria-labelledby="popular-label">
-            {HEADER_POPULAR.map((e) => <li data-reveal="pop"><a href={url(`${e.slug}/`)}>{e.name}</a></li>)}
-            <li data-reveal="pop"><a class="all" href={url('exam-photo-resizer/')}>All exams <span aria-hidden="true">→</span></a></li>
+        <ToolGrid groups={[{ title: 'PDF tools', tools: TOOLS }, { title: 'Photo and signature tools', tools: GRID_PHOTO_TOOLS }]} />
+        <div class="popular" id="photo-tools">
+          <h3 class="tool-group-title" id="popular-title">Popular exams and visas</h3>
+          <ul class="chips" aria-labelledby="popular-title">
+            {HEADER_POPULAR.map((p) => <li><a class="chip" href={url(`${p.slug}/`)}>{p.name}</a></li>)}
+            <li><a class="chip" href={url('exam-photo-resizer/')}>All exams</a></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Tools: light -->
-    <section class="band-light tools" id="tools" aria-labelledby="tools-title">
+    <section class="band" id="privacy" aria-labelledby="privacy-title">
       <div class="wrap">
-        <div class="section-head" data-reveal-group>
-          <p class="eyebrow" data-reveal>Tools</p>
-          <h2 id="tools-title" data-reveal>Every tool runs on your device.</h2>
-        </div>
-        <ul class="tool-grid" data-reveal-group>
-          <li data-reveal="rise">
-            <a class="tool tool--word" href={url('word-to-pdf/')}>
-              <span class="pages" aria-hidden="true">
-                <span class="sheet sheet--back"></span>
-                <span class="sheet sheet--mid"></span>
-                <span class="sheet sheet--front"><span class="sheet-tag">W</span><i></i><i></i><i></i><i class="short"></i></span>
-              </span>
-              <span class="tool-body">
-                <span class="tool-types">.docx · .doc → .pdf</span>
-                <span class="tool-name">Word to PDF</span>
-                <span class="tool-desc">Get a PDF that looks like your Word file, with its fonts, tables, images, headers, footers and page numbers.</span>
-                <span class="tool-go">Open Word to PDF <span aria-hidden="true">→</span></span>
-              </span>
-            </a>
-          </li>
-          <li data-reveal="rise">
-            <a class="tool tool--pdf" href={url('pdf-to-word/')}>
-              <span class="pages" aria-hidden="true">
-                <span class="sheet sheet--back"></span>
-                <span class="sheet sheet--mid"></span>
-                <span class="sheet sheet--front"><span class="sheet-band"></span><i></i><i></i><i></i><i class="short"></i></span>
-              </span>
-              <span class="tool-body">
-                <span class="tool-types">.pdf → .docx</span>
-                <span class="tool-name">PDF to Word</span>
-                <span class="tool-desc">Get a Word file you can edit: real paragraphs, headings, lists and simple tables, not pictures of pages.</span>
-                <span class="tool-go">Open PDF to Word <span aria-hidden="true">→</span></span>
-              </span>
-            </a>
-          </li>
-        </ul>
-        <h3 class="more-title" data-reveal>More PDF tools</h3>
-        <ul class="mini-grid" data-reveal-group>
-          {PAGE_TOOLS.map((t) => (
-            <li data-reveal="rise">
-              <a class={`mini mini--${t.tone}`} href={url(`${t.slug}/`)}>
-                <span class="mini-types" aria-hidden="true">{t.from} → {t.to}</span>
-                <span class="mini-name">{t.name}</span>
-                <span class="mini-desc">{t.blurb}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <h2 class="visually-hidden" id="privacy-title">Your privacy</h2>
+        <PrivacyStrip />
+        <p class="privacy-more muted">Most converters upload your file to a server. Shongken brings the converter to your browser instead. Once a converter has loaded, you can turn off Wi-Fi and mobile data, and it still works.</p>
       </div>
     </section>
 
-    <!-- Privacy: dark -->
-    <section class="band-dark privacy" id="privacy" aria-labelledby="privacy-title">
+    <section class="section" id="how" aria-labelledby="steps-title">
       <div class="wrap">
-        <div class="section-head split" data-reveal-group>
-          <div>
-            <p class="eyebrow" data-reveal>Privacy</p>
-            <h2 id="privacy-title" data-reveal>Where your file goes</h2>
-          </div>
-          <p class="section-lead muted" data-reveal>
-            Most online converters upload your file to their server, convert it there and send it back. Shongken PDF brings the converter to your browser instead, so your file stays with you.
-          </p>
-        </div>
-        <div class="route-wrap" data-reveal-group>
-          <div data-reveal><RouteDiagram /></div>
-        </div>
-        <dl class="facts" data-reveal-group>
-          <div data-reveal>
-            <dt>No upload</dt>
-            <dd>Your file is read and converted inside this browser tab.</dd>
-          </div>
-          <div data-reveal>
-            <dt>No account</dt>
-            <dd>There is nothing to sign up for, and nothing is stored about you.</dd>
-          </div>
-          <div data-reveal>
-            <dt>Check it yourself</dt>
-            <dd>Once the converter has loaded, turn off Wi-Fi and mobile data. Converting still works.</dd>
-          </div>
-        </dl>
+        <div class="section-head"><h2 id="steps-title">Three steps, one screen</h2></div>
+        <ol class="steps">
+          <li class="step"><span class="step-num">01</span><h3>Choose a file</h3><p class="muted">Drop it on the card or pick it from your phone or computer.</p></li>
+          <li class="step"><span class="step-num">02</span><h3>We process it in your browser</h3><p class="muted">Nothing is uploaded. The first Word to PDF conversion downloads the converter once.</p></li>
+          <li class="step"><span class="step-num">03</span><h3>Download</h3><p class="muted">Your new file saves with the same name and the new file ending.</p></li>
+        </ol>
       </div>
     </section>
 
-    <!-- What comes through: light -->
-    <section class="band-light keeps" aria-labelledby="keeps-title">
-      <div class="wrap keeps-grid">
-        <div class="section-head" data-reveal-group>
-          <p class="eyebrow" data-reveal>What comes through</p>
-          <h2 id="keeps-title" data-reveal>Your document, as you made it</h2>
-          <p class="section-lead muted" data-reveal>
-            Word to PDF is built on LibreOffice, so your layout carries over. Fonts for Hindi and Gujarati are included, and the ₹ sign stays a ₹.
-          </p>
-        </div>
-        <div class="keeps-side" data-reveal-group>
-          <ul class="keep-list" aria-label="Kept in Word to PDF">
-            {keeps.map((k) => (
-              <li class={`chip chip--${k.tone}`} lang={k.lang} data-reveal="pop">{k.text}</li>
-            ))}
-          </ul>
-          <p class="keeps-note" data-reveal>
-            <strong>Good to know:</strong> PDF to Word rebuilds text you can edit, so a complex layout, like a magazine page, may need a few touch-ups. If a PDF is a scan, we tell you there is no text to convert.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Steps: dark -->
-    <section class="band-dark steps" id="how" aria-labelledby="steps-title">
-      <div class="wrap">
-        <div class="section-head" data-reveal-group>
-          <p class="eyebrow" data-reveal>How it works</p>
-          <h2 id="steps-title" data-reveal>Three steps, one screen</h2>
-        </div>
-        <div class="step-track" data-steps>
-          <span class="step-rail" aria-hidden="true"><span class="step-fill" data-step-fill></span></span>
-          <ol class="step-list" data-reveal-group>
-            <li data-reveal>
-              <span class="step-num" aria-hidden="true">1</span>
-              <h3>Choose your file</h3>
-              <p>Pick a Word file or a PDF, or drop it on the box at the top of this page.</p>
-            </li>
-            <li data-reveal>
-              <span class="step-num" aria-hidden="true">2</span>
-              <h3>Convert</h3>
-              <p>The first Word to PDF conversion downloads the converter once. After that, it starts in seconds.</p>
-            </li>
-            <li data-reveal>
-              <span class="step-num" aria-hidden="true">3</span>
-              <h3>Download</h3>
-              <p>Your new file downloads by itself, with the same name and the new file ending.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- Questions: light -->
-    <section class="band-light faq" id="questions" aria-labelledby="faq-title">
-      <div class="wrap faq-grid">
-        <div class="section-head" data-reveal-group>
-          <p class="eyebrow" data-reveal>Questions</p>
-          <h2 id="faq-title" data-reveal>Things people ask</h2>
-        </div>
-        <div class="faq-list" data-reveal-group>
-          {faqs.map((f) => (
-            <details data-reveal>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
+    <section class="band" id="questions" aria-labelledby="faq-title">
+      <div class="wrap"><div class="faq-wrap">
+        <h2 id="faq-title">Questions</h2>
+        <Faq items={faqs} />
+      </div></div>
     </section>
   </main>
 
-  <Footer product="Shongken PDF" groups={footerGroups()} />
-</Base>
-
-<script>
-  import { animate, inView, scroll } from 'motion';
-  import { replayFold } from '../pdf/fold';
-
-  declare global { interface Window { __motionReady?: boolean } }
-  window.__motionReady = true;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ease = [0.2, 0, 0, 1] as const;
-
-  // The fold pill turns the other way when the picker switches to PDF to Word.
-  const fold = document.querySelector<HTMLElement>('.hero .fold');
-  for (const r of document.querySelectorAll<HTMLInputElement>('#picker .switch input')) {
-    r.addEventListener('change', () => {
-      if (!fold) return;
-      const dir = r.value === 'pdf' ? 'pdf' : 'word';
-      if (reduce) fold.dataset.dir = dir;
-      else replayFold(fold, dir);
-    });
-  }
-
-  // Route diagram: each file token travels its lane.
-  const route = document.querySelector<HTMLElement>('[data-route]');
-  const playRoute = () => {
-    if (!route) return;
-    for (const track of route.querySelectorAll<HTMLElement>('[data-track]')) {
-      const token = track.querySelector<HTMLElement>('[data-token]')!;
-      const icons = [...track.querySelectorAll<HTMLElement>('.icon')];
-      const centre = (el: HTMLElement) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
-      const endX = centre(icons[2]);
-      const xs = icons.map((i) => centre(i) - endX);
-      const d = 3.2;
-      animate(token, { x: [xs[0], xs[1], xs[1], xs[2]] }, { duration: d, times: [0, 0.38, 0.62, 1], ease: 'easeInOut' });
-      animate(token.querySelector<HTMLElement>('.t-word')!, { opacity: [1, 1, 0, 0] }, { duration: d, times: [0, 0.45, 0.55, 1] });
-      animate(token.querySelector<HTMLElement>('.t-pdf')!, { opacity: [0, 0, 1, 1] }, { duration: d, times: [0, 0.45, 0.55, 1] });
-      animate(icons[1], { scale: [1, 1.15, 1] }, { duration: 0.5, delay: d * 0.4 });
-      animate(icons[2], { scale: [1, 1.12, 1] }, { duration: 0.4, delay: d * 0.95 });
-    }
-  };
-
-  if (!reduce) {
-    // Reveal groups: text rises, cards lift with a spring, chips pop.
-    for (const group of document.querySelectorAll<HTMLElement>('[data-reveal-group]')) {
-      inView(group, () => {
-        group.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el, i) => {
-          const kind = el.dataset.reveal;
-          const delay = i * 0.07;
-          if (kind === 'pop') {
-            animate(el, { opacity: [0, 1], scale: [0.6, 1] }, { type: 'spring', bounce: 0.45, duration: 0.6, delay: 0.25 + delay });
-          } else if (kind === 'rise') {
-            animate(el, { opacity: [0, 1], y: [48, 0] }, { type: 'spring', bounce: 0.2, duration: 0.8, delay });
-          } else {
-            animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.6, ease, delay });
-          }
-        });
-      }, { amount: 0.15 });
-    }
-
-    if (route) {
-      const replay = route.querySelector<HTMLButtonElement>('[data-replay]')!;
-      inView(route, () => { playRoute(); setTimeout(() => (replay.hidden = false), 3400); }, { amount: 0.5 });
-      replay.addEventListener('click', playRoute);
-    }
-
-    // Steps: the rail fills as you scroll through them.
-    const steps = document.querySelector<HTMLElement>('[data-steps]');
-    const fill = document.querySelector<HTMLElement>('[data-step-fill]');
-    if (steps && fill) {
-      const wide = matchMedia('(min-width: 768px)').matches;
-      scroll(animate(fill, wide ? { scaleX: [0, 1] } : { scaleY: [0, 1] }, { ease: 'linear' }), {
-        target: steps, offset: ['start 0.85', 'end 0.55'],
-      });
-    }
-
-    // Tool cards tilt their page stack toward the mouse.
-    for (const card of document.querySelectorAll<HTMLElement>('.tool')) {
-      const pages = card.querySelector<HTMLElement>('.pages')!;
-      card.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        animate(pages, { rotateY: px * 14, rotateX: -py * 14 }, { duration: 0.3 });
-      });
-      card.addEventListener('pointerleave', () => animate(pages, { rotateY: 0, rotateX: 0 }, { duration: 0.4 }));
-    }
-  }
-</script>
+  <Footer />
+</Shell>
 
 <style>
-  section { scroll-margin-top: var(--space-3); }
-  section h2 { font-size: var(--text-h2); line-height: 1.04; letter-spacing: var(--tracking-heading); }
-  .section-head { display: grid; gap: var(--space-2); max-width: 44rem; }
-  .section-head.split { max-width: none; }
-  @media (min-width: 1024px) {
-    .section-head.split { grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: end; }
-  }
-  .section-lead { font-size: var(--text-body-lg); max-width: 34em; }
+  section { scroll-margin-top: 80px; }
 
-  /* Chips: the Word, PDF and lavender tints, with dark ink */
-  .chip {
-    display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-2);
-    border-radius: var(--radius-pill); color: var(--color-ink); font-weight: 700; font-size: var(--text-small);
-  }
-  .chip--word { background: var(--color-word-tint); }
-  .chip--pdf { background: var(--color-pdf-tint); }
-  .chip--lavender { background: var(--color-lavender); }
-
-  /* Hero */
-  .hero { padding-top: var(--space-2); }
-  .hero-panel {
-    display: grid; gap: var(--space-3); grid-template-areas: 'copy' 'tool' 'lede' 'chips';
-    padding: var(--space-3) var(--space-2) var(--space-2);
-  }
-  .hero-copy { grid-area: copy; }
-  /* Below desktop, the intro text moves under the file picker, so the picker is in view on a
-     phone even with the browser bars showing (iPhone Safari leaves about 660 px). */
-  @media (max-width: 1023px) {
-    .hero-copy { display: contents; }
-    .hero-copy > h1 { grid-area: copy; }
-    .hero-copy > .lede { grid-area: lede; margin-top: 0; }
-  }
+  /* Hero: copy on the left, the tool card on the right. On phones the card comes right after the
+     heading and one line, so "Choose Word file" is in view without scrolling. */
+  .hero { padding: var(--space-5) 0 var(--space-8); }
+  .hero-grid { display: grid; gap: var(--space-3); grid-template-areas: 'title' 'lead' 'tool' 'fold'; }
+  .hero-title { grid-area: title; }
+  .hero-lead { grid-area: lead; max-width: 34em; }
   .hero-tool { grid-area: tool; }
-  .hero-chips { grid-area: chips; display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
-  @media (min-width: 768px) { .hero-panel { padding: var(--space-5); } }
+  .hero-fold { grid-area: fold; display: flex; align-items: center; gap: var(--space-3); }
+  .hero-fold :global(.foldmark) { --w: 64px; }
   @media (min-width: 1024px) {
-    .hero-panel {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: 'copy tool' 'chips tool';
-      grid-template-rows: 1fr auto; column-gap: var(--space-6); row-gap: var(--space-4);
-      padding: var(--space-6);
+    .hero { padding: var(--space-10) 0 var(--space-6); }
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: var(--space-8); row-gap: 0;
+      grid-template-areas: 'title tool' 'lead tool' 'fold tool'; align-items: start;
     }
-    .hero-copy { align-self: end; }
+    .hero-title { align-self: end; }
+    .hero-lead { margin-top: var(--space-3); }
+    .hero-fold { margin-top: var(--space-6); }
+    .hero-fold :global(.foldmark) { --w: 88px; }
   }
-  .display { font-size: var(--text-display); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); font-weight: 800; }
-  .display .line { display: block; }
-  .line-2 { color: var(--color-text-muted); }
-  .line-3 {
-    margin-top: var(--space-2); color: var(--color-accent);
-    font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700;
-  }
-  .lede { margin-top: var(--space-2); color: var(--color-text-muted); font-size: var(--text-body); max-width: 34em; }
-  @media (min-width: 768px) { .lede { margin-top: var(--space-3); font-size: var(--text-body-lg); } }
-
-  /* Tools */
-  .tools { margin-top: var(--space-8); }
-  .tool-grid { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-2); }
-  @media (min-width: 768px) { .tool-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); } }
-  .tool {
-    display: grid; gap: var(--space-4); height: 100%; padding: var(--space-4) var(--space-3);
-    border-radius: var(--radius-card); color: var(--color-ink); text-decoration: none;
-    transition: transform var(--motion-slow) var(--ease);
-  }
-  @media (min-width: 1024px) { .tool { grid-template-columns: 180px 1fr; align-items: center; padding: var(--space-5); } }
-  .tool:hover { transform: translateY(-4px); }
-  .tool--word { background: var(--color-word-tint); }
-  .tool--pdf { background: var(--color-pdf-tint); }
-  .tool-body { display: grid; gap: var(--space-1); }
-  .tool-types { font-size: var(--text-small); font-weight: 700; }
-  .tool--word .tool-types { color: var(--color-word-ink); }
-  .tool--pdf .tool-types { color: var(--color-pdf-ink); }
-  .tool-name { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-  .tool-desc { color: #3d3550; max-width: 30em; }
-  .tool-go {
-    justify-self: start; margin-top: var(--space-2); display: inline-flex; align-items: center; gap: var(--space-1);
-    min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-pill);
-    background: var(--color-ink); color: #fff; font-weight: 700;
-  }
-  .tool-go span { transition: transform var(--motion-slow) var(--ease); }
-  .tool:hover .tool-go span { transform: translateX(4px); }
-
-  .photos { padding-top: var(--space-6); padding-bottom: var(--space-8); }
-  @media (min-width: 1024px) { .mini-grid.photo-grid { grid-template-columns: repeat(4, 1fr); } }
-  .photo-grid .mini { align-content: start; } /* titles line up across cards of different heights */
-  .exam-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); }
-  .exam-label { margin: 0; font-weight: 800; color: var(--color-text); }
-  .exam-chips { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
-  .exam-chips a {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--space-2); border-radius: var(--radius-pill);
-    background: var(--color-panel); color: var(--color-text); text-decoration: none; font-weight: 600; font-size: var(--text-small);
-    box-shadow: inset 0 0 0 1px var(--color-panel-line); transition: background-color var(--motion-fast) var(--ease);
-  }
-  .exam-chips a:hover { background: #2a1a48; }
-  .exam-chips a.all { color: var(--color-accent); }
-
-  .more-title { margin-top: var(--space-6); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-  .mini-grid { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }
-  @media (min-width: 560px) { .mini-grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1024px) { .mini-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); } }
-  .mini {
-    display: grid; gap: 4px; height: 100%; padding: var(--space-3); border-radius: 24px; color: var(--color-ink); text-decoration: none;
-    background: #fff; box-shadow: inset 0 0 0 1px var(--color-card-line); transition: transform var(--motion-slow) var(--ease), background-color var(--motion-fast) var(--ease);
-  }
-  .mini:hover { transform: translateY(-3px); }
-  .mini--word:hover { background: var(--color-word-tint); }
-  .mini--pdf:hover { background: var(--color-pdf-tint); }
-  .mini--lavender:hover { background: var(--color-lavender); }
-  .mini-types { justify-self: start; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.02em; padding: 2px 10px; border-radius: var(--radius-pill); }
-  .mini--word .mini-types { background: var(--color-word-tint); color: var(--color-word-ink); }
-  .mini--pdf .mini-types { background: var(--color-pdf-tint); color: var(--color-pdf-ink); }
-  .mini--lavender .mini-types { background: var(--color-lavender); color: #3b2470; }
-  .mini--word:hover .mini-types, .mini--pdf:hover .mini-types, .mini--lavender:hover .mini-types { background: #fff; }
-  .mini-name { margin-top: var(--space-1); font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; }
-  .mini-desc { color: #3d3550; font-size: var(--text-small); }
-
-  /* The little page stack on each tool card */
-  .pages { position: relative; display: block; width: 80px; height: 100px; margin: var(--space-1) 0 0 var(--space-1); transform-style: preserve-3d; }
-  @media (min-width: 1024px) { .pages { width: 140px; height: 176px; margin: 0 auto; } }
-  .sheet { position: absolute; inset: 0; border-radius: 12px; background: #fff; transition: transform 300ms var(--ease); }
-  .sheet--back { transform: rotate(-8deg) translate(-10px, 6px); background: rgba(255, 255, 255, 0.55); }
-  .sheet--mid { transform: rotate(5deg) translate(8px, 2px); background: rgba(255, 255, 255, 0.8); }
-  .tool:hover .sheet--back { transform: rotate(-14deg) translate(-22px, 10px); }
-  .tool:hover .sheet--mid { transform: rotate(10deg) translate(20px, 4px); }
-  .sheet--front { display: flex; flex-direction: column; gap: 8px; padding: 28px 14px 14px; }
-  @media (min-width: 1024px) { .sheet--front { gap: 10px; padding: 36px 18px 18px; } }
-  .sheet--front i { display: block; height: 7px; border-radius: 4px; background: var(--color-word-ink); opacity: 0.35; }
-  .tool--pdf .sheet--front i { background: var(--color-pdf-ink); }
-  .sheet--front i.short { width: 60%; }
-  .sheet-tag { position: absolute; top: 12px; left: 18px; font-weight: 800; font-size: 0.875rem; color: var(--color-word-ink); }
-  .sheet-band { position: absolute; top: 14px; left: 18px; right: 18px; height: 10px; border-radius: 4px; background: var(--color-pdf-ink); }
-
-  /* Privacy */
-  .privacy { margin-top: var(--space-4); }
-  .route-wrap { margin-top: var(--space-6); }
-  .facts { margin: var(--space-8) 0 0; display: grid; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--color-panel-line); }
-  @media (min-width: 768px) { .facts { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); } }
-  .facts dt { font-weight: 800; font-size: 1.125rem; }
-  .facts dd { margin: 4px 0 0; color: var(--color-text-muted); }
-
-  /* What comes through */
-  .keeps-grid { display: grid; gap: var(--space-6); }
-  @media (min-width: 1024px) { .keeps-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: center; } }
-  .keeps-side { display: grid; gap: var(--space-4); }
-  .keep-list { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
-  .keep-list .chip { min-height: 48px; padding: 0 var(--space-3); font-size: var(--text-body); }
-  .keep-list .chip:nth-child(3n+1) { rotate: -1.5deg; }
-  .keep-list .chip:nth-child(4n+2) { rotate: 1.5deg; }
-  .keeps-note {
-    padding: var(--space-3); border-radius: var(--radius-inner); background: #fff; color: var(--color-ink-muted);
-    font-size: var(--text-small); box-shadow: inset 0 0 0 1px var(--color-paper-line);
-  }
-  .keeps-note strong { color: var(--color-ink); }
-
-  /* Steps */
-  .step-track { position: relative; margin-top: var(--space-6); }
-  .step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); position: relative; }
-  .step-list li { position: relative; padding-left: 72px; }
-  .step-num {
-    position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
-    background: var(--color-action); color: #fff; font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums;
-    box-shadow: 0 0 0 6px var(--color-bg);
-  }
-  .step-list h3 { font-size: var(--text-h3); padding-top: 10px; }
-  .step-list p { margin-top: var(--space-1); color: var(--color-text-muted); max-width: 24em; }
-  .step-rail { position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px; background: var(--color-panel-line); }
-  .step-fill { position: absolute; inset: 0; background: var(--color-accent); transform-origin: top; }
-  @media (min-width: 768px) {
-    .step-list { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
-    .step-list li { padding-left: 0; padding-top: 72px; }
-    .step-list h3 { padding-top: 0; }
-    .step-rail { left: 24px; right: calc(100% / 3 - 24px); top: 23px; bottom: auto; width: auto; height: 2px; }
-    .step-fill { transform-origin: left; }
+  @media (max-width: 479.98px) {
+    .hero { padding-top: var(--space-3); }
+    .hero-grid { gap: var(--space-2); }
+    .hero-lead { font-size: var(--text-body); margin-bottom: var(--space-1); }
   }
 
-  /* Questions */
-  .faq-grid { display: grid; gap: var(--space-4); }
-  @media (min-width: 1024px) { .faq-grid { grid-template-columns: 1fr 1.4fr; gap: var(--space-8); align-items: start; } }
-  .faq-list { border-top: 1px solid var(--color-paper-line); }
-  details { border-bottom: 1px solid var(--color-paper-line); }
-  summary {
-    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
-    min-height: 72px; padding: var(--space-2) 0; font-weight: 700; font-size: 1.125rem;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after {
-    content: '+'; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
-    background: var(--color-lavender); color: var(--color-action); font-size: 1.375rem; font-weight: 500; line-height: 1;
-    transition: transform var(--motion-slow) var(--ease), background-color var(--motion-fast) var(--ease);
-  }
-  summary:hover::after { background: #ddd0ff; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { padding-bottom: var(--space-3); color: var(--color-ink-muted); max-width: 40em; }
+  /* The fold follows the picker's direction */
+  .hero-fold :global(.fold-pdf) { display: none; }
+  .hero-grid:has(input[value='pdf']:checked) .hero-fold :global(.fold-pdf) { display: inline-block; }
+  .hero-grid:has(input[value='pdf']:checked) .hero-fold :global(.fold-word) { display: none; }
+  .fold-cap { max-width: 18em; }
+
+  .popular { margin-top: var(--space-6); }
+  .privacy-more { margin-top: var(--space-3); max-width: 44em; font-size: var(--text-small); }
+  .faq-wrap { display: grid; gap: var(--space-4); max-width: 800px; }
 </style>

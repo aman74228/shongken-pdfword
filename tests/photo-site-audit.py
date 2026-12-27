@@ -30,13 +30,13 @@ def page_file(path):
         if cand and os.path.isfile(f): return f
     return os.path.join(dist, 'index.html') if rel == '' else None
 
-# Built public pages (no 404, no engine lab page).
+# Built public pages (no 404, no engine lab page, no design system page).
 built = set()
 for root, _, files in os.walk(dist):
     for f in files:
         if f == 'index.html':
             rel = os.path.relpath(os.path.join(root, f), dist).replace(os.sep, '/')
-            if '/lab/' in '/' + rel or rel.startswith('engines/'): continue
+            if '/lab/' in '/' + rel or rel.startswith(('engines/', 'design-system/')): continue
             built.add(base + rel[:-len('index.html')])
 
 # ---------------------------------------------------------------- sitemap and robots

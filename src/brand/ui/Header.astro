@@ -1,0 +1,244 @@
+---
+// The Shongken header (UI refresh). White, sticky, thin bottom border.
+// Desktop: wordmark · "PDF tools" and "Photo tools" menus (icon, name, one line) · Questions.
+// Phones: wordmark · "Menu", which opens the same links as a full-screen list.
+// The menus are disclosure buttons over plain links (not ARIA menus), so keyboards, screen
+// readers and search engines all see ordinary links. Every link is in the HTML at load.
+// Closes on Escape, outside click and tabbing away. Same data-* hooks as the old header,
+// so tests/e2e/header.mjs keeps working.
+// Self-contained: it uses only the new tokens and its own class names, so it looks the same on
+// pages that still carry the old design (until Phase C/D moves them over).
+import { url } from '../../lib/url';
+import { TOOLS, HEADER_PHOTO_TOOLS, HEADER_POPULAR, iconFor } from '../../pdf/nav';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Where "Questions" goes: '#questions' on pages with their own FAQ, else the homepage FAQ. */
+  questions?: string;
+}
+const { questions = `${url('')}#questions` } = Astro.props;
+const here = Astro.url.pathname;
+const item = (t: { slug: string; name: string; blurb?: string }) => ({ href: url(`${t.slug}/`), name: t.name, blurb: t.blurb ?? '', icon: iconFor(t.slug) });
+const pdf = TOOLS.map(item);
+const photo = HEADER_PHOTO_TOOLS.map(item);
+const popular = HEADER_POPULAR.map(item);
+const cur = (href: string) => (href === here ? 'page' : undefined);
+---
+<header class="site-header" data-header>
+  <nav class="bar" aria-label="Main">
+    <a class="wordmark" href={url('')} translate="no">Shongken</a>
+    <button class="hbtn menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+      <Icon name="menu" size="sm" /> Menu
+    </button>
+
+    <div class="menu" id="site-menu" data-menu>
+      <div class="menu-top">
+        <a class="wordmark" href={url('')} translate="no">Shongken</a>
+        <button class="hbtn close-btn" type="button" data-menu-close><Icon name="x" size="sm" /> Close</button>
+      </div>
+      <ul class="groups">
+        <li class="group" data-group>
+          <button class="trigger" type="button" aria-expanded="false" aria-controls="menu-pdf" data-trigger>
+            PDF tools <Icon name="chevron-down" size="sm" class="caret" />
+          </button>
+          <p class="group-title" aria-hidden="true">PDF tools</p>
+          <div class="drop drop--pdf" id="menu-pdf" hidden data-drop>
+            <ul class="nav-items two" aria-label="PDF tools">
+              {pdf.map((l) => (
+                <li><a class="nav-item" href={l.href} aria-current={cur(l.href)}>
+                  <span class="nav-item-icon"><Icon name={l.icon} /></span>
+                  <span class="nav-item-text"><span class="nav-item-name">{l.name}</span><span class="nav-item-blurb">{l.blurb}</span></span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        </li>
+        <li class="group" data-group>
+          <button class="trigger" type="button" aria-expanded="false" aria-controls="menu-photo" data-trigger>
+            Photo tools <Icon name="chevron-down" size="sm" class="caret" />
+          </button>
+          <p class="group-title" aria-hidden="true">Photo tools</p>
+          <div class="drop drop--photo" id="menu-photo" hidden data-drop>
+            <ul class="nav-items" aria-label="Photo tools">
+              {photo.map((l) => (
+                <li><a class="nav-item" href={l.href} aria-current={cur(l.href)}>
+                  <span class="nav-item-icon"><Icon name={l.icon} /></span>
+                  <span class="nav-item-text"><span class="nav-item-name">{l.name}</span><span class="nav-item-blurb">{l.blurb}</span></span>
+                </a></li>
+              ))}
+            </ul>
+            <div class="popular">
+              <p class="popular-title" id="menu-popular">Popular exams and visas</p>
+              <ul class="hchips" aria-labelledby="menu-popular">
+                {popular.map((l) => <li><a class="hchip" href={l.href} aria-current={cur(l.href)}>{l.name}</a></li>)}
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="group group--plain"><a class="trigger plain" href={questions} data-close-on-click>Questions</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    const groups = [...header.querySelectorAll<HTMLElement>('[data-group]')];
+    const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+    const openBtn = header.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+    const closeBtn = header.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+    const phone = matchMedia('(max-width: 759.98px)');
+
+    // ---- Desktop dropdowns
+    const setDrop = (g: HTMLElement, open: boolean) => {
+      const t = g.querySelector<HTMLButtonElement>('[data-trigger]');
+      const d = g.querySelector<HTMLElement>('[data-drop]');
+      if (!t || !d) return;
+      t.setAttribute('aria-expanded', String(open));
+      d.hidden = !open;
+    };
+    const closeDrops = (except?: HTMLElement) => groups.forEach((g) => g !== except && setDrop(g, false));
+    for (const g of groups) {
+      const t = g.querySelector<HTMLButtonElement>('button[data-trigger]');
+      if (!t) continue;
+      t.addEventListener('click', () => {
+        const open = t.getAttribute('aria-expanded') !== 'true';
+        closeDrops(g);
+        setDrop(g, open);
+      });
+      // Tabbing out of a menu closes it.
+      g.addEventListener('focusout', (e) => {
+        if (!phone.matches && !g.contains(e.relatedTarget as Node | null)) setDrop(g, false);
+      });
+    }
+    document.addEventListener('pointerdown', (e) => {
+      if (!phone.matches && !groups.some((g) => g.contains(e.target as Node))) closeDrops();
+    });
+
+    // ---- Phone: full-screen list
+    let others: Element[] = [];
+    const setMenu = (open: boolean) => {
+      header.toggleAttribute('data-open', open);
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('menu-open', open);
+      // Everything outside the list is out of reach while it is open.
+      if (open) {
+        others = [...document.body.children, ...header.querySelectorAll('.bar > .wordmark, .menu-btn')].filter((el) => el !== header && !el.contains(menu));
+        others.forEach((el) => el.setAttribute('inert', ''));
+        closeBtn.focus();
+      } else {
+        others.forEach((el) => el.removeAttribute('inert'));
+        others = [];
+      }
+    };
+    openBtn.addEventListener('click', () => setMenu(true));
+    closeBtn.addEventListener('click', () => { setMenu(false); openBtn.focus(); });
+    // An on-page link (Questions) closes the list so the page can scroll to it.
+    for (const a of header.querySelectorAll('[data-close-on-click]')) a.addEventListener('click', () => header.hasAttribute('data-open') && setMenu(false));
+    phone.addEventListener('change', () => { closeDrops(); if (header.hasAttribute('data-open')) setMenu(false); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (header.hasAttribute('data-open')) { setMenu(false); openBtn.focus(); return; }
+      const g = groups.find((x) => x.querySelector('[data-trigger]')?.getAttribute('aria-expanded') === 'true');
+      if (g) { setDrop(g, false); g.querySelector<HTMLButtonElement>('[data-trigger]')!.focus(); }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border);
+    font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.5; color: var(--text); color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+  .site-header :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .site-header a { text-decoration: none; }
+  .site-header ul { list-style: none; margin: 0; padding: 0; }
+  .site-header p { margin: 0; }
+  .bar { display: flex; align-items: center; gap: 40px; min-height: 64px; width: min(100% - 48px, 1200px); margin-inline: auto; }
+  @media (min-width: 1024px) { .bar { width: min(100% - 80px, 1200px); } }
+  .wordmark { color: var(--text); font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.025em; white-space: nowrap; }
+  .menu-top, .group-title { display: none; }
+
+  .hbtn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+    background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px;
+    font: 500 0.9375rem/1 var(--font-ui); cursor: pointer;
+    transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+  }
+  .hbtn:hover { background: var(--surface); border-color: var(--border-input); }
+
+  /* ---------- Desktop */
+  .menu-btn { display: none; }
+  .groups { display: flex; align-items: center; gap: 4px; }
+  .group { position: relative; }
+  .trigger {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px;
+    background: none; border: 0; border-radius: 10px; cursor: pointer;
+    font: 500 0.9375rem/1 var(--font-ui); color: var(--text);
+    transition: background-color 150ms var(--ease-out);
+  }
+  .trigger:hover, .trigger[aria-expanded='true'] { background: var(--surface); }
+  .trigger :global(.caret) { color: var(--text-muted); transition: transform 200ms var(--ease-out); }
+  .trigger[aria-expanded='true'] :global(.caret) { transform: rotate(180deg); }
+
+  .drop {
+    position: absolute; left: -8px; top: calc(100% + 10px); z-index: 2;
+    padding: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: var(--shadow-pop);
+  }
+  .drop:not([hidden]) { animation: drop-in 200ms var(--ease-out); }
+  @keyframes drop-in { from { opacity: 0; transform: translateY(-4px); } }
+  .drop--pdf { width: 620px; }
+  .drop--photo { width: 420px; }
+  .nav-items { display: grid; gap: 2px; }
+  .nav-items.two { grid-template-columns: 1fr 1fr; }
+  .nav-item {
+    display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start;
+    padding: 10px; border-radius: 10px; color: var(--text);
+    transition: background-color 150ms var(--ease-out);
+  }
+  .nav-item:hover { background: var(--surface); }
+  .nav-item[aria-current='page'] { background: var(--accent-tint); }
+  .nav-item-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .nav-item:hover .nav-item-icon { border-color: var(--border-strong); }
+  .nav-item-text { display: grid; gap: 1px; }
+  .nav-item-name { font-size: 0.9375rem; font-weight: 500; line-height: 1.4; }
+  .nav-item-blurb { font-size: 0.875rem; color: var(--text-muted); line-height: 1.4; }
+  .popular { margin-top: 6px; padding: 14px 10px 6px; border-top: 1px solid var(--border); }
+  .popular-title { font-size: 0.8125rem; font-weight: 500; color: var(--text-muted); margin-bottom: 10px; }
+  .hchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hchip {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px;
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 999px;
+    font-size: 0.8125rem; font-weight: 500;
+    transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+  }
+  .hchip:hover, .hchip[aria-current='page'] { background: var(--surface-2); border-color: var(--border-strong); }
+
+  /* ---------- Phones: one "Menu" button, full-screen list */
+  @media (max-width: 759.98px) {
+    .bar { justify-content: space-between; min-height: 60px; }
+    .menu-btn { display: inline-flex; }
+    .menu { display: none; }
+    .site-header[data-open] .menu {
+      display: block; position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
+      background: var(--bg); padding: 0 24px 48px;
+    }
+    .menu-top { display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid var(--border); margin: 0 -24px 16px; padding: 0 24px; }
+    .groups { display: grid; gap: 24px; }
+    .group button.trigger { display: none; }
+    .group-title { display: block; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); padding: 8px 0; }
+    .drop, .drop[hidden] { display: block; position: static; width: auto; padding: 0; border: 0; box-shadow: none; animation: none; }
+    .nav-items.two { grid-template-columns: 1fr; }
+    .nav-item { margin-inline: -10px; align-items: center; }
+    .nav-item-blurb { display: none; }
+    .popular { margin-top: 16px; padding: 16px 0 0; }
+    .hchip { min-height: 40px; font-size: 0.875rem; }
+    .group--plain { border-top: 1px solid var(--border); padding-top: 16px; }
+    .plain { padding: 0; font-size: 1.0625rem; }
+  }
+  :global(html.menu-open) { overflow: hidden; }
+</style>

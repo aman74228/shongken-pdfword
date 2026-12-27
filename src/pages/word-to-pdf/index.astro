@@ -1,6 +1,5 @@
 ---
 import ToolPage from '../../pdf/components/ToolPage.astro';
-import FoldPill from '../../pdf/components/FoldPill.astro';
 import WordToPdfTool from '../../pdf/components/WordToPdfTool.astro';
 import { url } from '../../lib/url';
 import { MAX_BYTES } from '../../pdf/word/inspect';
@@ -50,6 +49,6 @@ const limits = [
     <script is:inline>window.coi = { coepCredentialless: () => false };</script>
     <script is:inline src={coiUrl}></script>
   </Fragment>
-  <Fragment slot="title">Word <span class="visually-hidden">to</span><FoldPill /> PDF, right in your browser</Fragment>
+  <Fragment slot="title">Word to PDF, right in your browser</Fragment>
   <WordToPdfTool />
 </ToolPage>

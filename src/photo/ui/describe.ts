@@ -57,11 +57,17 @@ export function specPanelHtml(spec: PhotoSpec, plan: Plan): string {
       : `<details class="spec-quotes"><summary>Exact wording from the notice</summary>${quotes}</details>`,
   ].join('');
   return [
-    `<p class="spec-line"><strong>${esc(summaryLine(plan, spec))}</strong></p>`,
+    lineHtml(summaryLine(plan, spec)),
     conflict ? `<p class="spec-conflict">The notice gives two different values here. We explain our choice in the details.</p>` : '',
     `<button type="button" class="spec-toggle" aria-expanded="false" aria-controls="pt-spec-more" data-spec-toggle>Details and sources</button>`,
     `<div class="spec-more" id="pt-spec-more" data-spec-more>${more}</div>`,
   ].join('');
+}
+
+/** The one-line summary as separate parts: CSS draws the dots between them (and hides a dot that
+ *  would start a wrapped line); screen readers hear a comma. */
+function lineHtml(line: string): string {
+  return `<p class="spec-line">${line.split(' · ').map((part, i) => `<span>${i ? '<span class="visually-hidden">, </span>' : ''}${esc(part)}</span>`).join('')}</p>`;
 }
 
 export function customPanelHtml(plan?: Plan): string {
@@ -69,5 +75,5 @@ export function customPanelHtml(plan?: Plan): string {
     ? [plan.formats.map((f) => f.toUpperCase()).join(' or '), plan.kb ? kbRangeText(plan.kb) : 'any file size',
       plan.keepAspect ? 'keeps your picture’s shape' : `${plan.width} × ${plan.height} pixels`].join(' · ')
     : 'Set your own size below.';
-  return `<p class="spec-line"><strong>${esc(line)}</strong></p><p class="spec-note">Use the numbers from your official notice.</p>`;
+  return `${lineHtml(line)}<p class="spec-note">Use the numbers from your official notice.</p>`;
 }

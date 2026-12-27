@@ -433,7 +433,7 @@ export function initPhotoTool(root: HTMLElement) {
   function drawGuide(aspect: number) {
     const W = 100 * aspect, H = 100;
     el.guide.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const line = 'fill="none" stroke="#7b3ff2" stroke-width="0.8" vector-effect="non-scaling-stroke"';
+    const line = 'fill="none" stroke="var(--accent)" stroke-width="0.8" vector-effect="non-scaling-stroke"';
     const dash = 'stroke-dasharray="5 4"';
     let svg = '';
     if (plan.kind === 'photo' || plan.kind === 'print-photo') {

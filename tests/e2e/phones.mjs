@@ -37,6 +37,8 @@ for (const [name, engine, device] of [['iPhone 15', webkit, devices['iPhone 15']
   check(/₹90,506\.00/.test(sh('python3', ['tests/p2w/dump.py', f])), `${name} PDF to Word: invoice converts, ₹ kept`);
   // Word to PDF (asks before the big download on phones)
   await visible('word-to-pdf/');
+  // The page reloads itself once to turn on cross-origin isolation; pick the file after that.
+  await page.waitForFunction(() => self.crossOriginIsolated, null, { timeout: 30000 });
   await page.locator('[data-empty] [data-input]').first().setInputFiles('tests/fixtures/invoice-inr.docx');
   await page.getByRole('button', { name: 'Convert to PDF' }).tap();
   const consent = page.getByRole('button', { name: 'Download and convert' });

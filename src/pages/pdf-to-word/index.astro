@@ -1,6 +1,5 @@
 ---
 import ToolPage from '../../pdf/components/ToolPage.astro';
-import FoldPill from '../../pdf/components/FoldPill.astro';
 import PdfToWordTool from '../../pdf/components/PdfToWordTool.astro';
 import { MAX_BYTES } from '../../pdf/pdf2word/converter';
 
@@ -44,6 +43,6 @@ const limits = [
   faqTitle="About PDF to Word"
   faqs={faqs}
 >
-  <Fragment slot="title">PDF <span class="visually-hidden">to</span><FoldPill dir="pdf" /> Word, ready to edit</Fragment>
+  <Fragment slot="title">PDF to Word, ready to edit</Fragment>
   <PdfToWordTool />
 </ToolPage>
