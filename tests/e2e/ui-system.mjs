@@ -227,6 +227,9 @@ for (const w of [360, 390, 768, 1024, 1440]) {
         if ([...document.querySelectorAll('main > .band')].some((b) => b.nextElementSibling?.classList.contains('band'))) out.push('two bands in a row');
         if ([...document.querySelectorAll('*')].some((el) => /gradient\(/.test(getComputedStyle(el).backgroundImage))) out.push('gradient');
         if (document.documentElement.scrollWidth > innerWidth) out.push(`sideways scroll ${document.documentElement.scrollWidth}`);
+        // The tool comes first: the Choose button is in view without scrolling at 1440 × 900 and 390 × 844.
+        const choose = [...document.querySelectorAll('.choose')].find((e) => e.offsetParent);
+        if (choose && (innerWidth === 1440 || innerWidth === 390) && choose.getBoundingClientRect().bottom > innerHeight) out.push(`Choose button below the fold (${Math.round(choose.getBoundingClientRect().bottom)})`);
         if (!document.querySelector('.site-header') && !location.pathname.includes('/lab/')) out.push('no header');
         if (!document.querySelector('footer') && !location.pathname.includes('/lab/')) out.push('no footer');
         return out;
@@ -234,7 +237,7 @@ for (const w of [360, 390, 768, 1024, 1440]) {
       if (r.length) bad.push(`/${slug}: ${r.join(', ')}`);
     }
     for (const b of bad) console.log('FAIL ' + b);
-    ok(bad.length === 0, `${w}px: all ${slugs.length} pages use Inter, no dark sections or gradients, never two bands in a row, no sideways scroll`);
+    ok(bad.length === 0, `${w}px: all ${slugs.length} pages: Choose button in view, Inter, no dark sections or gradients, never two bands in a row, no sideways scroll`);
     await ctx.close();
   }
   // axe on the reading pages and the 404 (tool pages are covered by a11y.mjs and photo-a11y.mjs)

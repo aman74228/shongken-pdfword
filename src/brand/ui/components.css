@@ -167,7 +167,7 @@ a.chip:hover { background: var(--surface-2); border-color: var(--border-strong);
 .tool-tile-name { display: flex; align-items: center; gap: 6px; font-weight: 600; letter-spacing: -0.01em; }
 .tool-tile-name .icon { color: var(--text-muted); transition: transform var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out); }
 .tool-tile:hover .tool-tile-name .icon { transform: translateX(2px); color: var(--accent); }
-.tool-tile-blurb { font-size: var(--text-small); color: var(--text-muted); line-height: 1.5; }
+.tool-tile-blurb { font-size: var(--text-small); color: var(--text-muted); line-height: 1.5; font-variant-numeric: tabular-nums; }
 
 /* ---------- Privacy strip */
 .privacy-strip { display: grid; gap: var(--space-3); align-items: center; }

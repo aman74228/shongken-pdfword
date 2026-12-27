@@ -150,11 +150,17 @@ const jsonLd = [
     .hero-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: var(--space-8); align-items: start; }
     .hero-copy { padding-top: var(--space-2); }
   }
+  /* Phones (every tool page, PDF and photo): breadcrumb and headline, then the tool card, then
+     the intro, so the Choose button is in view without scrolling at 390 × 844. */
   @media (max-width: 767.98px) {
     .tool-hero { padding-top: var(--space-2); }
-    .hero-copy { gap: 12px; }
+    .hero-grid { gap: var(--space-2); grid-template-areas: 'copy' 'tool' 'lede'; }
+    .hero-copy { display: contents; }
+    .hero-copy > .breadcrumb, .hero-copy > h1 { grid-area: copy; }
+    .hero-copy > h1 { margin-top: 28px; }
+    .hero-tool { grid-area: tool; }
+    .hero-copy > .hero-lede { grid-area: lede; font-size: var(--text-body); }
     .hero-icon { display: none; }
-    .hero-lede { font-size: var(--text-body); }
   }
 
   .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }

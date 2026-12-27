@@ -12,7 +12,8 @@ import Faq from '../../brand/ui/Faq.astro';
 import PhotoTool from './PhotoTool.astro';
 import { url } from '../../lib/url';
 import { SITE_URL } from '../../../site.config.mjs';
-import { TOOLS, iconFor } from '../../pdf/nav';
+import { TOOLS, GRID_PHOTO_TOOLS, iconFor } from '../../pdf/nav';
+import ToolGrid from '../../brand/ui/ToolGrid.astro';
 import { photoSpecs, type PhotoSpec } from '../../data/photo-specs';
 import { planFor, kbRangeText } from '../engine/plan';
 import { shortDate } from '../ui/describe';
@@ -36,14 +37,27 @@ const sizeText = (s: PhotoSpec) => {
 };
 const notices = [...new Set(rows.map((s) => s.nextNotice).filter(Boolean))] as string[];
 
-const link = (path: string) => {
+// One line under each exam's name: its KB ranges, straight from the data file.
+const examBlurb = (exam: string) => photoSpecs.filter((s) => s.examId === exam && s.kb).map((s) => `${s.label}: ${kbRangeText(s.kb!)}`).join(' · ');
+const firstSentence = (t: string) => t.split(/(?<=\.)\s/)[0];
+/** Related pages drawn as tool cards (icon, name, one line), the same as on PDF tool pages. */
+const tileFor = (path: string) => {
+  const slug = path.replace(/\/$/, '');
   const ph = pageByPath(path);
-  if (ph) return { href: url(path), label: ph.name };
-  const t = TOOLS.find((x) => `${x.slug}/` === path);
-  return t ? { href: url(path), label: `${t.name} (Shongken PDF)` } : undefined;
+  if (ph) {
+    const blurb = (ph.parent && examBlurb(ph.tool.exam ?? '')) || GRID_PHOTO_TOOLS.find((t) => t.slug === slug)?.blurb || firstSentence(ph.description);
+    return { slug, name: ph.name, blurb };
+  }
+  const t = TOOLS.find((x) => x.slug === slug);
+  return t ? { slug, name: t.name, blurb: t.blurb } : undefined;
 };
-const related = [...new Set([...p.related, 'jpg-to-pdf/', 'merge-pdf/'])].map(link).filter(Boolean) as { href: string; label: string }[];
+const related = [...new Set([...p.related, 'jpg-to-pdf/', 'merge-pdf/'])].map(tileFor).filter(Boolean) as { slug: string; name: string; blurb: string }[];
 const examLinks = PHOTO_PAGES.filter((x) => x.parent === 'exam-photo-resizer/');
+const examTiles = [
+  ...examLinks.map((x) => ({ slug: x.path.replace(/\/$/, ''), name: x.name, blurb: examBlurb(x.tool.exam ?? '') })),
+  { slug: 'passport-size-photo', name: 'Indian passport', blurb: 'Photo: 630 × 810 pixels · Print: 3.5 × 4.5 cm' },
+  { slug: 'pan-card-photo-resize', name: 'PAN card', blurb: 'Print: 3.5 × 4.5 cm, white background' },
+];
 const slug = p.path.replace(/\/$/, '');
 
 // Section rhythm: white hero, then grey band and white in turn, never two bands in a row.
@@ -103,21 +117,7 @@ const jsonLd = [
             <h2 id="exams-title">Every exam we cover</h2>
             <p class="lead muted">Each page has the tool set for that exam, its rules in a table with the source, and its own questions.</p>
           </div>
-          <ul class="exam-list">
-            {examLinks.map((x) => {
-              const specs = photoSpecs.filter((s) => s.examId === x.tool.exam && s.kb);
-              return (
-                <li>
-                  <a class="tool-tile" href={url(x.path)}>
-                    <span class="tool-tile-name">{x.name} <Icon name="arrow-right" size="sm" /></span>
-                    <span class="tool-tile-blurb num">{specs.map((s) => `${s.label}: ${kbRangeText(s.kb!)}`).join(' · ')}</span>
-                  </a>
-                </li>
-              );
-            })}
-            <li><a class="tool-tile" href={url('passport-size-photo/')}><span class="tool-tile-name">Indian passport <Icon name="arrow-right" size="sm" /></span><span class="tool-tile-blurb num">Photo: 630 × 810 pixels · Print: 3.5 × 4.5 cm</span></a></li>
-            <li><a class="tool-tile" href={url('pan-card-photo-resize/')}><span class="tool-tile-name">PAN card <Icon name="arrow-right" size="sm" /></span><span class="tool-tile-blurb num">Print: 3.5 × 4.5 cm, white background</span></a></li>
-          </ul>
+          <ToolGrid groups={[{ title: '', tools: examTiles }]} />
           <p class="muted small not-listed">Not listed: UPSC and RRB. Their upload rules are not on a public page we can read, so we have not added them. Use Custom size with the numbers from your notice.</p>
         </div>
       </section>
@@ -203,9 +203,7 @@ const jsonLd = [
     <section class={tone('more')} aria-labelledby="more-title">
       <div class="wrap">
         <div class="section-head"><h2 id="more-title">Related tools</h2></div>
-        <ul class="chips related">
-          {related.map((r) => <li><a class="chip" href={r.href}>{r.label}</a></li>)}
-        </ul>
+        <ToolGrid groups={[{ title: '', tools: related }]} />
         <p class="disclaimer muted small">Shongken is independent and not linked to any exam body or government. We take every rule from the exam body’s own notice or website, but notices change: confirm the rules in the official notice before you apply.</p>
       </div>
     </section>
@@ -230,26 +228,23 @@ const jsonLd = [
     .hero-grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); column-gap: var(--space-8); align-items: start; }
     .hero-copy { padding-top: var(--space-2); }
   }
-  /* Phones: the tool card must be in view without scrolling (390 × 844), so the intro moves
-     under the card there and the heading is set at the phone size. */
+  /* Phones (every tool page, PDF and photo): breadcrumb and headline, then the tool card, then
+     the intro, so the Choose button is in view without scrolling at 390 × 844. */
   @media (max-width: 767.98px) {
     .tool-hero { padding-top: var(--space-2); }
     .hero-grid { gap: var(--space-2); grid-template-areas: 'copy' 'tool' 'lede'; }
     .hero-copy { display: contents; }
     .hero-copy > .breadcrumb, .hero-copy > h1 { grid-area: copy; }
-    .hero-copy > .breadcrumb { display: none; }
+    .hero-copy > h1 { margin-top: 28px; }
     .hero-tool { grid-area: tool; }
     .hero-copy > .hero-lede { grid-area: lede; font-size: var(--text-body); }
     .hero-icon { display: none; }
-    .hero-copy h1 { font-size: 1.875rem; line-height: 1.1; }
   }
 
   .split { display: grid; gap: var(--space-5); }
   @media (min-width: 1024px) { .split { grid-template-columns: 1fr 1.2fr; gap: var(--space-8); align-items: start; } }
   .small { font-size: var(--text-small); }
 
-  .exam-list { list-style: none; display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
-  .exam-list :global(.tool-tile) { height: 100%; }
   .not-listed { margin-top: var(--space-3); }
 
   .table-wrap { overflow-x: auto; border-radius: var(--radius-card); background: var(--bg); border: 1px solid var(--border); }
@@ -263,6 +258,5 @@ const jsonLd = [
   .reject-list { list-style: none; }
   .reject-source { margin-top: var(--space-3); }
   .faq-wrap { display: grid; gap: var(--space-4); max-width: 800px; }
-  .related { list-style: none; }
   .disclaimer { margin-top: var(--space-5); max-width: 48em; }
 </style>

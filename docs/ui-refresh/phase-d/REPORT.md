@@ -39,12 +39,17 @@ It also runs axe on the reading pages and the 404 at 390 and 1440 px.
 
 **Lighthouse, mobile, Cloudflare build:** home, Word to PDF, PDF to Word, exam photo resizer, NEET, About and Licences all score 100 / 100 / 100 / 100. LCP is 0.9 to 1.2 s and CLS is 0.
 
-## Still inconsistent (for your decision)
+## Still inconsistent
 
-1. **Phone headline size on photo pages.** It is 30 px, while the brief says 36 to 40 px, which PDF and reading pages use. I made it smaller so the photo tool's Choose button fits on a 390 × 844 screen without scrolling. A 36 px headline pushes it out of view on exam pages with long names (for example "NEET 2026 photo size and resizer").
-2. **The intro moves on phones on photo pages only.** It sits under the card there, for the same reason. PDF pages keep it above the card because their card is shorter.
-3. **Related links look different.** Photo pages use small chips; PDF pages use tool cards with icons. Chips suit the longer lists of exam pages. I can switch them to cards if you prefer one look.
-4. **The exam list** on `/exam-photo-resizer/` uses cards without icons. Every exam would get the same icon, so I left them out.
+Items 1 to 4 were fixed after review (Aman: "Fix items 1 to 4"):
+
+1. **Phone headlines are 36 px on every tool page**, as the brief asks. (Photo pages used 30 px before.)
+2. **One phone layout for every tool page, PDF and photo.** Each page shows the breadcrumb and headline, then the tool card, then the intro, so the Choose button is in view at 390 × 844 on all of them. On wide screens the intro stays beside the card. `ui-system.mjs` now checks the Choose button on every page at 1440 × 900 and 390 × 844.
+3. **Related tools are cards on every page.** Photo pages now use the same tool cards (icon, name, one line) as PDF pages, instead of chips. Exam cards show their KB ranges from the data file.
+4. **The exam list on `/exam-photo-resizer/` uses the same tool cards.** Exams get the exam icon (graduation cap), the passport card gets the ID card icon and PAN gets the card icon, the same icons used in the menus.
+
+Still open:
+
 5. **Word to PDF on GitHub Pages scores 96 in some Lighthouse runs** (LCP 2.7 s), because of its one-time isolation reload. On Cloudflare it scores 100. This goes away after the domain move.
 6. **Old share pictures may stay in caches.** WhatsApp, LinkedIn and X can keep showing the old dark pictures for a while after the move. Their link-preview tools can refresh them.
 7. **Technical, not visible:** the colours are still split into `palette.css` and `core.css`. That split was only needed while old and new pages lived side by side. It is harmless, and merging the files is a cleanup for later.
