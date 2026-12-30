@@ -17,7 +17,10 @@
     "check": "astro check",
     "build:cloudflare": "node -e \"if(!process.env.SITE_URL){console.error('Set SITE_URL to the domain, for example https://example.com');process.exit(1)}\" && BASE_PATH=/ INDEXABLE=true npm run build",
     "test:specs": "node --test tests/photo/specs.test.ts",
-    "test:photo": "node --test tests/photo/*.test.ts"
+    "test:photo": "node --test tests/photo/*.test.ts",
+    "test:trends": "node --test tests/trends/*.test.ts",
+    "trends:update": "node scripts/trends/update.ts",
+    "trends:dry-run": "node scripts/trends/update.ts --dry-run"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",

@@ -286,3 +286,26 @@ From the photo tool brief (`docs/photo-tool-brief.md`). Work on branch `photo-to
 - **Shared header (23 Dec):** now `src/brand/ui/Header.astro` on every page; lists in `src/pdf/nav.ts` (`HEADER_PHOTO_TOOLS`, `HEADER_POPULAR`). Test: `node tests/e2e/header.mjs <url> <browser>`. Notes: `docs/site-header/REPORT.md`.
 - **Lighthouse:** not in package.json; `npx lighthouse <url> --chrome-flags="--headless=new --no-sandbox"` on the Cloudflare build.
 - **Phase 4:** UK visa, US visa, TNPSC Group 4, Gujarat OJAS, GPSC presets and a SAT checklist page (no preset). Status, flags and missing sources in `docs/photo-tool/phase-4/REPORT.md`. Spec extras: `stripShare` and `fileName` (TNPSC), `compressionMax` (US). A spec with only `minPx` gets 1.5 × the minimum; a cm-only spec (`plan.printSize`) may shrink to 150 DPI (never under `MIN_PRINT_WIDTH`, 200 px) with the DPI following. A kB floor we derive ourselves (`plan.kbMinOurs`, US visa) only warns in Check my file. Test: `node tests/e2e/photo-phase4.mjs <url> <browser>`. Merge plan: `docs/photo-tool/phase-5/CHECKLIST.md`. Summary: `docs/photo-tool/REPORT.md`.
+
+---
+
+## Trends rules
+
+From the Trends brief (`docs/trends-brief.md`). Work on branch `trends`; never push to `main` (the domain move is 7–10 January).
+
+1. **Honest wording about data.** Say exactly what was measured. Until Google Trends data is added, never write "India searched". Write "views on Wikipedia in India" or "trending on YouTube in India". Every chart names its source.
+2. **Only official, allowed data sources** (listed in the brief). Never scrape Google, Instagram, X or any site that forbids it. Respect each source's terms, rate limits and required User-Agent.
+3. **No money anywhere.** No betting, wagers, prizes, rewards or paid entry in the game or Trend Calls. Points only, kept on the visitor's own device.
+4. **No made-up explanations.** The site shows facts automatically (rank, views, growth). A "Why it's rising" line appears only when Aman has written and checked it. Do not call any AI service to write explanations.
+5. **Keep it safe.** Exclude from the game, Trend Calls and the "India this week" highlights anything about deaths, disasters, crimes, violence, adult content, individual private people, communal or religious conflict, and elections. They may still appear in a plain list only if a rule allows it; when unsure, leave them out. Keep a blocklist file and a manual "hide" list Aman can edit.
+6. **No thin pages in Google.** A trend page is indexable only when it has Aman's written explanation. All other trend pages are `noindex`.
+7. **Secrets stay secret.** The repo is public. API keys live only in GitHub Actions secrets, never in code, logs, built files or the browser.
+
+### Trends working notes (kept up to date by Claude)
+
+- **Code:** `src/trends/` (types, config, http, math, classify, slug, build, store, `sources/` for Wikimedia and YouTube; a new source adds a `ListInfo` in `sources/index.ts` and a fetcher). Daily job: `scripts/trends/update.ts` (`--dry-run`, `--fixtures DIR`, `--today`, `--backfill N`, `--data DIR`). Workflow: `.github/workflows/trends.yml` (schedule runs only from `main`; pushes run tests plus a fixture dry run).
+- **Data:** `data/trends/daily/` (one file per day), `monthly/`, `article-meta.json` (Wikipedia categories cache, 30 days), `latest.json` (what pages read). Editable rules: `data/trend-categories.json`, `trend-blocklist.json`, `trend-hide.json`, `trend-notes.json`, `trend-calls.json`; guide in `docs/trends-editing.md`.
+- **Lists:** `wiki-in` is Wikimedia "top per country" for India (counts are privacy ceilings, `views_ceil`); `wiki-hi` … `wiki-ml` are Indian-language Wikipedias from readers anywhere (never call them "in India"); `yt-in*` are YouTube mostPopular for India (values are views gained per day; rows deleted after 30 days per YouTube terms).
+- **Wikimedia needs our User-Agent with the contact link**; without it the API answered 429. One request at a time, 1.1 s apart.
+- **Tests:** `npm run test:trends` (synthetic fixtures in `tests/trends/fixtures/`, made by `node tests/trends/make-fixtures.ts`; never live APIs). Dry run: `npm run trends:dry-run`.
+- Phase 1 results: `docs/trends/phase-1/REPORT.md`.

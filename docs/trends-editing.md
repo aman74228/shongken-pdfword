@@ -1,0 +1,107 @@
+# Editing Shongken Trends
+
+Five files in the `data/` folder control what Trends shows. You can edit each one on GitHub: open the file, click the pencil, change it, and commit to the `trends` branch (later `main`). The next daily update, or the next build, uses your change.
+
+Each file is JSON, so:
+
+- text goes in "double quotes";
+- items in a list are separated by commas, with **no comma after the last one**;
+- a mistake breaks the update, and the tests will say which file is wrong.
+
+Every trend has a **slug**: the last part of its page address. For example, `/trends/indian-premier-league/` has the slug `indian-premier-league`. Titles in Indian scripts get a short code, such as `hi-q668`.
+
+## 1. "Why it's rising" notes: `data/trend-notes.json`
+
+One line per trend, written and checked by you. A trend page appears in Google only when it has a note.
+
+```json
+{
+  "notes": {
+    "indian-premier-league": "The 2027 player auction was held on 16 December.",
+    "chatgpt": "OpenAI released a new model on 20 December."
+  }
+}
+```
+
+Keep each note to one or two short sentences of fact. Do not guess.
+
+## 2. Trend Calls: `data/trend-calls.json`
+
+These are our public predictions. Each call needs:
+
+- **id**: a short name;
+- **claim**: the prediction in plain words;
+- **rule**: exactly how we decide if it was right;
+- **made**: the date the call was made;
+- **check**: the date we check it;
+- **result**: `"open"`, `"right"` or `"wrong"`.
+
+The page that reads these files comes in Phase 3. The rule format the site can check automatically will be added then, so write rules in plain words for now.
+
+```json
+{
+  "calls": [
+    {
+      "id": "ipl-auction-2027",
+      "claim": "The IPL will be in the top 10 Sport trends in the week of the auction.",
+      "rule": "Indian Premier League is in the top 10 rising Sport items on Wikipedia in India on the check date.",
+      "made": "2027-01-05",
+      "check": "2027-01-20",
+      "result": "open"
+    }
+  ]
+}
+```
+
+Wrong calls stay on the page. Never delete them.
+
+## 3. Hiding something by hand: `data/trend-hide.json`
+
+Put a slug in `slugs` to hide that trend everywhere. You can also put a raw source key in `keys`:
+
+- a Wikipedia title with underscores, such as `Some_Article`;
+- for the India list, include the project, such as `en.wikipedia:Some_Article`;
+- a YouTube video ID.
+
+```json
+{ "slugs": ["some-trend"], "keys": ["en.wikipedia:Some_Article"] }
+```
+
+## 4. The blocklist: `data/trend-blocklist.json`
+
+- **blocked**: never shown anywhere. This covers adult content.
+- **sensitive**: kept out of the highlights, the game and Trend Calls. For now it is also kept out of every list. This covers deaths, disasters, crime, violence, elections and communal conflict.
+  - **keywords** match whole words in the title or in Wikipedia's one-line description.
+  - **wikiCategories** match part of a Wikipedia category name. For example, `deaths` catches "2026 deaths".
+- **allow**: slugs that a rule caught by mistake. For example, a film called "War 2" is caught by the word "war". Allowed trends show again, unless you also hid them.
+- **mainPages**, **namespaces** and **titles**: pages that are not real topics, such as the Main Page and Special pages. They are never counted.
+
+When unsure, add it. It is easier to allow something back than to explain why it showed.
+
+## 5. Categories: `data/trend-categories.json`
+
+There are seven categories:
+
+- `ai-tech`
+- `money`
+- `jobs-exams`
+- `culture`
+- `sport`
+- `shopping`
+- `other`
+
+Each category has **keywords** (whole words in the title or description) and **wikiCategories** (part of a Wikipedia category name).
+
+- The category with the most matches wins. A keyword counts twice as much as a category match.
+- **youtubeCategories** maps YouTube's own category numbers to ours. For example, 17 is Sports.
+- **overrides** wins over everything else:
+
+```json
+"overrides": { "some-trend": "money" }
+```
+
+For Indian scripts, add the words as they are written, for example `"क्रिकेट"`.
+
+## Checking your change
+
+The checks run by themselves on GitHub after every commit: open **Actions → Trends update**. A red cross means a file has a mistake; the log says which one.
