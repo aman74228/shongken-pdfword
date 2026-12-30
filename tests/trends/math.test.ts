@@ -74,13 +74,26 @@ test('YouTube lifetime views become views gained per day', () => {
   assert.deepEqual([...g.values()].map((m) => m.get('v1')), [0, 100, 100]);
 });
 
-test('rising order: New first, then by growth, then by volume', () => {
-  const items = [
-    { k: 'a', isNew: false, growth: 50, last7: 1 },
-    { k: 'b', isNew: true, growth: null, last7: 5 },
-    { k: 'c', isNew: false, growth: 200, last7: 1 },
-    { k: 'd', isNew: true, growth: null, last7: 9 },
-    { k: 'e', isNew: false, growth: 50, last7: 3 },
-  ];
-  assert.deepEqual(items.sort(risingOrder).map((x) => x.k), ['d', 'b', 'c', 'e', 'a']);
+test('rising order: most extra views over a normal week first', () => {
+  const ls = computeList(days('wiki-in', {
+    Big: (i) => (isRecent(i) ? 300000 : 100000), // +200%, 1,400,000 extra
+    Small: (i) => (isRecent(i) ? 30000 : 3000),  // +900%, but only 189,000 extra
+    Fresh: (i) => (isRecent(i) ? 50000 : undefined), // New
+    Floor: () => 2000,
+  }), 'wiki-in')!;
+  const order = ls.stats.filter((s) => !s.dropped && s.gain > 0).sort(risingOrder).map((s) => s.key);
+  assert.deepEqual(order, ['Big', 'Fresh', 'Small']);
+  assert.equal(ls.stats.find((s) => s.key === 'Big')!.gain, 1400000);
+});
+
+test('a day below the list cut-off counts as the cut-off, so growth is never inflated', () => {
+  // A sits below the cut-off (filler F at 20000) for the whole base window, then rises to 60000.
+  const ls = computeList(days('wiki-in', { A: (i) => (isRecent(i) ? 60000 : undefined), F: () => 20000 }), 'wiki-in')!;
+  const a = ls.stats.find((s) => s.key === 'A')!;
+  assert.equal(a.isNew, true);
+  assert.equal(a.prev28, 0);
+  // Growth is only computed for items seen before; seen once in the base at 25000, absent days count as 20000.
+  const ls2 = computeList(days('wiki-in', { A: (i) => (isRecent(i) ? 60000 : i === 0 ? 25000 : undefined), F: () => 20000 }), 'wiki-in')!;
+  const a2 = ls2.stats.find((s) => s.key === 'A')!;
+  assert.equal(a2.growth, Math.round((60000 / ((25000 + 27 * 20000) / 28) - 1) * 100));
 });

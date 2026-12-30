@@ -24,10 +24,13 @@ export const TREND = {
   spikeShare: 0.7,
   /** …and the total is under this many times the minimum volume. Such items are ignored. */
   spikeMinMultiple: 5,
-  /** Show "sensitive" items in the plain list? The brief says leave them out when unsure. */
+  /** Show "sensitive" and "unchecked" items in the plain list? The brief says leave them out when unsure. */
   sensitiveInList: false,
   /** Daily files kept before they are summed into monthly files. */
   keepMonths: 13,
+  /** Wikipedia languages whose blocklist words have been checked by someone who reads them.
+   *  Articles in other languages stay "unchecked" (kept out) until their words are added. */
+  reviewedLanguages: ['en', 'hi'],
 };
 
 /** Rows kept per list per day, to keep daily files small. */

@@ -82,3 +82,13 @@ test('a day whose lists failed is fetched again on the next run', () => {
   assert.equal(day.failed, undefined);
   assert.ok(day.lists.some((l: any) => l.list === 'wiki-hi'));
 });
+
+test('when the rules leave nothing, latest.json is emptied rather than keeping old items', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'trends-'));
+  run(dir);
+  // Every article's categories are now missing, so every Wikipedia item is "unchecked".
+  writeFileSync(join(dir, 'article-meta.json'), '{}');
+  execFileSync(process.execPath, ['scripts/trends/update.ts', '--offline', '--today', '2026-12-30', '--data', dir], { cwd: root, encoding: 'utf8' });
+  const latest = JSON.parse(readFileSync(join(dir, 'latest.json'), 'utf8'));
+  assert.deepEqual(latest.trends, []);
+});

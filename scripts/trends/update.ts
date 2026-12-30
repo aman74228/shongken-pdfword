@@ -4,6 +4,7 @@
 //   node scripts/trends/update.ts --dry-run        the same, but write nothing; print what would change
 //   node scripts/trends/update.ts --fixtures DIR   use saved API responses instead of the network
 //   options: --today YYYY-MM-DD  --backfill DAYS (default 40)  --data DIR (default data/trends)
+//            --offline (no network: recompute from saved data)
 //            --pause MS between requests (default 1100)  --only wiki-in,wiki-hi (fetch just these lists)
 //
 // If a source fails, its older data stays and the pages keep showing it with its real date.
@@ -71,7 +72,7 @@ const memory = new Map<string, import('../../src/trends/types.ts').DayFile>();
 // 1. Wikipedia: every day in the window that has no Wikipedia data yet, oldest first.
 //    Wikimedia publishes a day's numbers some hours after it ends, so a 404 just means "not yet".
 const have = new Set(dailyDates(store).filter((d) => { const day = readDay(store, d); return day.lists.some((l) => l.list === 'wiki-in') && !day.failed?.length; }));
-const wanted = dateRange(addDays(today, -1), backfill).filter((d) => !have.has(d));
+const wanted = flag('offline') ? [] : dateRange(addDays(today, -1), backfill).filter((d) => !have.has(d));
 log(`Wikipedia: ${wanted.length} day(s) to fetch`);
 const fetchedDays: string[] = [];
 for (const date of wanted) {
@@ -86,7 +87,7 @@ for (const date of wanted) {
 }
 
 // 2. YouTube: one snapshot per run, filed under today's date. Skipped without a key.
-const yt = await fetchYouTubeDay(http, process.env.YOUTUBE_API_KEY || undefined);
+const yt = flag('offline') ? { lists: [], failed: [], skipped: true } : await fetchYouTubeDay(http, process.env.YOUTUBE_API_KEY || undefined);
 if (yt.skipped) log('YouTube: skipped (no YOUTUBE_API_KEY)');
 yt.failed.forEach((x) => failed.add(x));
 if (yt.lists.length) {
@@ -122,7 +123,7 @@ for (const list of new Set(days.flatMap((d) => d.lists.map((l) => l.list)))) {
   }
 }
 let metaCount = 0;
-for (const [project, titles] of need) {
+for (const [project, titles] of flag('offline') ? [] : need) {
   const batch = [...new Set(titles)].slice(0, 400);
   try {
     const got = await fetchArticleMeta(http, project, batch, today);
@@ -136,10 +137,12 @@ if (metaCount) saveArticleMeta(store, metaCache);
 // 5. Compute. Never replace good data with an empty list.
 const previous = readLatest(store);
 const { out, report } = buildTrends(days, rules, metaCache, new Date().toISOString(), [...failed]);
-if (out.trends.length === 0 && previous) {
-  log('No trends computed: keeping the previous latest.json');
+// Keep the previous file only when there is no data at all. If the data is there but today's
+// rules leave nothing to show, that is the honest result, and old items must not come back.
+if (days.length === 0 && previous) {
+  log('No data at all: keeping the previous latest.json');
   saveLatest(store, { ...previous, stale: [...new Set([...previous.stale, ...failed])] });
-} else if (out.trends.length) {
+} else if (days.length) {
   saveLatest(store, out);
 }
 tidy(store, today);

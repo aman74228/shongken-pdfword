@@ -44,7 +44,9 @@ export interface ListInfo {
   keepDays: number;
 }
 
-export type Safety = 'ok' | 'sensitive' | 'blocked';
+/** unchecked: we could not read its Wikipedia categories yet, so we cannot tell if it is about a
+ *  death, a disaster or an election. Treated like sensitive until the categories arrive. */
+export type Safety = 'ok' | 'sensitive' | 'unchecked' | 'blocked';
 
 /** A computed trend, the unit every page shows. */
 export interface Trend {
@@ -61,8 +63,11 @@ export interface Trend {
   last7: number;
   /** Sum over the 28 days before those. */
   prev28: number;
-  /** Change in the daily average, in percent. null when there was no earlier data ("New"). */
+  /** Change in the daily average, in percent. For Wikipedia lists it is a lower bound, because a
+   *  day below the list's cut-off counts as the cut-off. null when "New" or history is short. */
   growth: number | null;
+  /** Extra views this week over a normal week. "Rising" lists are ordered by this. */
+  gain: number;
   isNew: boolean;
   /** Position by last7 within its list (1 = most). */
   rank: number;

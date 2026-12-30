@@ -110,6 +110,8 @@ export interface ArticleMeta {
   cats: string[];
   desc?: string;
   qid?: string;
+  /** Wikipedia namespace; 0 is an article. Talk, user and other pages are dropped. */
+  ns?: number;
   checked: string;
 }
 
@@ -135,6 +137,7 @@ export async function fetchArticleMeta(http: Http, project: string, titles: stri
         const key = back.get(p.title) ?? p.title.replace(/ /g, '_');
         const m = (out[key] ??= { cats: [], checked: today });
         for (const c of p.categories ?? []) m.cats.push(String(c.title).replace(/^[^:]+:/, ''));
+        if (typeof p.ns === 'number') m.ns = p.ns;
         if (p.description) m.desc = p.description;
         if (p.pageprops?.wikibase_item) m.qid = p.pageprops.wikibase_item;
       }

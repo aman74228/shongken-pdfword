@@ -39,8 +39,12 @@ export function buildTrends(days: DayFile[], rules: Rules, articleMeta: Record<s
       if (used.has(slug)) slug = `${slug}-${list}`;
       used.add(slug);
       const facts = { slug, key: s.key, title, wikiCats: am?.cats, desc: am?.desc, ytCategory: s.meta?.ytCategory };
-      const safe = safetyOf(facts, rules.blocklist, rules.hide);
-      if (safe.safety === 'hidden' || safe.safety === 'blocked' || (safe.safety === 'sensitive' && !TREND.sensitiveInList)) {
+      let safe: { safety: string; reason?: string } = safetyOf(facts, rules.blocklist, rules.hide);
+      if (!isYt && am?.ns !== undefined && am.ns !== 0) { report.dropped.push({ list, key: s.key, why: 'not an article' }); continue; }
+      const lang = isYt ? '' : projectOf(list, s.key).split('.')[0];
+      if (safe.safety === 'ok' && !isYt && !am) safe = { safety: 'unchecked', reason: 'no Wikipedia categories yet' };
+      else if (safe.safety === 'ok' && !isYt && !TREND.reviewedLanguages.includes(lang)) safe = { safety: 'unchecked', reason: `${lang} words not reviewed yet` };
+      if (safe.safety === 'hidden' || safe.safety === 'blocked' || ((safe.safety === 'sensitive' || safe.safety === 'unchecked') && !TREND.sensitiveInList)) {
         report.dropped.push({ list, key: s.key, why: safe.reason ?? safe.safety });
         continue;
       }
@@ -48,8 +52,8 @@ export function buildTrends(days: DayFile[], rules: Rules, articleMeta: Record<s
       trends.push({
         slug, list, key: s.key, title,
         category: categorise(facts, rules.categories),
-        safety: safe.safety, safetyReason: safe.reason,
-        last7: s.last7, prev28: s.prev28, growth: s.growth, isNew: s.isNew, rank: s.rank,
+        safety: safe.safety as Trend['safety'], safetyReason: safe.reason,
+        last7: s.last7, prev28: s.prev28, growth: s.growth, gain: s.gain, isNew: s.isNew, rank: s.rank,
         series: s.series,
         ...(Object.keys(meta).length ? { meta } : {}),
       });
@@ -62,7 +66,7 @@ export function buildTrends(days: DayFile[], rules: Rules, articleMeta: Record<s
 export function topRising(out: TrendsOutput, opts: { category?: CategoryId; list?: string; limit?: number } = {}): Trend[] {
   return out.trends
     .filter((t) => t.safety === 'ok' && (!opts.category || t.category === opts.category) && (!opts.list || t.list === opts.list))
-    .filter((t) => t.isNew || (t.growth ?? 0) > 0)
+    .filter((t) => t.gain > 0 && (t.isNew || (t.growth ?? 0) > 0))
     .sort(risingOrder)
     .slice(0, opts.limit ?? 10);
 }
