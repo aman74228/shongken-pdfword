@@ -1,0 +1,2011 @@
+{
+ "date": "2026-12-01",
+ "fetchedAt": "2026-12-30T17:49:00.849Z",
+ "lists": [
+  {
+   "list": "wiki-in",
+   "rows": [
+    {
+     "key": "en.wikipedia:.xxx",
+     "value": 149300
+    },
+    {
+     "key": "en.wikipedia:Ramayana:_Part_1",
+     "value": 118300
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_Indian_films",
+     "value": 104800
+    },
+    {
+     "key": "en.wikipedia:Abhijit_Gangopadhyay",
+     "value": 50700
+    },
+    {
+     "key": "en.wikipedia:Supriya_Sule",
+     "value": 49600
+    },
+    {
+     "key": "en.wikipedia:Second_Delimitation_Bill,_2026",
+     "value": 48600
+    },
+    {
+     "key": "en.wikipedia:Lok_Sabha",
+     "value": 46500
+    },
+    {
+     "key": "en.wikipedia:Ramayana_(2026_film)",
+     "value": 36700
+    },
+    {
+     "key": "en.wikipedia:Rajya_Sabha",
+     "value": 35100
+    },
+    {
+     "key": "en.wikipedia:The_Delimitation_(Second)_Bill,_2026",
+     "value": 32000
+    },
+    {
+     "key": "en.wikipedia:Michael_Caine",
+     "value": 30100
+    },
+    {
+     "key": "en.wikipedia:Kanimozhi_Rajathi_Karunanidhi",
+     "value": 27400
+    },
+    {
+     "key": "en.wikipedia:Sharad_Pawar",
+     "value": 26900
+    },
+    {
+     "key": "en.wikipedia:XXXX_(beer)",
+     "value": 25800
+    },
+    {
+     "key": "en.wikipedia:Scene_(2026_film)",
+     "value": 25600
+    },
+    {
+     "key": "en.wikipedia:Neem_Karoli_Baba",
+     "value": 25500
+    },
+    {
+     "key": "en.wikipedia:Sansad_TV",
+     "value": 24900
+    },
+    {
+     "key": "en.wikipedia:Gunmaaster_G9",
+     "value": 22500
+    },
+    {
+     "key": "en.wikipedia:Priya_Saroj",
+     "value": 21900
+    },
+    {
+     "key": "en.wikipedia:XXX:_State_of_the_Union",
+     "value": 18900
+    },
+    {
+     "key": "en.wikipedia:Aadarsha_Kutumbam_House_No:_47_-_AK47",
+     "value": 18700
+    },
+    {
+     "key": "en.wikipedia:Yeh_Prem_Mol_Liya",
+     "value": 18300
+    },
+    {
+     "key": "en.wikipedia:Hanuman_Ansh",
+     "value": 18100
+    },
+    {
+     "key": "en.wikipedia:Drishyam:_The_Conclusion",
+     "value": 18100
+    },
+    {
+     "key": "en.wikipedia:XXX_(2002_film)",
+     "value": 17500
+    },
+    {
+     "key": "en.wikipedia:O.M:_Operation_Mole",
+     "value": 16100
+    },
+    {
+     "key": "en.wikipedia:List_of_Hindi_films_of_2026",
+     "value": 15900
+    },
+    {
+     "key": "en.wikipedia:Aakasamlo_Oka_Tara",
+     "value": 15900
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Hindi_TV_series)_season_20",
+     "value": 15700
+    },
+    {
+     "key": "en.wikipedia:XXX:_Return_of_Xander_Cage",
+     "value": 15300
+    },
+    {
+     "key": "en.wikipedia:Prashant_Yadaorao_Padole",
+     "value": 14500
+    },
+    {
+     "key": "en.wikipedia:Kirti_Azad",
+     "value": 13200
+    },
+    {
+     "key": "en.wikipedia:Chitrangada_Singh",
+     "value": 12200
+    },
+    {
+     "key": "en.wikipedia:Ajit_Pawar",
+     "value": 12000
+    },
+    {
+     "key": "en.wikipedia:Piyush_Mishra",
+     "value": 11900
+    },
+    {
+     "key": "en.wikipedia:Rohit_Pawar",
+     "value": 11300
+    },
+    {
+     "key": "en.wikipedia:M._K._Stalin",
+     "value": 11300
+    },
+    {
+     "key": "en.wikipedia:Cleopatra",
+     "value": 11200
+    },
+    {
+     "key": "en.wikipedia:Doordarshan",
+     "value": 11100
+    },
+    {
+     "key": "en.wikipedia:2025–2027_World_Test_Championship",
+     "value": 11100
+    },
+    {
+     "key": "en.wikipedia:Nationalist_Congress_Party_–_Sharadchandra_Pawar",
+     "value": 10900
+    },
+    {
+     "key": "en.wikipedia:Kiren_Rijiju",
+     "value": 10800
+    },
+    {
+     "key": "en.wikipedia:2024_Indian_general_election",
+     "value": 10800
+    },
+    {
+     "key": "en.wikipedia:Eetha",
+     "value": 10600
+    },
+    {
+     "key": "en.wikipedia:Tamluk_Lok_Sabha_constituency",
+     "value": 10500
+    },
+    {
+     "key": "en.wikipedia:Nationalist_Congress_Party",
+     "value": 10400
+    },
+    {
+     "key": "en.wikipedia:XXX",
+     "value": 10400
+    },
+    {
+     "key": "en.wikipedia:M._Karunanidhi",
+     "value": 10300
+    },
+    {
+     "key": "en.wikipedia:Jailer_2",
+     "value": 10200
+    },
+    {
+     "key": "en.wikipedia:Om_Birla",
+     "value": 9800
+    },
+    {
+     "key": "en.wikipedia:Nationalist_Citizens_Party_of_India",
+     "value": 9700
+    },
+    {
+     "key": "en.wikipedia:Mamata_All_India_Trinamool_Congress",
+     "value": 9600
+    },
+    {
+     "key": "en.wikipedia:Avengers:_Doomsday",
+     "value": 9600
+    },
+    {
+     "key": "en.wikipedia:List_of_Tamil_films_of_2026",
+     "value": 9500
+    },
+    {
+     "key": "en.wikipedia:Dravida_Munnetra_Kazhagam",
+     "value": 9500
+    },
+    {
+     "key": "en.wikipedia:Sex",
+     "value": 9400
+    },
+    {
+     "key": "en.wikipedia:Namita_Thapar",
+     "value": 8800
+    },
+    {
+     "key": "en.wikipedia:King_(2026_film)",
+     "value": 8800
+    },
+    {
+     "key": "en.wikipedia:YouTube",
+     "value": 8700
+    },
+    {
+     "key": "en.wikipedia:Maatrubhumi:_May_War_Rest_in_Peace",
+     "value": 8600
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_Hindi_films",
+     "value": 8200
+    },
+    {
+     "key": "en.wikipedia:Mahua_Moitra",
+     "value": 8200
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Tamil_TV_series)_season_10",
+     "value": 7900
+    },
+    {
+     "key": "en.wikipedia:Shakira_Baksh",
+     "value": 7700
+    },
+    {
+     "key": "en.wikipedia:Amrapali_Dubey",
+     "value": 7500
+    },
+    {
+     "key": "en.wikipedia:Saayoni_Ghosh",
+     "value": 7500
+    },
+    {
+     "key": "hi.wikipedia:ब्लू_मूवी",
+     "value": 7500
+    },
+    {
+     "key": "en.wikipedia:Ansel_Adams",
+     "value": 7200
+    },
+    {
+     "key": "en.wikipedia:Gerrymandering",
+     "value": 7100
+    },
+    {
+     "key": "en.wikipedia:Vithabai_Bhau_Mang_Narayangaonkar",
+     "value": 7100
+    },
+    {
+     "key": "en.wikipedia:List_of_Indian_films_of_2026",
+     "value": 7000
+    },
+    {
+     "key": "en.wikipedia:India",
+     "value": 7000
+    },
+    {
+     "key": "en.wikipedia:Tamil_Nadu_Legislative_Assembly",
+     "value": 6900
+    },
+    {
+     "key": "en.wikipedia:2026_Tamil_Nadu_Legislative_Assembly_election",
+     "value": 6800
+    },
+    {
+     "key": "en.wikipedia:Google_News",
+     "value": 6800
+    },
+    {
+     "key": "en.wikipedia:Grand_Theft_Auto_VI",
+     "value": 6800
+    },
+    {
+     "key": "en.wikipedia:Rinku_Singh_(cricketer)",
+     "value": 6700
+    },
+    {
+     "key": "en.wikipedia:Michael_Caine_filmography",
+     "value": 6700
+    },
+    {
+     "key": "en.wikipedia:Woman_with_a_Horse",
+     "value": 6500
+    },
+    {
+     "key": "en.wikipedia:National_Democratic_Alliance",
+     "value": 6500
+    },
+    {
+     "key": "en.wikipedia:Sunil_Gavaskar",
+     "value": 6500
+    },
+    {
+     "key": "en.wikipedia:K._C._Venugopal",
+     "value": 6400
+    },
+    {
+     "key": "en.wikipedia:List_of_Marvel_Cinematic_Universe_films",
+     "value": 6200
+    },
+    {
+     "key": "en.wikipedia:Dhurandhar:_The_Revenge",
+     "value": 6100
+    },
+    {
+     "key": "en.wikipedia:XNXX",
+     "value": 6000
+    },
+    {
+     "key": "te.wikipedia:లోహిత్_కుమార్",
+     "value": 6000
+    },
+    {
+     "key": "en.wikipedia:Amar_Sharadrao_Kale",
+     "value": 6000
+    },
+    {
+     "key": "en.wikipedia:Nationalist_Congress_Party_(Sharadchandra_Pawar)",
+     "value": 5900
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_Indian_films_in_overseas_markets",
+     "value": 5900
+    },
+    {
+     "key": "en.wikipedia:Karunanidhi_family",
+     "value": 5900
+    },
+    {
+     "key": "en.wikipedia:XXX_(film_series)",
+     "value": 5800
+    },
+    {
+     "key": "en.wikipedia:Next_Indian_general_election",
+     "value": 5800
+    },
+    {
+     "key": "en.wikipedia:Narendra_Modi",
+     "value": 5700
+    },
+    {
+     "key": "en.wikipedia:Anupriya_Patel",
+     "value": 5700
+    },
+    {
+     "key": "en.wikipedia:Duan_Jansen",
+     "value": 5700
+    },
+    {
+     "key": "en.wikipedia:Bharatiya_Janata_Party",
+     "value": 5600
+    },
+    {
+     "key": "en.wikipedia:List_of_current_members_of_the_Rajya_Sabha",
+     "value": 5600
+    },
+    {
+     "key": "en.wikipedia:Akhilesh_Yadav",
+     "value": 5600
+    },
+    {
+     "key": "en.wikipedia:Spider-Man:_Brand_New_Day",
+     "value": 5600
+    },
+    {
+     "key": "en.wikipedia:Sunetra_Pawar",
+     "value": 5600
+    },
+    {
+     "key": "en.wikipedia:Tufani_Saroj",
+     "value": 5600
+    },
+    {
+     "key": "en.wikipedia:Sharvari",
+     "value": 5500
+    },
+    {
+     "key": "en.wikipedia:You_Can_See_Everything",
+     "value": 5400
+    },
+    {
+     "key": "en.wikipedia:2027_Uttar_Pradesh_Legislative_Assembly_election",
+     "value": 5400
+    },
+    {
+     "key": "en.wikipedia:List_of_highest_domestic_net_collection_of_Hindi_films",
+     "value": 5300
+    },
+    {
+     "key": "en.wikipedia:Delimitation_Commission_of_India",
+     "value": 5300
+    },
+    {
+     "key": "en.wikipedia:Indian_National_Developmental_Inclusive_Alliance",
+     "value": 5300
+    },
+    {
+     "key": "en.wikipedia:Dar-e-Nijaat",
+     "value": 5300
+    },
+    {
+     "key": "en.wikipedia:Qazi_Touqeer",
+     "value": 5300
+    },
+    {
+     "key": "en.wikipedia:Amit_Shah",
+     "value": 5200
+    },
+    {
+     "key": "en.wikipedia:Indian_National_Congress",
+     "value": 5200
+    },
+    {
+     "key": "en.wikipedia:C._Joseph_Vijay",
+     "value": 5200
+    },
+    {
+     "key": "bn.wikipedia:অভিজিৎ_গঙ্গোপাধ্যায়",
+     "value": 5200
+    },
+    {
+     "key": "en.wikipedia:ChatGPT",
+     "value": 5200
+    },
+    {
+     "key": "en.wikipedia:Sajda_Ahmed",
+     "value": 5000
+    },
+    {
+     "key": "en.wikipedia:Dimple_Yadav",
+     "value": 5000
+    },
+    {
+     "key": "en.wikipedia:List_of_constituencies_of_the_Lok_Sabha",
+     "value": 5000
+    },
+    {
+     "key": "en.wikipedia:Nitesh_Tiwari",
+     "value": 4900
+    },
+    {
+     "key": "en.wikipedia:Jyoti_Randhawa",
+     "value": 4800
+    },
+    {
+     "key": "en.wikipedia:Rahul_Gandhi",
+     "value": 4800
+    },
+    {
+     "key": "en.wikipedia:Animal_sex",
+     "value": 4800
+    },
+    {
+     "key": "en.wikipedia:2024_Indian_general_election_in_Tamil_Nadu",
+     "value": 4800
+    },
+    {
+     "key": "en.wikipedia:Hanuman_Chalisa",
+     "value": 4700
+    },
+    {
+     "key": "en.wikipedia:Bhandara–Gondiya_Lok_Sabha_constituency",
+     "value": 4600
+    },
+    {
+     "key": "en.wikipedia:Godzilla_Minus_Zero",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:Voltron_(film)",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:Artificial_intelligence",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:Dangal_(2016_film)",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:Srinidhi_Shetty",
+     "value": 4400
+    },
+    {
+     "key": "en.wikipedia:Mia_Khalifa",
+     "value": 4400
+    },
+    {
+     "key": "en.wikipedia:KL_Rahul",
+     "value": 4400
+    },
+    {
+     "key": "en.wikipedia:Rashtriya_Janata_Dal",
+     "value": 4400
+    },
+    {
+     "key": "hi.wikipedia:रामायण_(2026_फिल्म)",
+     "value": 4400
+    },
+    {
+     "key": "en.wikipedia:Animal_(2023_Indian_film)",
+     "value": 4400
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_films",
+     "value": 4300
+    },
+    {
+     "key": "en.wikipedia:Trinamool_Congress",
+     "value": 4300
+    },
+    {
+     "key": "en.wikipedia:Samajwadi_Party",
+     "value": 4300
+    },
+    {
+     "key": "en.wikipedia:2027_elections_in_India",
+     "value": 4200
+    },
+    {
+     "key": "en.wikipedia:Download",
+     "value": 4200
+    },
+    {
+     "key": "en.wikipedia:The_Odyssey_(2026_film)",
+     "value": 4200
+    },
+    {
+     "key": "en.wikipedia:Akshara_Singh",
+     "value": 4200
+    },
+    {
+     "key": "en.wikipedia:XHamster",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:Mookuthi_Amman_2",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:Chirag_Paswan",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:Sai_Abhyankkar",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:Marco_Jansen",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:Yuvina_Parthavi",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Banwari_Lal_Verma",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Ravi_Kishan",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Patricia_Haines",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Parliament_of_India",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Ram_Vilas_Paswan",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Instagram",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Street_Fighter_(2026_film)",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Hail_Mary_(2026_film)",
+     "value": 3900
+    },
+    {
+     "key": "bh.wikipedia:सट्टा",
+     "value": 3900
+    },
+    {
+     "key": "en.wikipedia:Star_Wars:_Starfighter",
+     "value": 3900
+    },
+    {
+     "key": "en.wikipedia:Dog_sex",
+     "value": 3900
+    },
+    {
+     "key": "en.wikipedia:Krishna_Prasad_Tenneti",
+     "value": 3900
+    },
+    {
+     "key": "en.wikipedia:Elizabeth_Holmes",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:World_Test_Championship",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:Sanjeeda_Sheikh",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:2026_Spanish_general_election",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:Naslen",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:List_of_members_of_the_18th_Lok_Sabha",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:Samantha_Ruth_Prabhu",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:All_India_Majlis-e-Ittehadul_Muslimeen",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Gautam_Gambhir",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Pappu_Yadav",
+     "value": 3700
+    },
+    {
+     "key": "hi.wikipedia:ब्लू_(2009_फ़िल्म)",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Dhurandhar",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:List_of_Telugu_films_of_2026",
+     "value": 3600
+    },
+    {
+     "key": "en.wikipedia:M._K._Alagiri",
+     "value": 3600
+    },
+    {
+     "key": "en.wikipedia:Sunanda_Rajendra_Pawar",
+     "value": 3600
+    },
+    {
+     "key": "en.wikipedia:Dibyendu_Adhikari",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Wrestlepalooza_(2026)",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:BBC_World_Service",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Sreeleela",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Drishyam_2_(2022_film)",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:2027_Punjab_Legislative_Assembly_election",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Amritpal_Singh",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Indian_Army",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Rohit_Rajendra_Pawar",
+     "value": 3400
+    },
+    {
+     "key": "en.wikipedia:A._Raja",
+     "value": 3400
+    },
+    {
+     "key": "en.wikipedia:Baththa",
+     "value": 3400
+    },
+    {
+     "key": "en.wikipedia:Shakira_Caine",
+     "value": 3400
+    },
+    {
+     "key": "en.wikipedia:Salman_Khan",
+     "value": 3400
+    },
+    {
+     "key": "en.wikipedia:Rambhual_Nishad",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Facebook",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Delimitation_Bill,_2026",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Ashutosh_Rana",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Sadhak_Bamakhyapa",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Uttar_Pradesh_Legislative_Assembly",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Independent_politician",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Telugu_Desam_Party",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Vishwanath_&_Sons",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Venkatesh_(actor)",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:World_Chess_Championship_2026",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Dulquer_Salmaan",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Bronson_Reed",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Toxic_(2026_film)",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_Bangla_season_3",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Asaduddin_Owaisi",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:YSR_Congress_Party",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Maharashtra_Legislative_Assembly",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Arjun_Ram_Meghwal",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Akali_Dal_(Waris_Punjab_De)",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Panchayat_(TV_series)",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:418_(film)",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Survivor_Series:_WarGames_(2026)",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Aditi_Rao_Hydari",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:The_Hunger_Games:_Sunrise_on_the_Reaping",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Premanand_Maharaj",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Shraddha_Kapoor",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Bhuvan_Bam",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Jeetu_Kamal",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Democratic_Trinamool_Congress",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:WhatsApp",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Tamilaga_Vettri_Kazhagam",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Utpal_Kumar_Singh",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Economy_of_India",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Pawan_Kalyan",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Anirudh_Ravichander",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Pinaki_Misra",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Sai_Pallavi",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Emraan_Hashmi",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Daayra",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Jagdambika_Pal",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Shaala_Darpan",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Ravi_Shankar_(spiritual_leader)",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Kaviya_Maran",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:First_Delimitation_Bill,_2026",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:XXXX_(album)",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Udhayanidhi_Stalin",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:2019_Indian_general_election",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:One_Nation,_One_Election",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:M._K._Muthu",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Anant_Kumar_Singh",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Nayirah_testimony",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Google",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Javokhir_Sindarov",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Google_Chrome",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:All_India_Anna_Dravida_Munnetra_Kazhagam",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Shiv_Sena_(2022–present)",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Shatrughan_Sinha",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:69_(sex_position)",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Rajinikanth",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Ranabaali",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:XXXTentacion",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Pornography",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Baramati_Lok_Sabha_constituency",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Alias_Rukmini",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Wardha_Lok_Sabha_constituency",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Emcure_Pharmaceuticals",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Karuppu_(film)",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Drishyam_3",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_films_in_India",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Shah_Rukh_Khan",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:ENE_Repeat",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Mirzapur_(film)",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Sonia_Gandhi",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:List_of_countries_by_GDP_(nominal)",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Devdutt_Padikkal",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:J._Sai_Deepak",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Dayanidhi_Maran",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Suriya",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:United_People's_Party_Liberal",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Speaker_of_the_Lok_Sabha",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Mallikarjun_Kharge",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:West_Bengal_Legislative_Assembly",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Robert_Pattinson",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Thoothukkudi_Lok_Sabha_constituency",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Drishyam_(2015_film)",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Virat_Kohli",
+     "value": 2500
+    },
+    {
+     "key": "hi.wikipedia:भारत_में_2027_के_चुनाव",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:2022_Uttar_Pradesh_Legislative_Assembly_election",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:List_of_countries_by_Human_Development_Index",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:List_of_Hindi_film_families",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Suvendu_Adhikari",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Genelia_D'Souza",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:18th_Lok_Sabha",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Ananya_Birla",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Hindi_TV_series)",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Rohit_Sharma",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Trinity_(2026_TV_series)",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Meesho",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:XXX_(video_game)",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Shashi_Tharoor",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Kakoli_Ghosh_Dastidar",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Jo_Bachay_Hain_Sang_Samait_Lo",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Dark_web",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Feroze_Gandhi",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Savitri_Devi",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Kanika_Mann",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:2026_elections_in_India",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Yash_(actor)",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Naga_Chaitanya",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Garividi_Lakshmi",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Warren_Buffett",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Malayalam_TV_series)_season_8",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Jithu_Madhavan",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:World_AIDS_Day",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Amitabh_Bachchan",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Apoorva_Lakhia",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Dune:_Part_Three",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:List_of_prime_ministers_of_India",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Janata_Dal_(United)",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Machhlishahr_Lok_Sabha_constituency",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Jaideep_Ahlawat",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Nivetha_Pethuraj",
+     "value": 2300
+    },
+    {
+     "key": "hi.wikipedia:हनुमान_चालीसा",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:X_(social_network)",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:2024_Indian_general_election_in_Maharashtra",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:The_Vvaan:_Force_of_the_Forrest",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Manu_Sharma",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Droupadi_Murmu",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Ruhani_Sharma",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Digvijay_Singh_(golfer)",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Sunny_Leone",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Jharkhand_Mukti_Morcha",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Elon_Musk",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Ranbir_Kapoor",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Byreddy_Shabari",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Cult_(2026_Telugu_film)",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Dune_(2021_film)",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Kainchi_Dham",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Aam_Aadmi_Party",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:XXXXX_(album)",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Train_(2026_film)",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Yogi_Babu",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Grand_Theft_Auto_V",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Kamal_Haasan",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Kayadu_Lohar",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Jason_Wilcox",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:X-Men_(film_series)",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Dhanush",
+     "value": 2200
+    },
+    {
+     "key": "hi.wikipedia:लोक_सभा",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Vaibhav_Sooryavanshi",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Murasoli_Maran",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Harsimrat_Kaur_Badal",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Varanasi_(film)",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Appa_Kutty",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Mammootty",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Anubhav_Sinha",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:2027_census_of_India",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Shreya_Ghoshal",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Chandrashekhar_Azad_(politician)",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:From_(TV_series)",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Jitendra_Awhad",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Indira_Gandhi",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Namit_Malhotra",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Sooraj_Barjatya",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Vinod_Kambli",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Vedang_Raina",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Bharat_Adivasi_Party",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Pratima_Mondal",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Premada_Oorali",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Betting_exchange",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Dulquer_Salmaan_filmography",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Manoj_Bajpayee",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Bharat_Rashtra_Samithi",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Akshay_Kumar",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Aazad_Samaj_Party_(Kanshi_Ram)",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Archie_MacLaren",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Shiromani_Akali_Dal",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Bethlehem_Kudumba_Unit",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Ajmal_Kasab",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Murder_of_Jessica_Lal",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Mulayam_Singh_Yadav",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:2024_Indian_general_election_in_Uttar_Pradesh",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Kalyan_Banerjee_(politician)",
+     "value": 2100
+    },
+    {
+     "key": "hi.wikipedia:नीम_करौली_बाबा",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Blue_Film_(2025_film)",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Dorothy_(film)",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Aadhaar",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Ayushmann_Khurrana",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Sathyavan_Savithiri",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Abbas_(actor)",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:MTV_Roadies",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_Tamil_films",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:DC_(film)",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Mamitha_Baiju",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:2026_Andhra_Pradesh_rural_local_bodies_elections",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Mrunal_Thakur",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Nazriya_Nazim",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Kalanithi_Maran",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Nana_Patole",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:2014_Indian_general_election",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Member_of_Parliament,_Lok_Sabha",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Shiv_Sena_(UBT)",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:The_Further_Mis-Adventures_of_Cliff_Booth",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:The_Paradise_(film)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Viduthalai_Chiruthaigal_Katchi",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Shriya_Saran",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:2026_West_Bengal_Legislative_Assembly_election",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Animal_sexual_behaviour",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Clayface_(film)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Bani_J",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Pushpa_2:_The_Rule",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Baramati_(Lok_Sabha_constituency)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:The_Great_Escaper",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:World_Chess_Championship",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Lok_Janshakti_Party_(Ram_Vilas)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:List_of_amendments_of_the_Constitution_of_India",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Zoram_People's_Movement",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Jensen_Huang",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Parth_Pawar",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Paul_Walker",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:J._Jayalalithaa",
+     "value": 1900
+    },
+    {
+     "key": "bh.wikipedia:सेक्स_पोजीशन",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:List_of_Hindi_films_of_2027",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Nara_Rohith",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Voltron",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Illuminati",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Mithun_Chakraborty",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Gaurav_Gogoi",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Biju_Janata_Dal",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Udta_Teer",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:2_Girls_1_Cup",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Tamannaah_Bhatia",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:B._R._Ambedkar",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:List_of_Malayalam_films_of_2026",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Durefishan_Saleem",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Kanimozhi",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Ishita_Dutta",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Communist_Party_of_India_(Marxist)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Dhindora",
+     "value": 1900
+    },
+    {
+     "key": "hi.wikipedia:विश्व_एड्स_दिवस",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Cristiano_Ronaldo",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Sunil_Grover",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Sheheryar_Munawar",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:B._P._Saroj",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Marvel_Cinematic_Universe",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:I'm_Game_(film)",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Mamata_Banerjee",
+     "value": 1800
+    },
+    {
+     "key": "hi.wikipedia:राज्य_सभा",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Kadaisi_Vivasayi",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Mangala_Bansode",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Chief_Minister_of_Tamil_Nadu",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Uttar_Pradesh",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Sexy",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Rajiv_Gandhi",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Atal_Bihari_Vajpayee",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Neeraj_Kushwaha_Maurya",
+     "value": 1800
+    },
+    {
+     "key": "hi.wikipedia:ये_प्रेम_मोल_लिया",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Janasena_Party",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:2024_Maharashtra_Legislative_Assembly_election",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Kumar_Mangalam_Birla",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Baahubali_2:_The_Conclusion",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Diljit_Dosanjh",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:The_Take_(2027_film)",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Hindi_TV_series)_season_19",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Cosmic_Samson",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Awarapan_2",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Tamil_Nadu",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Harsha_Bhogle",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Swiggy",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Rashtriya_Lok_Dal",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:2008_Mumbai_attacks",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:2026_Assam_Legislative_Assembly_election",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Obsession_(2025_film)",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Casual_vacancy",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Employees'_Provident_Fund_Organisation",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:List_of_current_governing_and_opposition_parties_in_India",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Trivikram_Srinivas",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:2026_Rajya_Sabha_elections",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Rajkumar_Roat",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:BugMeNot",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Suriya_filmography",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Ramayana",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Manohar_Joshi",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:List_of_states_and_union_territories_of_India_by_population",
+     "value": 1700
+    },
+    {
+     "key": "hi.wikipedia:घोड़ा",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Salman_Khan_filmography",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Avengers:_Endgame",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Kalki_2898_AD",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:A._P._J._Abdul_Kalam",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Vibe_(film)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Kareena_Kapoor",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Alexius",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:The_Body_(TV_series)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Dawood_Ibrahim",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Mahatma_Gandhi",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Yogi_Adityanath",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:XXX_(Kendrick_Lamar_song)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Wikimedia_Foundation",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Jana_Nayagan",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Jailer_(2023_Tamil_film)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Dune:_Part_Two",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Chiranjeevi",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:XVideos",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Haiku_(film)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Mahhi_Vij",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Abhishek_Banerjee_(politician)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Rashtriya_Loktantrik_Party",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Pavan_Sadineni",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:2026_in_film",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:MS_Dhoni",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:List_of_Lok_Sabha_members_from_West_Bengal",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Thunderbolts*",
+     "value": 1600
+    }
+   ]
+  }
+ ]
+}
