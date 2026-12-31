@@ -99,7 +99,7 @@ const axe = async (page, label) => {
   ok(box && box.width >= 389 && box.height >= 843, 'Menu opens a full-screen list');
   ok((await btn.getAttribute('aria-expanded')) === 'true', 'Menu button says expanded');
   ok(await page.locator('.close-btn').evaluate((el) => el === document.activeElement), 'focus moves to Close');
-  ok(await page.locator('#site-menu a:visible').count() === 23, 'all 23 links show in the list');
+  ok(await page.locator('#site-menu a:visible').count() === 24, 'all 24 links show in the list (with Trends)');
   ok(await page.locator('main').evaluate((el) => el.inert), 'the page behind is out of reach');
   await axe(page, 'phone, menu open');
   await page.keyboard.press('Escape');

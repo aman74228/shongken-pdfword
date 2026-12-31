@@ -1,0 +1,59 @@
+---
+// Page frame for every Trends page: header, breadcrumb, headline, intro, footer, BreadcrumbList.
+import Shell from '../../layouts/Shell.astro';
+import Header from '../../brand/ui/Header.astro';
+import Footer from '../../brand/ui/Footer.astro';
+import { url } from '../../lib/url';
+import { SITE_URL } from '../../../site.config.mjs';
+
+interface Props {
+  pageTitle: string;
+  description: string;
+  /** Breadcrumb after Home: [label, path] pairs; the last one is this page. */
+  crumbs: [string, string][];
+  title: string;
+  titleLang?: string;
+  lede?: string;
+  noindex?: boolean;
+  /** Extra structured data, e.g. Dataset. */
+  jsonLd?: object[];
+}
+const p = Astro.props;
+const abs = (path: string) => new URL(url(path), SITE_URL).href;
+const crumbs: [string, string][] = [['Home', ''], ...p.crumbs];
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })),
+  },
+  ...(p.jsonLd ?? []),
+];
+---
+<Shell title={p.pageTitle} description={p.description} noindex={p.noindex} ogImage="trends">
+  {ld.map((x) => <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(x)} />)}
+  <Header />
+  <main id="main">
+    <section class="t-head">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>{crumbs.map(([name, path], i) => (i === crumbs.length - 1 ? <li aria-current="page">{name}</li> : <li><a href={url(path)}>{name}</a></li>))}</ol>
+        </nav>
+        <slot name="above" />
+        <h1 class="t-title" lang={p.titleLang}>{p.title}</h1>
+        {p.lede && <p class="lead t-lede">{p.lede}</p>}
+        <slot name="head" />
+      </div>
+    </section>
+    <slot />
+  </main>
+  <Footer />
+</Shell>
+
+<style>
+  .t-head { padding: var(--space-4) 0 var(--space-4); }
+  @media (min-width: 768px) { .t-head { padding: var(--space-8) 0 var(--space-5); } }
+  .breadcrumb { margin-bottom: var(--space-3); }
+  .t-title { max-width: 18em; overflow-wrap: anywhere; }
+  .t-lede { margin-top: var(--space-2); max-width: 40em; }
+</style>

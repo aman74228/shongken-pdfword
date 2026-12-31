@@ -28,6 +28,8 @@ export interface HideList {
   /** Trend slugs or source keys Aman hides by hand. */
   slugs: string[];
   keys: string[];
+  /** Wikidata IDs: hides the topic in every language at once. */
+  qids?: string[];
 }
 
 export interface ItemFacts {

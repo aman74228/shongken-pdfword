@@ -28,7 +28,7 @@ export const WIKI_LISTS: ListInfo[] = [
     id: 'wiki-in',
     source: 'wikipedia',
     measure: 'views on Wikipedia in India',
-    badge: 'Wikipedia, India',
+    badge: 'Wikipedia in India',
     credit: CREDIT,
     linkFor: (key) => { const [project, title] = splitKey(key); return wikiLink(project, title); },
     keepDays: Infinity,

@@ -15,8 +15,18 @@ export interface WdFacts {
   /** Latest date of death, YYYY-MM-DD, when the item has one. */
   died?: string;
   party?: boolean;
+  /** The English Wikipedia title, so the English word lists check every language too. */
+  en?: string;
+  /** Watched properties the item has (WATCHED), e.g. P1399 "convicted of". */
+  has?: string[];
+  /** Shape version: older answers are fetched again. */
+  v?: number;
   checked: string;
 }
+
+export const FACTS_VERSION = 2;
+/** Properties whose mere presence a rule can use. */
+export const WATCHED = ['P102', 'P1399'];
 
 /** A type's English name and the broader types it belongs to (cached for 90 days). */
 export interface WdType { label: string; parents: string[]; checked: string }
@@ -41,6 +51,8 @@ const day = (t: string) => t.replace(/^\+/, '').slice(0, 10);
 
 export function factsFrom(entity: any, today: string): WdFacts {
   const c = entity.claims ?? {};
+  const has = WATCHED.filter((p) => c[p]?.length);
+  const en = entity.sitelinks?.enwiki?.title;
   const deaths = (c.P570 ?? []).map((x: any) => x?.mainsnak?.datavalue?.value?.time).filter(Boolean).map(day).sort();
   return {
     qid: entity.id,
@@ -48,6 +60,9 @@ export function factsFrom(entity: any, today: string): WdFacts {
     occupations: ids(c, 'P106'),
     ...(deaths.length ? { died: deaths.at(-1) } : {}),
     ...(c.P102?.length ? { party: true } : {}),
+    ...(en ? { en } : {}),
+    ...(has.length ? { has } : {}),
+    v: FACTS_VERSION,
     checked: today,
   };
 }
@@ -61,7 +76,7 @@ export async function fetchFactsByTitle(http: Http, project: string, titles: str
   for (let i = 0; i < titles.length; i += 50) {
     const batch = titles.slice(i, i + 50);
     const back = new Map(batch.map((t) => [t.replace(/_/g, ' '), t]));
-    const params = new URLSearchParams({ action: 'wbgetentities', format: 'json', formatversion: '2', sites: site, titles: [...back.keys()].join('|'), props: 'claims|sitelinks', sitefilter: site, maxlag: '5' });
+    const params = new URLSearchParams({ action: 'wbgetentities', format: 'json', formatversion: '2', sites: site, titles: [...back.keys()].join('|'), props: 'claims|sitelinks', sitefilter: site === 'enwiki' ? site : `${site}|enwiki`, maxlag: '5' });
     const j = await http.getJson(`${API}?${params}`, `wikidata ${site}`);
     if (!j?.entities) continue;
     answered.push(...batch);
@@ -118,25 +133,25 @@ export function missingTypes(items: WdFacts[], known: Record<string, WdType>, de
   return [...need];
 }
 
-const hit = (g: WdRuleGroup, all: Set<string>, occ: string[]) =>
-  Object.keys(g.types).find((q) => all.has(q)) ?? Object.keys(g.occupations).find((q) => occ.includes(q));
+const hit = (g: WdRuleGroup, all: Set<string>, occ: string[], has: string[] = []) =>
+  Object.keys(g.types).find((q) => all.has(q)) ?? Object.keys(g.occupations).find((q) => occ.includes(q)) ?? Object.keys(g.properties ?? {}).find((p) => has.includes(p));
 
 export interface WdVerdict { safety: Safety | 'hidden'; reason?: string; category?: CategoryId }
 
 export function judge(f: WdFacts, rules: WdRules, known: Record<string, WdType>, today: string): WdVerdict {
   const all = typeClosure(f.types, known);
-  const name = (q: string, g: WdRuleGroup) => g.types[q] ?? g.occupations[q] ?? q;
+  const name = (q: string, g: WdRuleGroup) => g.types[q] ?? g.occupations[q] ?? g.properties?.[q] ?? q;
   let h = hit(rules.hide, all, f.occupations);
   if (h) return { safety: 'hidden', reason: `adult content (Wikidata: ${name(h, rules.hide)})` };
   if (f.died) {
     const since = (Date.parse(today) - Date.parse(f.died)) / 86400000;
     if (since >= 0 && since <= rules.recentDeathDays) return { safety: 'sensitive', reason: `died on ${f.died} (Wikidata)` };
   }
-  h = hit(rules.sensitive, all, f.occupations);
+  h = hit(rules.sensitive, all, f.occupations, f.has);
   if (h) return { safety: 'sensitive', reason: `${name(h, rules.sensitive)} (Wikidata)` };
   let category: CategoryId | undefined;
   for (const [id, g] of Object.entries(rules.categories) as [CategoryId, WdRuleGroup][]) if (hit(g, all, f.occupations)) { category = id; break; }
-  h = hit(rules.listOnly, all, f.occupations);
+  h = hit(rules.listOnly, all, f.occupations, f.has);
   if (h) return { safety: 'listOnly', reason: `${name(h, rules.listOnly)} (Wikidata)`, category };
   if (f.party) return { safety: 'listOnly', reason: 'member of a political party (Wikidata)', category };
   return { safety: 'ok', category };
@@ -145,7 +160,7 @@ export function judge(f: WdFacts, rules: WdRules, known: Record<string, WdType>,
 /** Every rule ID with the name it should have, for the label check. */
 export function ruleIds(rules: WdRules): Record<string, string> {
   const out: Record<string, string> = {};
-  const add = (g?: WdRuleGroup) => { if (g) { Object.assign(out, g.types, g.occupations); } };
+  const add = (g?: WdRuleGroup) => { if (g) { Object.assign(out, g.types, g.occupations, g.properties ?? {}); } };
   add(rules.hide); add(rules.sensitive); add(rules.listOnly);
   for (const g of Object.values(rules.categories)) add(g);
   return out;

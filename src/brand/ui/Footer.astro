@@ -9,7 +9,7 @@ const cols = [
   { title: 'PDF tools', links: TOOLS.map((t) => link(t.slug, t.name)) },
   { title: 'Photo tools', links: [...HEADER_PHOTO_TOOLS.map((t) => link(t.slug, t.name)), link('pan-card-photo-resize', 'PAN card photo'), link('photo-and-signature-resize', 'Photo and signature')] },
   { title: 'Exams and visas', links: [...HEADER_POPULAR.map((t) => link(t.slug, t.name)), link('exam-photo-resizer', 'All exams')] },
-  { title: 'Company', links: INFO_PAGES.filter((p) => p.slug !== 'licenses').map((p) => link(p.slug, p.name)) },
+  { title: 'Company', links: [link('trends', 'Trends'), ...INFO_PAGES.filter((p) => p.slug !== 'licenses').map((p) => link(p.slug, p.name))] },
 ];
 const year = new Date().getFullYear();
 ---

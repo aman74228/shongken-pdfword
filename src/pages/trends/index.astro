@@ -1,0 +1,162 @@
+---
+// /trends/: India this week. Safe highlights only (never politics, deaths, disasters or crime),
+// by category, for each list. Wikipedia in India first. Filters need a little script; without it
+// the India list shows in full and the category chips jump to their sections.
+import TrendsLayout from '../../trends/ui/TrendsLayout.astro';
+import TrendCard from '../../trends/ui/TrendCard.astro';
+import Icon from '../../brand/ui/Icon.astro';
+import { url } from '../../lib/url';
+import { loadSiteData, listsWithData, highlights, topOverall, CATEGORIES, longDate } from '../../trends/site';
+
+const data = loadSiteData();
+const out = data?.out;
+const lists = out ? listsWithData(out) : [];
+const panels = lists.map((l) => ({
+  l,
+  top: topOverall(out!, l.id),
+  groups: CATEGORIES.map((c) => ({ c, items: highlights(out!, l.id, c.id) })).filter((g) => g.items.length),
+}));
+const last = out ? Object.values(out.lastDate).sort().at(-1) : undefined;
+---
+<TrendsLayout
+  pageTitle="Rising in India this week: Shongken Trends"
+  description="The topics with the biggest rise in views on Wikipedia in India this week, by category, updated every day. Free charts and data."
+  crumbs={[['Trends', 'trends/']]}
+  title="Rising in India this week"
+  lede="The topics with the biggest rise in views on Wikipedia in India over the last 7 days, compared with the 28 days before."
+>
+  <p slot="head" class="meta small muted">
+    {last && <span>Data up to <strong class="num">{longDate(last)}</strong>. Updated every morning.</span>}
+    <a href={url('trends/methodology/')}>How we measure this</a>
+  </p>
+  {out && out.stale.length > 0 && (
+    <p slot="head" class="notice-line small">Some lists could not be updated today. They show their last complete day.</p>
+  )}
+
+  {!out || panels.length === 0 ? (
+    <section class="wrap empty"><p>The trend data is not ready yet. Please check back tomorrow.</p></section>
+  ) : (
+    <>
+      <div class="wrap filters" data-filters>
+        <div class="field src-field" data-js hidden>
+          <label for="t-source">Source</label>
+          <select id="t-source" class="select" data-source-select>
+            {panels.map(({ l }) => <option value={l.id}>{l.badge}</option>)}
+          </select>
+        </div>
+        <nav aria-label="Categories">
+          <ul class="chips">
+            <li><a class="chip" href="#top-rising" aria-pressed="true" data-cat="all">All</a></li>
+            {CATEGORIES.map((c) => <li><a class="chip" href={`#cat-${c.id}`} aria-pressed="false" data-cat={c.id}>{c.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="wrap panels" id="top-rising">
+        {panels.map(({ l, top, groups }, i) => (
+          <div class="panel" data-source={l.id} hidden={i > 0}>
+            <p class="measure small muted">Ranked by extra {l.measure} this week.</p>
+            {groups.length === 0 && <p class="none">Nothing on this list rose enough this week.</p>}
+            {top.length > 0 && (
+              <section class="cat" data-cat="top" aria-labelledby={`h-${l.id}-top`}>
+                <h2 class="cat-title" id={`h-${l.id}-top`}>Biggest rises</h2>
+                <ul class="grid">{top.map((t) => <li><TrendCard t={t} first={data!.firstDate[t.list]} showCategory /></li>)}</ul>
+              </section>
+            )}
+            {groups.map(({ c, items }) => (
+              <section class="cat" data-cat={c.id} id={i === 0 ? `cat-${c.id}` : undefined} aria-labelledby={`h-${l.id}-${c.id}`}>
+                <h2 class="cat-title" id={`h-${l.id}-${c.id}`}>{c.label}</h2>
+                <ul class="grid">
+                  {items.map((t) => <li><TrendCard t={t} first={data!.firstDate[t.list]} /></li>)}
+                </ul>
+              </section>
+            ))}
+            <p class="none" data-none hidden>Nothing in this category on this list this week.</p>
+            <p class="more"><a class="btn btn-secondary" href={url(`trends/all/#${l.id}`)}>See the full list <Icon name="arrow-right" size="sm" /></a></p>
+          </div>
+        ))}
+      </div>
+
+      <section class="band how" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title" class="how-title">How to read this</h2>
+          <ul class="how-list">
+            <li><strong>Growth</strong> compares the daily average of the last 7 days with the 28 days before. “New” means the topic was not in the list before.</li>
+            <li><strong>Order</strong> is by extra views over a normal week, so a big topic that doubled ranks above a tiny one that grew tenfold.</li>
+            <li><strong>Left out here:</strong> politics and elections, recent deaths, disasters, crime and adult topics. Politics still appears as plain numbers in the <a href={url('trends/all/')}>full list</a>.</li>
+            <li><strong>Wikipedia views are not searches.</strong> They show what people read about, not what they typed into a search engine.</li>
+          </ul>
+          <p class="how-more"><a href={url('trends/methodology/')}>Sources, numbers and limits</a></p>
+        </div>
+      </section>
+    </>
+  )}
+</TrendsLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filters]');
+  if (root) {
+    const select = root.querySelector<HTMLSelectElement>('[data-source-select]')!;
+    const chips = [...root.querySelectorAll<HTMLAnchorElement>('[data-cat]')];
+    const panels = [...document.querySelectorAll<HTMLElement>('.panel[data-source]')];
+    let cat = 'all';
+    const apply = () => {
+      for (const p of panels) {
+        p.hidden = p.dataset.source !== select.value;
+        let shown = 0;
+        for (const s of p.querySelectorAll<HTMLElement>('section.cat:not([data-cat="top"])')) {
+          s.hidden = cat === 'all' ? false : s.dataset.cat !== cat;
+          if (!s.hidden) shown++;
+        }
+        const top = p.querySelector<HTMLElement>('section.cat[data-cat="top"]');
+        if (top) top.hidden = cat !== 'all';
+        const none = p.querySelector<HTMLElement>('[data-none]');
+        if (none) none.hidden = shown > 0 || !p.querySelector('section.cat');
+      }
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
+    };
+    root.querySelector<HTMLElement>('[data-js]')!.hidden = false;
+    select.addEventListener('change', apply);
+    for (const c of chips) {
+      c.setAttribute('role', 'button');
+      c.addEventListener('click', (e) => { e.preventDefault(); cat = c.dataset.cat!; apply(); });
+      c.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); c.click(); } });
+    }
+    apply();
+  }
+</script>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: var(--space-2); }
+  .meta a { color: var(--accent); }
+  .notice-line { margin-top: var(--space-1); background: var(--warning-bg); color: var(--warning); border-radius: var(--radius-control); padding: 8px 12px; width: fit-content; }
+  .filters { display: grid; gap: var(--space-2); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
+  .filters > * { min-width: 0; }
+  .src-field { max-width: 320px; }
+  .chips { gap: 8px; }
+  /* Phones: one row of chips that scrolls sideways, so the first topics stay in view. */
+  @media (max-width: 759.98px) {
+    .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter); scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips li { flex: none; }
+    .src-field { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; max-width: none; }
+    .src-field .select { min-width: 0; width: 100%; }
+    .src-field[hidden] { display: none; }
+  }
+  .chip { cursor: pointer; }
+  .chip[aria-pressed='true'] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent-hover); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .panels { padding-block: var(--space-3) var(--space-8); }
+  .measure { margin-bottom: var(--space-1); }
+  .cat { padding-top: var(--space-4); scroll-margin-top: 96px; }
+  .cat-title { font-size: var(--text-h3); margin-bottom: var(--space-2); }
+  .grid { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  @media (max-width: 599.98px) { .grid { grid-template-columns: 1fr 1fr; gap: 8px; } }
+  .none { padding-top: var(--space-4); color: var(--text-muted); }
+  .more { margin-top: var(--space-5); }
+  .empty { padding-block: var(--space-5) var(--space-10); }
+  .how-title { font-size: var(--text-h3); }
+  .how-list { margin-top: var(--space-3); display: grid; gap: var(--space-2); padding-left: 1.2em; max-width: 46em; }
+  .how-list a, .how-more a { color: var(--accent); }
+  .how-more { margin-top: var(--space-3); }
+</style>

@@ -16,13 +16,16 @@ const pages = [
   { name: 'rotate-pdf', title: 'Rotate PDF', sub: 'Turn pages the right way up.', chips: ['PDF', 'PDF'] },
   { name: 'jpg-to-pdf', title: 'JPG to PDF', sub: 'A page for each photo.', chips: ['JPG', 'PDF'] },
   { name: 'pdf-to-jpg', title: 'PDF to JPG', sub: 'A picture of each page.', chips: ['PDF', 'JPG'] },
+  { name: 'trends', brand: 'Shongken Trends', title: 'Rising in India<br>this week', sub: 'From views on Wikipedia in India, updated every day.', chips: [] },
 ];
-const html = (p) => ogHtml({ brand: p.name === 'default' ? 'Shongken' : 'Shongken PDF', title: p.title, sub: p.sub, chips: p.chips, size: p.name === 'default' ? 72 : p.title.length > 16 ? 96 : 112 });
+const html = (p) => ogHtml({ brand: p.brand ?? (p.name === 'default' ? 'Shongken' : 'Shongken PDF'), title: p.title, sub: p.sub, chips: p.chips, size: p.name === 'default' || p.name === 'trends' ? 88 : p.title.length > 16 ? 96 : 112 });
 
 mkdirSync('public/og', { recursive: true });
 const b = await chromium.launch();
 const page = await b.newPage({ viewport: { width: 1200, height: 630 } });
-for (const p of pages) {
+// Pass names to make only those: node scripts/make-og.mjs trends
+const only = process.argv.slice(2);
+for (const p of pages.filter((x) => !only.length || only.includes(x.name))) {
   await page.setContent(html(p));
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `public/og/${p.name}.png` });

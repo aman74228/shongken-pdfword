@@ -1,5 +1,12 @@
 {
-  "_help": "Hide a trend everywhere by hand. Put its slug (the last part of its /trends/<slug>/ address) in slugs, or the raw source key (an article title with underscores, or a YouTube video id) in keys. See docs/trends-editing.md.",
-  "slugs": [],
-  "keys": []
+ "_help": "Hide a trend everywhere by hand. Put its slug (the last part of its /trends/<slug>/ address) in slugs, the raw source key in keys, or its Wikidata ID (Q…) in qids to hide it in every language at once. See docs/trends-editing.md.",
+ "slugs": [
+  "1337x",
+  "sponsored-top-level-domain"
+ ],
+ "keys": [],
+ "qids": [
+  "Q30641014",
+  "Q134296090"
+ ]
 }

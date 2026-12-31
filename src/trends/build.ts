@@ -60,10 +60,12 @@ export function buildTrends(days: DayFile[], rules: Rules, wd: Wd, now = new Dat
       let slug = slugFor(list, s.key, title, facts?.qid);
       if (used.has(slug)) slug = `${slug}-${list}`;
       used.add(slug);
-      const item = { slug, key: s.key, title, ytCategory: s.meta?.ytCategory };
+      // The English Wikipedia title (from Wikidata) is checked too, so English words cover every language.
+      const item = { slug, key: s.key, title, desc: facts?.en?.replace(/_/g, ' '), ytCategory: s.meta?.ytCategory };
 
       // Words are the backup: they apply to everything. Wikidata decides for Wikipedia items.
       let v: { safety: Safety | 'hidden'; reason?: string; category?: CategoryId } = safetyOf(item, rules.blocklist, rules.hide);
+      if (facts?.qid && rules.hide.qids?.includes(facts.qid)) v = { safety: 'hidden', reason: 'hidden by hand (trend-hide.json)' };
       if (!isYt) {
         const today = (lastDate[list] ?? now).slice(0, 10);
         v = facts ? worst(v, judge(facts, rules.wikidata, wd.types, today)) : worst(v, { safety: 'unchecked', reason: 'no Wikidata item found' });

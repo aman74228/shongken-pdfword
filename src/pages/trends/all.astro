@@ -1,0 +1,66 @@
+---
+// /trends/all/: every rising topic on every list, as plain numbers. This is the only place
+// politics and elections appear (Aman's rule 5: list only, never highlighted).
+import TrendsLayout from '../../trends/ui/TrendsLayout.astro';
+import { url } from '../../lib/url';
+import { loadSiteData, listsWithData, fullList, pageSlug, categoryLabel, num, growthText, longDate, langOf } from '../../trends/site';
+
+const data = loadSiteData();
+const out = data?.out;
+const lists = out ? listsWithData(out).map((l) => ({ l, items: fullList(out, l.id) })) : [];
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+---
+<TrendsLayout
+  pageTitle="Every rising topic this week: Shongken Trends"
+  description="The full list of topics rising on Wikipedia this week, as plain numbers: views in the last 7 days, change and extra views."
+  crumbs={[['Trends', 'trends/'], ['Full list', 'trends/all/']]}
+  title="Every rising topic this week"
+  lede="All topics that rose on each list, as plain numbers. Recent deaths, disasters, crime and adult topics are left out. Politics and elections are included here only."
+  noindex
+>
+  <nav slot="head" class="jump" aria-label="Lists">
+    <ul class="chips">{lists.map(({ l }) => <li><a class="chip" href={`#${l.id}`}>{l.badge}</a></li>)}</ul>
+  </nav>
+  <div class="wrap body">
+    {lists.length === 0 && <p>The trend data is not ready yet. Please check back tomorrow.</p>}
+    {lists.map(({ l, items }) => (
+      <section class="list" id={l.id} aria-labelledby={`h-${l.id}`}>
+        <h2 id={`h-${l.id}`} class="list-title">{l.badge}</h2>
+        <p class="small muted">{cap(l.measure)}, 7 days to {longDate(out!.lastDate[l.id])}. {items.length} topics.</p>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby={`h-${l.id}`}>
+          <table>
+            <thead><tr><th scope="col">#</th><th scope="col">Topic</th><th scope="col">Category</th><th scope="col" class="n">Views, 7 days</th><th scope="col" class="n">Change</th><th scope="col" class="n">Extra views</th></tr></thead>
+            <tbody>
+              {items.map((t, i) => (
+                <tr>
+                  <td class="muted">{i + 1}</td>
+                  <td><a href={url(`trends/${pageSlug(t)}/`)} lang={langOf(t)}>{t.title}</a></td>
+                  <td class="muted">{categoryLabel(t.category)}</td>
+                  <td class="n">{num(t.last7)}</td>
+                  <td class="n">{growthText(t)}</td>
+                  <td class="n">{num(t.gain)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+    <p><a class="link" href={url('trends/methodology/')}>How we measure this</a></p>
+  </div>
+</TrendsLayout>
+
+<style>
+  .jump { margin-top: var(--space-3); }
+  .body { display: grid; gap: var(--space-6); padding-block: var(--space-3) var(--space-10); }
+  .list { scroll-margin-top: 96px; min-width: 0; }
+  .list-title { font-size: var(--text-h3); margin-bottom: 4px; }
+  .scroll { overflow-x: auto; margin-top: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-card); }
+  .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--text-small); min-width: 620px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  thead th { background: var(--surface); font-weight: 600; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .n { text-align: right; white-space: nowrap; }
+  td a, .link { color: var(--accent); text-underline-offset: 0.2em; }
+</style>

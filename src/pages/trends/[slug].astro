@@ -1,0 +1,179 @@
+---
+// /trends/[slug]/: one topic. Chart of its days, the numbers, downloads (PNG drawn in the
+// browser, CSV made at build), "Cite this chart", related topics. Indexable only with Aman's note.
+import TrendsLayout from '../../trends/ui/TrendsLayout.astro';
+import TrendChart from '../../trends/ui/TrendChart.astro';
+import TrendCard from '../../trends/ui/TrendCard.astro';
+import Icon from '../../brand/ui/Icon.astro';
+import { url } from '../../lib/url';
+import { SITE_URL } from '../../../site.config.mjs';
+import {
+  loadSiteData, pageTrends, pageSlug, related, categoryLabel, info, langOf, sourceLink, sourceName,
+  num, growthText, longDate, chartPoints, citation, type Trend,
+} from '../../trends/site';
+
+export function getStaticPaths() {
+  const data = loadSiteData();
+  if (!data) return [];
+  return pageTrends(data.out).map((t) => ({ params: { slug: pageSlug(t) }, props: { t } }));
+}
+
+const { t } = Astro.props as { t: Trend };
+const data = loadSiteData()!;
+const out = data.out;
+const l = info(t.list);
+const first = data.firstDate[t.list];
+const lastDate = out.lastDate[t.list];
+const points = chartPoints(t, first);
+const note = data.notes[t.slug];
+const pageUrl = new URL(url(`trends/${pageSlug(t)}/`), SITE_URL).href;
+const cite = citation(t, first, lastDate, pageUrl);
+const rel = related(out, t);
+const lang = langOf(t);
+const measure = l.measure[0].toUpperCase() + l.measure.slice(1);
+const chartLabel = `Daily ${l.measure}: ${t.title}`;
+const csvHref = url(`trends/csv/${pageSlug(t)}.csv`);
+const jsonLd = note ? [{
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `${t.title}: daily ${l.measure}`,
+  description: note,
+  url: pageUrl,
+  creator: { '@type': 'Organization', name: 'Shongken' },
+  isBasedOn: sourceLink(t),
+  license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  temporalCoverage: `${points[0].date}/${lastDate}`,
+  distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL(csvHref, SITE_URL).href }],
+}] : [];
+// Search results show about 70 characters of a title and 170 of a description: long names are cut at a word.
+const clip = (s: string, max: number) => (s.length <= max ? s : s.slice(0, max - 1).replace(/\s+\S*$/, '') + '…');
+const tail = `: ${l.badge} views`;
+const pageTitle = `${clip(t.title, 70 - tail.length - ' | Shongken'.length)}${tail} | Shongken`;
+const descEnd = ` had ${num(t.last7)} ${l.measure} in the 7 days to ${longDate(lastDate)} (${growthText(t)}). Daily chart and data to download.`;
+const description = `${clip(t.title, Math.max(20, 168 - descEnd.length))}${descEnd}`;
+const chartData = { title: t.title, measure: `Daily ${l.measure}`, points, stamp: `Source: Shongken Trends, data from ${sourceName(t.list)}`, url: pageUrl, file: `${pageSlug(t)}-shongken-trends.png` };
+---
+<TrendsLayout
+  pageTitle={pageTitle}
+  description={description}
+  crumbs={[['Trends', 'trends/'], [t.title, `trends/${pageSlug(t)}/`]]}
+  title={t.title}
+  titleLang={lang}
+  noindex={!note}
+  jsonLd={jsonLd}
+>
+  <ul slot="above" class="tags">
+    <li class="badge">{categoryLabel(t.category)}</li>
+    <li class="tag">{l.badge}</li>
+  </ul>
+  <dl slot="head" class="stats num">
+    <div><dt>Views in the 7 days to {longDate(lastDate)}</dt><dd>{num(t.last7)}</dd></div>
+    <div><dt>Change on the 28 days before</dt><dd class="up">{growthText(t)}</dd></div>
+    <div><dt>Extra views over a normal week</dt><dd>{num(t.gain)}</dd></div>
+    <div><dt>Rank on {l.badge} this week</dt><dd>{num(t.rank)}</dd></div>
+  </dl>
+
+  <div class="wrap body">
+    {note && (
+      <section class="why" aria-labelledby="why-title">
+        <h2 id="why-title" class="why-title">Why it’s rising</h2>
+        <p>{note}</p>
+      </section>
+    )}
+    {t.safety === 'listOnly' && (
+      <p class="plain small muted">Politics and elections are shown as plain numbers only. They are left out of the highlights on the Trends page.</p>
+    )}
+
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <h2 id="chart-title" class="chart-title">{measure}, by day</h2>
+      <TrendChart points={points} label={chartLabel} id="tc">
+        Source: Shongken Trends, data from {sourceName(t.list)}.
+        {points.some((p) => p.value == null) && ' Gaps are days the topic was below the list’s cut-off, so its number is not known.'}
+      </TrendChart>
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" data-png hidden><Icon name="image-down" size="sm" /> Download chart (PNG)</button>
+        <a class="btn btn-secondary" href={csvHref} download><Icon name="file-spreadsheet" size="sm" /> Download data (CSV)</a>
+        <a class="btn btn-quiet" href={sourceLink(t)} rel="noopener">Open on {l.source === 'youtube' ? 'YouTube' : 'Wikipedia'} <Icon name="external-link" size="sm" /></a>
+      </div>
+      <details class="numbers">
+        <summary>Show the numbers</summary>
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Views</th></tr></thead>
+          <tbody>{[...points].reverse().map((p) => <tr><td>{longDate(p.date)}</td><td>{p.value == null ? 'Not in the list' : num(p.value)}</td></tr>)}</tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="cite" aria-labelledby="cite-title">
+      <h2 id="cite-title" class="cite-title">Cite this chart</h2>
+      <p class="small muted">Free to use with this credit. The underlying data is {l.source === 'youtube' ? 'from YouTube' : 'in the public domain (CC0)'}.</p>
+      <label class="visually-hidden" for="cite-text">Citation text</label>
+      <textarea id="cite-text" class="cite-text" readonly rows="4">{cite}</textarea>
+      <button class="btn btn-secondary" type="button" data-copy hidden><Icon name="copy" size="sm" /> Copy</button>
+      <p class="copied small" role="status" data-copied></p>
+    </section>
+
+    {rel.length > 0 && (
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title" class="rel-title">{t.category === 'other' ? 'More rising topics' : `More in ${categoryLabel(t.category).toLowerCase()}`}</h2>
+        <ul class="grid">{rel.map((r) => <li><TrendCard t={r} first={first} /></li>)}</ul>
+      </section>
+    )}
+    <p class="back"><a href={url('trends/')}>All rising topics this week</a> · <a href={url('trends/methodology/')}>How we measure this</a></p>
+  </div>
+  <script is:inline type="application/json" id="chart-data" set:html={JSON.stringify(chartData)} />
+</TrendsLayout>
+
+<script>
+  import { drawChartPng } from '../../trends/ui/png';
+  const png = document.querySelector<HTMLButtonElement>('[data-png]');
+  const raw = document.getElementById('chart-data')?.textContent;
+  if (png && raw && 'toBlob' in HTMLCanvasElement.prototype) {
+    png.hidden = false;
+    png.addEventListener('click', () => drawChartPng(JSON.parse(raw)));
+  }
+  const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const text = document.querySelector<HTMLTextAreaElement>('#cite-text');
+  const said = document.querySelector<HTMLElement>('[data-copied]');
+  if (copy && text && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text.value); if (said) said.textContent = 'Copied.'; }
+      catch { text.select(); if (said) said.textContent = 'Select the text and copy it.'; }
+    });
+  }
+</script>
+
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-bottom: var(--space-2); }
+  .tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: var(--radius-pill); border: 1px solid var(--border); font-size: var(--text-tiny); font-weight: 500; color: var(--text-muted); }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-4); max-width: 960px; }
+  @media (min-width: 900px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stats div { border-top: 1px solid var(--border); padding-top: 12px; }
+  .stats dt { font-size: var(--text-small); color: var(--text-muted); line-height: 1.4; }
+  .stats dd { margin: 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px; }
+  .stats dd.up { color: var(--success); }
+  .body { display: grid; gap: var(--space-5); padding-block: var(--space-3) var(--space-10); }
+  .why { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-3); max-width: 46em; }
+  .why-title { font-size: var(--text-h3); margin-bottom: var(--space-1); }
+  .plain { margin-top: calc(-1 * var(--space-2)); }
+  .chart-card { padding: var(--space-3) var(--space-2); }
+  @media (min-width: 768px) { .chart-card { padding: var(--space-4); } }
+  .chart-title { font-size: var(--text-h3); margin-bottom: var(--space-3); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); }
+  .numbers { margin-top: var(--space-3); border-top: 1px solid var(--border); padding-top: var(--space-2); }
+  .numbers summary { cursor: pointer; font-weight: 500; }
+  .numbers summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .numbers table { margin-top: var(--space-2); border-collapse: collapse; font-size: var(--text-small); min-width: 280px; }
+  .numbers th, .numbers td { text-align: left; padding: 6px 24px 6px 0; border-bottom: 1px solid var(--border); }
+  .numbers td + td, .numbers th + th { text-align: right; padding-right: 0; }
+  .cite { max-width: 46em; display: grid; gap: var(--space-1); justify-items: start; }
+  .cite-title, .rel-title { font-size: var(--text-h3); }
+  .cite-text { field-sizing: content; min-height: 7.5em; width: 100%; font: inherit; font-size: var(--text-small); line-height: 1.5; color: var(--text); background: var(--surface); border: 1px solid var(--border-input); border-radius: var(--radius-control); padding: 12px; resize: vertical; }
+  .cite-text:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .copied:empty { display: none; }
+  .copied { color: var(--success); }
+  .grid { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: var(--space-2); }
+  .back a { color: var(--accent); }
+  .back { color: var(--text-muted); }
+</style>

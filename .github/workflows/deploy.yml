@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild when the daily trend data is ready (about 06:00 IST), so /trends/ shows the new day.
+  workflow_run:
+    workflows: ['Trends data']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,8 +22,18 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # After a data run, rebuild only if it succeeded.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v4
+      # The trend numbers live on their own branch; the Trends pages read them at build time.
+      - uses: actions/checkout@v4
+        with:
+          ref: trends-data
+          path: .trends-data
+          sparse-checkout: data/trends/latest.json
+          sparse-checkout-cone-mode: false
+      - run: echo "TRENDS_DATA_DIR=$GITHUB_WORKSPACE/.trends-data/data/trends" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

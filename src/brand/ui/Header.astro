@@ -1,6 +1,6 @@
 ---
 // The Shongken header (UI refresh). White, sticky, thin bottom border.
-// Desktop: wordmark · "PDF tools" and "Photo tools" menus (icon, name, one line) · Questions.
+// Desktop: wordmark · "PDF tools" and "Photo tools" menus (icon, name, one line) · Trends · Questions.
 // Phones: wordmark · "Menu", which opens the same links as a full-screen list.
 // The menus are disclosure buttons over plain links (not ARIA menus), so keyboards, screen
 // readers and search engines all see ordinary links. Every link is in the HTML at load.
@@ -75,6 +75,7 @@ const cur = (href: string) => (href === here ? 'page' : undefined);
             </div>
           </div>
         </li>
+        <li class="group group--plain"><a class="trigger plain" href={url('trends/')} aria-current={here.startsWith(url('trends/')) ? 'page' : undefined}>Trends</a></li>
         <li class="group group--plain"><a class="trigger plain" href={questions} data-close-on-click>Questions</a></li>
       </ul>
     </div>

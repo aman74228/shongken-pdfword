@@ -1,43 +1,106 @@
 {
- "_help": "Wikidata rules for Shongken Trends. Each rule is a Wikidata ID with its English name; every run checks the names against Wikidata and reports any that do not match. 'types' match an item's 'instance of' (P31), including broader types it belongs to (P279, up to 4 levels). 'occupations' match P106. See docs/trends-editing.md.",
+ "_help": "Wikidata rules for Shongken Trends. Each rule is a Wikidata ID with its English name; every run checks the names against Wikidata and reports any that do not match. 'types' match an item's 'instance of' (P31), including broader types it belongs to (P279, up to 4 levels). 'occupations' match P106. 'properties' match when the item has that property at all (P1399 convicted of: left out; P102 party: list only). See docs/trends-editing.md.",
  "recentDeathDays": 60,
  "hide": {
-  "types": { "Q185529": "pornographic film" },
-  "occupations": { "Q488111": "pornographic film actor" }
+  "types": {
+   "Q185529": "pornographic film"
+  },
+  "occupations": {
+   "Q488111": "pornographic film actor"
+  }
  },
  "sensitive": {
   "types": {
-   "Q3839081": "disaster", "Q8065": "natural disaster", "Q7944": "earthquake", "Q8068": "flood", "Q8092": "tropical cyclone",
-   "Q171558": "accident", "Q744913": "aviation accident",
-   "Q83267": "crime", "Q132821": "murder", "Q3882219": "assassination", "Q10737": "suicide", "Q3199915": "massacre",
-   "Q2223653": "terrorist attack", "Q124757": "riot", "Q198": "war", "Q350604": "armed conflict", "Q178561": "battle",
-   "Q44512": "epidemic", "Q12184": "pandemic"
+   "Q3839081": "disaster",
+   "Q8065": "natural disaster",
+   "Q7944": "earthquake",
+   "Q8068": "flood",
+   "Q8092": "tropical cyclone",
+   "Q171558": "accident",
+   "Q744913": "aviation accident",
+   "Q83267": "crime",
+   "Q132821": "murder",
+   "Q3882219": "assassination",
+   "Q10737": "suicide",
+   "Q3199915": "massacre",
+   "Q2223653": "terrorist attack",
+   "Q124757": "riot",
+   "Q198": "war",
+   "Q350604": "armed conflict",
+   "Q178561": "battle",
+   "Q44512": "epidemic",
+   "Q12184": "pandemic"
   },
-  "occupations": {}
+  "occupations": {},
+  "properties": {
+   "P1399": "convicted of"
+  }
  },
  "listOnly": {
-  "types": { "Q40231": "public election", "Q7278": "political party" },
-  "occupations": { "Q82955": "politician" },
-  "properties": { "P102": "member of political party" }
+  "types": {
+   "Q40231": "public election",
+   "Q7278": "political party"
+  },
+  "occupations": {
+   "Q82955": "politician"
+  },
+  "properties": {
+   "P102": "member of political party"
+  }
  },
  "categories": {
   "ai-tech": {
-   "types": { "Q7397": "software", "Q9135": "operating system", "Q22645": "smartphone", "Q11660": "artificial intelligence", "Q7889": "video game" },
+   "types": {
+    "Q7397": "software",
+    "Q9135": "operating system",
+    "Q22645": "smartphone",
+    "Q11660": "artificial intelligence",
+    "Q7889": "video game"
+   },
    "occupations": {}
   },
   "money": {
-   "types": { "Q22687": "bank", "Q891723": "public company", "Q8142": "currency" },
+   "types": {
+    "Q22687": "bank",
+    "Q891723": "public company",
+    "Q8142": "currency"
+   },
    "occupations": {}
   },
-  "jobs-exams": { "types": {}, "occupations": {} },
+  "jobs-exams": {
+   "types": {},
+   "occupations": {}
+  },
   "culture": {
-   "types": { "Q11424": "film", "Q5398426": "television series", "Q482994": "album", "Q7366": "song" },
-   "occupations": { "Q33999": "actor", "Q10800557": "film actor", "Q177220": "singer", "Q639669": "musician", "Q2526255": "film director", "Q245068": "comedian" }
+   "types": {
+    "Q11424": "film",
+    "Q5398426": "television series",
+    "Q482994": "album",
+    "Q7366": "song"
+   },
+   "occupations": {
+    "Q33999": "actor",
+    "Q10800557": "film actor",
+    "Q177220": "singer",
+    "Q639669": "musician",
+    "Q2526255": "film director",
+    "Q245068": "comedian"
+   }
   },
   "sport": {
-   "types": { "Q27020041": "sports season", "Q500834": "tournament" },
-   "occupations": { "Q12299841": "cricketer", "Q937857": "association football player", "Q2066131": "athlete" }
+   "types": {
+    "Q27020041": "sports season",
+    "Q500834": "tournament"
+   },
+   "occupations": {
+    "Q12299841": "cricketer",
+    "Q937857": "association football player",
+    "Q2066131": "athlete"
+   }
   },
-  "shopping": { "types": {}, "occupations": {} }
+  "shopping": {
+   "types": {},
+   "occupations": {}
+  }
  }
 }

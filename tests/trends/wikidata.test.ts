@@ -51,7 +51,14 @@ test('reading an entity, and site ids', () => {
     P570: [{ mainsnak: { datavalue: { value: { time: '+2026-12-20T00:00:00Z' } } } }],
     P102: [{ mainsnak: { datavalue: { value: { id: 'Q10230' } } } }],
   } };
-  assert.deepEqual(factsFrom(e, today), { qid: 'Q7', types: ['Q5'], occupations: ['Q33999'], died: '2026-12-20', party: true, checked: today });
+  assert.deepEqual(factsFrom(e, today), { qid: 'Q7', types: ['Q5'], occupations: ['Q33999'], died: '2026-12-20', party: true, has: ['P102'], v: 2, checked: today });
+  const withEn = factsFrom({ id: 'Q8', sitelinks: { bnwiki: { title: 'x' }, enwiki: { title: 'Child prostitution' } }, claims: { P1399: [{}] } }, today);
+  assert.equal(withEn.en, 'Child prostitution');
+  assert.deepEqual(withEn.has, ['P1399']);
   assert.equal(siteId('en.wikipedia'), 'enwiki');
   assert.equal(siteId('hi.wikipedia'), 'hiwiki');
+});
+
+test('a conviction on Wikidata leaves a person out', () => {
+  assert.equal(judge(f({ types: ['Q5'], has: ['P1399'] }), rules, types, today).safety, 'sensitive');
 });

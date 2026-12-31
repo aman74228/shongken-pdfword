@@ -1,0 +1,18 @@
+---
+// A small line for a trend card: the last 35 days. Decorative: the card's text gives the numbers.
+import { linePath, niceMax } from './chart';
+interface Props { values: (number | null)[] }
+const v = Astro.props.values.slice(-35);
+const top = niceMax(Math.max(0, ...v.map((x) => x ?? 0)));
+const d = linePath(v, 100, 28, top);
+---
+<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <line x1="0" x2="100" y1="29" y2="29" />
+  <path d={d} transform="translate(0 1)" />
+</svg>
+
+<style>
+  .spark { display: block; width: 100%; height: 32px; overflow: visible; }
+  line { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  path { fill: none; stroke: var(--accent); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+</style>

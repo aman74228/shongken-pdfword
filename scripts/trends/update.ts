@@ -16,7 +16,7 @@ import { join, resolve } from 'node:path';
 import { makeHttp, type Fetcher } from '../../src/trends/http.ts';
 import { fetchWikiDay, fetchSiteInfo, cleanList, projectOf, titleOf, WIKI_LISTS, type SiteInfo } from '../../src/trends/sources/wikimedia.ts';
 import { fetchYouTubeDay } from '../../src/trends/sources/youtube.ts';
-import { fetchFactsByTitle, fetchTypes, missingTypes, ruleIds, type WdFacts } from '../../src/trends/wikidata.ts';
+import { fetchFactsByTitle, fetchTypes, missingTypes, ruleIds, FACTS_VERSION, type WdFacts } from '../../src/trends/wikidata.ts';
 import { openStore, readDays, readDay, saveDay, dailyDates, readFacts, saveFacts, readTypes, saveTypes, readSites, saveSites, readLatest, saveLatest, tidy } from '../../src/trends/store.ts';
 import { buildTrends, topRising, type Rules } from '../../src/trends/build.ts';
 import { computeList, addDays, dateRange } from '../../src/trends/math.ts';
@@ -153,7 +153,8 @@ for (const list of new Set(days.flatMap((d) => d.lists.map((l) => l.list)))) {
   for (const s of computeList(days, list)?.stats ?? []) {
     if (s.dropped) continue;
     const project = projectOf(list, s.key);
-    if (fresh(facts[`${project}:${titleOf(list, s.key)}`]?.checked, TREND.wikidataDays)) continue;
+    const f = facts[`${project}:${titleOf(list, s.key)}`];
+    if (f && (f.v === FACTS_VERSION || !f.qid) && fresh(f.checked, TREND.wikidataDays)) continue;
     (need.get(project) ?? need.set(project, new Set()).get(project)!).add(titleOf(list, s.key));
   }
 }

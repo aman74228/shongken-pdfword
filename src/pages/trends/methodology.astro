@@ -1,0 +1,105 @@
+---
+// /trends/methodology/: sources, what each number means, update times, limits, licences, and how
+// to report a mistake. Numbers come from the config, so this page always matches the rules.
+import TrendsLayout from '../../trends/ui/TrendsLayout.astro';
+import { url } from '../../lib/url';
+import { TREND, KEEP_ROWS } from '../../trends/config';
+import { INDIC_WIKIS } from '../../trends/sources/wikimedia';
+import { CATEGORIES, num, loadSiteData, longDate } from '../../trends/site';
+
+const data = loadSiteData();
+const first = data ? Object.values(data.firstDate).sort()[0] : undefined;
+const langs = INDIC_WIKIS.map((w) => w.name);
+const langList = `${langs.slice(0, -1).join(', ')} and ${langs.at(-1)}`;
+---
+<TrendsLayout
+  pageTitle="How Shongken Trends measures what is rising"
+  description="Where the Trends numbers come from, what growth and extra views mean, what we leave out, when the data updates, and its limits."
+  crumbs={[['Trends', 'trends/'], ['How we measure this', 'trends/methodology/']]}
+  title="How we measure what is rising"
+  lede="Every number on Shongken Trends comes from a public source, worked out the same way every day. This page explains how, and what the numbers cannot tell you."
+>
+  <div class="wrap">
+    <article class="prose read">
+      <section>
+        <h2>Where the numbers come from</h2>
+        <ul>
+          <li><strong>Wikipedia in India.</strong> Each day the Wikimedia Foundation publishes the articles most viewed by readers in India. We keep the top {num(KEEP_ROWS['wiki-in'])} Wikipedia articles of each day. Wikimedia rounds these counts up to protect readers’ privacy, so they are close to the real number, not exact.</li>
+          <li><strong>{langList} Wikipedia.</strong> The top {num(KEEP_ROWS.wiki)} articles each day on each of these Wikipedias. These count readers anywhere in the world, not only in India, and we always label them that way.</li>
+          <li><strong>YouTube.</strong> Not shown yet. When it is added, it will be YouTube’s own list of popular videos in India, and we will say so on every chart.</li>
+        </ul>
+        <p>Wikipedia views show what people read about. They are not searches: we never say “India searched” for these numbers.</p>
+        {first && <p>Our collection started on {longDate(first)}, so charts begin there.</p>}
+      </section>
+
+      <section>
+        <h2>What each number means</h2>
+        <ul>
+          <li><strong>Views in 7 days:</strong> the total for the last {TREND.recentDays} days of data.</li>
+          <li><strong>Change:</strong> the daily average of the last {TREND.recentDays} days compared with the {TREND.baseDays} days before. On a day a topic was not in the top list, we count it at that day’s cut-off, the lowest number on the list. The real number was lower, so the change we show is the smallest it can be.</li>
+          <li><strong>New:</strong> the topic was not in the list on any of the {TREND.baseDays} days before.</li>
+          <li><strong>Extra views:</strong> how many more views the topic had this week than in a normal week for it. Lists are ordered by this, so a big topic that doubled ranks above a small one that grew tenfold.</li>
+          <li><strong>Rank:</strong> the topic’s position by views in the last {TREND.recentDays} days, on its own list.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What counts as rising</h2>
+        <ul>
+          <li>At least {num(TREND.minVolume['wiki-in'])} views in {TREND.recentDays} days on Wikipedia in India, or {num(TREND.minVolume.wiki)} on a language Wikipedia.</li>
+          <li>The rise must last: at least {TREND.minRisingDays} of the last {TREND.recentDays} days well above the topic’s normal level ({TREND.risingFactor} times or more). A jump on a single day is often automated traffic, so we leave it out.</li>
+          <li>The main page, search pages, talk pages and other pages that are not articles are never counted.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Categories</h2>
+        <p>Each topic goes in one of {CATEGORIES.length} categories: {CATEGORIES.map((c) => c.label).join(', ')}. We use Wikidata, the shared database behind Wikipedia, to see what a topic is: a film, a cricketer, a company. When Wikidata has no answer, we look for words in the title. We correct mistakes by hand.</p>
+      </section>
+
+      <section>
+        <h2>What we leave out</h2>
+        <ul>
+          <li><strong>Everywhere:</strong> people who died in the last 60 days, disasters, accidents, crime, violence, war and adult topics. Topics with no Wikidata entry, because we cannot check them.</li>
+          <li><strong>From the highlights:</strong> politics, parties, politicians and elections. They appear only as plain numbers in the <a href={url('trends/all/')}>full list</a>.</li>
+        </ul>
+        <p>We check every topic against Wikidata and a list of words in each language. When we are unsure, we leave a topic out.</p>
+      </section>
+
+      <section>
+        <h2>When it updates</h2>
+        <p>Our job runs every day at 06:00 India time and the pages are rebuilt after it. Wikimedia publishes a day’s numbers some hours after that day ends, so the newest data is usually from yesterday or the day before. Each page shows the date of its newest data. If a source fails, we keep its last complete day and say so.</p>
+      </section>
+
+      <section>
+        <h2>Limits</h2>
+        <ul>
+          <li>Only the top of each daily list is published, so we do not know a topic’s views on days it was below the cut-off. Charts show those days as gaps.</li>
+          <li>Wikipedia counts can include some automated traffic that Wikimedia does not catch. The two-day rule keeps out many one-day spikes.</li>
+          <li>A topic’s Wikipedia title can be ambiguous. “King” the film and “King” the title are different articles; we show the article’s own name.</li>
+          <li>The “Why it’s rising” box appears only when a person has written and checked it. We never write explanations automatically.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Licences and using our charts</h2>
+        <p>Wikipedia pageview data and Wikidata are published by the Wikimedia Foundation under CC0, so they are free to use. You may use our charts and CSV files; please credit “Shongken Trends, data from the Wikimedia Foundation” and link to the chart’s page. Each chart page has a ready-made citation.</p>
+      </section>
+
+      <section>
+        <h2>Report a mistake</h2>
+        <p>If a topic is in the wrong category, should not be shown, or a number looks wrong, please tell us on the <a href={url('contact/')}>contact page</a> with the page’s link. We fix mistakes and keep wrong numbers out rather than guess.</p>
+      </section>
+    </article>
+  </div>
+</TrendsLayout>
+
+<style>
+  .read { max-width: 46em; padding-block: var(--space-3) var(--space-10); line-height: 1.65; }
+  .read section + section { margin-top: var(--space-6); }
+  .read h2 { font-size: 1.75rem; }
+  .read p, .read ul { margin-top: var(--space-2); }
+  .read ul { padding-left: 1.25em; display: grid; gap: 8px; }
+  .read a { color: var(--accent); text-underline-offset: 0.2em; }
+  .read strong { font-weight: 600; }
+</style>

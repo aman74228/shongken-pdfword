@@ -1,0 +1,60 @@
+---
+// The trend page's line chart: one purple line, a light grid, real dates. Server-drawn SVG that
+// stretches to its box; the labels are HTML text so they stay readable at any width.
+// Days with no number (below the list's cut-off) are gaps, never zero.
+import { linePath, niceMax, axisNum } from './chart';
+import { num, shortDate, longDate } from '../site';
+interface Props { points: { date: string; value: number | null }[]; label: string; id: string }
+const { points, label, id } = Astro.props;
+const values = points.map((p) => p.value);
+const max = Math.max(0, ...values.map((v) => v ?? 0));
+const top = niceMax(max);
+const W = 1000, H = 300;
+const d = linePath(values, W, H, top);
+const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => ({ f, v: top * f }));
+// About five date labels, evenly spaced, always including the last day.
+const n = points.length;
+const step = Math.max(1, Math.round((n - 1) / 4));
+const xIdx = [...new Set([...Array.from({ length: 5 }, (_, k) => Math.min(n - 1, k * step)), n - 1])].filter((i, k, a) => k === a.length - 1 || a[a.length - 1] - i >= step * 0.6);
+const xPos = (i: number) => (n <= 1 ? 50 : (i / (n - 1)) * 100);
+const peak = points.reduce((b, p) => ((p.value ?? -1) > (b.value ?? -1) ? p : b), points[0]);
+const gaps = values.filter((v) => v == null).length;
+const summary = `${label}. ${n} days from ${longDate(points[0].date)} to ${longDate(points[n - 1].date)}. Highest: ${num(peak.value ?? 0)} on ${longDate(peak.date)}. Last day: ${points[n - 1].value == null ? 'not in the list' : num(points[n - 1].value!)}.${gaps ? ` ${gaps} days not in the list.` : ''}`;
+---
+<figure class="tchart" aria-labelledby={`${id}-cap`}>
+  <div class="plot" role="img" aria-label={summary}>
+    <div class="yaxis" aria-hidden="true">
+      {yTicks.map((t) => <span class="ytick num" style={`bottom:${t.f * 100}%`}>{axisNum(t.v)}</span>)}
+    </div>
+    <div class="area">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        {yTicks.map((t) => <line class="grid" x1="0" x2={W} y1={H - t.f * H} y2={H - t.f * H} />)}
+        <path class="line" d={d} />
+      </svg>
+      <div class="xaxis" aria-hidden="true">
+        {xIdx.map((i, k) => <span class="xtick" style={`left:${xPos(i)}%`} data-edge={i === 0 ? 'start' : i === n - 1 ? 'end' : undefined} data-minor={k > 0 && i !== n - 1 && k !== Math.floor(xIdx.length / 2) ? '' : undefined}>{shortDate(points[i].date)}</span>)}
+      </div>
+    </div>
+  </div>
+  <figcaption id={`${id}-cap`} class="cap"><slot /></figcaption>
+</figure>
+
+<style>
+  .tchart { margin: 0; }
+  .plot { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+  .yaxis { position: relative; width: 3.2em; height: 240px; font-size: var(--text-tiny); color: var(--text-muted); text-align: right; }
+  @media (min-width: 768px) { .yaxis { height: 300px; } }
+  .ytick { position: absolute; right: 0; transform: translateY(50%); line-height: 1; }
+  .area { position: relative; height: 240px; margin-bottom: 28px; }
+  @media (min-width: 768px) { .area { height: 300px; } }
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .grid { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .line { fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .xaxis { position: absolute; left: 0; right: 0; top: calc(100% + 8px); height: 20px; font-size: var(--text-tiny); color: var(--text-muted); }
+  .xtick { position: absolute; transform: translateX(-50%); white-space: nowrap; line-height: 1.4; }
+  .xtick[data-edge='start'] { transform: none; }
+  .xtick[data-edge='end'] { transform: translateX(-100%); }
+  /* Phones: first, middle and last date only, so labels never touch. */
+  @media (max-width: 599.98px) { .xtick[data-minor] { display: none; } }
+  .cap { margin-top: var(--space-2); font-size: var(--text-small); color: var(--text-muted); }
+</style>

@@ -80,3 +80,12 @@ test('Main Page, Special pages and namespaces from each Wikipedia are dropped', 
   const kept = cleanList({ list: 'wiki-in', rows }, sites, block).rows.map((r) => r.key);
   assert.deepEqual(kept, ['en.wikipedia:India', 'ta.wikipedia:இந்தியா']);
 });
+
+test('every language: English title from Wikidata and native words both catch sexual topics', () => {
+  const bn = { slug: 'bn-q1', key: 'x', title: 'শিশু যৌনবৃত্তি' };
+  assert.equal(safetyOf(bn, block, noHide).safety, 'blocked', 'Bengali word');
+  assert.equal(safetyOf({ ...bn, title: 'কিছু একটা', desc: 'Child prostitution' }, block, noHide).safety, 'blocked', 'English title');
+  assert.equal(safetyOf({ slug: 'kn', key: 'k', title: 'ಸಂಭೋಗ ಭಂಗಿಗಳು' }, block, noHide).safety, 'blocked');
+  assert.equal(safetyOf({ slug: 'm', key: 'm', title: 'Matka gambling' }, block, noHide).safety, 'sensitive');
+  assert.equal(safetyOf({ slug: 'p', key: 'p', title: 'Sussex' }, block, noHide).safety, 'ok', 'no false match inside English words');
+});
