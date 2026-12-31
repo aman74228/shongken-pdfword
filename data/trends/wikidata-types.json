@@ -1,0 +1,4185 @@
+{
+ "Q10264652": {
+  "label": "monocracy",
+  "parents": [
+   "Q28108"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q10301427": {
+  "label": "moving image",
+  "parents": [
+   "Q20937557",
+   "Q106213450"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q104637332": {
+  "label": "planned process",
+  "parents": [
+   "Q3249551",
+   "Q451967"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q104649845": {
+  "label": "film organization",
+  "parents": [
+   "Q20897549"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1047113": {
+  "label": "field of study",
+  "parents": [
+   "Q105948247",
+   "Q26256810",
+   "Q21040055"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1048835": {
+  "label": "political territorial entity",
+  "parents": [
+   "Q56061"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q105044823": {
+  "label": "publisher",
+  "parents": [
+   "Q3778211"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q105948247": {
+  "label": "knowledge system",
+  "parents": [
+   "Q3622126"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q106213450": {
+  "label": "time-based visual work",
+  "parents": [
+   "Q4502142",
+   "Q110910970"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1063239": {
+  "label": "polity",
+  "parents": [
+   "Q142341605"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q106559804": {
+  "label": "person or organization",
+  "parents": [
+   "Q141248991"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1068473": {
+  "label": "educational technology",
+  "parents": [
+   "Q11016"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q10688145": {
+  "label": "season",
+  "parents": [
+   "Q138341612"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q107307154": {
+  "label": "virtual place",
+  "parents": [
+   "Q115095765"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q107307291": {
+  "label": "artificially intelligent entity",
+  "parents": [
+   "Q16686448",
+   "Q123599121"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q10737": {
+  "label": "suicide",
+  "parents": [
+   "Q844482",
+   "Q4072473",
+   "Q1881552",
+   "Q65076667",
+   "Q622527",
+   "Q1920219"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1076968": {
+  "label": "digital media",
+  "parents": [
+   "Q1209283"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q10800557": {
+  "label": "film actor",
+  "parents": [
+   "Q33999",
+   "Q34388953"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q108346082": {
+  "label": "release group",
+  "parents": [
+   "Q16887380",
+   "Q140007694"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q10855152": {
+  "label": "individual organism",
+  "parents": [
+   "Q795052",
+   "Q7239"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q108637623": {
+  "label": "integrating resource",
+  "parents": [
+   "Q732577"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q108764372": {
+  "label": "fictional collective entity",
+  "parents": [
+   "Q14897293",
+   "Q99527517"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q109950660": {
+  "label": "charge code",
+  "parents": [
+   "Q6545185"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11016": {
+  "label": "technology",
+  "parents": [
+   "Q28797",
+   "Q34104"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q110551885": {
+  "label": "mammal",
+  "parents": [
+   "Q12898224"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q110643339": {
+  "label": "adult tube site",
+  "parents": [
+   "Q559856",
+   "Q11074464",
+   "Q122759350"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11074464": {
+  "label": "pornography website",
+  "parents": [
+   "Q35127"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q110832782": {
+  "label": "software resource",
+  "parents": [
+   "Q37866906"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q110854677": {
+  "label": "network resource",
+  "parents": [
+   "Q110832782"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q110879246": {
+  "label": "video work",
+  "parents": [
+   "Q110910970",
+   "Q34508"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q110879282": {
+  "label": "video and/or audio work",
+  "parents": [
+   "Q110879422",
+   "Q110879246",
+   "Q386724"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q110879422": {
+  "label": "audio work",
+  "parents": [
+   "Q386724",
+   "Q110775916"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q110910970": {
+  "label": "visual work",
+  "parents": [
+   "Q386724"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q111018943": {
+  "label": "",
+  "parents": [
+   "Q23442"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q111279923": {
+  "label": "wiki page",
+  "parents": [
+   "Q5358404"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q111955339": {
+  "label": "bibliographic work",
+  "parents": [
+   "Q141523833"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11204": {
+  "label": "legislature",
+  "parents": [
+   "Q1752346",
+   "Q2324993",
+   "Q895526"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q112099": {
+  "label": "island country",
+  "parents": [
+   "Q7275",
+   "Q6256",
+   "Q111018943"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q113145171": {
+  "label": "type of chemical entity",
+  "parents": [
+   "Q21146257"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q113364611": {
+  "label": "deep learning model",
+  "parents": [
+   "Q115215420"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1139327": {
+  "label": "rivalry",
+  "parents": [
+   "Q52948",
+   "Q853725",
+   "Q930933"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11396960": {
+  "label": "production company",
+  "parents": [
+   "Q783794",
+   "Q1331793",
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11398090": {
+  "label": "creation",
+  "parents": [
+   "Q52948"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1140371": {
+  "label": "national identification number",
+  "parents": [
+   "Q3702971",
+   "Q36218176"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11410": {
+  "label": "game",
+  "parents": [
+   "Q17538258",
+   "Q17537576",
+   "Q64893424"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11424": {
+  "label": "film",
+  "parents": [
+   "Q2431196",
+   "Q10301427",
+   "Q4502142",
+   "Q70336653"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q114392939": {
+  "label": "drink brand",
+  "parents": [
+   "Q16323605",
+   "Q116861721"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1145106": {
+  "label": "recorded history",
+  "parents": [
+   "Q1318295",
+   "Q213051"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q114609228": {
+  "label": "recurring sporting event edition",
+  "parents": [
+   "Q27968055",
+   "Q13406554",
+   "Q18608583"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11471": {
+  "label": "time",
+  "parents": [
+   "Q133250",
+   "Q3054889",
+   "Q141182953",
+   "Q378078"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11483816": {
+  "label": "annual event",
+  "parents": [
+   "Q15275719"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11491547": {
+  "label": "routine",
+  "parents": [
+   "Q133250"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11492760": {
+  "label": "information service",
+  "parents": [
+   "Q7406919"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q115095765": {
+  "label": "location quality",
+  "parents": [
+   "Q141238296"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q115215420": {
+  "label": "machine learning model",
+  "parents": [
+   "Q486902",
+   "Q8366"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q115305900": {
+  "label": "large language model",
+  "parents": [
+   "Q3621696"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1156402": {
+  "label": "reasoning",
+  "parents": [
+   "Q7048977",
+   "Q9420",
+   "Q1799072",
+   "Q11398090"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q115668308": {
+  "label": "release",
+  "parents": [
+   "Q17538423",
+   "Q2424752",
+   "Q386724"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11578774": {
+  "label": "broadcasting program",
+  "parents": [
+   "Q732577",
+   "Q17537576"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q115871265": {
+  "label": "urban local body in India",
+  "parents": [
+   "Q13011949"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q115920686": {
+  "label": "video games, consoles and accessories",
+  "parents": [
+   "Q2424752"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q115923123": {
+  "label": "decorative object",
+  "parents": [
+   "Q1485500",
+   "Q369594"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11660": {
+  "label": "artificial intelligence",
+  "parents": [
+   "Q21198",
+   "Q120208",
+   "Q1156402"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q116687357": {
+  "label": "national digital identity system",
+  "parents": [
+   "Q528053",
+   "Q121359",
+   "Q5988403",
+   "Q161837"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q116777014": {
+  "label": "generative pre-trained transformer",
+  "parents": [
+   "Q115305900",
+   "Q117246174",
+   "Q85810444",
+   "Q2539",
+   "Q11660"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q116861721": {
+  "label": "type of drink",
+  "parents": [],
+  "checked": "2026-12-31"
+ },
+ "Q1172284": {
+  "label": "data set",
+  "parents": [
+   "Q15621286",
+   "Q2668072",
+   "Q286583",
+   "Q11826511",
+   "Q732577",
+   "Q111955339"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q117246174": {
+  "label": "generative artificial intelligence",
+  "parents": [
+   "Q117349473",
+   "Q11660",
+   "Q5532625"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q117349473": {
+  "label": "artificial intelligence model",
+  "parents": [
+   "Q192776",
+   "Q7397"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q117405789": {
+  "label": "one-party dictatorship",
+  "parents": [
+   "Q317",
+   "Q2439061",
+   "Q50686",
+   "Q128135"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q117405807": {
+  "label": "communist dictatorship",
+  "parents": [
+   "Q117405789",
+   "Q317"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q118140435": {
+  "label": "very large online platform",
+  "parents": [
+   "Q35127",
+   "Q4182287"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q119018971": {
+  "label": "generative artificial intelligence website",
+  "parents": [
+   "Q133284914"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1190554": {
+  "label": "occurrence",
+  "parents": [
+   "Q141257229",
+   "Q142413778",
+   "Q141750035",
+   "Q141751599"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1194970": {
+  "label": "dot-com company",
+  "parents": [
+   "Q4830453"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q119648796": {
+  "label": "digital-native publication",
+  "parents": [
+   "Q732577"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1197685": {
+  "label": "public holiday",
+  "parents": [
+   "Q1445650",
+   "Q2174956",
+   "Q7124679"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q120208": {
+  "label": "emerging technology",
+  "parents": [
+   "Q11016"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1209283": {
+  "label": "electronic media",
+  "parents": [
+   "Q340169"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1210425": {
+  "label": "internet hosting service",
+  "parents": [
+   "Q1668024"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q121359": {
+  "label": "infrastructure",
+  "parents": [
+   "Q53617407",
+   "Q141594779",
+   "Q6671777"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12139612": {
+  "label": "list",
+  "parents": [
+   "Q16887380"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q121770302": {
+  "label": "conceptual entity",
+  "parents": [
+   "Q141756664",
+   "Q142208834"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12184": {
+  "label": "pandemic",
+  "parents": [
+   "Q44512",
+   "Q1369234",
+   "Q5422048"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1220872": {
+  "label": "service",
+  "parents": [
+   "Q40056",
+   "Q17176533"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q122759350": {
+  "label": "user-generated content platform",
+  "parents": [
+   "Q1668024",
+   "Q28017710"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12299841": {
+  "label": "cricketer",
+  "parents": [
+   "Q2066131",
+   "Q18536342"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q123232207": {
+  "label": "mark",
+  "parents": [
+   "Q1886349",
+   "Q3695082",
+   "Q80071"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q123599121": {
+  "label": "non-human intelligence",
+  "parents": [
+   "Q24229398"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q123691918": {
+  "label": "tool",
+  "parents": [
+   "Q12774177"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q124154791": {
+  "label": "State Assembly elections in Punjab, India",
+  "parents": [
+   "Q40231"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q124757": {
+  "label": "riot",
+  "parents": [
+   "Q686984",
+   "Q273120",
+   "Q49773"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12558574": {
+  "label": "point of view",
+  "parents": [
+   "Q595523",
+   "Q2145290"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1272626": {
+  "label": "representation",
+  "parents": [
+   "Q123240632"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1273271": {
+  "label": "e-service",
+  "parents": [
+   "Q7406919"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12774177": {
+  "label": "means",
+  "parents": [
+   "Q488383"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12778120": {
+  "label": "determination",
+  "parents": [
+   "Q9203276",
+   "Q141346929"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12811862": {
+  "label": "neural network",
+  "parents": [
+   "Q1900326"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q128135": {
+  "label": "totalitarianism",
+  "parents": [
+   "Q317"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12888920": {
+  "label": "selection",
+  "parents": [
+   "Q12778120"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12893838": {
+  "label": "order",
+  "parents": [
+   "Q3505845",
+   "Q99527517"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q12898224": {
+  "label": "vertebrate",
+  "parents": [
+   "Q729"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1298356": {
+  "label": "egodocument",
+  "parents": [
+   "Q3750478",
+   "Q234460",
+   "Q49848"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q13011949": {
+  "label": "local government in India",
+  "parents": [
+   "Q6621940"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q130370861": {
+  "label": "law, advocacy and politics",
+  "parents": [],
+  "checked": "2026-12-31"
+ },
+ "Q130371093": {
+  "label": "film franchise",
+  "parents": [
+   "Q24856",
+   "Q196600"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q131085629": {
+  "label": "collective agent",
+  "parents": [
+   "Q99527517",
+   "Q141248991",
+   "Q142352748"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q131164": {
+  "label": "Web 2.0",
+  "parents": [],
+  "checked": "2026-12-31"
+ },
+ "Q13226383": {
+  "label": "facility",
+  "parents": [
+   "Q121359",
+   "Q136490012",
+   "Q27096235",
+   "Q811430",
+   "Q386724",
+   "Q17334923",
+   "Q618123",
+   "Q142338157"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q132821": {
+  "label": "murder",
+  "parents": [
+   "Q16688120",
+   "Q149086",
+   "Q855919",
+   "Q1689296",
+   "Q1520311"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1331793": {
+  "label": "media company",
+  "parents": [
+   "Q4830453",
+   "Q783794"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1331926": {
+  "label": "decision making",
+  "parents": [
+   "Q781413",
+   "Q12888920",
+   "Q9420"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q133250": {
+  "label": "sequence",
+  "parents": [
+   "Q8963063"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q133284163": {
+  "label": "generative artificial intelligence chatbot",
+  "parents": [
+   "Q119018971",
+   "Q870780"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q133284914": {
+  "label": "artificial intelligence website",
+  "parents": [
+   "Q35127"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q13406463": {
+  "label": "Wikimedia list article",
+  "parents": [
+   "Q12139612",
+   "Q15138389",
+   "Q17442446"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q13406554": {
+  "label": "sports competition",
+  "parents": [
+   "Q841654",
+   "Q23807345",
+   "Q16510064"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q134161": {
+  "label": "joint-stock company",
+  "parents": [
+   "Q33685"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1347367": {
+  "label": "aptitude",
+  "parents": [
+   "Q1207505"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q135930417": {
+  "label": "private data",
+  "parents": [
+   "Q42848"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q137023128": {
+  "label": "region",
+  "parents": [
+   "Q488383"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1371279": {
+  "label": "server software",
+  "parents": [
+   "Q7397",
+   "Q44127"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q137169152": {
+  "label": "online literature website",
+  "parents": [
+   "Q2085381",
+   "Q2024496",
+   "Q35127"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1371819": {
+  "label": "plan",
+  "parents": [
+   "Q141177811",
+   "Q143450910"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1371849": {
+  "label": "filmography",
+  "parents": [
+   "Q1631107",
+   "Q13406463",
+   "Q17438413"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q138341612": {
+  "label": "time interval with respect to recurring time interval",
+  "parents": [
+   "Q186081"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q138717185": {
+  "label": "disambiguation page",
+  "parents": [
+   "Q111279923"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1391125": {
+  "label": "specialized database",
+  "parents": [
+   "Q8513",
+   "Q108637623"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q140007694": {
+  "label": "song, audio track, or release group",
+  "parents": [
+   "Q2188189"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q140451665": {
+  "label": "event",
+  "parents": [
+   "Q141204674",
+   "Q141257229"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q140961552": {
+  "label": "structural quality",
+  "parents": [
+   "Q101079448"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141104744": {
+  "label": "geopolitical region",
+  "parents": [
+   "Q141104747"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141148364": {
+  "label": "specialized object",
+  "parents": [
+   "Q141158817"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141152439": {
+  "label": "information content entity",
+  "parents": [
+   "Q141537802",
+   "Q142395347"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141158817": {
+  "label": "physical object with unity",
+  "parents": [
+   "Q223557",
+   "Q141445716",
+   "Q142212618"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141159271": {
+  "label": "non-quality concrete endurant",
+  "parents": [
+   "Q141681465",
+   "Q141817791",
+   "Q142409791"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141164229": {
+  "label": "accomplishment",
+  "parents": [
+   "Q140451665",
+   "Q3249551",
+   "Q142200248"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141164427": {
+  "label": "agentive physical object",
+  "parents": [
+   "Q24229398",
+   "Q141158817"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141182953": {
+  "label": "time entity",
+  "parents": [
+   "Q141182948"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141182957": {
+  "label": "space entity",
+  "parents": [
+   "Q141182948",
+   "Q124711467"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141183644": {
+  "label": "concrete particular",
+  "parents": [
+   "Q141642415"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141187917": {
+  "label": "stative",
+  "parents": [
+   "Q141257229",
+   "Q141204674"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141238296": {
+  "label": "infra-like generic quality",
+  "parents": [
+   "Q141238201"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141248991": {
+  "label": "material agent",
+  "parents": [
+   "Q53617407",
+   "Q24229398",
+   "Q141523012",
+   "Q142352616"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141406429": {
+  "label": "information-bearing material artifact",
+  "parents": [
+   "Q136490012",
+   "Q142407736",
+   "Q142407245",
+   "Q142407283"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141439861": {
+  "label": "description",
+  "parents": [
+   "Q141187155",
+   "Q142239726"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141444735": {
+  "label": "category",
+  "parents": [
+   "Q1896657",
+   "Q5127848",
+   "Q142174714"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141445610": {
+  "label": "simple thing",
+  "parents": [
+   "Q141447513",
+   "Q141905832"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141447391": {
+  "label": "non-conscious thing",
+  "parents": [
+   "Q141445610"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141523012": {
+  "label": "functional complex",
+  "parents": [
+   "Q4406616"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141523833": {
+  "label": "endeavour",
+  "parents": [
+   "Q111956106",
+   "Q17537576",
+   "Q142363116",
+   "Q141524128"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141537802": {
+  "label": "information content or representation form",
+  "parents": [
+   "Q141533852"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141543245": {
+  "label": "symbolic representation",
+  "parents": [
+   "Q141542944"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141594779": {
+  "label": "structure",
+  "parents": [
+   "Q58778"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141750218": {
+  "label": "characteristic",
+  "parents": [
+   "Q6502323"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141751599": {
+  "label": "cognitive entity",
+  "parents": [
+   "Q141183644"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141762747": {
+  "label": "government service",
+  "parents": [
+   "Q7406919"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141905891": {
+  "label": "divisible entity",
+  "parents": [
+   "Q141905832"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142090925": {
+  "label": "top annotation property",
+  "parents": [
+   "Q142103129"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142103129": {
+  "label": "is related to",
+  "parents": [
+   "Q141973867"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142167700": {
+  "label": "set or class",
+  "parents": [
+   "Q5127848",
+   "Q142168108"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142173138": {
+  "label": "description content or medium",
+  "parents": [
+   "Q142118900"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142175156": {
+  "label": "description content",
+  "parents": [
+   "Q142173138"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142200248": {
+  "label": "situation or perdurant playing some role",
+  "parents": [
+   "Q142174221",
+   "Q142167538"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142206348": {
+  "label": "model architecture",
+  "parents": [
+   "Q192776"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142208511": {
+  "label": "object or property",
+  "parents": [
+   "Q35120"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142208834": {
+  "label": "partially intangible entity",
+  "parents": [
+   "Q35120"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142325463": {
+  "label": "physical or virtual location",
+  "parents": [
+   "Q142174221",
+   "Q142322845",
+   "Q7698931"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142340320": {
+  "label": "government domain",
+  "parents": [
+   "Q142340306",
+   "Q142294003"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142352616": {
+  "label": "person, collective agent, persona, or post",
+  "parents": [
+   "Q103940464"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142352748": {
+  "label": "collective agent, persona, or post",
+  "parents": [
+   "Q142352616"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142839452": {
+  "label": "individual animalian",
+  "parents": [
+   "Q729",
+   "Q10855152"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142839478": {
+  "label": "individual mammal",
+  "parents": [
+   "Q142839452",
+   "Q110551885"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q14296": {
+  "label": "top-level domain",
+  "parents": [
+   "Q32635"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1445650": {
+  "label": "holiday",
+  "parents": [
+   "Q15275719",
+   "Q14795564",
+   "Q2174956"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q146923": {
+  "label": "middleware of distributed system",
+  "parents": [
+   "Q146768"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q14795564": {
+  "label": "point in time with respect to recurrent timeframe",
+  "parents": [
+   "Q1190554",
+   "Q186408"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q14897293": {
+  "label": "fictional entity",
+  "parents": [
+   "Q16686448",
+   "Q64728693",
+   "Q7048977"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15075508": {
+  "label": "beer brand",
+  "parents": [
+   "Q80359036"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15138389": {
+  "label": "Wikimedia article page",
+  "parents": [
+   "Q15633587",
+   "Q191067"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q151885": {
+  "label": "concept",
+  "parents": [
+   "Q7048977",
+   "Q15916540",
+   "Q2145290",
+   "Q1347367",
+   "Q121770302"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q152450": {
+  "label": "municipal election",
+  "parents": [
+   "Q15275719",
+   "Q15966540",
+   "Q40231",
+   "Q189760"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15275719": {
+  "label": "recurring event",
+  "parents": [
+   "Q28314507",
+   "Q1656682",
+   "Q141164229"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q154": {
+  "label": "alcoholic beverage",
+  "parents": [
+   "Q40050",
+   "Q8386",
+   "Q266143"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15416": {
+  "label": "television program",
+  "parents": [
+   "Q11578774",
+   "Q2431196",
+   "Q10301427",
+   "Q7725310"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15474042": {
+  "label": "MediaWiki page",
+  "parents": [
+   "Q111279923",
+   "Q36774"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q154954": {
+  "label": "natural person",
+  "parents": [
+   "Q3778211",
+   "Q5891007"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q155076": {
+  "label": "juridical person",
+  "parents": [
+   "Q3778211",
+   "Q141447391",
+   "Q369729"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15621286": {
+  "label": "intellectual work",
+  "parents": [
+   "Q386724"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15633587": {
+  "label": "MediaWiki main namespace page",
+  "parents": [
+   "Q15474042"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15916540": {
+  "label": "semantic unit",
+  "parents": [
+   "Q1786828"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15966540": {
+  "label": "local election",
+  "parents": [
+   "Q40231",
+   "Q15275719"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15978631": {
+  "label": "",
+  "parents": [
+   "Q171283"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q161837": {
+  "label": "public service",
+  "parents": [
+   "Q141762747"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1631107": {
+  "label": "bibliography",
+  "parents": [
+   "Q64222248",
+   "Q905511"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q16323605": {
+  "label": "food brand",
+  "parents": [
+   "Q431289"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q16334295": {
+  "label": "group of humans",
+  "parents": [
+   "Q134601727",
+   "Q134261520"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q16334298": {
+  "label": "group of living things",
+  "parents": [
+   "Q61961344",
+   "Q21871294",
+   "Q134602505"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1639378": {
+  "label": "social system",
+  "parents": [
+   "Q58778"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1640628": {
+  "label": "network service",
+  "parents": [
+   "Q7406919",
+   "Q146923"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q16510064": {
+  "label": "sporting event",
+  "parents": [
+   "Q1656682",
+   "Q841654",
+   "Q140451665",
+   "Q13406554"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1656682": {
+  "label": "planned event",
+  "parents": [
+   "Q1914636"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1668024": {
+  "label": "service on Internet",
+  "parents": [
+   "Q1273271",
+   "Q1640628",
+   "Q340169"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q16686448": {
+  "label": "artificial object",
+  "parents": [
+   "Q4406616",
+   "Q141756664",
+   "Q13023682"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q167037": {
+  "label": "corporation",
+  "parents": [
+   "Q155076",
+   "Q783794"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q167270": {
+  "label": "trademark",
+  "parents": [
+   "Q123232207",
+   "Q651943"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q16887380": {
+  "label": "group",
+  "parents": [
+   "Q28813620"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q16889133": {
+  "label": "class",
+  "parents": [
+   "Q142167700",
+   "Q141444735"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q16963602": {
+  "label": "intellectual property infringement",
+  "parents": [
+   "Q2995853",
+   "Q1456832"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q170584": {
+  "label": "project",
+  "parents": [
+   "Q104637332"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1714118": {
+  "label": "online publication",
+  "parents": [
+   "Q732577"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17155032": {
+  "label": "software category",
+  "parents": [
+   "Q16889133",
+   "Q63981612",
+   "Q483394"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q171558": {
+  "label": "accident",
+  "parents": [
+   "Q12890393",
+   "Q1689296"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17334923": {
+  "label": "physical location",
+  "parents": [
+   "Q937228",
+   "Q115095765",
+   "Q4373292"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q173424": {
+  "label": "autocracy",
+  "parents": [
+   "Q28108",
+   "Q20076236"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17379835": {
+  "label": "Wikimedia page outside the main knowledge tree",
+  "parents": [
+   "Q58494026"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17438413": {
+  "label": "videography",
+  "parents": [
+   "Q13406463",
+   "Q1371849"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17442446": {
+  "label": "Wikimedia internal item",
+  "parents": [
+   "Q17379835"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17489659": {
+  "label": "group of works",
+  "parents": [
+   "Q16887380",
+   "Q386724"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17518870": {
+  "label": "group of literary works",
+  "parents": [
+   "Q17489659",
+   "Q732577",
+   "Q17489659"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1752346": {
+  "label": "assembly",
+  "parents": [
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17524420": {
+  "label": "aspect of history",
+  "parents": [
+   "Q21040055",
+   "Q1047113"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17537576": {
+  "label": "creative work",
+  "parents": [
+   "Q15621286"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17538258": {
+  "label": "recreative work",
+  "parents": [
+   "Q17537576"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1754533": {
+  "label": "source text",
+  "parents": [
+   "Q37866906",
+   "Q386724",
+   "Q234460"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q177220": {
+  "label": "singer",
+  "parents": [
+   "Q639669",
+   "Q108289408",
+   "Q1294626"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q177634": {
+  "label": "community",
+  "parents": [
+   "Q874405",
+   "Q16334295",
+   "Q21157127",
+   "Q16334298",
+   "Q91615393",
+   "Q24229398"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q178561": {
+  "label": "battle",
+  "parents": [
+   "Q650711",
+   "Q13418847",
+   "Q645883",
+   "Q123349687",
+   "Q350604"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q179164": {
+  "label": "unitary state",
+  "parents": [
+   "Q7275"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1799072": {
+  "label": "method",
+  "parents": [
+   "Q12774177",
+   "Q141439861"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q18011172": {
+  "label": "film project",
+  "parents": [
+   "Q11424",
+   "Q64728694",
+   "Q47495113"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q18340514": {
+  "label": "events in a specific year or time period",
+  "parents": [
+   "Q17524420",
+   "Q185363",
+   "Q18340550"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q18340550": {
+  "label": "Wikimedia timeline",
+  "parents": [
+   "Q186117",
+   "Q13406463"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q18388277": {
+  "label": "technology company",
+  "parents": [
+   "Q6881511"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q185363": {
+  "label": "chronicle",
+  "parents": [
+   "Q2267856",
+   "Q30277550",
+   "Q47461344",
+   "Q7725634"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q185529": {
+  "label": "pornographic film",
+  "parents": [
+   "Q291",
+   "Q5193883"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1856757": {
+  "label": "legal fact",
+  "parents": [
+   "Q188572"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q186081": {
+  "label": "time interval",
+  "parents": [
+   "Q11235244",
+   "Q185148",
+   "Q135524362"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q18608583": {
+  "label": "recurring sporting event",
+  "parents": [
+   "Q15275719",
+   "Q16510064",
+   "Q13406554"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q186117": {
+  "label": "timeline",
+  "parents": [
+   "Q28923"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q186165": {
+  "label": "web portal",
+  "parents": [
+   "Q35127",
+   "Q1668024"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1864008": {
+  "label": "legal act",
+  "parents": [
+   "Q2135540",
+   "Q1856757",
+   "Q15621286"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q186408": {
+  "label": "point in time",
+  "parents": [
+   "Q123095572",
+   "Q141447415",
+   "Q135524358"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1886349": {
+  "label": "logo",
+  "parents": [
+   "Q17537576",
+   "Q478798"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1896989": {
+  "label": "subject of international law",
+  "parents": [
+   "Q3778211"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q189760": {
+  "label": "voting",
+  "parents": [
+   "Q388791",
+   "Q1864008",
+   "Q12888920"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q191067": {
+  "label": "article",
+  "parents": [
+   "Q234460",
+   "Q47461344",
+   "Q732577",
+   "Q49848",
+   "Q88392887",
+   "Q111955339"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1914636": {
+  "label": "activity",
+  "parents": [
+   "Q3249551",
+   "Q141187917"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q192776": {
+  "label": "artificial neural network",
+  "parents": [
+   "Q11660",
+   "Q2539",
+   "Q12811862",
+   "Q5282087"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q19307174": {
+  "label": "digital distribution platform",
+  "parents": [
+   "Q241317",
+   "Q8513"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q193424": {
+  "label": "web service",
+  "parents": [
+   "Q1220872",
+   "Q58901077",
+   "Q17155032"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1934708": {
+  "label": "list of public holidays in the United States",
+  "parents": [
+   "Q1197685"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q19386377": {
+  "label": "register",
+  "parents": [
+   "Q107435521",
+   "Q12139612",
+   "Q121182",
+   "Q2352616",
+   "Q4929239",
+   "Q70332289"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q19478619": {
+  "label": "metaclass",
+  "parents": [
+   "Q16889133"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q194980": {
+  "label": "intangible good",
+  "parents": [
+   "Q28877"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q19541": {
+  "label": "search engine",
+  "parents": [
+   "Q7397"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q196600": {
+  "label": "media franchise",
+  "parents": [
+   "Q15621286",
+   "Q7725310"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q198": {
+  "label": "war",
+  "parents": [
+   "Q350604",
+   "Q1920219",
+   "Q1190554",
+   "Q15835236",
+   "Q17091170"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q19967801": {
+  "label": "online service",
+  "parents": [
+   "Q1668024",
+   "Q11492760"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2024496": {
+  "label": "online publisher",
+  "parents": [
+   "Q105044823"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q202833": {
+  "label": "social media",
+  "parents": [
+   "Q340169",
+   "Q107307154"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q205895": {
+  "label": "landmass",
+  "parents": [
+   "Q20719696",
+   "Q82794"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2066131": {
+  "label": "athlete",
+  "parents": [
+   "Q50995749",
+   "Q215627"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q20708386": {
+  "label": "notorious market",
+  "parents": [
+   "Q647578",
+   "Q330284"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q20739124": {
+  "label": "entertainment company",
+  "parents": [
+   "Q1331793"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q20739125": {
+  "label": "pornography company",
+  "parents": [
+   "Q20739124",
+   "Q30941437",
+   "Q11074464"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2085381": {
+  "label": "publishing house",
+  "parents": [
+   "Q105044823",
+   "Q783794",
+   "Q6881511"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q20897549": {
+  "label": "art institution",
+  "parents": [
+   "Q3152824"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q20937557": {
+  "label": "series",
+  "parents": [
+   "Q16887380"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2097994": {
+  "label": "municipal corporation",
+  "parents": [
+   "Q167037",
+   "Q4307514",
+   "Q35798"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2101636": {
+  "label": "political power",
+  "parents": [
+   "Q25107"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q21040055": {
+  "label": "aspect",
+  "parents": [
+   "Q12558574"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q210980": {
+  "label": "virtual community",
+  "parents": [
+   "Q177634",
+   "Q35127",
+   "Q131164"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q21146257": {
+  "label": "type",
+  "parents": [
+   "Q16889133",
+   "Q19478619",
+   "Q142175156",
+   "Q151885"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q21157127": {
+  "label": "cluster",
+  "parents": [
+   "Q16887380"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q21198": {
+  "label": "computer science",
+  "parents": [
+   "Q816264"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q213051": {
+  "label": "non-fiction",
+  "parents": [
+   "Q386724",
+   "Q47461344"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2135540": {
+  "label": "legal action",
+  "parents": [
+   "Q451967"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2145290": {
+  "label": "mental representation",
+  "parents": [
+   "Q1272626",
+   "Q151885"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q215627": {
+  "label": "person",
+  "parents": [
+   "Q795052",
+   "Q106559804",
+   "Q141148364"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2174956": {
+  "label": "non-working day",
+  "parents": [
+   "Q573"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2188189": {
+  "label": "musical work",
+  "parents": [
+   "Q838948"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q21980538": {
+  "label": "commercial organization",
+  "parents": [
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2199864": {
+  "label": "duration",
+  "parents": [
+   "Q107715",
+   "Q181175",
+   "Q117865208",
+   "Q141188342",
+   "Q141256417",
+   "Q142203083",
+   "Q137963278"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2221906": {
+  "label": "geographic location",
+  "parents": [
+   "Q27096213",
+   "Q17334923",
+   "Q142324757"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2223653": {
+  "label": "terrorist attack",
+  "parents": [
+   "Q1520311",
+   "Q81672",
+   "Q1174599"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q22445448": {
+  "label": "request",
+  "parents": [
+   "Q11024"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2249149": {
+  "label": "electronic game",
+  "parents": [
+   "Q11410",
+   "Q286583"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2250224": {
+  "label": "individual person",
+  "parents": [
+   "Q215627",
+   "Q795052",
+   "Q141164427"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q22645": {
+  "label": "smartphone",
+  "parents": [
+   "Q17517",
+   "Q11253473",
+   "Q1067263",
+   "Q16917685",
+   "Q2858615"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2267856": {
+  "label": "personal testimonial",
+  "parents": [
+   "Q1298356"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q22687": {
+  "label": "bank",
+  "parents": [
+   "Q1416431",
+   "Q730038",
+   "Q6881511",
+   "Q5260792",
+   "Q650241"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2297769": {
+  "label": "software agent",
+  "parents": [
+   "Q40056",
+   "Q107307291",
+   "Q123691918",
+   "Q141248991"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2324993": {
+  "label": "state power",
+  "parents": [
+   "Q2101636"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2342494": {
+  "label": "collectable",
+  "parents": [
+   "Q2424752"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q23442": {
+  "label": "island",
+  "parents": [
+   "Q271669",
+   "Q205895",
+   "Q2221906",
+   "Q17334923"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q234460": {
+  "label": "text",
+  "parents": [
+   "Q107435521",
+   "Q184754",
+   "Q47461344",
+   "Q141182066"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2352616": {
+  "label": "catalog",
+  "parents": [
+   "Q13136",
+   "Q12139612",
+   "Q2668072",
+   "Q16686448",
+   "Q1172284",
+   "Q6423319"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q23807345": {
+  "label": "competition",
+  "parents": [
+   "Q1914636",
+   "Q476300"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q241317": {
+  "label": "computing platform",
+  "parents": [
+   "Q2424752",
+   "Q994895"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q24229398": {
+  "label": "agent",
+  "parents": [
+   "Q4406616",
+   "Q141159271",
+   "Q141905832"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2424752": {
+  "label": "product",
+  "parents": [
+   "Q488383"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2429814": {
+  "label": "software system",
+  "parents": [],
+  "checked": "2026-12-31"
+ },
+ "Q2431196": {
+  "label": "audiovisual work",
+  "parents": [
+   "Q17537576",
+   "Q194980",
+   "Q106213450",
+   "Q110879282",
+   "Q110910970"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2439061": {
+  "label": "dominant-party system",
+  "parents": [
+   "Q1539288",
+   "Q7278"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q245068": {
+  "label": "comedian",
+  "parents": [
+   "Q483501",
+   "Q33999",
+   "Q17307272"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q24856": {
+  "label": "film series",
+  "parents": [
+   "Q7725310",
+   "Q2431196",
+   "Q196600"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2526255": {
+  "label": "film director",
+  "parents": [
+   "Q3455803",
+   "Q3406858",
+   "Q17291399"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2539": {
+  "label": "machine learning",
+  "parents": [
+   "Q21198",
+   "Q11660"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q26256810": {
+  "label": "topic",
+  "parents": [
+   "Q141439861",
+   "Q16514889"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q266143": {
+  "label": "rectified spirit",
+  "parents": [
+   "Q56139",
+   "Q153"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q26907166": {
+  "label": "temporal entity",
+  "parents": [
+   "Q67518978",
+   "Q35120",
+   "Q58415929"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2695280": {
+  "label": "technique",
+  "parents": [
+   "Q1799072",
+   "Q1914636"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q27020041": {
+  "label": "sports season",
+  "parents": [
+   "Q10688145",
+   "Q13406554",
+   "Q114609228"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q27096213": {
+  "label": "geographic entity",
+  "parents": [
+   "Q123349660"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q271669": {
+  "label": "landform",
+  "parents": [
+   "Q12766313",
+   "Q618123",
+   "Q141737655"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2721136": {
+  "label": "image hosting service",
+  "parents": [
+   "Q1210425"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q27968055": {
+  "label": "recurring event edition",
+  "parents": [
+   "Q1656682"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q28017710": {
+  "label": "digital platform",
+  "parents": [
+   "Q186165"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q28314507": {
+  "label": "recurring entity",
+  "parents": [
+   "Q26907166"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q286583": {
+  "label": "manifestation",
+  "parents": [
+   "Q141523833",
+   "Q3331189"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q28813620": {
+  "label": "set",
+  "parents": [
+   "Q99527517"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q28877": {
+  "label": "good/s",
+  "parents": [
+   "Q53617407",
+   "Q488383",
+   "Q141905832"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q28923": {
+  "label": "chart",
+  "parents": [
+   "Q845734",
+   "Q959962"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2897903": {
+  "label": "goods and services",
+  "parents": [
+   "Q2424752"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q29380": {
+  "label": "sponsored top-level domain",
+  "parents": [
+   "Q29469"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q29469": {
+  "label": "generic top-level domain",
+  "parents": [
+   "Q14296"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2995853": {
+  "label": "contravention",
+  "parents": [
+   "Q1456832"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q30241068": {
+  "label": "observable entity",
+  "parents": [
+   "Q141183644"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q30277550": {
+  "label": "historiography",
+  "parents": [
+   "Q17518870",
+   "Q1145106",
+   "Q213051"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3054889": {
+  "label": "measurable set",
+  "parents": [
+   "Q36161"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q30941437": {
+  "label": "pornographic film studio",
+  "parents": [
+   "Q375336",
+   "Q11396960",
+   "Q20739125"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q317": {
+  "label": "dictatorship",
+  "parents": [
+   "Q173424",
+   "Q10264652"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3199915": {
+  "label": "massacre",
+  "parents": [
+   "Q750215",
+   "Q1190554",
+   "Q4676786",
+   "Q123349687",
+   "Q4817637",
+   "Q844482"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3220391": {
+  "label": "social networking service",
+  "parents": [
+   "Q210980",
+   "Q202833",
+   "Q1668024",
+   "Q35127"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3249551": {
+  "label": "process",
+  "parents": [
+   "Q67518978",
+   "Q1190554",
+   "Q141182775",
+   "Q141248830"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q32635": {
+  "label": "domain name",
+  "parents": [
+   "Q6545185"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3275581": {
+  "label": "shared universe",
+  "parents": [
+   "Q559618"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3284399": {
+  "label": "statistical model",
+  "parents": [
+   "Q486902"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q330284": {
+  "label": "marketplace",
+  "parents": [
+   "Q39659371",
+   "Q13226383",
+   "Q2221906"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3331189": {
+  "label": "version, edition or translation",
+  "parents": [
+   "Q732577",
+   "Q11723795",
+   "Q386724"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q33685": {
+  "label": "limited company",
+  "parents": [
+   "Q567521",
+   "Q155076"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q33999": {
+  "label": "actor",
+  "parents": [
+   "Q713200",
+   "Q108289408"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q340169": {
+  "label": "communications media",
+  "parents": [
+   "Q141537802"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3427877": {
+  "label": "web resource",
+  "parents": [
+   "Q110854677"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3464665": {
+  "label": "television series season",
+  "parents": [
+   "Q7725310",
+   "Q70990126",
+   "Q2431196"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3482410": {
+  "label": "group behaviour",
+  "parents": [
+   "Q921513"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q350604": {
+  "label": "armed conflict",
+  "parents": [
+   "Q71266556"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q35120": {
+  "label": "entity",
+  "parents": [],
+  "checked": "2026-12-31"
+ },
+ "Q35127": {
+  "label": "website",
+  "parents": [
+   "Q1076968",
+   "Q1714118",
+   "Q19967801",
+   "Q107307154",
+   "Q108637623",
+   "Q119648796",
+   "Q7397",
+   "Q3427877",
+   "Q17537576"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q35798": {
+  "label": "executive branch",
+  "parents": [
+   "Q948571",
+   "Q2324993",
+   "Q7210356"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3621696": {
+  "label": "language model",
+  "parents": [
+   "Q3284399"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q36218176": {
+  "label": "person identifier",
+  "parents": [
+   "Q37882474"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3622002": {
+  "label": "geographical area",
+  "parents": [
+   "Q2221906"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3624078": {
+  "label": "sovereign state",
+  "parents": [
+   "Q7275",
+   "Q6256"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q36774": {
+  "label": "web page",
+  "parents": [
+   "Q5358404",
+   "Q60461402",
+   "Q3427877",
+   "Q7397",
+   "Q286583"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3695082": {
+  "label": "sign",
+  "parents": [
+   "Q488383"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q369729": {
+  "label": "formal organization",
+  "parents": [
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3702971": {
+  "label": "personal data",
+  "parents": [
+   "Q37787614",
+   "Q61151961",
+   "Q135930417"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q375011": {
+  "label": "religious holiday",
+  "parents": [
+   "Q1445650"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q375336": {
+  "label": "film studio",
+  "parents": [
+   "Q1331793",
+   "Q104649845"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3778211": {
+  "label": "legal person",
+  "parents": [
+   "Q106559804"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q37787614": {
+  "label": "person property",
+  "parents": [
+   "Q937228"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q378078": {
+  "label": "substance",
+  "parents": [
+   "Q141205901"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q37882474": {
+  "label": "agent identifier",
+  "parents": [
+   "Q6545185"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3839081": {
+  "label": "disaster",
+  "parents": [
+   "Q1689296",
+   "Q1132455",
+   "Q813912",
+   "Q1931388",
+   "Q1920219"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q386724": {
+  "label": "work",
+  "parents": [
+   "Q16686448"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3882219": {
+  "label": "assassination",
+  "parents": [
+   "Q4676786"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q388791": {
+  "label": "group decision-making",
+  "parents": [
+   "Q1331926",
+   "Q3482410"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3918409": {
+  "label": "proposal",
+  "parents": [
+   "Q1371819",
+   "Q22445448"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q39659371": {
+  "label": "retail environment",
+  "parents": [
+   "Q2920644",
+   "Q1165944"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q40050": {
+  "label": "drink",
+  "parents": [
+   "Q11435",
+   "Q118451828"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q40056": {
+  "label": "computer program",
+  "parents": [
+   "Q4303335",
+   "Q11491547",
+   "Q141543245"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q40231": {
+  "label": "public election",
+  "parents": [
+   "Q189760",
+   "Q841654"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4167410": {
+  "label": "Wikimedia disambiguation page",
+  "parents": [
+   "Q15633587",
+   "Q17442446",
+   "Q138717185"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4182287": {
+  "label": "search engine",
+  "parents": [
+   "Q193424",
+   "Q19541",
+   "Q7000900",
+   "Q2429814"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4202064": {
+  "label": "publishing platform",
+  "parents": [
+   "Q2085381",
+   "Q19307174",
+   "Q66436511",
+   "Q137169152"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q420330": {
+  "label": "persistent identifier",
+  "parents": [
+   "Q853614"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q42848": {
+  "label": "data",
+  "parents": [
+   "Q11028",
+   "Q141817976"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4303335": {
+  "label": "program",
+  "parents": [
+   "Q7397"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4307514": {
+  "label": "municipal government",
+  "parents": [
+   "Q6501447"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q43229": {
+  "label": "organization",
+  "parents": [
+   "Q106559804",
+   "Q1639378",
+   "Q854457",
+   "Q131085629"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4358176": {
+  "label": "council",
+  "parents": [
+   "Q16334295",
+   "Q43229",
+   "Q895526",
+   "Q897395"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q44127": {
+  "label": "server",
+  "parents": [
+   "Q994895",
+   "Q4925872"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q44512": {
+  "label": "epidemic",
+  "parents": [
+   "Q3241045",
+   "Q3839081",
+   "Q50156634"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4502142": {
+  "label": "visual artwork",
+  "parents": [
+   "Q838948",
+   "Q110910970",
+   "Q2342494"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q47461344": {
+  "label": "written work",
+  "parents": [
+   "Q15621286"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q47495113": {
+  "label": "cultural project",
+  "parents": [
+   "Q170584"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q476300": {
+  "label": "competition",
+  "parents": [
+   "Q52948",
+   "Q1139327",
+   "Q921513"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q478798": {
+  "label": "image",
+  "parents": [
+   "Q16686448",
+   "Q118870638"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q482994": {
+  "label": "album",
+  "parents": [
+   "Q108346082"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4830453": {
+  "label": "business",
+  "parents": [
+   "Q43229",
+   "Q155076"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4835091": {
+  "label": "territory",
+  "parents": [
+   "Q82794"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q486902": {
+  "label": "mathematical model",
+  "parents": [
+   "Q1979154",
+   "Q2623243",
+   "Q15621286",
+   "Q193946",
+   "Q246672"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q488111": {
+  "label": "pornographic film actor",
+  "parents": [
+   "Q10800557",
+   "Q135004949",
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q488383": {
+  "label": "object",
+  "parents": [
+   "Q141751599"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q494756": {
+  "label": "data",
+  "parents": [
+   "Q42848",
+   "Q286583"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q49848": {
+  "label": "document",
+  "parents": [
+   "Q37866906",
+   "Q142298419"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5": {
+  "label": "human",
+  "parents": [
+   "Q2250224",
+   "Q154954",
+   "Q142839478"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q500834": {
+  "label": "tournament",
+  "parents": [
+   "Q13406554"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q50686": {
+  "label": "one-party state",
+  "parents": [
+   "Q28108"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q517386": {
+  "label": "live action",
+  "parents": [
+   "Q11424"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q51938570": {
+  "label": "entertainment software",
+  "parents": [
+   "Q7397"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q528053": {
+  "label": "digital identity",
+  "parents": [
+   "Q844569",
+   "Q59138870"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5282087": {
+  "label": "discriminative model",
+  "parents": [
+   "Q486902"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q52948": {
+  "label": "interaction",
+  "parents": [
+   "Q3249551",
+   "Q141641947"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5358404": {
+  "label": "electronic page",
+  "parents": [
+   "Q141537687",
+   "Q386724",
+   "Q1209283"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q53617407": {
+  "label": "material entity",
+  "parents": [
+   "Q53617489",
+   "Q141159271"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q53617489": {
+  "label": "independent continuant",
+  "parents": [
+   "Q103940464",
+   "Q141204587",
+   "Q141183644"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5398426": {
+  "label": "television series",
+  "parents": [
+   "Q15416",
+   "Q7725310"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5440532": {
+  "label": "federal holiday in the United States",
+  "parents": [
+   "Q1197685",
+   "Q1934708"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5532625": {
+  "label": "generative model",
+  "parents": [
+   "Q3284399"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q559618": {
+  "label": "fictional universe",
+  "parents": [
+   "Q108764372"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q559856": {
+  "label": "online video platform",
+  "parents": [
+   "Q1668024",
+   "Q7096284"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q56061": {
+  "label": "administrative territorial entity",
+  "parents": [
+   "Q43229",
+   "Q141104744",
+   "Q142340320"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q56369191": {
+  "label": "compositional object",
+  "parents": [
+   "Q488383",
+   "Q143157016"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q567521": {
+  "label": "commercial company",
+  "parents": [
+   "Q5621421",
+   "Q4830453",
+   "Q21980538",
+   "Q155076"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q573": {
+  "label": "day",
+  "parents": [
+   "Q2199864",
+   "Q78754808",
+   "Q186081"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q58494026": {
+  "label": "Wikimedia page",
+  "parents": [
+   "Q15474042"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q58778": {
+  "label": "system",
+  "parents": [
+   "Q56369191"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q58901077": {
+  "label": "publication format",
+  "parents": [
+   "Q2085518",
+   "Q39725049"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5891007": {
+  "label": "anatomically modern human",
+  "parents": [
+   "Q15978631"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q59138870": {
+  "label": "digital object",
+  "parents": [
+   "Q16686448",
+   "Q82753"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5988403": {
+  "label": "identity provider",
+  "parents": [
+   "Q784561"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q60075825": {
+  "label": "Christian holy day",
+  "parents": [
+   "Q375011"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q61151961": {
+  "label": "individual data",
+  "parents": [
+   "Q42848"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q6256": {
+  "label": "country",
+  "parents": [
+   "Q4835091",
+   "Q1048835"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q63241860": {
+  "label": "streaming service",
+  "parents": [
+   "Q19307174",
+   "Q1668024",
+   "Q340169",
+   "Q7406919"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q639669": {
+  "label": "musician",
+  "parents": [
+   "Q483501"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q64222248": {
+  "label": "catalog of works",
+  "parents": [
+   "Q2352616",
+   "Q19386377"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q64728693": {
+  "label": "non-existent entity",
+  "parents": [
+   "Q35120"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q64728694": {
+  "label": "proposed entity",
+  "parents": [
+   "Q64728693",
+   "Q7048977",
+   "Q170584",
+   "Q151885",
+   "Q3918409"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q647578": {
+  "label": "copyright infringement",
+  "parents": [
+   "Q2995853",
+   "Q16963602"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q64893424": {
+  "label": "play and playthings",
+  "parents": [
+   "Q16686448",
+   "Q184872"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q6501447": {
+  "label": "local government",
+  "parents": [
+   "Q7188",
+   "Q4358176"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q6502323": {
+  "label": "particular",
+  "parents": [
+   "Q1896657"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q650241": {
+  "label": "financial institution",
+  "parents": [
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q651943": {
+  "label": "signifier",
+  "parents": [
+   "Q30241068"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q6545185": {
+  "label": "unique identifier",
+  "parents": [
+   "Q420330",
+   "Q141750218",
+   "Q142090925"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q6576792": {
+  "label": "online community",
+  "parents": [
+   "Q210980",
+   "Q35127"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q6621940": {
+  "label": "local self-government",
+  "parents": [
+   "Q6501447",
+   "Q155076",
+   "Q10541491"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q66436511": {
+  "label": "publishing software",
+  "parents": [
+   "Q7397"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q6671777": {
+  "label": "structure",
+  "parents": [
+   "Q140961552",
+   "Q12893838",
+   "Q27096213"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q678774": {
+  "label": "employee benefit",
+  "parents": [
+   "Q868257"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q6881511": {
+  "label": "enterprise",
+  "parents": [
+   "Q4830453",
+   "Q783794"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q6936225": {
+  "label": "Municipal Corporation (India)",
+  "parents": [
+   "Q837766",
+   "Q11204",
+   "Q2097994",
+   "Q115871265"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7000900": {
+  "label": "network search engine",
+  "parents": [
+   "Q19541"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q70336653": {
+  "label": "audiovisual aids",
+  "parents": [
+   "Q1068473"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7048977": {
+  "label": "intangible entity",
+  "parents": [
+   "Q35120",
+   "Q142208834",
+   "Q142208511"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7094076": {
+  "label": "online database",
+  "parents": [
+   "Q8513",
+   "Q19967801",
+   "Q3427877",
+   "Q35127"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7096284": {
+  "label": "web platform",
+  "parents": [
+   "Q28017710"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q70990126": {
+  "label": "creative work season",
+  "parents": [
+   "Q10688145",
+   "Q17537576"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7124679": {
+  "label": "paid time off",
+  "parents": [
+   "Q11471",
+   "Q678774",
+   "Q109950660"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7188": {
+  "label": "government",
+  "parents": [
+   "Q43229",
+   "Q895526"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7210356": {
+  "label": "political organization",
+  "parents": [
+   "Q43229",
+   "Q130370861"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7239": {
+  "label": "organism",
+  "parents": [
+   "Q141164427",
+   "Q28845870",
+   "Q27043948",
+   "Q141523012"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7275": {
+  "label": "state",
+  "parents": [
+   "Q155076",
+   "Q1048835",
+   "Q1896989",
+   "Q96196009"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7278": {
+  "label": "political party",
+  "parents": [
+   "Q155076",
+   "Q7210356"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q729": {
+  "label": "animal",
+  "parents": [
+   "Q159344",
+   "Q36458"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q730038": {
+  "label": "credit institution",
+  "parents": [
+   "Q650241"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q732577": {
+  "label": "publication",
+  "parents": [
+   "Q115668308",
+   "Q49848",
+   "Q141406429"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7366": {
+  "label": "song",
+  "parents": [
+   "Q140007694"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7397": {
+  "label": "software",
+  "parents": [
+   "Q17537576",
+   "Q47461344",
+   "Q12774177",
+   "Q2424752"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7406919": {
+  "label": "service",
+  "parents": [
+   "Q2897903",
+   "Q2424752",
+   "Q8187769"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q744913": {
+  "label": "aviation accident",
+  "parents": [
+   "Q21152775",
+   "Q11822042"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7725310": {
+  "label": "series of creative works",
+  "parents": [
+   "Q17489659",
+   "Q17537576",
+   "Q20937557"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7725634": {
+  "label": "literary work",
+  "parents": [
+   "Q838948",
+   "Q47461344"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q783794": {
+  "label": "company",
+  "parents": [
+   "Q3778211",
+   "Q21980538",
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q784561": {
+  "label": "authentication server",
+  "parents": [
+   "Q1371279"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q78754808": {
+  "label": "counting unit",
+  "parents": [
+   "Q1618549"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7889": {
+  "label": "video game",
+  "parents": [
+   "Q2249149",
+   "Q51938570",
+   "Q2431196",
+   "Q115920686"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7944": {
+  "label": "earthquake",
+  "parents": [
+   "Q108156638",
+   "Q123349687",
+   "Q136927433",
+   "Q141222852"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q795052": {
+  "label": "individual",
+  "parents": [
+   "Q7239",
+   "Q24229398"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q80071": {
+  "label": "symbol",
+  "parents": [
+   "Q3695082",
+   "Q1272626",
+   "Q151885",
+   "Q141152439"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q80359036": {
+  "label": "alcohol brand",
+  "parents": [
+   "Q114392939",
+   "Q167270",
+   "Q154"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q8065": {
+  "label": "natural disaster",
+  "parents": [
+   "Q3839081",
+   "Q1322005",
+   "Q3433179",
+   "Q86923152",
+   "Q122355536"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q8068": {
+  "label": "flood",
+  "parents": [
+   "Q8065",
+   "Q141736490",
+   "Q138565831"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q8092": {
+  "label": "tropical cyclone",
+  "parents": [
+   "Q79602",
+   "Q1277161"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q8142": {
+  "label": "currency",
+  "parents": [
+   "Q11105360",
+   "Q47574",
+   "Q1368",
+   "Q65240001"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q816264": {
+  "label": "formal science",
+  "parents": [
+   "Q475023"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q8187769": {
+  "label": "economic activity",
+  "parents": [
+   "Q451967",
+   "Q125506646"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q81941037": {
+  "label": "product distribution method",
+  "parents": [
+   "Q2695280",
+   "Q12774177"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q8205328": {
+  "label": "artificial physical object",
+  "parents": [
+   "Q223557",
+   "Q16686448",
+   "Q386724",
+   "Q136490012",
+   "Q141756646"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q82753": {
+  "label": "computer file",
+  "parents": [
+   "Q37787110",
+   "Q59138870"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q82794": {
+  "label": "region",
+  "parents": [
+   "Q3622002",
+   "Q137023128",
+   "Q141182957",
+   "Q142325463"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q82955": {
+  "label": "politician",
+  "parents": [
+   "Q702269"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q83267": {
+  "label": "crime",
+  "parents": [
+   "Q1456832",
+   "Q1184244"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q837766": {
+  "label": "local authority",
+  "parents": [
+   "Q167037",
+   "Q6501447",
+   "Q155076",
+   "Q56061"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q8386": {
+  "label": "drug",
+  "parents": [
+   "Q28555911",
+   "Q79529"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q838948": {
+  "label": "work of art",
+  "parents": [
+   "Q17537576",
+   "Q2424752",
+   "Q2342494",
+   "Q115923123",
+   "Q8205328",
+   "Q16686448"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q841654": {
+  "label": "contest",
+  "parents": [
+   "Q1656682",
+   "Q476300"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q844569": {
+  "label": "identity",
+  "parents": [
+   "Q141750218"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q849866": {
+  "label": "communist state",
+  "parents": [
+   "Q7275",
+   "Q117405807"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q8513": {
+  "label": "database",
+  "parents": [
+   "Q1172284",
+   "Q386724",
+   "Q59138870",
+   "Q494756",
+   "Q141406429",
+   "Q141537802"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q853614": {
+  "label": "identifier",
+  "parents": [
+   "Q11028",
+   "Q100792256",
+   "Q234460",
+   "Q184754",
+   "Q65683458",
+   "Q141445231",
+   "Q142293652"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q854457": {
+  "label": "complex system",
+  "parents": [
+   "Q58778"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q85810444": {
+  "label": "transformer",
+  "parents": [
+   "Q192776",
+   "Q113364611",
+   "Q142206348"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q868257": {
+  "label": "economic value",
+  "parents": [
+   "Q878143"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q870780": {
+  "label": "chatbot",
+  "parents": [
+   "Q2297769"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q874405": {
+  "label": "social group",
+  "parents": [
+   "Q1639378",
+   "Q16334295"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q88392887": {
+  "label": "part of a work",
+  "parents": [
+   "Q13196193",
+   "Q17537576",
+   "Q47461344"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q891723": {
+  "label": "public company",
+  "parents": [
+   "Q6881511",
+   "Q134161"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q89290172": {
+  "label": "notorious market website",
+  "parents": [
+   "Q63241860",
+   "Q20708386"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q895526": {
+  "label": "governing body",
+  "parents": [
+   "Q106559804",
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q90404711": {
+  "label": "pornographic actor or erotic model database",
+  "parents": [
+   "Q1391125",
+   "Q7094076"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q905511": {
+  "label": "secondary source",
+  "parents": [
+   "Q1754533"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q9135": {
+  "label": "operating system",
+  "parents": [
+   "Q676202"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q91615393": {
+  "label": "Wikidata item that needs to be split",
+  "parents": [
+   "Q16222597"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q921513": {
+  "label": "social behavior",
+  "parents": [
+   "Q2990593",
+   "Q22294683",
+   "Q2305441"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q937228": {
+  "label": "property",
+  "parents": [
+   "Q7048977"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q937857": {
+  "label": "association football player",
+  "parents": [
+   "Q117321337",
+   "Q18536342",
+   "Q116763437"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q9420": {
+  "label": "thought",
+  "parents": [
+   "Q781413",
+   "Q141302264"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q948571": {
+  "label": "organ of state",
+  "parents": [
+   "Q327333",
+   "Q895526"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q96196009": {
+  "label": "former or current state",
+  "parents": [
+   "Q1063239"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q994895": {
+  "label": "technical system",
+  "parents": [
+   "Q2424752",
+   "Q58778",
+   "Q16686448"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q99527517": {
+  "label": "collective entity",
+  "parents": [
+   "Q141905891"
+  ],
+  "checked": "2026-12-31"
+ }
+}

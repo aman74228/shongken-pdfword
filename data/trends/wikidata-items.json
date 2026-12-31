@@ -1,0 +1,1769 @@
+{
+ "en.wikipedia:.xxx": {
+  "qid": "Q481",
+  "types": [
+   "Q29380"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:2025–2027_World_Test_Championship": {
+  "qid": "Q130974259",
+  "types": [
+   "Q27020041"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:2026_Chandigarh_Municipal_Corporation_election": {
+  "qid": "Q142392773",
+  "types": [
+   "Q152450"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:2026_in_film": {
+  "qid": "Q124350188",
+  "types": [
+   "Q18340514"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:2027_Punjab_Legislative_Assembly_election": {
+  "qid": "Q125881242",
+  "types": [
+   "Q124154791"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Aadhaar": {
+  "qid": "Q12052688",
+  "types": [
+   "Q1140371",
+   "Q116687357"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Aakasamlo_Oka_Tara": {
+  "qid": "Q130629662",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Abhay_Verma": {
+  "qid": "Q126871589",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Abhishek_Bachchan": {
+  "qid": "Q187058",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q10800557",
+   "Q3282637",
+   "Q947873",
+   "Q2405480",
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Adhure_Hum_Adhure_Tum": {
+  "qid": "Q142997607",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Aditya_Dhar": {
+  "qid": "Q61013862",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2526255",
+   "Q28389"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Ajmal_Kasab": {
+  "qid": "Q69573",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q12414919"
+  ],
+  "died": "2012-11-21",
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Akshay_Oberoi": {
+  "qid": "Q4701813",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q10798782"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Ameet_Satam": {
+  "qid": "Q19605043",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q82955"
+  ],
+  "party": true,
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Anil_Kapoor": {
+  "qid": "Q313956",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q10800557",
+   "Q3282637",
+   "Q33999",
+   "Q28389",
+   "Q47541952"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Anu_Sithara": {
+  "qid": "Q24514909",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Arabella_Stanton": {
+  "qid": "Q134589306",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q970153"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Aryan_Khan": {
+  "qid": "Q21122374",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q28389",
+   "Q131524",
+   "Q2526255"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Atal_Bihari_Vajpayee": {
+  "qid": "Q233289",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q82955",
+   "Q49757",
+   "Q1930187",
+   "Q36180"
+  ],
+  "died": "2018-08-16",
+  "party": true,
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Athimanoharam": {
+  "qid": "Q142435951",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Avengers:_Doomsday": {
+  "qid": "Q113244839",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Avengers:_Secret_Wars": {
+  "qid": "Q113244842",
+  "types": [
+   "Q18011172"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Bachelor_Party_D'eux": {
+  "qid": "Q142189646",
+  "types": [
+   "Q11424",
+   "Q517386"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Baththa": {
+  "qid": "Q141610759",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Bethlehem_Kudumba_Unit": {
+  "qid": "Q138716562",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Bigg_Boss_(Hindi_TV_series)_season_20": {
+  "qid": "Q141335984",
+  "types": [
+   "Q3464665"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Bigg_Boss_Kannada_season_13": {
+  "qid": "Q141302515",
+  "types": [
+   "Q3464665"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Blue_Film_(2025_film)": {
+  "qid": "Q137571681",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Bouma_(film)": {
+  "qid": "Q142133320",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Chandigarh_Municipal_Corporation": {
+  "qid": "Q24943868",
+  "types": [
+   "Q6936225"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:ChatGPT": {
+  "qid": "Q115564437",
+  "types": [
+   "Q133284163",
+   "Q116777014",
+   "Q115305900",
+   "Q19967801",
+   "Q35127",
+   "Q870780",
+   "Q117246174"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Christmas": {
+  "qid": "Q19809",
+  "types": [
+   "Q60075825",
+   "Q1197685",
+   "Q5440532"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Christmas_and_holiday_season": {
+  "qid": "Q3517772",
+  "types": [
+   "Q11483816"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Clint_Eastwood": {
+  "qid": "Q43203",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q3282637",
+   "Q10800557",
+   "Q2526255",
+   "Q3427922",
+   "Q36834",
+   "Q28389",
+   "Q10798782",
+   "Q3455803",
+   "Q36180",
+   "Q15253558",
+   "Q177220",
+   "Q33999",
+   "Q639669",
+   "Q82955",
+   "Q1414443"
+  ],
+  "died": "2026-12-22",
+  "party": true,
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Cosmic_Samson": {
+  "qid": "Q142264394",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Cuba": {
+  "qid": "Q241",
+  "types": [
+   "Q112099",
+   "Q3624078",
+   "Q179164",
+   "Q849866",
+   "Q6256"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Dada_(2026_film)": {
+  "qid": "Q142727743",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Dar-e-Nijaat": {
+  "qid": "Q142185035",
+  "types": [
+   "Q5398426"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Dawood_Ibrahim": {
+  "qid": "Q553191",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2159907",
+   "Q46961",
+   "Q12414919",
+   "Q4947495"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Deepika_Padukone": {
+  "qid": "Q159178",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q4610556",
+   "Q10800557"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Dhibu_Ninan_Thomas": {
+  "qid": "Q62090606",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q1415090",
+   "Q36834"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Dhurandhar:_The_Revenge": {
+  "qid": "Q137998501",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Dominic_McLaughlin": {
+  "qid": "Q134593275",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q970153"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Download": {
+  "qid": "Q7126717",
+  "types": [
+   "Q81941037"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Drishyam:_The_Conclusion": {
+  "qid": "Q141475414",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Dulquer_Salmaan": {
+  "qid": "Q1105021",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q43845"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Dulquer_Salmaan_filmography": {
+  "qid": "Q29025289",
+  "types": [
+   "Q1371849"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Dune:_Part_Three": {
+  "qid": "Q124714245",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Eetha": {
+  "qid": "Q140471519",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Fighter_(2024_film)": {
+  "qid": "Q114889877",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Florence_Pugh": {
+  "qid": "Q22277803",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q10800557",
+   "Q177220",
+   "Q753110"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Gauri_Khan": {
+  "qid": "Q45870",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q3282637",
+   "Q47541952",
+   "Q3501317"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Google": {
+  "qid": "Q95",
+  "types": [
+   "Q4830453",
+   "Q18388277",
+   "Q5988403",
+   "Q891723"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Gopichand_Malineni": {
+  "qid": "Q5584296",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2526255",
+   "Q28389"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Gurfateh_Pirzada": {
+  "qid": "Q116734663",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Hail_Mary_(2026_film)": {
+  "qid": "Q142323676",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Haiwaan_(film)": {
+  "qid": "Q138622151",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Hanuman_Ansh": {
+  "qid": "Q138527176",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Harry_Potter_(film_series)": {
+  "qid": "Q216930",
+  "types": [
+   "Q24856"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Harry_Potter_(TV_series)": {
+  "qid": "Q117662601",
+  "types": [
+   "Q5398426"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Hrithik_Roshan": {
+  "qid": "Q233619",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q10800557",
+   "Q5716684",
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:I'm_Game_(film)": {
+  "qid": "Q140921099",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Idupu_Kayitham": {
+  "qid": "Q142577342",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Imran_Khan_(film_actor)": {
+  "qid": "Q312781",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q10800557",
+   "Q2526255"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Instagram": {
+  "qid": "Q209330",
+  "types": [
+   "Q3220391",
+   "Q35127",
+   "Q2721136",
+   "Q559856",
+   "Q6576792",
+   "Q118140435",
+   "Q4202064"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Internet_pornography": {
+  "qid": "Q1376252",
+  "types": [],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Irandu_Vaanam": {
+  "qid": "Q142842627",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:J._K._Rowling": {
+  "qid": "Q34660",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q3282637",
+   "Q36180",
+   "Q6625963",
+   "Q4853732",
+   "Q28389",
+   "Q482980",
+   "Q111597957",
+   "Q37226"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Jaideep_Ahlawat": {
+  "qid": "Q6123524",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Jailer_2": {
+  "qid": "Q133255153",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Jana_Nayagan": {
+  "qid": "Q130301977",
+  "types": [
+   "Q18011172"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Jawan_(film)": {
+  "qid": "Q113493289",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:John_Doe_(film)": {
+  "qid": "Q142153439",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Jumanji:_Open_World": {
+  "qid": "Q136766457",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Jwala_Gutta": {
+  "qid": "Q448040",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q13141064",
+   "Q58825429"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:K._Jayakumar": {
+  "qid": "Q6323425",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q28389",
+   "Q49757",
+   "Q212238"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Kalpana_Chawla": {
+  "qid": "Q237879",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q11631",
+   "Q1939892",
+   "Q15895020",
+   "Q379318",
+   "Q2095549",
+   "Q1650915"
+  ],
+  "died": "2003-02-01",
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:King_(2026_film)": {
+  "qid": "Q131178539",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:King_(soundtrack)": {
+  "qid": "Q142872490",
+  "types": [
+   "Q482994"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Kiran_Abbavaram": {
+  "qid": "Q108150603",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Kunchacko_Boban": {
+  "qid": "Q6444213",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q28389",
+   "Q10800557",
+   "Q3282637"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:List_of_highest-grossing_films": {
+  "qid": "Q392108",
+  "types": [
+   "Q13406463"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:List_of_highest-grossing_Indian_films": {
+  "qid": "Q6622409",
+  "types": [
+   "Q13406463"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:List_of_Hindi_films_of_2026": {
+  "qid": "Q130714582",
+  "types": [
+   "Q13406463"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:List_of_Hindi_films_of_2027": {
+  "qid": "Q137857540",
+  "types": [
+   "Q13406463"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:List_of_Malayalam_films_of_2026": {
+  "qid": "Q136558802",
+  "types": [
+   "Q13406463"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:List_of_Marvel_Cinematic_Universe_films": {
+  "qid": "Q16148930",
+  "types": [
+   "Q13406463",
+   "Q24856"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:List_of_Tamil_films_of_2026": {
+  "qid": "Q137189479",
+  "types": [
+   "Q13406463"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:List_of_Telugu_films_of_2026": {
+  "qid": "Q137441670",
+  "types": [
+   "Q13406463"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Love_Bite_(2026_film)": {
+  "qid": "Q142785496",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:M._Krishnan_Nair_(director)": {
+  "qid": "Q6712813",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2526255"
+  ],
+  "died": "2001-05-10",
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Maatrubhumi:_May_War_Rest_in_Peace": {
+  "qid": "Q137610467",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Mamitha_Baiju": {
+  "qid": "Q107304740",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q10800557"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Mammootty": {
+  "qid": "Q2721855",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q10800557",
+   "Q3282637",
+   "Q28389",
+   "Q4610556",
+   "Q578109",
+   "Q380075",
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Marvel_Cinematic_Universe": {
+  "qid": "Q642878",
+  "types": [
+   "Q196600",
+   "Q3275581",
+   "Q130371093"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Matka_gambling": {
+  "qid": "Q6787643",
+  "types": [],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Mayan:_Chapter_1_–_Beyond_the_Shadows": {
+  "qid": "Q142296824",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:MC_Stan": {
+  "qid": "Q116774568",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2252262",
+   "Q177220",
+   "Q36834",
+   "Q183945",
+   "Q822146"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Medha_Shankr": {
+  "qid": "Q124047728",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Mia_Khalifa": {
+  "qid": "Q18735049",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q488111",
+   "Q2906862",
+   "Q11499147",
+   "Q1027930",
+   "Q2045208",
+   "Q3286043",
+   "Q852857",
+   "Q17125263"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Mohammed_Shami": {
+  "qid": "Q7487531",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q12299841"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Moonwalk_(2026_film)": {
+  "qid": "Q138650666",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Mukul_Dev": {
+  "qid": "Q2876219",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q4610556",
+   "Q33999",
+   "Q28389"
+  ],
+  "died": "2025-05-23",
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Mundasupatti": {
+  "qid": "Q16251933",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Nandamuri_Balakrishna": {
+  "qid": "Q6963169",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q82955"
+  ],
+  "party": true,
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Naseeruddin_Shah": {
+  "qid": "Q469945",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2259451",
+   "Q10800557",
+   "Q2526255",
+   "Q3282637"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Naslen": {
+  "qid": "Q108385315",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:National_Payments_Corporation_of_India": {
+  "qid": "Q6974841",
+  "types": [
+   "Q4830453",
+   "Q6881511"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Nayyi_Navelli": {
+  "qid": "Q141409027",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:O.M:_Operation_Mole": {
+  "qid": "Q140800638",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Pathaan_(film)": {
+  "qid": "Q114620212",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Pavan_Sadineni": {
+  "qid": "Q123511646",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:PMSF": {
+  "qid": "Q411575",
+  "types": [
+   "Q113145171"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Pornhub": {
+  "qid": "Q936394",
+  "types": [
+   "Q110643339",
+   "Q90404711",
+   "Q30941437"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Pranav_V": {
+  "qid": "Q109923502",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q10873124"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Qazi_Touqeer": {
+  "qid": "Q7267309",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q177220"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Raghav_Juyal": {
+  "qid": "Q16209728",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q5716684",
+   "Q10798782"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Ram_Kumar_(director)": {
+  "qid": "Q60736475",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2526255"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Ram_Kumar_(filmmaker)": {
+  "qid": "",
+  "types": [],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Ramayana_(2026_film)": {
+  "qid": "Q135196186",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Rani_Mukerji": {
+  "qid": "Q485557",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q4610556",
+   "Q10800557"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Rashtriya_Lok_Dal": {
+  "qid": "Q5961363",
+  "types": [
+   "Q7278"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Ratsasan": {
+  "qid": "Q28179710",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Reality_(2026_film)": {
+  "qid": "Q143123955",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Red_Chillies_Entertainment": {
+  "qid": "Q3349794",
+  "types": [
+   "Q4830453"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Robert_Downey_Jr.": {
+  "qid": "Q165219",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q10798782",
+   "Q3282637",
+   "Q639669",
+   "Q28389",
+   "Q488205",
+   "Q2526255",
+   "Q2405480",
+   "Q13235160"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Ruhani_Sharma": {
+  "qid": "Q66537058",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:S._Niranjan_Reddy": {
+  "qid": "Q112186197",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q82955"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Satvika_Veeravalli": {
+  "qid": "Q141735891",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Scene_(2026_film)": {
+  "qid": "Q141438727",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Sex.com": {
+  "qid": "Q2233787",
+  "types": [
+   "Q35127",
+   "Q32635"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Shah_Rukh_Khan": {
+  "qid": "Q9535",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q947873",
+   "Q33999",
+   "Q28389",
+   "Q3282637",
+   "Q5716684",
+   "Q10800557",
+   "Q578109",
+   "Q10798782",
+   "Q639669"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Shah_Rukh_Khan_filmography": {
+  "qid": "Q7462289",
+  "types": [
+   "Q1371849"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Sheikh_Hasina": {
+  "qid": "Q52183",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q82955",
+   "Q36180",
+   "Q185351"
+  ],
+  "party": true,
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Sheikh_Mujibur_Rahman": {
+  "qid": "Q191375",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q82955",
+   "Q36180"
+  ],
+  "died": "1975-08-15",
+  "party": true,
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Shruti_Haasan": {
+  "qid": "Q331155",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q177220",
+   "Q36834",
+   "Q4610556",
+   "Q10800557"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Siddharth_Anand": {
+  "qid": "Q684474",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2526255",
+   "Q28389",
+   "Q3282637"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Sineth_Jayawardena": {
+  "qid": "Q142005397",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q12299841"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Sparsh_Shrivastava": {
+  "qid": "Q124754896",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Spider-Man:_Brand_New_Day": {
+  "qid": "Q113244935",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Sponsored_top-level_domain": {
+  "qid": "Q29380",
+  "types": [],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Sreekumar_Krishnan_Nair": {
+  "qid": "Q58756257",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2526255"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Staff_Selection_Commission": {
+  "qid": "Q7596556",
+  "types": [
+   "Q43229"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Suhana_Khan": {
+  "qid": "Q21122386",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Swasika": {
+  "qid": "Q16202671",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q10798782"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:TamilRockers": {
+  "qid": "Q30641014",
+  "types": [
+   "Q89290172"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Tarique_Rahman": {
+  "qid": "Q7686199",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q82955"
+  ],
+  "party": true,
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Thagappan": {
+  "qid": "Q142831033",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:The_Further_Mis-Adventures_of_Cliff_Booth": {
+  "qid": "Q134236545",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Tu_Hai_Meri_Kiran": {
+  "qid": "Q141921131",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Udta_Teer": {
+  "qid": "Q141781287",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Ujjwal_Nikam": {
+  "qid": "Q7878228",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q40348"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Unaccustomed_Earth_(TV_series)": {
+  "qid": "Q142466136",
+  "types": [
+   "Q5398426"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Vaibhav_Sooryavanshi": {
+  "qid": "Q130390376",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q12299841"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Vamshi_Paidipally": {
+  "qid": "Q16252723",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2526255",
+   "Q28389"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Verity_(film)": {
+  "qid": "Q131523413",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Vetri_(actor)": {
+  "qid": "Q96413844",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Virat_Kohli": {
+  "qid": "Q213854",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q12299841"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Vishnu_Vishal": {
+  "qid": "Q7935988",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q12299841"
+  ],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Vishwanath_&_Sons": {
+  "qid": "Q135094933",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Vithabai_Narayangaonkar": {
+  "qid": "Q13410275",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q177220",
+   "Q5716684",
+   "Q33999"
+  ],
+  "died": "2002-01-15",
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Vrushakarma": {
+  "qid": "Q142307220",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Werwulf": {
+  "qid": "Q131853471",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XHamster": {
+  "qid": "Q16617922",
+  "types": [
+   "Q1194970",
+   "Q110643339",
+   "Q90404711",
+   "Q30941437"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XNXX": {
+  "qid": "Q57013596",
+  "types": [
+   "Q35127",
+   "Q118140435"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XVideos": {
+  "qid": "Q3700050",
+  "types": [
+   "Q11074464",
+   "Q90404711",
+   "Q118140435",
+   "Q30941437"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XXX": {
+  "qid": "Q2149",
+  "types": [
+   "Q4167410"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XXX_(2002_film)": {
+  "qid": "Q283799",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XXX_(film_series)": {
+  "qid": "Q25136249",
+  "types": [
+   "Q24856"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XXX_(video_game)": {
+  "qid": "Q25396610",
+  "types": [
+   "Q7889"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XXX:_Return_of_Xander_Cage": {
+  "qid": "Q22075020",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XXX:_State_of_the_Union": {
+  "qid": "Q283696",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XXXTentacion": {
+  "qid": "Q28561969",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2252262",
+   "Q177220",
+   "Q753110",
+   "Q183945",
+   "Q17125263",
+   "Q488205",
+   "Q36834"
+  ],
+  "died": "2018-06-18",
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XXXX_(beer)": {
+  "qid": "Q924355",
+  "types": [
+   "Q167270",
+   "Q15075508"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:XXXXX_(album)": {
+  "qid": "Q140794295",
+  "types": [
+   "Q482994"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "en.wikipedia:Yes_Bank": {
+  "qid": "Q2040394",
+  "types": [
+   "Q4830453",
+   "Q730038",
+   "Q891723"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "hi.wikipedia:ब्लू_मूवी": {
+  "qid": "Q885812",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "hi.wikipedia:भारत_में_2027_के_चुनाव": {
+  "qid": "Q129676865",
+  "types": [
+   "Q40231"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "ta.wikipedia:தமிழ்த்_திரைப்படங்களின்_பட்டியல்,_2026": {
+  "qid": "Q137189479",
+  "types": [
+   "Q13406463"
+  ],
+  "occupations": [],
+  "checked": "2026-12-31"
+ },
+ "ta.wikipedia:ராம்குமார்_(இயக்குநர்)": {
+  "qid": "Q60736475",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q2526255"
+  ],
+  "checked": "2026-12-31"
+ },
+ "te.wikipedia:సాత్విక_వీరవల్లి": {
+  "qid": "Q141735891",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999"
+  ],
+  "checked": "2026-12-31"
+ }
+}

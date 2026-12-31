@@ -1,16 +1,6851 @@
 {
  "date": "2026-12-04",
- "fetchedAt": "2026-12-30T18:13:43.944Z",
- "lists": [],
- "failed": [
-  "wiki-in",
-  "wiki-hi",
-  "wiki-bn",
-  "wiki-ta",
-  "wiki-te",
-  "wiki-mr",
-  "wiki-gu",
-  "wiki-kn",
-  "wiki-ml"
+ "fetchedAt": "2026-12-31T15:20:38.729Z",
+ "lists": [
+  {
+   "list": "wiki-bn",
+   "rows": [
+    {
+     "key": "কুকি-চিন_ন্যাশনাল_ফ্রন্ট",
+     "value": 8290
+    },
+    {
+     "key": "মদন_মিত্র",
+     "value": 4196
+    },
+    {
+     "key": "নাথান_বম",
+     "value": 3061
+    },
+    {
+     "key": "এক্স_এক্স_এক্স_এক্স_(অ্যালবাম)",
+     "value": 786
+    },
+    {
+     "key": "শিশু_যৌনতা",
+     "value": 728
+    },
+    {
+     "key": "মিয়া_খলিফা",
+     "value": 689
+    },
+    {
+     "key": "শিশুদের_বাণিজ্যিক_যৌন_শোষণ",
+     "value": 679
+    },
+    {
+     "key": "পরীমনি",
+     "value": 588
+    },
+    {
+     "key": ".বিএফ",
+     "value": 512
+    },
+    {
+     "key": "রিজালুল_ফজর",
+     "value": 491
+    },
+    {
+     "key": "পশুকামিতা",
+     "value": 463
+    },
+    {
+     "key": "যৌনসঙ্গম",
+     "value": 454
+    },
+    {
+     "key": "বাংলাদেশ",
+     "value": 447
+    },
+    {
+     "key": "চ",
+     "value": 446
+    },
+    {
+     "key": "সৃজলা_গুহ",
+     "value": 413
+    },
+    {
+     "key": "বাংলা_ভাষা",
+     "value": 406
+    },
+    {
+     "key": "আ_খ_ম_হাসান",
+     "value": 388
+    },
+    {
+     "key": "রবীন্দ্রনাথ_ঠাকুর",
+     "value": 356
+    },
+    {
+     "key": "পার্বত্য_চট্টগ্রাম_শান্তি_চুক্তি",
+     "value": 351
+    },
+    {
+     "key": "কুকি",
+     "value": 327
+    },
+    {
+     "key": "তারেক_রহমান",
+     "value": 320
+    },
+    {
+     "key": "সন্তু_লারমা",
+     "value": 319
+    },
+    {
+     "key": "৪_ডিসেম্বর",
+     "value": 317
+    },
+    {
+     "key": "বুলু_ফিল্ম",
+     "value": 310
+    },
+    {
+     "key": "সানি_লিওন",
+     "value": 307
+    },
+    {
+     "key": "জিয়াউর_রহমান",
+     "value": 305
+    },
+    {
+     "key": "ওয়ারেন_বাফেট",
+     "value": 303
+    },
+    {
+     "key": "ফ্যামিলি_কার্ড",
+     "value": 292
+    },
+    {
+     "key": "ফেসবুক",
+     "value": 286
+    },
+    {
+     "key": "জনি_সিন্স",
+     "value": 282
+    },
+    {
+     "key": "পায়ুসঙ্গম",
+     "value": 279
+    },
+    {
+     "key": "কারেন_ন্যাশনাল_লিবারেশন_আর্মি",
+     "value": 275
+    },
+    {
+     "key": "প্রিয়া_সরোজ",
+     "value": 274
+    },
+    {
+     "key": "কাজী_নজরুল_ইসলাম",
+     "value": 273
+    },
+    {
+     "key": "ক্ষুদিরাম_বসু",
+     "value": 272
+    },
+    {
+     "key": "বাংলাদেশের_পদমর্যাদা_ক্রম",
+     "value": 269
+    },
+    {
+     "key": "আওরাত_(শব্দ)",
+     "value": 268
+    },
+    {
+     "key": "আতাউল্লাহ_আবু_আম্মার_জুনুনি",
+     "value": 259
+    },
+    {
+     "key": "ইন্না_লিল্লাহি_ওয়া_ইন্না_ইলাইহি_রাজিউন",
+     "value": 256
+    },
+    {
+     "key": "বাংলাদেশ_সেনাবাহিনী",
+     "value": 252
+    },
+    {
+     "key": "পুরুষে_পুরুষে_যৌনতা",
+     "value": 245
+    },
+    {
+     "key": "৫_ডিসেম্বর",
+     "value": 237
+    },
+    {
+     "key": "শেখ_হাসিনা",
+     "value": 233
+    },
+    {
+     "key": "এমিল_জোলা",
+     "value": 230
+    },
+    {
+     "key": "কিশোরগঞ্জ-৩",
+     "value": 229
+    },
+    {
+     "key": "মানবেন্দ্র_নারায়ণ_লারমা",
+     "value": 226
+    },
+    {
+     "key": "চিন_রাজ্য",
+     "value": 225
+    },
+    {
+     "key": "অভিজিৎ_গঙ্গোপাধ্যায়",
+     "value": 225
+    },
+    {
+     "key": "উইকিপিডিয়া",
+     "value": 221
+    },
+    {
+     "key": "ঈশ্বরচন্দ্র_বিদ্যাসাগর",
+     "value": 217
+    },
+    {
+     "key": "যোনি",
+     "value": 217
+    },
+    {
+     "key": "জামায়াতুল_আনসার_ফিল_হিন্দ_আল-শারক্বিয়া",
+     "value": 217
+    },
+    {
+     "key": "খালেদা_জিয়া",
+     "value": 216
+    },
+    {
+     "key": "হাফিজ_উদ্দিন_আহমদ",
+     "value": 215
+    },
+    {
+     "key": "আসসালামু_আলাইকুম",
+     "value": 214
+    },
+    {
+     "key": "বাংলাদেশ_আনসার_ও_গ্রাম_প্রতিরক্ষা_বাহিনী",
+     "value": 211
+    },
+    {
+     "key": "বামাখ্যাপা",
+     "value": 207
+    },
+    {
+     "key": "পার্বত্য_চট্টগ্রাম_জনসংহতি_সমিতি",
+     "value": 206
+    },
+    {
+     "key": "হস্তমৈথুন",
+     "value": 202
+    },
+    {
+     "key": "বম",
+     "value": 201
+    },
+    {
+     "key": "পর্নোগ্রাফি",
+     "value": 193
+    },
+    {
+     "key": "বাংলা_বাগধারার_তালিকা",
+     "value": 192
+    },
+    {
+     "key": "শীর্ষে_নারী_(যৌনাসন)",
+     "value": 190
+    },
+    {
+     "key": "বাংলাদেশের_স্বাধীনতা_যুদ্ধ",
+     "value": 186
+    },
+    {
+     "key": "জামায়াতুল_আনসার_ফিল_হিন্দাল_শারক্বীয়া",
+     "value": 183
+    },
+    {
+     "key": "ইউনাইটেড_পিপলস_ডেমোক্রেটিক_ফ্রন্ট",
+     "value": 183
+    },
+    {
+     "key": "বর্ডার_গার্ড_বাংলাদেশ",
+     "value": 178
+    },
+    {
+     "key": "বান্দরবান_জেলা",
+     "value": 178
+    },
+    {
+     "key": "বাংলাদেশ_জাতীয়তাবাদী_দল",
+     "value": 172
+    },
+    {
+     "key": "মোহাম্মদ_আশরাফুজ্জামান_সিদ্দিকী",
+     "value": 169
+    },
+    {
+     "key": "ডগি_স্টাইল",
+     "value": 162
+    },
+    {
+     "key": "মিমি_চক্রবর্তী",
+     "value": 160
+    },
+    {
+     "key": "পর্নোগ্রাফিক_চলচ্চিত্র",
+     "value": 159
+    },
+    {
+     "key": "স্বামী_বিবেকানন্দ",
+     "value": 156
+    },
+    {
+     "key": "প্রেমানন্দ_জী_মহারাজ",
+     "value": 154
+    },
+    {
+     "key": "বাংলাদেশ_আওয়ামী_লীগ",
+     "value": 151
+    },
+    {
+     "key": "যৌনাসন",
+     "value": 150
+    },
+    {
+     "key": "পাকিস্তান_জিন্দাবাদ_(গান)",
+     "value": 149
+    },
+    {
+     "key": "মিয়ানমার",
+     "value": 144
+    },
+    {
+     "key": "ওয়ালাইকুমুস-সালাম",
+     "value": 142
+    },
+    {
+     "key": "লিঙ্গ_উত্থান_ত্রুটি",
+     "value": 140
+    },
+    {
+     "key": "শেখ_মুজিবুর_রহমান",
+     "value": 139
+    },
+    {
+     "key": "মাতা_অমৃতানন্দময়ী",
+     "value": 139
+    },
+    {
+     "key": "আফিয়া_সিদ্দিকী",
+     "value": 138
+    },
+    {
+     "key": "শিশ্ন-মুখমৈথুন",
+     "value": 136
+    },
+    {
+     "key": "বাংলাদেশ_ক্ষুদ্র_ও_কুটির_শিল্প_কর্পোরেশন",
+     "value": 135
+    },
+    {
+     "key": "সাধক_বামাক্ষ্যাপা",
+     "value": 135
+    },
+    {
+     "key": "বাংলা_প্রবাদ-প্রবচনের_তালিকা",
+     "value": 134
+    },
+    {
+     "key": "বজলুল_হুদা",
+     "value": 131
+    },
+    {
+     "key": "লুসি_হকিং",
+     "value": 131
+    },
+    {
+     "key": "মেহজাবীন_চৌধুরী",
+     "value": 130
+    },
+    {
+     "key": "সৌরভ_দাস",
+     "value": 128
+    },
+    {
+     "key": "ভারত",
+     "value": 128
+    },
+    {
+     "key": "পার্বত্য_চট্টগ্রাম_সংঘাত",
+     "value": 127
+    },
+    {
+     "key": "আমির_হামজা_(মুফতি)",
+     "value": 127
+    },
+    {
+     "key": "রে_লিল_ব্ল্যাক",
+     "value": 127
+    },
+    {
+     "key": "অনাভেদী_যৌনক্রিয়া",
+     "value": 126
+    },
+    {
+     "key": "শরৎচন্দ্র_চট্টোপাধ্যায়",
+     "value": 125
+    },
+    {
+     "key": "মির্জা_ফখরুল_ইসলাম_আলমগীর",
+     "value": 125
+    },
+    {
+     "key": "আনন্দবাজার_পত্রিকা",
+     "value": 125
+    },
+    {
+     "key": "ইন্দ্র_(দেবতা)",
+     "value": 125
+    },
+    {
+     "key": "শিশু_যৌনবৃত্তি",
+     "value": 124
+    },
+    {
+     "key": "রিতো_রিবা",
+     "value": 123
+    },
+    {
+     "key": "জিতু_কমল",
+     "value": 122
+    },
+    {
+     "key": "বিগ_বস_বাংলা",
+     "value": 122
+    },
+    {
+     "key": "নিম_করোলি_বাবা",
+     "value": 121
+    },
+    {
+     "key": "হুমায়ুন_কবির_(সিলেটের_রাজনীতিবিদ)",
+     "value": 121
+    },
+    {
+     "key": "এমপক্স",
+     "value": 120
+    },
+    {
+     "key": "সাদিয়া_জাহান_প্রভা",
+     "value": 119
+    },
+    {
+     "key": "মানব_শিশ্ন",
+     "value": 118
+    },
+    {
+     "key": "জাতীয়_নিরাপত্তা_গোয়েন্দা",
+     "value": 118
+    },
+    {
+     "key": "কিশোরগঞ্জ-৪",
+     "value": 116
+    },
+    {
+     "key": "বেগম_রোকেয়া",
+     "value": 115
+    },
+    {
+     "key": "হোসেন_শহীদ_সোহ্‌রাওয়ার্দী",
+     "value": 113
+    },
+    {
+     "key": "জীবনানন্দ_দাশ",
+     "value": 113
+    },
+    {
+     "key": "শ্যামাপ্রসাদ_মুখোপাধ্যায়",
+     "value": 112
+    },
+    {
+     "key": "ওসমান_হাদি",
+     "value": 112
+    },
+    {
+     "key": "মাহী_বিজ",
+     "value": 111
+    },
+    {
+     "key": "কাচিন_রাজ্য",
+     "value": 109
+    },
+    {
+     "key": "চর্যাপদ",
+     "value": 108
+    },
+    {
+     "key": "মমতা_বন্দ্যোপাধ্যায়",
+     "value": 107
+    },
+    {
+     "key": "বন্দে_মাতরম্‌",
+     "value": 107
+    },
+    {
+     "key": "মিশনারি_আসন",
+     "value": 107
+    },
+    {
+     "key": "মুহাম্মাদ",
+     "value": 106
+    },
+    {
+     "key": "সত্যজিৎ_রায়",
+     "value": 106
+    },
+    {
+     "key": "ওয়াকার-উজ-জামান",
+     "value": 105
+    },
+    {
+     "key": "মুশফিক_আর_ফারহান",
+     "value": 105
+    },
+    {
+     "key": "মাছরাঙ্গা",
+     "value": 104
+    },
+    {
+     "key": "বাংলাদেশ_সেনাবাহিনীর_কর্মরত_জেনারেলদের_তালিকা",
+     "value": 104
+    },
+    {
+     "key": "পার্বত্য_চট্টগ্রাম",
+     "value": 104
+    },
+    {
+     "key": "পশ্চিমবঙ্গ",
+     "value": 103
+    },
+    {
+     "key": "টপ,_বটম_ও_ভার্সেটাইল",
+     "value": 103
+    },
+    {
+     "key": "সাদনিমা_বিনতে_নোমান",
+     "value": 103
+    },
+    {
+     "key": "আহমেদ_আকবর_সোবহান",
+     "value": 102
+    },
+    {
+     "key": "চামচ_যৌনাসন",
+     "value": 102
+    },
+    {
+     "key": "ওসমান_ফারুক",
+     "value": 102
+    },
+    {
+     "key": "সায়েম_সোবাহান_আনভীর",
+     "value": 101
+    },
+    {
+     "key": "তাজিংডং",
+     "value": 100
+    },
+    {
+     "key": "বাংলাদেশ_পুলিশ",
+     "value": 100
+    },
+    {
+     "key": "মাতৃভূমি:_মে_ওয়ার_রেস্ট_ইন_পিস",
+     "value": 99
+    },
+    {
+     "key": "মনামী_ঘোষ",
+     "value": 98
+    },
+    {
+     "key": "জোনাথন_ট্রট",
+     "value": 98
+    },
+    {
+     "key": "সুভাষচন্দ্র_বসু",
+     "value": 97
+    },
+    {
+     "key": "মিজানুর_রহমান_আজহারী",
+     "value": 97
+    },
+    {
+     "key": "পূর্ণিমা_(অভিনেত্রী)",
+     "value": 97
+    },
+    {
+     "key": "বাংলাদেশ_সুপ্রীম_কোর্ট",
+     "value": 96
+    },
+    {
+     "key": "মরিশাস",
+     "value": 96
+    },
+    {
+     "key": "পার্সিমন",
+     "value": 95
+    },
+    {
+     "key": "শান্তি_বাহিনী",
+     "value": 94
+    },
+    {
+     "key": "ভারতের_সংবিধান",
+     "value": 93
+    }
+   ]
+  },
+  {
+   "list": "wiki-gu",
+   "rows": [
+    {
+     "key": "ગુજરાતી_ભાષા",
+     "value": 111
+    },
+    {
+     "key": "મિઆ_ખલીફા",
+     "value": 104
+    },
+    {
+     "key": "વંદે_માતરમ્",
+     "value": 103
+    },
+    {
+     "key": "જનમટીપ",
+     "value": 90
+    },
+    {
+     "key": "સ્નેહલતા",
+     "value": 86
+    },
+    {
+     "key": "ગુજરાતના_જિલ્લાઓ",
+     "value": 82
+    },
+    {
+     "key": "રાશિ",
+     "value": 74
+    },
+    {
+     "key": "ભારતનું_બંધારણ",
+     "value": 72
+    },
+    {
+     "key": "ગુજરાત",
+     "value": 64
+    },
+    {
+     "key": "ભારતનાં_રાજ્યો_અને_કેન્દ્રશાસિત_પ્રદેશો",
+     "value": 63
+    },
+    {
+     "key": "મટકું_(જુગાર)",
+     "value": 63
+    },
+    {
+     "key": "ગુજરાતી_અંક",
+     "value": 58
+    },
+    {
+     "key": "વોરન_બફેટ",
+     "value": 56
+    },
+    {
+     "key": "શ્રીમદ્_ભગવદ્_ગીતા",
+     "value": 55
+    },
+    {
+     "key": "મહાત્મા_ગાંધી",
+     "value": 51
+    },
+    {
+     "key": "ડિસેમ્બર_૪",
+     "value": 48
+    },
+    {
+     "key": "ઉત્પતિ_એકાદશી",
+     "value": 46
+    },
+    {
+     "key": "ગુજરાતી_સાહિત્યકારોની_યાદી",
+     "value": 42
+    },
+    {
+     "key": "ભારત",
+     "value": 39
+    },
+    {
+     "key": "નરસિંહ_મહેતા",
+     "value": 38
+    },
+    {
+     "key": "૨૦૨૬ની_ગુજરાતી_ફિલ્મોની_યાદી",
+     "value": 37
+    },
+    {
+     "key": "રામદેવપીર",
+     "value": 35
+    },
+    {
+     "key": "વલ્લભભાઈ_પટેલ",
+     "value": 33
+    },
+    {
+     "key": "બજરંગદાસબાપા",
+     "value": 31
+    },
+    {
+     "key": "ઝવેરચંદ_મેઘાણી",
+     "value": 30
+    },
+    {
+     "key": "તાત્યો_ભીલ",
+     "value": 30
+    },
+    {
+     "key": "એકાદશી_વ્રત",
+     "value": 29
+    },
+    {
+     "key": "ડેડીયાપાડા_તાલુકો",
+     "value": 28
+    },
+    {
+     "key": "મહાભારત",
+     "value": 28
+    },
+    {
+     "key": "સ્વામી_વિવેકાનંદ",
+     "value": 27
+    },
+    {
+     "key": "ધનરાજ_નથવાણી",
+     "value": 26
+    },
+    {
+     "key": "ગુજરાત_વિધાનસભા",
+     "value": 26
+    },
+    {
+     "key": "મેકણ_દાદા",
+     "value": 24
+    },
+    {
+     "key": "સ્વામિનારાયણ",
+     "value": 24
+    },
+    {
+     "key": "ઈશ્વર_પેટલીકર",
+     "value": 24
+    },
+    {
+     "key": "આદિવાસી",
+     "value": 24
+    },
+    {
+     "key": "બાબાસાહેબ_આંબેડકર",
+     "value": 23
+    },
+    {
+     "key": "અમદાવાદ",
+     "value": 23
+    },
+    {
+     "key": "ઇન્સ્ટાગ્રામ",
+     "value": 22
+    },
+    {
+     "key": "હનુમાન_મંદિર,_સાળંગપુર",
+     "value": 22
+    },
+    {
+     "key": "ગ્રામ_પંચાયત",
+     "value": 22
+    },
+    {
+     "key": "સોમનાથ",
+     "value": 22
+    },
+    {
+     "key": "મીરાંબાઈ",
+     "value": 22
+    },
+    {
+     "key": "ભારતનો_ઇતિહાસ",
+     "value": 22
+    },
+    {
+     "key": "ડિસેમ્બર_૫",
+     "value": 21
+    },
+    {
+     "key": "ભગત_સિંહ",
+     "value": 21
+    },
+    {
+     "key": "ખોડિયાર",
+     "value": 20
+    },
+    {
+     "key": "રાણી_લક્ષ્મીબાઈ",
+     "value": 20
+    },
+    {
+     "key": "પૃથ્વી",
+     "value": 20
+    },
+    {
+     "key": "ગુજરાતનો_ઇતિહાસ",
+     "value": 20
+    },
+    {
+     "key": "સુરત",
+     "value": 19
+    },
+    {
+     "key": "સિંધુ_ખીણની_સંસ્કૃતિ",
+     "value": 19
+    },
+    {
+     "key": "દ્વારકાધીશ_મંદિર",
+     "value": 19
+    },
+    {
+     "key": "ગિરનાર",
+     "value": 19
+    },
+    {
+     "key": "ઉમાશંકર_જોશી",
+     "value": 18
+    },
+    {
+     "key": "કામસૂત્ર",
+     "value": 18
+    },
+    {
+     "key": "ગુજરાતના_મુખ્યમંત્રીઓ",
+     "value": 18
+    },
+    {
+     "key": "ગુજરાતના_રાજ્યપાલો",
+     "value": 18
+    },
+    {
+     "key": "હર્ષ_સંઘવી",
+     "value": 17
+    },
+    {
+     "key": "દ્વારકા",
+     "value": 17
+    },
+    {
+     "key": "સૂર્યમંદિર,_મોઢેરા",
+     "value": 17
+    },
+    {
+     "key": "રામાયણ",
+     "value": 17
+    },
+    {
+     "key": "કલમ_૩૭૦",
+     "value": 17
+    },
+    {
+     "key": "કૃષ્ણ",
+     "value": 16
+    },
+    {
+     "key": "લાલો_–_કૃષ્ણ_સદા_સહાયતે",
+     "value": 16
+    },
+    {
+     "key": "કાલિદાસ",
+     "value": 16
+    },
+    {
+     "key": "નરેન્દ્ર_મોદી",
+     "value": 16
+    },
+    {
+     "key": "મકર_રાશિ",
+     "value": 16
+    },
+    {
+     "key": "દિલ્હી",
+     "value": 15
+    },
+    {
+     "key": "ગોપાળાનંદ_સ્વામી",
+     "value": 15
+    },
+    {
+     "key": "શિવાજી",
+     "value": 15
+    },
+    {
+     "key": "સ્ટેચ્યુ_ઓફ_યુનિટી",
+     "value": 15
+    },
+    {
+     "key": "નર્મદ",
+     "value": 15
+    },
+    {
+     "key": "માનવીની_ભવાઇ",
+     "value": 15
+    },
+    {
+     "key": "તક્ષશિલા",
+     "value": 14
+    },
+    {
+     "key": "પ્રથમ_વિશ્વ_યુદ્ધ",
+     "value": 14
+    },
+    {
+     "key": "વડોદરા",
+     "value": 14
+    },
+    {
+     "key": "કરણ_ઘેલો",
+     "value": 14
+    },
+    {
+     "key": "અંબાજી",
+     "value": 14
+    },
+    {
+     "key": "શામળાજીનો_મેળો",
+     "value": 14
+    },
+    {
+     "key": "ગરૂડેશ્વર_તાલુકો",
+     "value": 14
+    },
+    {
+     "key": "સોલંકી_વંશ",
+     "value": 14
+    },
+    {
+     "key": "ભારતીય_ચૂંટણી_પંચ",
+     "value": 14
+    },
+    {
+     "key": "રાણકી_વાવ",
+     "value": 14
+    },
+    {
+     "key": "ગુજરાતના_તાલુકાઓ",
+     "value": 14
+    },
+    {
+     "key": "ગુજરાતના_અભયારણ્યો_તથા_રાષ્ટ્રીય_ઉદ્યાનો",
+     "value": 13
+    },
+    {
+     "key": "જ્યોતિષવિદ્યા",
+     "value": 13
+    },
+    {
+     "key": "ધોળાવીરા",
+     "value": 13
+    },
+    {
+     "key": "બીજું_વિશ્વ_યુદ્ધ",
+     "value": 13
+    },
+    {
+     "key": "રામેશ્વરમ",
+     "value": 13
+    },
+    {
+     "key": "રિચાર્ડ_સિમોન્સ",
+     "value": 13
+    },
+    {
+     "key": "હમીરજી_ગોહિલ",
+     "value": 13
+    },
+    {
+     "key": "જમણા_પાદર_(તા._કાંકરેજ)",
+     "value": 13
+    },
+    {
+     "key": "ભારતીય_સંસદ",
+     "value": 13
+    },
+    {
+     "key": "વાઘેલા_વંશ",
+     "value": 13
+    },
+    {
+     "key": "કુકરમુંડા_તાલુકો",
+     "value": 13
+    },
+    {
+     "key": "દાંડી_સત્યાગ્રહ",
+     "value": 12
+    },
+    {
+     "key": "હસ્તમૈથુન",
+     "value": 12
+    },
+    {
+     "key": "મુંબઈ_શેર_બજાર",
+     "value": 12
+    },
+    {
+     "key": "ગુજરાતની_નદીઓની_યાદી",
+     "value": 12
+    },
+    {
+     "key": "શામળાજી",
+     "value": 12
+    },
+    {
+     "key": "કુદરતી_આફતો",
+     "value": 12
+    },
+    {
+     "key": "સુભાષચંદ્ર_બોઝ",
+     "value": 12
+    },
+    {
+     "key": "વલ્લભી_વિશ્વવિદ્યાલય",
+     "value": 12
+    },
+    {
+     "key": "ઋગ્વેદ",
+     "value": 12
+    },
+    {
+     "key": "રણજિતરામ_સુવર્ણચંદ્રક",
+     "value": 12
+    },
+    {
+     "key": "ગુજરાતના_શક્તિપીઠો",
+     "value": 12
+    },
+    {
+     "key": "માતાનો_મઢ_(તા._લખપત)",
+     "value": 12
+    },
+    {
+     "key": "રામ",
+     "value": 12
+    },
+    {
+     "key": "સૂર્યમંડળ",
+     "value": 12
+    },
+    {
+     "key": "ભાવનગર",
+     "value": 12
+    },
+    {
+     "key": "અડાલજની_વાવ",
+     "value": 11
+    },
+    {
+     "key": "બીએસઈ_સેન્સેક્સ",
+     "value": 11
+    },
+    {
+     "key": "હળવદ_તાલુકો",
+     "value": 11
+    },
+    {
+     "key": "થોરીયા_(તા.મહુવા)",
+     "value": 11
+    },
+    {
+     "key": "પાવાગઢ",
+     "value": 11
+    },
+    {
+     "key": "જુનાગઢ",
+     "value": 11
+    },
+    {
+     "key": "કચ્છ_જિલ્લો",
+     "value": 11
+    },
+    {
+     "key": "ઘટોત્કચ",
+     "value": 11
+    },
+    {
+     "key": "મહારાષ્ટ્ર",
+     "value": 11
+    },
+    {
+     "key": "ભારતનાં_વિશ્વ_ધરોહર_સ્થળો",
+     "value": 11
+    },
+    {
+     "key": "અરવલ્લી_જિલ્લો",
+     "value": 11
+    },
+    {
+     "key": "ગીર_રાષ્ટ્રીય_ઉદ્યાન_અને_અભયારણ્ય",
+     "value": 10
+    },
+    {
+     "key": "માઉન્ટ_એવરેસ્ટ",
+     "value": 10
+    },
+    {
+     "key": "બનાસકાંઠા_જિલ્લો",
+     "value": 10
+    },
+    {
+     "key": "ગૂગલ",
+     "value": 10
+    },
+    {
+     "key": "મૈત્રકકાળ",
+     "value": 10
+    },
+    {
+     "key": "રવિન્દ્રનાથ_ટાગોર",
+     "value": 10
+    },
+    {
+     "key": "ગુજરાતી_વિશ્વકોશ",
+     "value": 10
+    },
+    {
+     "key": "મેડમ_કામા",
+     "value": 10
+    },
+    {
+     "key": "હનુમાન_ચાલીસા",
+     "value": 10
+    },
+    {
+     "key": "અસ્તેય",
+     "value": 10
+    },
+    {
+     "key": "મિથુન_રાશિ",
+     "value": 10
+    },
+    {
+     "key": "ઓશો",
+     "value": 10
+    },
+    {
+     "key": "વારલી_ચિત્રકળા",
+     "value": 10
+    },
+    {
+     "key": "૨૦૦૧_ગુજરાત_ધરતીકંપ",
+     "value": 10
+    },
+    {
+     "key": "ગૌતમ_બુદ્ધ",
+     "value": 10
+    },
+    {
+     "key": "ગણદેવી_તાલુકો",
+     "value": 10
+    },
+    {
+     "key": "જવાહરલાલ_નેહરુ",
+     "value": 9
+    },
+    {
+     "key": "નારાયણ_સ્વામી_(ભજનીક)",
+     "value": 9
+    },
+    {
+     "key": "પાંડુરંગ_શાસ્ત્રી_આઠવલે",
+     "value": 9
+    },
+    {
+     "key": "ભારતના_વડાપ્રધાન",
+     "value": 9
+    },
+    {
+     "key": "જન_ગણ_મન",
+     "value": 9
+    },
+    {
+     "key": "પૂજ્ય_શ્રી_મોટા",
+     "value": 9
+    },
+    {
+     "key": "કુંભ_રાશિ",
+     "value": 9
+    },
+    {
+     "key": "સુરેશ_જોષી",
+     "value": 9
+    },
+    {
+     "key": "જ્યોતિર્લિંગ",
+     "value": 9
+    },
+    {
+     "key": "ઈસબગુલ",
+     "value": 9
+    },
+    {
+     "key": "નર્મદા_નદી",
+     "value": 9
+    },
+    {
+     "key": "ગુજરાત_રાજ્ય_માર્ગ_વાહનવ્યવહાર_નિગમ",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "list": "wiki-hi",
+   "rows": [
+    {
+     "key": "ब्लू_मूवी",
+     "value": 6887
+    },
+    {
+     "key": "रिंकू_सिंह_(क्रिकेटर)",
+     "value": 4257
+    },
+    {
+     "key": "रामायण_(2026_फिल्म)",
+     "value": 3334
+    },
+    {
+     "key": "ब्लू_(2009_फ़िल्म)",
+     "value": 3130
+    },
+    {
+     "key": "भारत_में_2027_के_चुनाव",
+     "value": 2227
+    },
+    {
+     "key": "अमरिन्दर_सिंह",
+     "value": 1947
+    },
+    {
+     "key": "मातृभूमि_(फ़िल्म)",
+     "value": 1865
+    },
+    {
+     "key": "इंस्टाग्राम",
+     "value": 1725
+    },
+    {
+     "key": "टंट्या_भील",
+     "value": 1560
+    },
+    {
+     "key": "प्रेमानंद_महाराज",
+     "value": 1548
+    },
+    {
+     "key": "घोड़ा",
+     "value": 1522
+    },
+    {
+     "key": "हनुमान_चालीसा",
+     "value": 1381
+    },
+    {
+     "key": "दिव्या_मित्तल",
+     "value": 1235
+    },
+    {
+     "key": "नीम_करौली_बाबा",
+     "value": 1201
+    },
+    {
+     "key": "मिया_खलीफ़ा",
+     "value": 1200
+    },
+    {
+     "key": "कुत्ता",
+     "value": 1145
+    },
+    {
+     "key": "गुनाहों_का_देवता",
+     "value": 1124
+    },
+    {
+     "key": "भारत_का_संविधान",
+     "value": 1027
+    },
+    {
+     "key": "जॉनी_सिन्स",
+     "value": 956
+    },
+    {
+     "key": "यौन_आसनों_की_सूची",
+     "value": 890
+    },
+    {
+     "key": "खाटूश्यामजी",
+     "value": 883
+    },
+    {
+     "key": "माही_विज",
+     "value": 876
+    },
+    {
+     "key": "डॉगी_स्टाइल",
+     "value": 855
+    },
+    {
+     "key": "आत्महत्या_के_तरीके",
+     "value": 831
+    },
+    {
+     "key": "राज्य_सभा",
+     "value": 826
+    },
+    {
+     "key": "लोक_सभा",
+     "value": 820
+    },
+    {
+     "key": "तुफानी_सरोज",
+     "value": 819
+    },
+    {
+     "key": "भोपाल_गैस_काण्ड",
+     "value": 814
+    },
+    {
+     "key": "हिन्दी",
+     "value": 797
+    },
+    {
+     "key": "वाट्सऐप",
+     "value": 771
+    },
+    {
+     "key": "दूरदर्शन_(चैनल)",
+     "value": 753
+    },
+    {
+     "key": "भीमराव_आम्बेडकर",
+     "value": 743
+    },
+    {
+     "key": "ये_प्रेम_मोल_लिया",
+     "value": 721
+    },
+    {
+     "key": "उत्पन्ना_एकादशी",
+     "value": 711
+    },
+    {
+     "key": "सुहाग_रात",
+     "value": 679
+    },
+    {
+     "key": "भारत",
+     "value": 670
+    },
+    {
+     "key": "भारत_निर्वाचन_आयोग",
+     "value": 658
+    },
+    {
+     "key": "जय_भानुशाली",
+     "value": 658
+    },
+    {
+     "key": "भारत_के_राज्य_तथा_केन्द्र-शासित_प्रदेश",
+     "value": 652
+    },
+    {
+     "key": "वॉरेन_बफे",
+     "value": 634
+    },
+    {
+     "key": "सपना_चौधरी",
+     "value": 614
+    },
+    {
+     "key": "भारत_के_राष्ट्रपति",
+     "value": 560
+    },
+    {
+     "key": "महात्मा_गांधी",
+     "value": 542
+    },
+    {
+     "key": "तमन्ना_भाटिया",
+     "value": 525
+    },
+    {
+     "key": "मनुस्मृति",
+     "value": 525
+    },
+    {
+     "key": "ओशो",
+     "value": 517
+    },
+    {
+     "key": "चोर_निकल_के_भागा",
+     "value": 513
+    },
+    {
+     "key": "मतदाता_पहचान_पत्र",
+     "value": 505
+    },
+    {
+     "key": "योनि",
+     "value": 492
+    },
+    {
+     "key": "मल्लिकार्जुन_खरगे",
+     "value": 475
+    },
+    {
+     "key": "श्रीरामरक्षास्तोत्रम्",
+     "value": 474
+    },
+    {
+     "key": "भारतीय_नौसेना_दिवस",
+     "value": 467
+    },
+    {
+     "key": "सम्भोग",
+     "value": 464
+    },
+    {
+     "key": "आदर्श_चुनाव_आचार_संहिता",
+     "value": 455
+    },
+    {
+     "key": "कैटरीना_कैफ़",
+     "value": 447
+    },
+    {
+     "key": "भारत_के_प्रधान_मंत्रियों_की_सूची",
+     "value": 438
+    },
+    {
+     "key": "प्रधानमंत्री_आवास_योजना",
+     "value": 433
+    },
+    {
+     "key": "भारतीय_संसद",
+     "value": 424
+    },
+    {
+     "key": "हनुमान_अंश",
+     "value": 411
+    },
+    {
+     "key": "तुलसीदास",
+     "value": 410
+    },
+    {
+     "key": "रानी_लक्ष्मीबाई",
+     "value": 403
+    },
+    {
+     "key": "हस्तमैथुन",
+     "value": 396
+    },
+    {
+     "key": "2026_की_हिंदी_फिल्मों_की_सूची",
+     "value": 394
+    },
+    {
+     "key": "गौतम_बुद्ध",
+     "value": 385
+    },
+    {
+     "key": "प्रिया_सरोज",
+     "value": 374
+    },
+    {
+     "key": "विठाबाई_भाऊ_मंग_नारायणगावणकर",
+     "value": 374
+    },
+    {
+     "key": "चन्द्रशेखर_आजाद_(राजनीतिज्ञ)",
+     "value": 370
+    },
+    {
+     "key": "राजस्थान",
+     "value": 365
+    },
+    {
+     "key": "विधान_सभा",
+     "value": 359
+    },
+    {
+     "key": "उत्तर_प्रदेश",
+     "value": 358
+    },
+    {
+     "key": "महापरिनिर्वाण_दिवस",
+     "value": 342
+    },
+    {
+     "key": "बिहार",
+     "value": 339
+    },
+    {
+     "key": "रामायण",
+     "value": 336
+    },
+    {
+     "key": "सांवरिया_जी_मंदिर",
+     "value": 324
+    },
+    {
+     "key": "महुआ_मोइत्र",
+     "value": 324
+    },
+    {
+     "key": "पंचायत_(टीवी_सीरीज)",
+     "value": 321
+    },
+    {
+     "key": "शिव_के_108_नाम",
+     "value": 321
+    },
+    {
+     "key": "भारतीय_राष्ट्रीय_कांग्रेस",
+     "value": 310
+    },
+    {
+     "key": "कबीर",
+     "value": 309
+    },
+    {
+     "key": "रेड_लाइट_एरिया",
+     "value": 304
+    },
+    {
+     "key": "महाराणा_प्रताप",
+     "value": 298
+    },
+    {
+     "key": "डैनी_डेनियल्स",
+     "value": 295
+    },
+    {
+     "key": "कामसूत्र",
+     "value": 293
+    },
+    {
+     "key": "तिरुपति_वेंकटेश्वर_मन्दिर",
+     "value": 293
+    },
+    {
+     "key": "राजेन्द्र_प्रसाद",
+     "value": 292
+    },
+    {
+     "key": "बिहार_के_जिले",
+     "value": 287
+    },
+    {
+     "key": "प्रेमचंद",
+     "value": 286
+    },
+    {
+     "key": "जयशंकर_प्रसाद",
+     "value": 282
+    },
+    {
+     "key": "सिंधु_घाटी_सभ्यता",
+     "value": 280
+    },
+    {
+     "key": "हिन्दी_की_गिनती",
+     "value": 280
+    },
+    {
+     "key": "ए॰_पी॰_जे॰_अब्दुल_कलाम",
+     "value": 279
+    },
+    {
+     "key": "स्वामी_विवेकानन्द",
+     "value": 279
+    },
+    {
+     "key": "राजस्थान_के_जिले",
+     "value": 275
+    },
+    {
+     "key": "यूट्यूब",
+     "value": 274
+    },
+    {
+     "key": "श्रीमद्भगवद्गीता",
+     "value": 273
+    },
+    {
+     "key": "लालू_प्रसाद_यादव",
+     "value": 272
+    },
+    {
+     "key": "बिहार_के_लोकसभा_निर्वाचन_क्षेत्र",
+     "value": 265
+    },
+    {
+     "key": "महाभारत",
+     "value": 262
+    },
+    {
+     "key": "रामपाल_(हरियाणा)",
+     "value": 262
+    },
+    {
+     "key": "अण्डमान_और_निकोबार_द्वीपसमूह",
+     "value": 259
+    },
+    {
+     "key": "जितेंद्र_कुमार",
+     "value": 253
+    },
+    {
+     "key": "उत्तर_प्रदेश_के_लोक_सभा_निर्वाचन_क्षेत्र",
+     "value": 252
+    },
+    {
+     "key": "श्रद्धा_कपूर",
+     "value": 251
+    },
+    {
+     "key": "भारतीय_संविधान_सभा",
+     "value": 251
+    },
+    {
+     "key": "रघुराज_प्रताप_सिंह",
+     "value": 250
+    },
+    {
+     "key": "राजस्थान_विधानसभा_चुनाव_2023",
+     "value": 247
+    },
+    {
+     "key": "मेरे_बाद_(1988_फ़िल्म)",
+     "value": 247
+    },
+    {
+     "key": "चित्रांगदा_सिंह",
+     "value": 247
+    },
+    {
+     "key": "डिम्पल_यादव",
+     "value": 245
+    },
+    {
+     "key": "भारतीय_राज्यों_के_वर्तमान_मुख्यमंत्रियों_की_सूची",
+     "value": 245
+    },
+    {
+     "key": "उत्तर_प्रदेश_के_मुख्यमंत्रियों_की_सूची",
+     "value": 245
+    },
+    {
+     "key": "धर्मवीर_भारती",
+     "value": 242
+    },
+    {
+     "key": "किरेन_रिजिजू",
+     "value": 242
+    },
+    {
+     "key": "हनुमान_बेनीवाल",
+     "value": 242
+    },
+    {
+     "key": "महिला_आरक्षण_विधेयक",
+     "value": 240
+    },
+    {
+     "key": "मुख्य_चुनाव_आयुक्त_(भारत)",
+     "value": 239
+    },
+    {
+     "key": "सानविका_(अभिनेत्री)",
+     "value": 238
+    },
+    {
+     "key": "गाँजे_का_पौधा",
+     "value": 237
+    },
+    {
+     "key": "बिहार_विधान_सभा",
+     "value": 235
+    },
+    {
+     "key": "वर्णमाला",
+     "value": 232
+    },
+    {
+     "key": "भारत_में_2026_के_चुनाव",
+     "value": 230
+    },
+    {
+     "key": "शारवरी_वाघ",
+     "value": 230
+    },
+    {
+     "key": "गंडिकोटा",
+     "value": 230
+    },
+    {
+     "key": "राम_मंदिर,_अयोध्या",
+     "value": 230
+    },
+    {
+     "key": "पासी",
+     "value": 230
+    },
+    {
+     "key": "गंडिकोट_(कडप)",
+     "value": 226
+    },
+    {
+     "key": "भारतीय_जनता_पार्टी",
+     "value": 225
+    },
+    {
+     "key": "अटल_बिहारी_वाजपेयी",
+     "value": 224
+    },
+    {
+     "key": "भारतीय_संविधान_के_संशोधनों_की_सूची",
+     "value": 224
+    },
+    {
+     "key": "वैभव_सूर्यवंशी",
+     "value": 219
+    },
+    {
+     "key": "जलियाँवाला_बाग_हत्याकांड",
+     "value": 218
+    },
+    {
+     "key": "राज्य_सभा_के_वर्तमान_सदस्यों_की_सूची",
+     "value": 216
+    },
+    {
+     "key": "मयूरभंज_जिला",
+     "value": 216
+    },
+    {
+     "key": "सी._जोसेफ_विजय",
+     "value": 215
+    },
+    {
+     "key": "शुक्र",
+     "value": 213
+    },
+    {
+     "key": "भगत_सिंह",
+     "value": 211
+    },
+    {
+     "key": "अमित_शाह",
+     "value": 210
+    },
+    {
+     "key": "क्षेत्रफल_के_अनुसार_देशों_की_सूची",
+     "value": 206
+    },
+    {
+     "key": "झारखण्ड",
+     "value": 206
+    },
+    {
+     "key": "राजा_राममोहन_राय",
+     "value": 205
+    },
+    {
+     "key": "मछलीशहर",
+     "value": 204
+    },
+    {
+     "key": "मुक्तक",
+     "value": 204
+    },
+    {
+     "key": "आम्रपाली_दुबे",
+     "value": 202
+    },
+    {
+     "key": "बिहार_के_मुख्यमंत्रियों_की_सूची",
+     "value": 202
+    },
+    {
+     "key": "विराट_कोहली",
+     "value": 202
+    },
+    {
+     "key": "कुलधरा",
+     "value": 200
+    },
+    {
+     "key": "राष्ट्रीय_जलमार्ग_1",
+     "value": 200
+    },
+    {
+     "key": "शुक्र_(ज्योतिष)",
+     "value": 200
+    },
+    {
+     "key": "एम॰_के॰_कनिमोझी",
+     "value": 200
+    },
+    {
+     "key": "विधानसभा_सदस्य_(भारत)",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "list": "wiki-in",
+   "rows": [
+    {
+     "key": "en.wikipedia:Maatrubhumi:_May_War_Rest_in_Peace",
+     "value": 113200
+    },
+    {
+     "key": "en.wikipedia:Ramayana_(2026_film)",
+     "value": 81700
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_Indian_films",
+     "value": 77300
+    },
+    {
+     "key": "en.wikipedia:Eetha",
+     "value": 69600
+    },
+    {
+     "key": "en.wikipedia:Priya_Saroj",
+     "value": 67700
+    },
+    {
+     "key": "en.wikipedia:Madan_Mitra",
+     "value": 64100
+    },
+    {
+     "key": "en.wikipedia:Scene_(2026_film)",
+     "value": 60100
+    },
+    {
+     "key": "en.wikipedia:.xxx",
+     "value": 43300
+    },
+    {
+     "key": "en.wikipedia:Amarinder_Singh",
+     "value": 38700
+    },
+    {
+     "key": "en.wikipedia:Ramayana:_Part_1",
+     "value": 37100
+    },
+    {
+     "key": "en.wikipedia:Mahhi_Vij",
+     "value": 32100
+    },
+    {
+     "key": "en.wikipedia:Vithabai_Bhau_Mang_Narayangaonkar",
+     "value": 29600
+    },
+    {
+     "key": "en.wikipedia:Panchayat_(TV_series)",
+     "value": 28700
+    },
+    {
+     "key": "en.wikipedia:Jay_Bhanushali",
+     "value": 28100
+    },
+    {
+     "key": "en.wikipedia:Rinku_Singh_(cricketer)",
+     "value": 26700
+    },
+    {
+     "key": "en.wikipedia:Warren_Buffett",
+     "value": 21200
+    },
+    {
+     "key": "en.wikipedia:Vrushakarma",
+     "value": 20600
+    },
+    {
+     "key": "en.wikipedia:XXXX_(beer)",
+     "value": 20600
+    },
+    {
+     "key": "en.wikipedia:Train_(2026_film)",
+     "value": 18600
+    },
+    {
+     "key": "en.wikipedia:Mookuthi_Amman_2",
+     "value": 18100
+    },
+    {
+     "key": "en.wikipedia:Tufani_Saroj",
+     "value": 17600
+    },
+    {
+     "key": "en.wikipedia:Matrubhoomi",
+     "value": 16700
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Hindi_TV_series)_season_20",
+     "value": 16500
+    },
+    {
+     "key": "en.wikipedia:List_of_Hindi_films_of_2026",
+     "value": 15600
+    },
+    {
+     "key": "en.wikipedia:Neem_Karoli_Baba",
+     "value": 15300
+    },
+    {
+     "key": "en.wikipedia:Gunmaaster_G9",
+     "value": 15000
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Tamil_TV_series)_season_10",
+     "value": 14500
+    },
+    {
+     "key": "en.wikipedia:Chitrangada_Singh",
+     "value": 12600
+    },
+    {
+     "key": "en.wikipedia:XXX_(2002_film)",
+     "value": 12600
+    },
+    {
+     "key": "en.wikipedia:Sharvari",
+     "value": 12500
+    },
+    {
+     "key": "en.wikipedia:Yeh_Prem_Mol_Liya",
+     "value": 12500
+    },
+    {
+     "key": "en.wikipedia:Avengers:_Doomsday",
+     "value": 12300
+    },
+    {
+     "key": "en.wikipedia:Naslen",
+     "value": 11900
+    },
+    {
+     "key": "en.wikipedia:Jitendra_Kumar",
+     "value": 11500
+    },
+    {
+     "key": "en.wikipedia:O.M:_Operation_Mole",
+     "value": 11300
+    },
+    {
+     "key": "en.wikipedia:Vedang_Raina",
+     "value": 11200
+    },
+    {
+     "key": "en.wikipedia:Cleopatra",
+     "value": 11200
+    },
+    {
+     "key": "en.wikipedia:Hanuman_Ansh",
+     "value": 11100
+    },
+    {
+     "key": "en.wikipedia:Nazriya_Nazim",
+     "value": 11100
+    },
+    {
+     "key": "en.wikipedia:Salman_Khan",
+     "value": 10500
+    },
+    {
+     "key": "en.wikipedia:Lakshya_(actor)",
+     "value": 10100
+    },
+    {
+     "key": "en.wikipedia:Alias_Rukmini",
+     "value": 10000
+    },
+    {
+     "key": "en.wikipedia:Rohit_Pawar",
+     "value": 10000
+    },
+    {
+     "key": "en.wikipedia:Jithu_Madhavan",
+     "value": 9500
+    },
+    {
+     "key": "en.wikipedia:Makkal_Kaavalan",
+     "value": 9100
+    },
+    {
+     "key": "en.wikipedia:YouTube",
+     "value": 9100
+    },
+    {
+     "key": "en.wikipedia:List_of_Tamil_films_of_2026",
+     "value": 9000
+    },
+    {
+     "key": "en.wikipedia:King_(2026_film)",
+     "value": 8800
+    },
+    {
+     "key": "en.wikipedia:Prashant_Tamang",
+     "value": 8800
+    },
+    {
+     "key": "en.wikipedia:Apoorva_Lakhia",
+     "value": 8800
+    },
+    {
+     "key": "en.wikipedia:JSW_MG_Motor_India",
+     "value": 8700
+    },
+    {
+     "key": "en.wikipedia:Mayan:_Chapter_1_–_Beyond_the_Shadows",
+     "value": 8600
+    },
+    {
+     "key": "en.wikipedia:Drishyam:_The_Conclusion",
+     "value": 8600
+    },
+    {
+     "key": "en.wikipedia:Duniya_Vijay",
+     "value": 8400
+    },
+    {
+     "key": "en.wikipedia:Jailer_2",
+     "value": 8300
+    },
+    {
+     "key": "en.wikipedia:Sex",
+     "value": 8300
+    },
+    {
+     "key": "en.wikipedia:Shraddha_Kapoor",
+     "value": 7900
+    },
+    {
+     "key": "en.wikipedia:Ansel_Adams",
+     "value": 7800
+    },
+    {
+     "key": "en.wikipedia:B._Santosh_Babu",
+     "value": 7600
+    },
+    {
+     "key": "en.wikipedia:Mangala_Bansode",
+     "value": 7600
+    },
+    {
+     "key": "en.wikipedia:XXX",
+     "value": 7500
+    },
+    {
+     "key": "en.wikipedia:Anoop_Bikram_Shahi",
+     "value": 7400
+    },
+    {
+     "key": "en.wikipedia:Salman_Khan_filmography",
+     "value": 7300
+    },
+    {
+     "key": "en.wikipedia:Lok_Sabha",
+     "value": 7200
+    },
+    {
+     "key": "en.wikipedia:JSW_Group",
+     "value": 7200
+    },
+    {
+     "key": "en.wikipedia:Aakasamlo_Oka_Tara",
+     "value": 7100
+    },
+    {
+     "key": "en.wikipedia:Aadarsha_Kutumbam_House_No:_47_-_AK47",
+     "value": 7100
+    },
+    {
+     "key": "en.wikipedia:Preneet_Kaur",
+     "value": 7000
+    },
+    {
+     "key": "en.wikipedia:Mallikarjun_Kharge",
+     "value": 6900
+    },
+    {
+     "key": "hi.wikipedia:ब्लू_मूवी",
+     "value": 6800
+    },
+    {
+     "key": "en.wikipedia:Jensen_Huang",
+     "value": 6600
+    },
+    {
+     "key": "en.wikipedia:Spider-Man:_Brand_New_Day",
+     "value": 6400
+    },
+    {
+     "key": "en.wikipedia:Mahua_Moitra",
+     "value": 6300
+    },
+    {
+     "key": "en.wikipedia:Sharad_Pawar",
+     "value": 6300
+    },
+    {
+     "key": "en.wikipedia:Jo_Bachay_Hain_Sang_Samait_Lo",
+     "value": 6300
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_Hindi_films",
+     "value": 6300
+    },
+    {
+     "key": "en.wikipedia:Constitution_(132nd_Amendment)_Bill,_2026",
+     "value": 6300
+    },
+    {
+     "key": "en.wikipedia:Raninder_Singh",
+     "value": 6000
+    },
+    {
+     "key": "en.wikipedia:List_of_Indian_films_of_2026",
+     "value": 5900
+    },
+    {
+     "key": "en.wikipedia:Summer_Holidays_(2026_film)",
+     "value": 5800
+    },
+    {
+     "key": "en.wikipedia:Michael_Caine",
+     "value": 5800
+    },
+    {
+     "key": "en.wikipedia:List_of_Marvel_Cinematic_Universe_films",
+     "value": 5800
+    },
+    {
+     "key": "en.wikipedia:Kanika_Mann",
+     "value": 5700
+    },
+    {
+     "key": "en.wikipedia:SpiceJet",
+     "value": 5700
+    },
+    {
+     "key": "en.wikipedia:Doordarshan",
+     "value": 5700
+    },
+    {
+     "key": "en.wikipedia:Aditi_Rao_Hydari",
+     "value": 5700
+    },
+    {
+     "key": "en.wikipedia:Suriya",
+     "value": 5600
+    },
+    {
+     "key": "en.wikipedia:Machhlishahr_Lok_Sabha_constituency",
+     "value": 5500
+    },
+    {
+     "key": "en.wikipedia:India",
+     "value": 5500
+    },
+    {
+     "key": "en.wikipedia:Manohar_Joshi",
+     "value": 5400
+    },
+    {
+     "key": "en.wikipedia:Akshara_Singh",
+     "value": 5400
+    },
+    {
+     "key": "en.wikipedia:Democratic_Trinamool_Congress",
+     "value": 5400
+    },
+    {
+     "key": "en.wikipedia:Mysskin",
+     "value": 5400
+    },
+    {
+     "key": "en.wikipedia:ChatGPT",
+     "value": 5400
+    },
+    {
+     "key": "en.wikipedia:Supriya_Sule",
+     "value": 5300
+    },
+    {
+     "key": "en.wikipedia:Sparsh_Shrivastava",
+     "value": 5300
+    },
+    {
+     "key": "en.wikipedia:Trinity_(2026_TV_series)",
+     "value": 5200
+    },
+    {
+     "key": "en.wikipedia:Woman_with_a_Horse",
+     "value": 5200
+    },
+    {
+     "key": "en.wikipedia:Blue_Film_(2025_film)",
+     "value": 5100
+    },
+    {
+     "key": "en.wikipedia:Hanuman_Chalisa",
+     "value": 5000
+    },
+    {
+     "key": "en.wikipedia:2027_Uttar_Pradesh_Legislative_Assembly_election",
+     "value": 5000
+    },
+    {
+     "key": "en.wikipedia:Dhurandhar:_The_Revenge",
+     "value": 4900
+    },
+    {
+     "key": "en.wikipedia:Laxman_Utekar",
+     "value": 4900
+    },
+    {
+     "key": "en.wikipedia:Haarsh_Limbachiyaa",
+     "value": 4900
+    },
+    {
+     "key": "en.wikipedia:Narendra_Modi",
+     "value": 4900
+    },
+    {
+     "key": "en.wikipedia:Raghubir_Yadav",
+     "value": 4700
+    },
+    {
+     "key": "en.wikipedia:Dar-e-Nijaat",
+     "value": 4700
+    },
+    {
+     "key": "en.wikipedia:2027_Punjab_Legislative_Assembly_election",
+     "value": 4600
+    },
+    {
+     "key": "en.wikipedia:XXX_(film_series)",
+     "value": 4600
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_Indian_films_in_overseas_markets",
+     "value": 4600
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Hindi_TV_series)_season_15",
+     "value": 4600
+    },
+    {
+     "key": "en.wikipedia:Kamal_Haasan",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:Artificial_intelligence",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:Pradhama_Drishtiya_Kuttakkar",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:Animal_sex",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:B._P._Saroj",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:Jyoti_Randhawa",
+     "value": 4500
+    },
+    {
+     "key": "en.wikipedia:Rajya_Sabha",
+     "value": 4400
+    },
+    {
+     "key": "en.wikipedia:Grand_Theft_Auto_VI",
+     "value": 4400
+    },
+    {
+     "key": "en.wikipedia:Fahadh_Faasil",
+     "value": 4400
+    },
+    {
+     "key": "en.wikipedia:Dog_sex",
+     "value": 4300
+    },
+    {
+     "key": "en.wikipedia:Sooraj_Barjatya",
+     "value": 4300
+    },
+    {
+     "key": "hi.wikipedia:रिंकू_सिंह_(क्रिकेटर)",
+     "value": 4300
+    },
+    {
+     "key": "en.wikipedia:Premanand_Maharaj",
+     "value": 4200
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_films",
+     "value": 4200
+    },
+    {
+     "key": "en.wikipedia:2027_elections_in_India",
+     "value": 4200
+    },
+    {
+     "key": "en.wikipedia:Vaibhav_Sooryavanshi",
+     "value": 4200
+    },
+    {
+     "key": "en.wikipedia:List_of_Telugu_films_of_2026",
+     "value": 4200
+    },
+    {
+     "key": "en.wikipedia:Ashok_Pathak",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:Alice_Huang_(executive)",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:Mia_Khalifa",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:Instagram",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:Zeenat_Aman",
+     "value": 4100
+    },
+    {
+     "key": "en.wikipedia:2024_Indian_general_election",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Neena_Gupta",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:C._Joseph_Vijay",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Sanvikaa",
+     "value": 4000
+    },
+    {
+     "key": "ast.wikipedia:Dani_Daniels",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Sajjan_Jindal",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Bekhudi",
+     "value": 4000
+    },
+    {
+     "key": "en.wikipedia:Dune:_Part_Three",
+     "value": 3900
+    },
+    {
+     "key": "bn.wikipedia:মদন_মিত্র",
+     "value": 3900
+    },
+    {
+     "key": "en.wikipedia:Qazi_Touqeer",
+     "value": 3900
+    },
+    {
+     "key": "en.wikipedia:XNXX",
+     "value": 3900
+    },
+    {
+     "key": "en.wikipedia:Anant_Kumar_Singh",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:Faisal_Malik",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:Martin_Scorsese",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:The_Odyssey_(2026_film)",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:Indian_National_Congress",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:BBC_World_Service",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:Mohammed_Zeeshan_Ayyub",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:Naga_Chaitanya",
+     "value": 3800
+    },
+    {
+     "key": "en.wikipedia:Gandikota",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Amit_Shah",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Zanjeer_(2013_film)",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Orijinal",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_15",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Yadavindra_Singh",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Shakira_Caine",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Bharatiya_Janata_Party",
+     "value": 3700
+    },
+    {
+     "key": "en.wikipedia:Vishwanath_&_Sons",
+     "value": 3600
+    },
+    {
+     "key": "en.wikipedia:MTV_Roadies",
+     "value": 3600
+    },
+    {
+     "key": "en.wikipedia:Black_Gold_(2026_film)",
+     "value": 3600
+    },
+    {
+     "key": "en.wikipedia:Karthik_Varma_Dandu",
+     "value": 3600
+    },
+    {
+     "key": "en.wikipedia:Randeep_Hooda",
+     "value": 3600
+    },
+    {
+     "key": "en.wikipedia:West_Bengal_Legislative_Assembly",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Dhurandhar",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Chandan_Roy",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Mookuthi_Amman",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:List_of_highest_domestic_net_collection_of_Hindi_films",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Virupaksha_(film)",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Dayanidhi_Maran",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:K._Manikandan",
+     "value": 3500
+    },
+    {
+     "key": "en.wikipedia:Sexy",
+     "value": 3400
+    },
+    {
+     "key": "en.wikipedia:Karuppu_(film)",
+     "value": 3400
+    },
+    {
+     "key": "en.wikipedia:Lalu_Prasad_Yadav",
+     "value": 3400
+    },
+    {
+     "key": "en.wikipedia:Sikandar_(2025_film)",
+     "value": 3400
+    },
+    {
+     "key": "en.wikipedia:World_map",
+     "value": 3400
+    },
+    {
+     "key": "hi.wikipedia:रामायण_(2026_फिल्म)",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Tamil_Nadu_Legislative_Assembly",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Syed_Mushtaq_Ali_Trophy",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Mamata_All_India_Trinamool_Congress",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Baththa",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Main_Vaapas_Aaunga",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:2026_Tamil_Nadu_Legislative_Assembly_election",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:Misha_Bharti",
+     "value": 3300
+    },
+    {
+     "key": "en.wikipedia:WhatsApp",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Jetour_T2",
+     "value": 3200
+    },
+    {
+     "key": "bh.wikipedia:सट्टा",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Dune_(2021_film)",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Indraja",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:Suriya_filmography",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:XXX:_Return_of_Xander_Cage",
+     "value": 3200
+    },
+    {
+     "key": "en.wikipedia:List_of_Hindi_film_families",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:M._K._Stalin",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:O_Saathi_Re",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Google",
+     "value": 3100
+    },
+    {
+     "key": "hi.wikipedia:ब्लू_(2009_फ़िल्म)",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Kirti_Azad",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Ramdas_Athawale",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:2022_Punjab_Legislative_Assembly_election",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Gerrymandering",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Romancham",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Emma_Watson",
+     "value": 3100
+    },
+    {
+     "key": "en.wikipedia:Aavesham_(2024_film)",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Ravi_Shankar_(spiritual_leader)",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:World_Chess_Championship_2026",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:You_Can_See_Everything",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Jyothika",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Kapil_Sibal",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Toxic_(2026_film)",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Oh!_Lovely",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Divya_Sripada",
+     "value": 3000
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Malayalam_TV_series)_season_8",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Shah_Rukh_Khan",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Regena_Cassandrra",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Piyush_Mishra",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Google_Chrome",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Download",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Kanimozhi",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Akhilesh_Yadav",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Hello_Kadhal",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Amrapali_Dubey",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Pinaki_Misra",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:XXXTentacion",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:Anant_Joshi",
+     "value": 2900
+    },
+    {
+     "key": "en.wikipedia:M._Karunanidhi",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Samajwadi_Party",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:XXXXX_(album)",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Rahul_Gandhi",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Trinamool_Congress",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Punjab_Legislative_Assembly",
+     "value": 2800
+    },
+    {
+     "key": "en.wikipedia:Mirzapur_(film)",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Ishtiyak_Khan",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Sai_Abhyankkar",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Shiromani_Akali_Dal",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Bhopal_disaster",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Kiren_Rijiju",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Meesho",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Titans_(film)",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Dangal_(2016_film)",
+     "value": 2700
+    },
+    {
+     "key": "en.wikipedia:Hail_Mary_(2026_film)",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:69_(sex_position)",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:John_Kennedy_(Louisiana_politician)",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Ajit_Pawar",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Sunita_Rajwar",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:B._R._Ambedkar",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Dimple_Yadav",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Himanta_Biswa_Sarma",
+     "value": 2600
+    },
+    {
+     "key": "en.wikipedia:Berkshire_Hathaway",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Durgesh_Kumar",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Ananya_Birla",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Facebook",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Parkash_Singh_Badal",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Navy_Day_(India)",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Nayanthara",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Rashtriya_Janata_Dal",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Anandaraj",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Rajinikanth",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Virat_Kohli",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Zendaya",
+     "value": 2500
+    },
+    {
+     "key": "en.wikipedia:Drishyam_3",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:JSW_Motors",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Samantha_Ruth_Prabhu",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Mamitha_Baiju",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Dravida_Munnetra_Kazhagam",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Jason_Momoa",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Siddharth_(actor)",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Sai_Pallavi",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Digvijay_Singh_(golfer)",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Pappu_Yadav",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Hindi_TV_series)",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Masaba_Gupta",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:2022_Uttar_Pradesh_Legislative_Assembly_election",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Kamal_Sadanah",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:List_of_prime_ministers_of_India",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Godzilla_Minus_Zero",
+     "value": 2400
+    },
+    {
+     "key": "en.wikipedia:Tovino_Thomas",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Nvidia",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Charanjit_Singh_Channi",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Ranabaali",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Nationalist_Congress_Party",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Ajay_Singh_(entrepreneur)",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Manoj_Pahwa",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Indian_Army",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:K._T._Kunjumon",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Appa_Kutty",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Sunanda_Rajendra_Pawar",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Nationalist_Congress_Party_–_Sharadchandra_Pawar",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:XXX_(Kendrick_Lamar_song)",
+     "value": 2300
+    },
+    {
+     "key": "hi.wikipedia:भारत_में_2027_के_चुनाव",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Next_Indian_general_election",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:National_Democratic_Alliance",
+     "value": 2300
+    },
+    {
+     "key": "en.wikipedia:Charlie_Munger",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Amitabh_Bachchan",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Elizabeth_Holmes",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Chhaava",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Nationalist_Citizens_Party_of_India",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Indian_Navy",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Srinidhi_Shetty",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Kamarhati_Assembly_constituency",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Sidharth_Shukla",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Ajit_Doval",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Dark_web",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:XHamster",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:The_Vvaan:_Force_of_the_Forrest",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Dune:_Part_Two",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Animal_(2023_Indian_film)",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Droupadi_Murmu",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Lisa_Bonet",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Dulquer_Salmaan",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Punjab_Lok_Congress",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Nithiin",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:List_of_Malayalam_films_of_2026",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Ritabrata_Banerjee",
+     "value": 2200
+    },
+    {
+     "key": "en.wikipedia:Siddharth_Jadhav",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Nitesh_Tiwari",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Tom_Holland",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Divya_Dutta",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Grand_Theft_Auto_V",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Crocodylia",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Vetrimaaran",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Balan:_The_Boy",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Drishyam_2_(2022_film)",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Maharashtra_Legislative_Assembly",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Mamata_Banerjee",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Bham_Bolenath",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Susan_Buffett",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Bethlehem_Kudumba_Unit",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:List_of_Hindi_films_of_2027",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Kaviya_Maran",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Robert_Pattinson",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Swanand_Kirkire",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:418_(film)",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:XXX_(video_game)",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Street_Fighter_(2026_film)",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Tiger_3",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Meenakshi_Chaudhary",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Howard_Graham_Buffett",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Uttar_Pradesh_Legislative_Assembly",
+     "value": 2100
+    },
+    {
+     "key": "en.wikipedia:Sadhak_Bamakhyapa",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Nana_Patekar",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Dorothy_(film)",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Gautam_Gambhir",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Avengers:_Secret_Wars",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Venkatesh_(actor)",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Delimitation_Commission_of_India",
+     "value": 2000
+    },
+    {
+     "key": "id.wikipedia:Situs_web",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:One_Nation,_One_Election",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Pornhub",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Pankaj_Jha",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Central_Reserve_Police_Force",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Murasoli_Maran",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Kiara_Advani",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Ulka_Gupta",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Sachin_Pilot",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Sunil_Gavaskar",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Om_Prakash_Jindal",
+     "value": 2000
+    },
+    {
+     "key": "hi.wikipedia:अमरिन्दर_सिंह",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Navjot_Singh_Sidhu",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:The_Body_(TV_series)",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Haseena_Parkar",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Bachelor_Party_D'eux",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:2_Girls_1_Cup",
+     "value": 2000
+    },
+    {
+     "key": "en.wikipedia:Fowzia_Fathima",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:2026_Guwahati_Masters",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Arasan_(film)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Satyadeep_Mishra",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Ajay-Atul",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Anirudh_Ravichander",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Abhijit_Gangopadhyay",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:DC_(film)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Sonia_Gandhi",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:X_(social_network)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:X-Men_(film_series)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Yash_(actor)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Naveen_Jindal",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Vijay_Sethupathi",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Aasif_Khan",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Tamannaah_Bhatia",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Ranbir_Kapoor",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Sheikh_Hasina",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Indian_National_Developmental_Inclusive_Alliance",
+     "value": 1900
+    },
+    {
+     "key": "hi.wikipedia:मातृभूमि_(फ़िल्म)",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:List_of_highest-grossing_films_in_India",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Javokhir_Sindarov",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Wamiqa_Gabbi",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Kalanithi_Maran",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Bhagyashri_Borse",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:N._Chandrababu_Naidu",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Daayra",
+     "value": 1900
+    },
+    {
+     "key": "en.wikipedia:Indira_Gandhi",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Elon_Musk",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Varanasi_(film)",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Atal_Bihari_Vajpayee",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Florence_Pugh",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Sara_Arjun",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Pushpa_2:_The_Rule",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Wikimedia_Foundation",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Pride_and_Prejudice_(2026_TV_series)",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:List_of_South_Indian_film_families",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Bihar_Legislative_Assembly",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Vada_Chennai",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Cristiano_Ronaldo",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Kisi_Ka_Bhai_Kisi_Ki_Jaan",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Silk_Smitha",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Avengers:_Endgame",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Mira_Nair",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:The_Hunger_Games:_Sunrise_on_the_Reaping",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Mammootty",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Kayadu_Lohar",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Sudhakar_Singh_(Bihar_politician)",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Kanimozhi_Rajathi_Karunanidhi",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Sex_in_Indian_entertainment",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Sabarimala_Temple",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Sex.com",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Navi_Pillay",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Hindi_TV_series)_season_19",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:A._P._J._Abdul_Kalam",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Asaduddin_Owaisi",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Illuminati",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:ENE_Repeat",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Alpha_(2026_film)",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:J._Jayalalithaa",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Yuvina_Parthavi",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Sanjay_Khan",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:partner/SentenceStack.com",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:List_of_constituencies_of_the_Lok_Sabha",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:BugMeNot",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:2026_West_Bengal_Legislative_Assembly_election",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:2026_elections_in_India",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Premada_Oorali",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Lokah_Chapter_1:_Chandra",
+     "value": 1800
+    },
+    {
+     "key": "en.wikipedia:Marvel_Cinematic_Universe",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Renuka_Chowdhury",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Lhuan-dre_Pretorius",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Obsession_(2025_film)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Dhanush",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Chaalchitro:_The_Frame_Fatale",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Akshay_Kumar",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Pawan_Kalyan",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Feroze_Gandhi",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Lal_(actor)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:2019_Indian_general_election",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Crackdown_(TV_series)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Prabhu_Chauhan",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:From_(TV_series)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Osho",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Avinash_Tiwary",
+     "value": 1700
+    },
+    {
+     "key": "mr.wikipedia:विठाबाई_नारायणगावकर",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Sunny_Leone",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_Bangla_season_3",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Painkili",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Tejashwi_Yadav",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Susan_Alice_Buffett",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Shaala_Darpan",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:2026_Cricket_World_Cup_Qualifier_Play-off",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Vibe_(film)",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:World_Chess_Championship",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Karunanidhi_family",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Parth_Jindal",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Subrata_Roy",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Robert_Downey_Jr.",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Premalu",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Bigg_Boss_(Telugu_TV_series)_season_10",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Sobhita_Dhulipala",
+     "value": 1700
+    },
+    {
+     "key": "en.wikipedia:Aurat_(word)",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Yogi_Babu",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:The_Man_with_the_Bag_(film)",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Emraan_Hashmi",
+     "value": 1600
+    },
+    {
+     "key": "hi.wikipedia:इंस्टाग्राम",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Sansad_TV",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Durefishan_Saleem",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Kill_(film)",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Garividi_Lakshmi",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Aadhaar",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Jana_Nayagan",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Sanjeeda_Sheikh",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Sukhbir_Singh_Badal",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:The_Dirty_Picture",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Chand_Mera_Dil",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:7_Dogs",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Uunchai",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Lil_Wayne",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Sheheryar_Munawar",
+     "value": 1600
+    },
+    {
+     "key": "hi.wikipedia:टंट्या_भील",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Ravi_Kishan",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Shruti_Haasan",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Weather",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Mohanlal",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Sunny_Kaushal",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:2027_Cricket_World_Cup",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Flag_of_India",
+     "value": 1600
+    },
+    {
+     "key": "hi.wikipedia:प्रेमानंद_महाराज",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Amar_Sharadrao_Kale",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Aadarsha_Kutumbam_House_No:_47",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Blast_(2026_film)",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:The_Viral_Fever",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Mission:_Impossible_(film_series)",
+     "value": 1600
+    },
+    {
+     "key": "en.wikipedia:Parvathy_Thiruvothu",
+     "value": 1600
+    }
+   ]
+  },
+  {
+   "list": "wiki-kn",
+   "rows": [
+    {
+     "key": "ಇಮ್ಮಡಿ_ಪುಲಿಕೇಶಿ",
+     "value": 581
+    },
+    {
+     "key": "ಕುವೆಂಪು",
+     "value": 356
+    },
+    {
+     "key": "ಸಂಭೋಗ",
+     "value": 302
+    },
+    {
+     "key": "ಮೇಳಕರ್ತ_ರಾಗಗಳ_ಪಟ್ಟಿ",
+     "value": 274
+    },
+    {
+     "key": "ಪಟ್ಟೆ-ತಲೆ_ಹೆಬ್ಬಾತು",
+     "value": 254
+    },
+    {
+     "key": "ಕನ್ನಡ",
+     "value": 197
+    },
+    {
+     "key": "ಕಪ್ಪೆಚಿಪ್ಪು",
+     "value": 195
+    },
+    {
+     "key": "ದ.ರಾ.ಬೇಂದ್ರೆ",
+     "value": 185
+    },
+    {
+     "key": "ಬಿ._ಆರ್._ಅಂಬೇಡ್ಕರ್",
+     "value": 182
+    },
+    {
+     "key": "ಎ.ಪಿ.ಜೆ.ಅಬ್ದುಲ್_ಕಲಾಂ",
+     "value": 164
+    },
+    {
+     "key": "ನಾಗರಹೊಳೆ_ರಾಷ್ಟ್ರೀಯ_ಉದ್ಯಾನವನ",
+     "value": 157
+    },
+    {
+     "key": "ಜಗಮೆಚ್ಚಿದ_ಮಗ_(ಚಲನಚಿತ್ರ)",
+     "value": 157
+    },
+    {
+     "key": "ಜ್ಞಾನಪೀಠ_ಪ್ರಶಸ್ತಿ_ಪುರಸ್ಕೃತ_ಕನ್ನಡಿಗರು",
+     "value": 156
+    },
+    {
+     "key": "ಕನಕದಾಸರು",
+     "value": 126
+    },
+    {
+     "key": "ಸಂಭೋಗ_ಭಂಗಿಗಳು",
+     "value": 126
+    },
+    {
+     "key": "ಭಾರತದ_ಸಂವಿಧಾನ",
+     "value": 103
+    },
+    {
+     "key": "ಬಸವೇಶ್ವರ",
+     "value": 97
+    },
+    {
+     "key": "ಅಕ್ಕಮಹಾದೇವಿ",
+     "value": 89
+    },
+    {
+     "key": "ಕನ್ನಡ_ಗುಣಿತಾಕ್ಷರಗಳು",
+     "value": 85
+    },
+    {
+     "key": "ಕೆ._ಪಿ._ಪೂರ್ಣಚಂದ್ರ_ತೇಜಸ್ವಿ",
+     "value": 84
+    },
+    {
+     "key": "ಚಂದ್ರಶೇಖರ_ಕಂಬಾರ",
+     "value": 83
+    },
+    {
+     "key": "ಹಸ್ತ_ಮೈಥುನ",
+     "value": 82
+    },
+    {
+     "key": "ಪಂಪ",
+     "value": 81
+    },
+    {
+     "key": "ಕನ್ನಡ_ಅಕ್ಷರಮಾಲೆ",
+     "value": 74
+    },
+    {
+     "key": "ಪುರಂದರದಾಸ",
+     "value": 73
+    },
+    {
+     "key": "ರನ್ನ",
+     "value": 73
+    },
+    {
+     "key": "ಗೌತಮ_ಬುದ್ಧ",
+     "value": 70
+    },
+    {
+     "key": "ಜಾನಪದ",
+     "value": 70
+    },
+    {
+     "key": "ಪಕ್ಷಿ",
+     "value": 67
+    },
+    {
+     "key": "ವೆಂಕಟರಮಣೇ_ಗೌಡ_(ಸ್ಟಾರ್_ಚಂದ್ರು)",
+     "value": 67
+    },
+    {
+     "key": "ಕರ್ನಾಟಕ",
+     "value": 61
+    },
+    {
+     "key": "ಬಂಡೀಪುರ_ರಾಷ್ಟ್ರೀಯ_ಉದ್ಯಾನವನ",
+     "value": 61
+    },
+    {
+     "key": "ಶಕುಂತಲೆ",
+     "value": 61
+    },
+    {
+     "key": "ಮಹಾತ್ಮ_ಗಾಂಧಿ",
+     "value": 57
+    },
+    {
+     "key": "ಭಾರತ_ಸಂವಿಧಾನದ_ಪೀಠಿಕೆ",
+     "value": 56
+    },
+    {
+     "key": "ಕನ್ನಡ_ಸಂಧಿ",
+     "value": 51
+    },
+    {
+     "key": "ವಚನಕಾರರ_ಅಂಕಿತ_ನಾಮಗಳು",
+     "value": 50
+    },
+    {
+     "key": "ಮನುಸ್ಮೃತಿ",
+     "value": 50
+    },
+    {
+     "key": "ರಾಮಾಯಣ",
+     "value": 49
+    },
+    {
+     "key": "ಗಿರೀಶ್_ಕಾರ್ನಾಡ್",
+     "value": 49
+    },
+    {
+     "key": "ವಿಜಯನಗರ_ಸಾಮ್ರಾಜ್ಯ",
+     "value": 48
+    },
+    {
+     "key": "ಶಿವರಾಮ_ಕಾರಂತ",
+     "value": 48
+    },
+    {
+     "key": "ಬೆಂಗಳೂರು",
+     "value": 47
+    },
+    {
+     "key": "ಅಲ್ಲಮ_ಪ್ರಭು",
+     "value": 46
+    },
+    {
+     "key": "ಕರ್ನಾಟಕದ_ಏಕೀಕರಣ",
+     "value": 46
+    },
+    {
+     "key": "ಸುಪ್ರಿಯಾ_ಸುಳೆ",
+     "value": 45
+    },
+    {
+     "key": "ಹೆಣ್ಣು_ಬ್ರೂಣ_ಹತ್ಯೆ",
+     "value": 45
+    },
+    {
+     "key": "ಮೇಲೋಗರ",
+     "value": 44
+    },
+    {
+     "key": "ಪೊನ್ನ",
+     "value": 44
+    },
+    {
+     "key": "ಕನ್ನಡ_ವ್ಯಾಕರಣ",
+     "value": 43
+    },
+    {
+     "key": "ಯೋನಿ",
+     "value": 43
+    },
+    {
+     "key": "ಗುಪ್ತ_ಸಾಮ್ರಾಜ್ಯ",
+     "value": 42
+    },
+    {
+     "key": "ವಾರೆನ್_ಬಫೆಟ್",
+     "value": 42
+    },
+    {
+     "key": "ಮಾಸ್ತಿ_ವೆಂಕಟೇಶ_ಅಯ್ಯಂಗಾರ್",
+     "value": 41
+    },
+    {
+     "key": "ಹಲ್ಮಿಡಿ_ಶಾಸನ",
+     "value": 41
+    },
+    {
+     "key": "ಭಾರತದ_ಪ್ರಥಮ_ಸ್ವಾತಂತ್ರ್ಯ_ಸಂಗ್ರಾಮ",
+     "value": 41
+    },
+    {
+     "key": "ಕನ್ನಡ_ಚಂಪು_ಸಾಹಿತ್ಯ",
+     "value": 41
+    },
+    {
+     "key": "ರಂಗನತಿಟ್ಟು_ಪಕ್ಷಿಧಾಮ",
+     "value": 40
+    },
+    {
+     "key": "ಅಲಂಕಾರ",
+     "value": 40
+    },
+    {
+     "key": "ಮಹಿಳಾ_ಮೀಸಲಾತಿ_ಮಸೂದೆ",
+     "value": 40
+    },
+    {
+     "key": "ಸ್ವಾಮಿ_ವಿವೇಕಾನಂದ",
+     "value": 39
+    },
+    {
+     "key": "ಕರ್ನಾಟಕದ_ಜಾನಪದ_ಕಲೆಗಳು",
+     "value": 39
+    },
+    {
+     "key": "ಹಂಪೆ",
+     "value": 39
+    },
+    {
+     "key": "ಸಾಲುಮರದ_ತಿಮ್ಮಕ್ಕ",
+     "value": 39
+    },
+    {
+     "key": "ಕರ್ನಾಟಕ_ಐತಿಹಾಸಿಕ_ಸ್ಥಳಗಳು",
+     "value": 39
+    },
+    {
+     "key": "ಮೇಳಕರ್ತ",
+     "value": 39
+    },
+    {
+     "key": "ಪಿ.ಲಂಕೇಶ್",
+     "value": 38
+    },
+    {
+     "key": "ಕುಮಾರವ್ಯಾಸ",
+     "value": 38
+    },
+    {
+     "key": "ಜ್ಞಾನಪೀಠ_ಪ್ರಶಸ್ತಿ",
+     "value": 38
+    },
+    {
+     "key": "ಸುಭಾಷ್_ಚಂದ್ರ_ಬೋಸ್",
+     "value": 37
+    },
+    {
+     "key": "ದಕ್ಷಿಣ_ಭಾರತದ_ಪಕ್ಷಿಗಳ_ಪಟ್ಟಿ",
+     "value": 37
+    },
+    {
+     "key": "ಯು.ಆರ್.ಅನಂತಮೂರ್ತಿ",
+     "value": 36
+    },
+    {
+     "key": "ಶ್ರೀ_ರಾಘವೇಂದ್ರ_ಸ್ವಾಮಿಗಳು",
+     "value": 35
+    },
+    {
+     "key": "ನೌಕಾಪಡೆಯ_ದಿನ_(ಭಾರತ)",
+     "value": 35
+    },
+    {
+     "key": "ಕದಂಬ_ರಾಜವಂಶ",
+     "value": 35
+    },
+    {
+     "key": "ಕರ್ನಾಟಕದ_ಮುಖ್ಯಮಂತ್ರಿಗಳು",
+     "value": 34
+    },
+    {
+     "key": "ವಚನ_ಸಾಹಿತ್ಯ",
+     "value": 34
+    },
+    {
+     "key": "ಭಾರತೀಯ_ನೌಕಾಪಡೆ",
+     "value": 34
+    },
+    {
+     "key": "ಭಾರತದ_ಸಂಸತ್ತು",
+     "value": 34
+    },
+    {
+     "key": "ಚಿನ್ನ",
+     "value": 34
+    },
+    {
+     "key": "ರಾಮಾಯಣ:_ಭಾಗ_1",
+     "value": 34
+    },
+    {
+     "key": "ಭಾರತೀಯ_ಮೂಲಭೂತ_ಹಕ್ಕುಗಳು",
+     "value": 33
+    },
+    {
+     "key": "ಹರಿಹರ_(ಕವಿ)",
+     "value": 33
+    },
+    {
+     "key": "ಛಂದಸ್ಸು",
+     "value": 33
+    },
+    {
+     "key": "ಲೈಂಗಿಕ_ಹತಾಶೆ",
+     "value": 33
+    },
+    {
+     "key": "ಕವಿರಾಜಮಾರ್ಗ",
+     "value": 32
+    },
+    {
+     "key": "ಸಾವಿತ್ರಿಬಾಯಿ_ಫುಲೆ",
+     "value": 32
+    },
+    {
+     "key": "ಪ್ರವಾಸಿಗರ_ತಾಣವಾದ_ಕರ್ನಾಟಕ",
+     "value": 32
+    },
+    {
+     "key": "ಡೊಳ್ಳು_ಕುಣಿತ",
+     "value": 32
+    },
+    {
+     "key": "ಐಹೊಳೆ_ಶಾಸನ",
+     "value": 32
+    },
+    {
+     "key": "ಕರ್ನಾಟಕದ_ರಾಜ್ಯಪಾಲರುಗಳ_ಪಟ್ಟಿ",
+     "value": 32
+    },
+    {
+     "key": "ಕೃತಕ_ಬುದ್ಧಿಮತ್ತೆ",
+     "value": 31
+    },
+    {
+     "key": "ಜಿ.ಎಸ್.ಶಿವರುದ್ರಪ್ಪ",
+     "value": 31
+    },
+    {
+     "key": "ಪ್ರಜಾವಾಣಿ",
+     "value": 31
+    },
+    {
+     "key": "ಭಾರತದ_ಪ್ರಧಾನ_ಮಂತ್ರಿಗಳ_ಪಟ್ಟಿ",
+     "value": 31
+    },
+    {
+     "key": "ಬನ್ನೇರುಘಟ್ಟ_ರಾಷ್ಟ್ರೀಯ_ಉದ್ಯಾನ",
+     "value": 31
+    },
+    {
+     "key": "ಅಂಬಿಗರ_ಚೌಡಯ್ಯ",
+     "value": 30
+    },
+    {
+     "key": "ಜವಾಹರ‌ಲಾಲ್_ನೆಹರು",
+     "value": 30
+    },
+    {
+     "key": "ಕರ್ನಾಟಕದ_ಪ್ರವಾಸಿತಾಣಗಳು",
+     "value": 30
+    },
+    {
+     "key": "ಕರ್ನಾಟಕದ_ನದಿಗಳು",
+     "value": 30
+    },
+    {
+     "key": "ಜೇಡರ_ದಾಸಿಮಯ್ಯ",
+     "value": 30
+    },
+    {
+     "key": "ತತ್ಸಮ-ತದ್ಭವ",
+     "value": 30
+    },
+    {
+     "key": "ಮಹಾಭಾರತ",
+     "value": 30
+    },
+    {
+     "key": "ಗೋವಿಂದ_ಪೈ",
+     "value": 30
+    },
+    {
+     "key": "ದೇವನೂರು_ಮಹಾದೇವ",
+     "value": 30
+    },
+    {
+     "key": "ವಿಭಕ್ತಿ_ಪ್ರತ್ಯಯಗಳು",
+     "value": 29
+    },
+    {
+     "key": "ಝಾನ್ಸಿ_ರಾಣಿ_ಲಕ್ಷ್ಮೀಬಾಯಿ",
+     "value": 29
+    },
+    {
+     "key": "ಸಮಾಸ",
+     "value": 29
+    },
+    {
+     "key": "ಸಂಗೊಳ್ಳಿ_ರಾಯಣ್ಣ",
+     "value": 29
+    },
+    {
+     "key": "ಜನಪದ_ಕಲೆಗಳು",
+     "value": 29
+    },
+    {
+     "key": "ಪ್ರಜಾಪ್ರಭುತ್ವ",
+     "value": 29
+    },
+    {
+     "key": "ಬಾದಾಮಿ_ಚಾಲುಕ್ಯರ_ವಾಸ್ತುಶಿಲ್ಪ",
+     "value": 29
+    },
+    {
+     "key": "ಭಾರತೀಯ_ರಿಸರ್ವ್_ಬ್ಯಾಂಕ್",
+     "value": 29
+    },
+    {
+     "key": "ಕರ್ನಾಟಕದ_ಇತಿಹಾಸ",
+     "value": 29
+    },
+    {
+     "key": "ವಿನಾಯಕ_ಕೃಷ್ಣ_ಗೋಕಾಕ",
+     "value": 29
+    },
+    {
+     "key": "ಅಯ್ಯಪ್ಪ",
+     "value": 29
+    },
+    {
+     "key": "ಸಲಹೆ",
+     "value": 28
+    },
+    {
+     "key": "ಮೈಸೂರು_ಅರಮನೆ",
+     "value": 28
+    },
+    {
+     "key": "ಬಾದಾಮಿ",
+     "value": 28
+    },
+    {
+     "key": "ಕುಕ್ಕೆ_ಸುಬ್ರಹ್ಮಣ್ಯ_ದೇವಾಲಯ",
+     "value": 27
+    },
+    {
+     "key": "ಕನ್ನಡ_ರಾಜ್ಯೋತ್ಸವ",
+     "value": 27
+    },
+    {
+     "key": "ಗಂಗ_(ರಾಜಮನೆತನ)",
+     "value": 27
+    },
+    {
+     "key": "ಕರ್ಣ",
+     "value": 27
+    },
+    {
+     "key": "ಕನ್ನಡ_ಸಾಹಿತ್ಯ",
+     "value": 27
+    },
+    {
+     "key": "ನರೇಂದ್ರ_ಮೋದಿ",
+     "value": 27
+    },
+    {
+     "key": "ಚಾಲುಕ್ಯ",
+     "value": 26
+    },
+    {
+     "key": "ಮೋಕ್ಷಗುಂಡಂ_ವಿಶ್ವೇಶ್ವರಯ್ಯ",
+     "value": 26
+    },
+    {
+     "key": "ಕಪ್ಪೆ_ಅರಭಟ್ಟ",
+     "value": 26
+    },
+    {
+     "key": "ಭಾರತದ_ರಾಜ್ಯಗಳು_ಮತ್ತು_ಕೇಂದ್ರಾಡಳಿತ_ಪ್ರದೇಶಗಳು",
+     "value": 26
+    },
+    {
+     "key": "ಬಿ._ಎಂ._ಶ್ರೀಕಂಠಯ್ಯ",
+     "value": 26
+    },
+    {
+     "key": "ಭಗತ್_ಸಿಂಗ್",
+     "value": 25
+    },
+    {
+     "key": "ವೀರಗಾಸೆ",
+     "value": 25
+    },
+    {
+     "key": "ಖ್ಯಾತ_ಕರ್ನಾಟಕ_ವೃತ್ತ",
+     "value": 25
+    },
+    {
+     "key": "ಗಾದೆ",
+     "value": 25
+    },
+    {
+     "key": "ಕಾಮಸೂತ್ರ",
+     "value": 25
+    },
+    {
+     "key": "ಸ್ಖಲನ",
+     "value": 25
+    },
+    {
+     "key": "ಕಬಡ್ಡಿ",
+     "value": 24
+    },
+    {
+     "key": "ಭಾರತದ_ರಾಷ್ಟ್ರಪತಿ",
+     "value": 24
+    },
+    {
+     "key": "ದಾಸ_ಸಾಹಿತ್ಯ",
+     "value": 24
+    },
+    {
+     "key": "ಭಾರತೀಯ_ರಾಷ್ಟ್ರೀಯ_ಕಾಂಗ್ರೆಸ್",
+     "value": 24
+    },
+    {
+     "key": "ಭಾರತದ_ಸ್ವಾತಂತ್ರ್ಯ_ಚಳುವಳಿ",
+     "value": 24
+    },
+    {
+     "key": "ಶಾಮನೂರು_ಶಿವಶಂಕರಪ್ಪ",
+     "value": 24
+    },
+    {
+     "key": "ಕಂಸಾಳೆ",
+     "value": 24
+    },
+    {
+     "key": "ಯಕೃತ್ತು",
+     "value": 23
+    },
+    {
+     "key": "ಕರ್ನಾಟಕದ_ಮಹಾನಗರಪಾಲಿಕೆಗಳು",
+     "value": 23
+    },
+    {
+     "key": "ಸಂತಾನೋತ್ಪತ್ತಿಯ_ವ್ಯವಸ್ಥೆ",
+     "value": 23
+    },
+    {
+     "key": "ಪಶ್ಚಿಮ_ಘಟ್ಟಗಳು",
+     "value": 23
+    },
+    {
+     "key": "ಡಿ._ಕೆ._ಶಿವಕುಮಾರ್",
+     "value": 23
+    },
+    {
+     "key": "ಬಾದಾಮಿ_ಶಾಸನ",
+     "value": 23
+    },
+    {
+     "key": "ದಿಕ್ಕು",
+     "value": 23
+    }
+   ]
+  },
+  {
+   "list": "wiki-ml",
+   "rows": [
+    {
+     "key": "കറുത്ത_കുർബ്ബാന",
+     "value": 1275
+    },
+    {
+     "key": "മാതൃഭൂമി_ദിനപ്പത്രം",
+     "value": 298
+    },
+    {
+     "key": "ഫ്രാൻസിസ്_ഇട്ടിക്കോര",
+     "value": 163
+    },
+    {
+     "key": "കെ.ടി._ജയകൃഷ്ണൻ_വധം",
+     "value": 149
+    },
+    {
+     "key": "ഷേഖ്_ഹസീന",
+     "value": 132
+    },
+    {
+     "key": "അമരീന്ദർ_സിംഗ്",
+     "value": 124
+    },
+    {
+     "key": "ലൈംഗികബന്ധം",
+     "value": 114
+    },
+    {
+     "key": "മലയാളം",
+     "value": 97
+    },
+    {
+     "key": "തത്ത്വമസി",
+     "value": 86
+    },
+    {
+     "key": "ഹോർത്തൂസ്_മലബാറിക്കൂസ്",
+     "value": 85
+    },
+    {
+     "key": "വാറൻ_ബുഫെ",
+     "value": 81
+    },
+    {
+     "key": "എൻ._പ്രഭാകരൻ",
+     "value": 77
+    },
+    {
+     "key": "ചെറൂള",
+     "value": 73
+    },
+    {
+     "key": "അയ്യപ്പൻ",
+     "value": 71
+    },
+    {
+     "key": "മായൻ:_ചാപ്റ്റർ_1",
+     "value": 71
+    },
+    {
+     "key": "ശബരിമല_ധർമ്മശാസ്താക്ഷേത്രം",
+     "value": 70
+    },
+    {
+     "key": "കുമാരനാശാൻ",
+     "value": 69
+    },
+    {
+     "key": "കല്പറ്റ_നാരായണൻ",
+     "value": 68
+    },
+    {
+     "key": "സുപ്രിയ_സുളെ",
+     "value": 66
+    },
+    {
+     "key": "നീലച്ചിത്രം",
+     "value": 61
+    },
+    {
+     "key": "ഫ്രാൻസിസ്_സേവ്യർ",
+     "value": 60
+    },
+    {
+     "key": "കേരളം",
+     "value": 58
+    },
+    {
+     "key": "തൃപ്രയാർ_ശ്രീരാമസ്വാമിക്ഷേത്രം",
+     "value": 58
+    },
+    {
+     "key": "മലയാള_മനോരമ",
+     "value": 57
+    },
+    {
+     "key": "ഏകാദശി",
+     "value": 55
+    },
+    {
+     "key": "മോനിഷ",
+     "value": 53
+    },
+    {
+     "key": "മല്ലികാർജുൻ_ഖർഗെ",
+     "value": 51
+    },
+    {
+     "key": "വൈക്കം_മുഹമ്മദ്_ബഷീർ",
+     "value": 51
+    },
+    {
+     "key": "സ്കൂൾവിക്കി",
+     "value": 49
+    },
+    {
+     "key": "പ്രധാന_ദിനങ്ങൾ",
+     "value": 49
+    },
+    {
+     "key": "യൂട്യൂബ്",
+     "value": 48
+    },
+    {
+     "key": "തിരുപ്പരൻകുണ്ഡ്രം",
+     "value": 47
+    },
+    {
+     "key": "ശ്രീനാരായണഗുരു",
+     "value": 46
+    },
+    {
+     "key": "രാമായണം",
+     "value": 45
+    },
+    {
+     "key": "വദനസുരതം",
+     "value": 44
+    },
+    {
+     "key": "ജിത്തു_മാധവൻ",
+     "value": 44
+    },
+    {
+     "key": "മലയാളം_അക്ഷരമാല",
+     "value": 43
+    },
+    {
+     "key": "രാജു_നാരായണസ്വാമി",
+     "value": 43
+    },
+    {
+     "key": "കുഞ്ചൻ_നമ്പ്യാർ",
+     "value": 42
+    },
+    {
+     "key": "സ്വയംഭോഗം",
+     "value": 41
+    },
+    {
+     "key": "അജിത്കുമാർ_ജെ._വർമ്മ",
+     "value": 40
+    },
+    {
+     "key": "ഡോ_അഖിൽ_എസ്‌_തേവർമഠം",
+     "value": 40
+    },
+    {
+     "key": "സുഗതകുമാരി",
+     "value": 39
+    },
+    {
+     "key": "വി.ഡി._സതീശൻ",
+     "value": 39
+    },
+    {
+     "key": "കൃസരി",
+     "value": 39
+    },
+    {
+     "key": "യോനി",
+     "value": 39
+    },
+    {
+     "key": "മഹാത്മാ_ഗാന്ധി",
+     "value": 38
+    },
+    {
+     "key": "എം.ടി._വാസുദേവൻ_നായർ",
+     "value": 38
+    },
+    {
+     "key": "ഗുദഭോഗം",
+     "value": 38
+    },
+    {
+     "key": "തുഞ്ചത്തെഴുത്തച്ഛൻ",
+     "value": 38
+    },
+    {
+     "key": "ഹനുമാൻ_ചാലിസ",
+     "value": 38
+    },
+    {
+     "key": "വള്ളത്തോൾ_നാരായണമേനോൻ",
+     "value": 38
+    },
+    {
+     "key": "എ.കെ._ലോഹിതദാസ്",
+     "value": 38
+    },
+    {
+     "key": "മൺപാത്രനിർമാണം",
+     "value": 38
+    },
+    {
+     "key": "പ്രശ്നം_ഗുരുതരം",
+     "value": 38
+    },
+    {
+     "key": "അറ്റ്ലസ്_രാമചന്ദ്രൻ",
+     "value": 37
+    },
+    {
+     "key": "വൈലോപ്പിള്ളി_ശ്രീധരമേനോൻ",
+     "value": 37
+    },
+    {
+     "key": "പത്മജ_വേണുഗോപാൽ",
+     "value": 36
+    },
+    {
+     "key": "നാവികസേനാദിനം_(ഇന്ത്യ)",
+     "value": 36
+    },
+    {
+     "key": "ഇന്ത്യയുടെ_ഭരണഘടന",
+     "value": 36
+    },
+    {
+     "key": "രതിമൂർച്ഛ",
+     "value": 35
+    },
+    {
+     "key": "മിന്മിനി",
+     "value": 34
+    },
+    {
+     "key": "ഖസാക്കിന്റെ_ഇതിഹാസം",
+     "value": 34
+    },
+    {
+     "key": "എം.കെ._കനിമൊഴി",
+     "value": 34
+    },
+    {
+     "key": "ഭാര്യ",
+     "value": 34
+    },
+    {
+     "key": "മേതിൽ_രാധാകൃഷ്ണൻ",
+     "value": 34
+    },
+    {
+     "key": "കക്കാടംപൊയിൽ",
+     "value": 34
+    },
+    {
+     "key": "വാഗമൺ",
+     "value": 34
+    },
+    {
+     "key": "മഹി_വിജ്",
+     "value": 33
+    },
+    {
+     "key": "ലോക_മണ്ണ്_ദിനം",
+     "value": 33
+    },
+    {
+     "key": "ഓട്ടൻ_തുള്ളൽ",
+     "value": 32
+    },
+    {
+     "key": "സൈഫ്_അലി_ഖാൻ",
+     "value": 32
+    },
+    {
+     "key": "മനുസ്മൃതി",
+     "value": 32
+    },
+    {
+     "key": "ഇന്ത്യ",
+     "value": 31
+    },
+    {
+     "key": "മാധവിക്കുട്ടി_(കമലാ_സുരയ്യാ_)",
+     "value": 31
+    },
+    {
+     "key": "എയ്‌ഡ്‌സ്‌",
+     "value": 31
+    },
+    {
+     "key": "അവശതയുള്ള_ജനങ്ങളുടെ_അന്താരാഷ്ട്ര_ദിനം",
+     "value": 31
+    },
+    {
+     "key": "മിഖായേൽ_(ചലച്ചിത്രം)",
+     "value": 30
+    },
+    {
+     "key": "മഹാഭാരതം",
+     "value": 30
+    },
+    {
+     "key": "കണ്ണൂർ",
+     "value": 30
+    },
+    {
+     "key": "രാഹുൽ_ഗാന്ധി",
+     "value": 30
+    },
+    {
+     "key": "അംബിക_സുകുമാരൻ",
+     "value": 30
+    },
+    {
+     "key": "ഡാനി_ഡാനിയേൽസ്",
+     "value": 30
+    },
+    {
+     "key": "കേരളത്തിലെ_രാഷ്ട്രീയ_കൊലപാതകങ്ങൾ",
+     "value": 30
+    },
+    {
+     "key": "കമുകറ_പുരുഷോത്തമൻ",
+     "value": 30
+    },
+    {
+     "key": "ന്യൂസ്_മലയാളം_24×7",
+     "value": 29
+    },
+    {
+     "key": "ശൈശവ_വിവാഹ_നിരോധന_നിയമം",
+     "value": 29
+    },
+    {
+     "key": "ആർട്ടിസ്റ്റ്_നമ്പൂതിരി",
+     "value": 29
+    },
+    {
+     "key": "ക്രിസ്തുമസ്",
+     "value": 29
+    },
+    {
+     "key": "ബാബസാഹിബ്_അംബേദ്കർ",
+     "value": 28
+    },
+    {
+     "key": "ഗോകുലം_ഗോപാലൻ",
+     "value": 28
+    },
+    {
+     "key": "ബംഗ്ലാദേശ്",
+     "value": 28
+    },
+    {
+     "key": "അയ്യപ്പൻ_വിളക്ക്",
+     "value": 28
+    },
+    {
+     "key": "പറശ്ശിനിക്കടവ്_മുത്തപ്പൻ_ക്ഷേത്രം",
+     "value": 27
+    },
+    {
+     "key": "ധനുഷ്കോടി",
+     "value": 27
+    },
+    {
+     "key": "തിരുവണ്ണാമലൈ",
+     "value": 27
+    },
+    {
+     "key": "നരേന്ദ്ര_മോദി",
+     "value": 27
+    },
+    {
+     "key": "കഥകളി",
+     "value": 27
+    },
+    {
+     "key": "കടമറ്റത്ത്_കത്തനാർ",
+     "value": 27
+    },
+    {
+     "key": "മഡഗാസ്കർ",
+     "value": 26
+    },
+    {
+     "key": "സ്ത്രീ",
+     "value": 26
+    },
+    {
+     "key": "കെ.വി._സുധീഷ്_വധക്കേസ്",
+     "value": 26
+    },
+    {
+     "key": "ആറന്മുള_ശ്രീ_പാർത്ഥസാരഥിക്ഷേത്രം",
+     "value": 26
+    },
+    {
+     "key": "ബ്രൂസ്‌_ലീ",
+     "value": 26
+    },
+    {
+     "key": "അലോഷി_ആദംസ്",
+     "value": 26
+    },
+    {
+     "key": "വി.പി._സത്യൻ",
+     "value": 25
+    },
+    {
+     "key": "സച്ചിദാനന്ദൻ",
+     "value": 25
+    },
+    {
+     "key": "മോൻസ്_ജോസഫ്",
+     "value": 25
+    },
+    {
+     "key": "ആനച്ചുവടി",
+     "value": 24
+    },
+    {
+     "key": "ടി.എൻ._പ്രതാപൻ",
+     "value": 24
+    },
+    {
+     "key": "നസ്ലെൻ_കെ._ഗഫൂർ",
+     "value": 24
+    },
+    {
+     "key": "മമ്മൂട്ടി",
+     "value": 24
+    },
+    {
+     "key": "മമിത_ബൈജു",
+     "value": 24
+    },
+    {
+     "key": "ഡിസംബർ_5",
+     "value": 24
+    },
+    {
+     "key": "കണ്ണൂരിലെ_രാഷ്ട്രീയ_കൊലപാതകങ്ങൾ",
+     "value": 24
+    },
+    {
+     "key": "ദുൽഖർ_സൽമാൻ",
+     "value": 24
+    },
+    {
+     "key": "അയ്യങ്കാളി",
+     "value": 24
+    },
+    {
+     "key": "സ്ത്രീകൾ_തമ്മിലുള്ള_ലൈംഗിക_പ്രവർത്തനങ്ങൾ",
+     "value": 24
+    },
+    {
+     "key": "സണ്ണി_വെയ്ൻ",
+     "value": 24
+    },
+    {
+     "key": "ആർ._രാജശ്രീ",
+     "value": 24
+    },
+    {
+     "key": "ചെറുവയൽ_രാമൻ",
+     "value": 24
+    },
+    {
+     "key": "വി.ടി._ഭട്ടതിരിപ്പാട്",
+     "value": 24
+    },
+    {
+     "key": "മേഘ്ന_വിൻസന്റ്",
+     "value": 23
+    },
+    {
+     "key": "കാസ",
+     "value": 23
+    },
+    {
+     "key": "വെള്ളിവരയൻ_പാമ്പ്",
+     "value": 23
+    },
+    {
+     "key": "പാറേൽ_പള്ളി,_ചങ്ങനാശ്ശേരി",
+     "value": 23
+    },
+    {
+     "key": "ഈലോൺ_മസ്ക്",
+     "value": 23
+    },
+    {
+     "key": "കേന്ദ്ര_മന്ത്രിസഭ",
+     "value": 23
+    },
+    {
+     "key": "അണലി",
+     "value": 23
+    },
+    {
+     "key": "വയലാർ_രാമവർമ്മ",
+     "value": 23
+    },
+    {
+     "key": "ദ്രൗപദി_മുർമു",
+     "value": 23
+    },
+    {
+     "key": "ശീഘ്രസ്ഖലനം",
+     "value": 22
+    },
+    {
+     "key": "മോയിൻകുട്ടി_വൈദ്യർ",
+     "value": 22
+    },
+    {
+     "key": "ഉമ്മം",
+     "value": 22
+    },
+    {
+     "key": "ഗൗതമബുദ്ധൻ",
+     "value": 22
+    },
+    {
+     "key": "ചേലാകർമ്മം",
+     "value": 22
+    },
+    {
+     "key": "സ്കന്ദ_സേന",
+     "value": 22
+    },
+    {
+     "key": "സ്ത്രീധന_നിരോധന_നിയമം",
+     "value": 22
+    },
+    {
+     "key": "ഐക്യ_അറബ്_എമിറേറ്റുകൾ",
+     "value": 22
+    },
+    {
+     "key": "എസ്.കെ._പൊറ്റെക്കാട്ട്",
+     "value": 21
+    },
+    {
+     "key": "മലയാളം_വിക്കിപീഡിയ",
+     "value": 21
+    },
+    {
+     "key": "തിരുപ്പറങ്കുൻറം_മുരുകൻ_ക്ഷേത്രം",
+     "value": 21
+    },
+    {
+     "key": "സൗദി_അറേബ്യ",
+     "value": 21
+    },
+    {
+     "key": "കേരളത്തിലെ_പാമ്പുകൾ",
+     "value": 21
+    },
+    {
+     "key": "ജോസഫ്_അന്നംകുട്ടി_ജോസ്",
+     "value": 21
+    },
+    {
+     "key": "തരുൺ_മൂർത്തി",
+     "value": 21
+    },
+    {
+     "key": "പി._കുഞ്ഞിരാമൻ_നായർ",
+     "value": 21
+    },
+    {
+     "key": "ടി.ഡി._രാമകൃഷ്ണൻ",
+     "value": 21
+    },
+    {
+     "key": "മ്ലാവ്",
+     "value": 21
+    },
+    {
+     "key": "വിജയ്",
+     "value": 21
+    }
+   ]
+  },
+  {
+   "list": "wiki-mr",
+   "rows": [
+    {
+     "key": "विठाबाई_नारायणगावकर",
+     "value": 1667
+    },
+    {
+     "key": "महापरिनिर्वाण_दिन",
+     "value": 867
+    },
+    {
+     "key": "प्रिया_सरोज",
+     "value": 765
+    },
+    {
+     "key": "मटका",
+     "value": 589
+    },
+    {
+     "key": "बाबासाहेब_आंबेडकर",
+     "value": 563
+    },
+    {
+     "key": "ज्ञानेश्वर",
+     "value": 342
+    },
+    {
+     "key": "ईठा",
+     "value": 339
+    },
+    {
+     "key": "नवग्रह_स्तोत्र",
+     "value": 322
+    },
+    {
+     "key": "रोहित_पवार",
+     "value": 305
+    },
+    {
+     "key": "भारताचे_संविधान",
+     "value": 246
+    },
+    {
+     "key": "अमरिंदर_सिंह",
+     "value": 182
+    },
+    {
+     "key": "जया_किशोरी",
+     "value": 182
+    },
+    {
+     "key": "मराठी_भाषा",
+     "value": 181
+    },
+    {
+     "key": "चिन्मयी_सुमीत",
+     "value": 176
+    },
+    {
+     "key": "छत्रपती_शिवाजी_महाराज",
+     "value": 167
+    },
+    {
+     "key": "वॉरन_बफे",
+     "value": 157
+    },
+    {
+     "key": "तंट्या_भिल्ल",
+     "value": 155
+    },
+    {
+     "key": "माही_विज",
+     "value": 146
+    },
+    {
+     "key": "संजीवन_समाधी",
+     "value": 143
+    },
+    {
+     "key": "शाला_दर्पण",
+     "value": 140
+    },
+    {
+     "key": "रिंकू_सिंग",
+     "value": 135
+    },
+    {
+     "key": "महाराष्ट्रामधील_जिल्हे",
+     "value": 134
+    },
+    {
+     "key": "येतेच_आता_मी_नांदायला!",
+     "value": 132
+    },
+    {
+     "key": "नीम_करोली_बाबा",
+     "value": 132
+    },
+    {
+     "key": "शरद_पवार",
+     "value": 126
+    },
+    {
+     "key": "महात्मा_फुले",
+     "value": 125
+    },
+    {
+     "key": "महाराष्ट्रातील_प्रादेशिक_वाहन_नोंदणी_क्रमांक_यादी",
+     "value": 120
+    },
+    {
+     "key": "सोनाली_बेंद्रे",
+     "value": 114
+    },
+    {
+     "key": "श्रद्धा_कपूर",
+     "value": 114
+    },
+    {
+     "key": "महाराष्ट्र_विधानसभा",
+     "value": 111
+    },
+    {
+     "key": "महाराष्ट्र",
+     "value": 108
+    },
+    {
+     "key": "आंतरराष्ट्रीय_अंतराळ_स्थानक",
+     "value": 105
+    },
+    {
+     "key": "पसायदान",
+     "value": 97
+    },
+    {
+     "key": "विष्णुसहस्रनाम",
+     "value": 88
+    },
+    {
+     "key": "आळंदी",
+     "value": 86
+    },
+    {
+     "key": "संत_तुकाराम",
+     "value": 86
+    },
+    {
+     "key": "तुकाराम_मुंढे",
+     "value": 83
+    },
+    {
+     "key": "महाराष्ट्रातील_खासदारांची_यादी",
+     "value": 81
+    },
+    {
+     "key": "ज्ञानेश्वरी",
+     "value": 81
+    },
+    {
+     "key": "क्रिकेट",
+     "value": 81
+    },
+    {
+     "key": "सावित्रीबाई_फुले",
+     "value": 80
+    },
+    {
+     "key": "लोणार_सरोवर",
+     "value": 79
+    },
+    {
+     "key": "स्वामी_समर्थ",
+     "value": 77
+    },
+    {
+     "key": "सेवालाल_महाराज",
+     "value": 76
+    },
+    {
+     "key": "प्रेमानंद_महाराज",
+     "value": 75
+    },
+    {
+     "key": "मनीषा_म्हैसकर",
+     "value": 74
+    },
+    {
+     "key": "महाराष्ट्र_विधानसभा_निवडणूक_२०२४",
+     "value": 73
+    },
+    {
+     "key": "पहिला_कुमारगुप्त",
+     "value": 73
+    },
+    {
+     "key": "रायगड_(किल्ला)",
+     "value": 72
+    },
+    {
+     "key": "सदा_सर्वदा_योग_तुझा_घडावा",
+     "value": 71
+    },
+    {
+     "key": "तुफानी_सरोज",
+     "value": 71
+    },
+    {
+     "key": "भारतीय_नौदल",
+     "value": 69
+    },
+    {
+     "key": "जय_भानुशाली",
+     "value": 69
+    },
+    {
+     "key": "कुत्रा",
+     "value": 68
+    },
+    {
+     "key": "तमाशासम्राज्ञी_विठाबाई_नारायणगावकर_जीवनगौरव_पुरस्कार",
+     "value": 68
+    },
+    {
+     "key": "महाराष्ट्राचे_प्रशासकीय_विभाग",
+     "value": 67
+    },
+    {
+     "key": "भोपाळ_वायुदुर्घटना",
+     "value": 66
+    },
+    {
+     "key": "महाराष्ट्र_विधान_परिषद",
+     "value": 65
+    },
+    {
+     "key": "महाराष्ट्रातील_महानगरपालिकांची_यादी",
+     "value": 65
+    },
+    {
+     "key": "कालभैरवाष्टक",
+     "value": 65
+    },
+    {
+     "key": "अमर_काळे",
+     "value": 65
+    },
+    {
+     "key": "एकादशी",
+     "value": 65
+    },
+    {
+     "key": "भारत",
+     "value": 65
+    },
+    {
+     "key": "शाहू_महाराज",
+     "value": 64
+    },
+    {
+     "key": "नर्मदा_परिक्रमा",
+     "value": 62
+    },
+    {
+     "key": "शर्वरी_वाघ",
+     "value": 61
+    },
+    {
+     "key": "चैत्यभूमी",
+     "value": 61
+    },
+    {
+     "key": "भारताचे_राष्ट्रपती",
+     "value": 60
+    },
+    {
+     "key": "भारतातील_तीर्थक्षेत्रे",
+     "value": 60
+    },
+    {
+     "key": "संभाजी_महाराज",
+     "value": 60
+    },
+    {
+     "key": "संताजी_जगनाडे",
+     "value": 59
+    },
+    {
+     "key": "भारताची_संविधान_सभा",
+     "value": 58
+    },
+    {
+     "key": "पोक्सो_कायदा",
+     "value": 58
+    },
+    {
+     "key": "महाराष्ट्रातील_इतर_मागास_वर्गीय_जातींची_यादी",
+     "value": 57
+    },
+    {
+     "key": "लक्ष्मण_उतेकर",
+     "value": 57
+    },
+    {
+     "key": "कबड्डी",
+     "value": 57
+    },
+    {
+     "key": "ए.पी.जे._अब्दुल_कलाम",
+     "value": 56
+    },
+    {
+     "key": "अजित_पवार",
+     "value": 55
+    },
+    {
+     "key": "दीपाली_भोसले-सय्यद",
+     "value": 55
+    },
+    {
+     "key": "सुप्रिया_सुळे",
+     "value": 55
+    },
+    {
+     "key": "महात्मा_गांधी",
+     "value": 55
+    },
+    {
+     "key": "मल्लिकार्जुन_खरगे",
+     "value": 55
+    },
+    {
+     "key": "सप्तशृंगी_देवी",
+     "value": 54
+    },
+    {
+     "key": "स्वामी_विवेकानंद",
+     "value": 54
+    },
+    {
+     "key": "गौतम_बुद्ध",
+     "value": 52
+    },
+    {
+     "key": "फ्लाय९१",
+     "value": 52
+    },
+    {
+     "key": "झी_मराठी",
+     "value": 52
+    },
+    {
+     "key": "भारतीय_संविधानाची_उद्देशिका",
+     "value": 52
+    },
+    {
+     "key": "हॉकी",
+     "value": 51
+    },
+    {
+     "key": "महाराष्ट्रातील_जिल्हानिहाय_तालुक्यांची_यादी",
+     "value": 51
+    },
+    {
+     "key": "भारतीय_राष्ट्रीय_काँग्रेस",
+     "value": 50
+    },
+    {
+     "key": "पुणे",
+     "value": 50
+    },
+    {
+     "key": "महाराष्ट्र_विधानसभा_मतदारसंघांची_यादी",
+     "value": 50
+    },
+    {
+     "key": "मनुस्मृती",
+     "value": 50
+    },
+    {
+     "key": "महालक्ष्मी_मंदिर_(कोल्हापूर)",
+     "value": 50
+    },
+    {
+     "key": "खो-खो",
+     "value": 50
+    },
+    {
+     "key": "सहा_ऋतू_व_त्यांचे_मराठी_महिने",
+     "value": 49
+    },
+    {
+     "key": "नामदेव",
+     "value": 48
+    },
+    {
+     "key": "सचिन_तेंडुलकर",
+     "value": 48
+    },
+    {
+     "key": "भारताच्या_सरन्यायाधीशांची_यादी",
+     "value": 48
+    },
+    {
+     "key": "अजय-अतुल",
+     "value": 48
+    },
+    {
+     "key": "भारतीय_संविधानातील_घटनादुरुस्त्या",
+     "value": 47
+    },
+    {
+     "key": "महाराष्ट्राचे_मुख्यमंत्री",
+     "value": 47
+    },
+    {
+     "key": "भगवद्‌गीता",
+     "value": 46
+    },
+    {
+     "key": "वेळ_अमावास्या",
+     "value": 46
+    },
+    {
+     "key": "१८५७_चे_स्वातंत्र्ययुद्ध",
+     "value": 46
+    },
+    {
+     "key": "दिशा",
+     "value": 46
+    },
+    {
+     "key": "सनई_चौघडे_(मालिका)",
+     "value": 45
+    },
+    {
+     "key": "महाराष्ट्राचा_भूगोल",
+     "value": 45
+    },
+    {
+     "key": "महाराष्ट्रातील_अनुसूचित_जमातींची_यादी",
+     "value": 45
+    },
+    {
+     "key": "भास्कर_पेरे_पाटील",
+     "value": 45
+    },
+    {
+     "key": "अहिल्याबाई_होळकर",
+     "value": 44
+    },
+    {
+     "key": "बाळ_ठाकरे",
+     "value": 44
+    },
+    {
+     "key": "ग्रामपंचायत",
+     "value": 44
+    },
+    {
+     "key": "महाराष्ट्रातील_अनुसूचित_जातींची_यादी",
+     "value": 44
+    },
+    {
+     "key": "राणी_लक्ष्मीबाई",
+     "value": 43
+    },
+    {
+     "key": "वायू_प्रदूषण",
+     "value": 43
+    },
+    {
+     "key": "हस्तमैथुन",
+     "value": 42
+    },
+    {
+     "key": "महाराष्ट्रातील_किल्ले",
+     "value": 42
+    },
+    {
+     "key": "महाराष्ट्र_शासन",
+     "value": 42
+    },
+    {
+     "key": "शिवाजी_महाराजांची_राजमुद्रा",
+     "value": 42
+    },
+    {
+     "key": "देवेंद्र_फडणवीस",
+     "value": 42
+    },
+    {
+     "key": "विधान_परिषद",
+     "value": 42
+    },
+    {
+     "key": "लोकमान्य_टिळक",
+     "value": 40
+    },
+    {
+     "key": "कर्जत_जामखेड_विधानसभा_मतदारसंघ",
+     "value": 40
+    },
+    {
+     "key": "गिरनार",
+     "value": 40
+    },
+    {
+     "key": "महाराष्ट्राचा_इतिहास",
+     "value": 40
+    },
+    {
+     "key": "प्रधानमंत्री_सूर्य_घर_मुफ्त_बिजली_योजना",
+     "value": 40
+    },
+    {
+     "key": "पृथ्वीराज_चव्हाण",
+     "value": 40
+    },
+    {
+     "key": "जगातील_देशांची_यादी",
+     "value": 39
+    },
+    {
+     "key": "समर्थ_रामदास_स्वामी",
+     "value": 39
+    },
+    {
+     "key": "प्रदूषण",
+     "value": 39
+    },
+    {
+     "key": "मिया_खलिफा",
+     "value": 38
+    },
+    {
+     "key": "सुजात_आंबेडकर",
+     "value": 38
+    },
+    {
+     "key": "हनुमान_चालीसा",
+     "value": 38
+    },
+    {
+     "key": "गेटवे_ऑफ_इंडिया",
+     "value": 38
+    },
+    {
+     "key": "महाराष्ट्रातील_आरक्षण",
+     "value": 38
+    },
+    {
+     "key": "भगवानबाबा",
+     "value": 38
+    },
+    {
+     "key": "छत्रपती_संभाजीनगर",
+     "value": 38
+    },
+    {
+     "key": "भारताचा_इतिहास",
+     "value": 38
+    },
+    {
+     "key": "कार्तिकी_एकादशी",
+     "value": 37
+    },
+    {
+     "key": "अजिंठा_लेणी",
+     "value": 37
+    },
+    {
+     "key": "दादाभाई_नौरोजी",
+     "value": 36
+    },
+    {
+     "key": "तारिणी_(मालिका)",
+     "value": 36
+    },
+    {
+     "key": "कळसूबाई_शिखर",
+     "value": 36
+    },
+    {
+     "key": "दत्तात्रेय",
+     "value": 36
+    },
+    {
+     "key": "राजगृह",
+     "value": 36
+    },
+    {
+     "key": "जागतिक_दिवस",
+     "value": 36
+    },
+    {
+     "key": "लावणी",
+     "value": 36
+    },
+    {
+     "key": "गजानन_महाराज",
+     "value": 35
+    }
+   ]
+  },
+  {
+   "list": "wiki-ta",
+   "rows": [
+    {
+     "key": "தமிழ்த்_திரைப்படங்களின்_பட்டியல்,_2026",
+     "value": 737
+    },
+    {
+     "key": "வினோஜ்_பி._செல்வம்",
+     "value": 413
+    },
+    {
+     "key": "பாலியல்_தலைப்புகள்_பட்டியல்",
+     "value": 411
+    },
+    {
+     "key": "ஜெ._ஜெயலலிதா",
+     "value": 404
+    },
+    {
+     "key": "மூக்குத்தி_அம்மன்_2",
+     "value": 369
+    },
+    {
+     "key": "தமிழ்த்_திரைப்படங்களின்_பட்டியல்_(ஆண்டு_வரிசை)",
+     "value": 345
+    },
+    {
+     "key": "அப்சர்",
+     "value": 328
+    },
+    {
+     "key": "வாரன்_பபெட்",
+     "value": 287
+    },
+    {
+     "key": "தொகுதிச்_சீரமைப்பு_ஆணையம்",
+     "value": 253
+    },
+    {
+     "key": "குசேலர்",
+     "value": 224
+    },
+    {
+     "key": "பழனி_பாபா",
+     "value": 223
+    },
+    {
+     "key": "பள்ளி_மேலாண்மைக்_குழு",
+     "value": 219
+    },
+    {
+     "key": "ஆண்_தமிழ்ப்_பெயர்கள்",
+     "value": 214
+    },
+    {
+     "key": "அறுபடைவீடுகள்",
+     "value": 210
+    },
+    {
+     "key": "திருக்குறள்",
+     "value": 205
+    },
+    {
+     "key": "திருவிடைமருதூர்_மகாலிங்கேஸ்வரர்_கோயில்",
+     "value": 200
+    },
+    {
+     "key": "பெண்_தமிழ்ப்_பெயர்கள்",
+     "value": 190
+    },
+    {
+     "key": "திசம்பர்_4",
+     "value": 176
+    },
+    {
+     "key": "யோகி_பாபு",
+     "value": 176
+    },
+    {
+     "key": "சீன்",
+     "value": 175
+    },
+    {
+     "key": "திசம்பர்_5",
+     "value": 167
+    },
+    {
+     "key": "வாய்வழிப்_பாலுறவு",
+     "value": 154
+    },
+    {
+     "key": "சுப்பிரமணிய_பாரதி",
+     "value": 150
+    },
+    {
+     "key": "பீம்ராவ்_ராம்ஜி_அம்பேத்கர்",
+     "value": 147
+    },
+    {
+     "key": "தமிழ்நாடு",
+     "value": 145
+    },
+    {
+     "key": "நீம்_கரோலி_பாபா",
+     "value": 144
+    },
+    {
+     "key": "தமிழ்",
+     "value": 143
+    },
+    {
+     "key": "பூந்தோட்ட_காவல்காரன்",
+     "value": 143
+    },
+    {
+     "key": "கிராம_ஊராட்சி",
+     "value": 138
+    },
+    {
+     "key": "108_வைணவத்_திருத்தலங்கள்",
+     "value": 138
+    },
+    {
+     "key": "கி._வீரமணி",
+     "value": 136
+    },
+    {
+     "key": "செந்தில்நாதன்",
+     "value": 133
+    },
+    {
+     "key": "குறை_ஒன்றும்_இல்லை_(பாடல்)",
+     "value": 133
+    },
+    {
+     "key": "ச._ஜோசப்_விஜய்",
+     "value": 130
+    },
+    {
+     "key": "தமிழ்நாட்டின்_மாவட்டங்கள்",
+     "value": 127
+    },
+    {
+     "key": "இந்தியக்_குடியரசுத்_தலைவர்களின்_பட்டியல்",
+     "value": 127
+    },
+    {
+     "key": "மாவட்ட_வாரியான_தேவாரம்_பாடல்_பெற்ற_சிவாலயங்கள்",
+     "value": 126
+    },
+    {
+     "key": "இந்திய_வானியலின்_27_நட்சத்திரங்கள்",
+     "value": 123
+    },
+    {
+     "key": "இந்தியக்_குடியரசுத்_தலைவர்",
+     "value": 123
+    },
+    {
+     "key": "காச_நோய்",
+     "value": 119
+    },
+    {
+     "key": "ஐயப்பன்",
+     "value": 118
+    },
+    {
+     "key": "நவநீதம்_பிள்ளை",
+     "value": 117
+    },
+    {
+     "key": "தமிழ்நாடு_ஊரக_வளர்ச்சி_மற்றும்_ஊராட்சித்_துறை",
+     "value": 117
+    },
+    {
+     "key": "ச._கீர்த்தனா",
+     "value": 114
+    },
+    {
+     "key": "முன்னுரிமைச்_சான்றிதழ்",
+     "value": 111
+    },
+    {
+     "key": "அண்ணாமலையார்_கோயில்",
+     "value": 110
+    },
+    {
+     "key": "தமிழ்ப்_பழமொழிகளின்_பட்டியல்",
+     "value": 106
+    },
+    {
+     "key": "மாணிக்கம்_தாகூர்",
+     "value": 104
+    },
+    {
+     "key": "உத்தரகோசமங்கை_மங்களநாதர்_கோயில்",
+     "value": 100
+    },
+    {
+     "key": "சுய_இன்பம்",
+     "value": 100
+    },
+    {
+     "key": "சித்திரைச்_செவ்வானம்",
+     "value": 97
+    },
+    {
+     "key": "அமித்_சா",
+     "value": 96
+    },
+    {
+     "key": "சிவனின்_108_திருநாமங்கள்",
+     "value": 93
+    },
+    {
+     "key": "சிறுவாபுரி_பாலசுப்பிரமணிய_சுவாமி_கோயில்",
+     "value": 93
+    },
+    {
+     "key": "வெள்ளை_யானை",
+     "value": 93
+    },
+    {
+     "key": "இந்தியா",
+     "value": 92
+    },
+    {
+     "key": "தமிழ்நாடு_அமைச்சரவை",
+     "value": 90
+    },
+    {
+     "key": "மனித_ஆண்குறி",
+     "value": 90
+    },
+    {
+     "key": "கரும்பு",
+     "value": 89
+    },
+    {
+     "key": "இந்திரஜா",
+     "value": 89
+    },
+    {
+     "key": "இசை_(திரைப்படம்)",
+     "value": 89
+    },
+    {
+     "key": "குதவழிப்_பாலுறவு",
+     "value": 89
+    },
+    {
+     "key": "அந்நியன்_(திரைப்படம்)",
+     "value": 88
+    },
+    {
+     "key": "மாநிலங்களவை",
+     "value": 88
+    },
+    {
+     "key": "திருப்பரங்குன்றம்_சுப்பிரமணிய_சுவாமி_கோயில்",
+     "value": 88
+    },
+    {
+     "key": "இந்திய_ரூபாய்",
+     "value": 88
+    },
+    {
+     "key": "திரௌபதி_முர்மு",
+     "value": 87
+    },
+    {
+     "key": "இந்திய_அரசியலமைப்பு",
+     "value": 86
+    },
+    {
+     "key": "கே._டி._குஞ்சுமோன்",
+     "value": 86
+    },
+    {
+     "key": "கடன்_அட்டை",
+     "value": 86
+    },
+    {
+     "key": "கனிமொழி_கருணாநிதி",
+     "value": 85
+    },
+    {
+     "key": "சிவரஞ்சனி_(நடிகை)",
+     "value": 84
+    },
+    {
+     "key": "உடலுறவு_நிலைகள்",
+     "value": 83
+    },
+    {
+     "key": "கெர்ரிமாண்டரிங்",
+     "value": 82
+    },
+    {
+     "key": "சென்னை_கற்கோடியம்மன்_கோயில்",
+     "value": 81
+    },
+    {
+     "key": "மிஷ்கின்",
+     "value": 81
+    },
+    {
+     "key": "முந்தானை_முடிச்சு",
+     "value": 81
+    },
+    {
+     "key": "வள்ளி_(1993_திரைப்படம்)",
+     "value": 78
+    },
+    {
+     "key": "முருகன்",
+     "value": 78
+    },
+    {
+     "key": "69_(பாலியல்_நிலை)",
+     "value": 78
+    },
+    {
+     "key": "பாலுறவு",
+     "value": 77
+    },
+    {
+     "key": "பழமுதிர்சோலை_முருகன்_கோயில்",
+     "value": 77
+    },
+    {
+     "key": "ஜெயிலர்_2",
+     "value": 76
+    },
+    {
+     "key": "கே._மணிகண்டன்",
+     "value": 76
+    },
+    {
+     "key": "கே._வீரமணி",
+     "value": 76
+    },
+    {
+     "key": "தமிழ்த்_திரைப்பட_நடிகைகளின்_பட்டியல்",
+     "value": 75
+    },
+    {
+     "key": "ரூபாய்",
+     "value": 75
+    },
+    {
+     "key": "மியா_காலிஃபா",
+     "value": 75
+    },
+    {
+     "key": "தமிழ்நாட்டு_முதலமைச்சர்களின்_பட்டியல்",
+     "value": 75
+    },
+    {
+     "key": "முதலமைச்சரின்_விரிவான_மருத்துவக்_காப்பீட்டுத்_திட்டம்",
+     "value": 74
+    },
+    {
+     "key": "தமிழ்த்_திரைப்படங்களின்_பட்டியல்,_2025",
+     "value": 74
+    },
+    {
+     "key": "ஊராட்சி_ஒன்றியம்",
+     "value": 73
+    },
+    {
+     "key": "ஆத்திசூடி",
+     "value": 73
+    },
+    {
+     "key": "நீலகண்ட_பிரம்மச்சாரி",
+     "value": 73
+    },
+    {
+     "key": "பிரியங்கா_தேசுபாண்டே",
+     "value": 73
+    },
+    {
+     "key": "தஞ்சைப்_பெருவுடையார்_கோயில்",
+     "value": 72
+    },
+    {
+     "key": "கீழடி_அகழாய்வு_மையம்",
+     "value": 71
+    },
+    {
+     "key": "தயாநிதி_மாறன்",
+     "value": 71
+    },
+    {
+     "key": "நரேந்திர_மோதி",
+     "value": 71
+    },
+    {
+     "key": "சிலப்பதிகாரம்",
+     "value": 71
+    },
+    {
+     "key": "திருப்பரங்குன்றம்",
+     "value": 69
+    },
+    {
+     "key": "திருப்பாவை",
+     "value": 69
+    },
+    {
+     "key": "நாலடியார்",
+     "value": 69
+    },
+    {
+     "key": "கண்ணதாசன்",
+     "value": 69
+    },
+    {
+     "key": "திருவண்ணாமலை",
+     "value": 69
+    },
+    {
+     "key": "கேரள_மாநிலக்_குலுக்கல்_பரிசுச்_சீட்டு",
+     "value": 68
+    },
+    {
+     "key": "கருப்பு_(திரைப்படம்)",
+     "value": 68
+    },
+    {
+     "key": "எட்டுத்தொகை",
+     "value": 68
+    },
+    {
+     "key": "பால்வினை_நோய்கள்",
+     "value": 67
+    },
+    {
+     "key": "ஆனாய_நாயனார்",
+     "value": 66
+    },
+    {
+     "key": "சேக்_அசீனா",
+     "value": 66
+    },
+    {
+     "key": "திருமலை_முத்துக்குமாரசுவாமி_கோயில்,_பண்பொழி",
+     "value": 66
+    },
+    {
+     "key": "செல்வமகள்_சேமிப்புத்_திட்டம்",
+     "value": 66
+    },
+    {
+     "key": "நஸ்லென்",
+     "value": 65
+    },
+    {
+     "key": "எடப்பாடி_க._பழனிசாமி",
+     "value": 65
+    },
+    {
+     "key": "தமிழ்நாடு_சட்டமன்றத்_தொகுதிகளின்_பட்டியல்",
+     "value": 65
+    },
+    {
+     "key": "சோளிங்கர்_யோகநரசிம்ம_பெருமாள்_கோவில்",
+     "value": 65
+    },
+    {
+     "key": "தொல்காப்பியம்",
+     "value": 64
+    },
+    {
+     "key": "புளூ_(1968_திரைப்படம்)",
+     "value": 64
+    },
+    {
+     "key": "தமிழ்நாடு_சட்டமன்றத்_தேர்தல்,_2026",
+     "value": 64
+    },
+    {
+     "key": "ஆ._ப._ஜெ._அப்துல்_கலாம்",
+     "value": 63
+    },
+    {
+     "key": "வேலுப்பிள்ளை_பிரபாகரன்",
+     "value": 63
+    },
+    {
+     "key": "ம._கோ._இராமச்சந்திரன்",
+     "value": 63
+    },
+    {
+     "key": "பறவைக்_காய்ச்சல்",
+     "value": 62
+    },
+    {
+     "key": "பி._எல்._சந்தோஷ்",
+     "value": 61
+    },
+    {
+     "key": "சுவாமிமலை_சுவாமிநாதசுவாமி_கோயில்",
+     "value": 61
+    },
+    {
+     "key": "பிரியா_சரோஜ்",
+     "value": 61
+    },
+    {
+     "key": "மார்பகப்_புணர்ச்சி",
+     "value": 61
+    },
+    {
+     "key": "மக்களவை_(இந்தியா)",
+     "value": 61
+    },
+    {
+     "key": "வள்ளிமலை_முருகன்_கோயில்",
+     "value": 61
+    },
+    {
+     "key": "சாய்_அபயங்கர்",
+     "value": 60
+    },
+    {
+     "key": "இராமாயணம்",
+     "value": 60
+    },
+    {
+     "key": "ரோசாப்பூ_ரவிக்கைக்காரி",
+     "value": 60
+    },
+    {
+     "key": "மக்கள்_நீதி_மய்யம்",
+     "value": 60
+    },
+    {
+     "key": "பாரதிதாசன்",
+     "value": 59
+    },
+    {
+     "key": "சென்னை",
+     "value": 59
+    },
+    {
+     "key": "இராமலிங்க_அடிகள்",
+     "value": 58
+    },
+    {
+     "key": "உடல்_உராய்வு_பாலியல்",
+     "value": 58
+    },
+    {
+     "key": "ஆவுடையார்_கோயில்_ஆத்மநாதசுவாமி_கோயில்",
+     "value": 58
+    },
+    {
+     "key": "வ._உ._சிதம்பரம்பிள்ளை",
+     "value": 58
+    },
+    {
+     "key": "ஆபாசத்_திரைப்படம்",
+     "value": 57
+    },
+    {
+     "key": "பஞ்சபூதத்_தலங்கள்",
+     "value": 57
+    },
+    {
+     "key": "கட்டபொம்மன்",
+     "value": 56
+    },
+    {
+     "key": "வெற்றி_விழா",
+     "value": 56
+    },
+    {
+     "key": "தன்யா_இரவிச்சந்திரன்",
+     "value": 55
+    },
+    {
+     "key": "திருவள்ளுவர்",
+     "value": 55
+    },
+    {
+     "key": "பாலுணர்ச்சியைத்_தூண்டுதல்",
+     "value": 55
+    },
+    {
+     "key": "திருத்தணி_சுப்பிரமணிய_சுவாமி_கோயில்",
+     "value": 55
+    },
+    {
+     "key": "ச._சச்சிதானாந்தம்",
+     "value": 55
+    },
+    {
+     "key": "தமிழக_மக்களவைத்_தொகுதிகள்",
+     "value": 54
+    }
+   ]
+  },
+  {
+   "list": "wiki-te",
+   "rows": [
+    {
+     "key": "రాకా_(2027_సినిమా)",
+     "value": 1030
+    },
+    {
+     "key": "తెలుగు_సినిమాలు_2026",
+     "value": 998
+    },
+    {
+     "key": "లోహిత్_కుమార్",
+     "value": 597
+    },
+    {
+     "key": "వినీల్_గరిసా_మహల్",
+     "value": 571
+    },
+    {
+     "key": "సాత్విక_వీరవల్లి",
+     "value": 369
+    },
+    {
+     "key": "నీమ్_కరోలి_బాబా",
+     "value": 345
+    },
+    {
+     "key": "ఆరుగురు_పతివ్రతలు",
+     "value": 271
+    },
+    {
+     "key": "ఘంటసాల_వెంకటేశ్వరరావు",
+     "value": 256
+    },
+    {
+     "key": "స్పర్శ్_శ్రీవాస్తవ్",
+     "value": 252
+    },
+    {
+     "key": "గరివిడి_లక్ష్మి",
+     "value": 238
+    },
+    {
+     "key": "త్రినాథ_వ్రతకల్పం",
+     "value": 229
+    },
+    {
+     "key": "ప్రియా_సరోజ్",
+     "value": 225
+    },
+    {
+     "key": "శ్రీ_లక్ష్మీ_అష్టోత్తర_స్తోత్రము",
+     "value": 211
+    },
+    {
+     "key": "ముక్కా_శ్రావణి",
+     "value": 174
+    },
+    {
+     "key": "వారెన్_బఫెట్",
+     "value": 166
+    },
+    {
+     "key": "భారతదేశంలో_కోడి_పందాలు",
+     "value": 151
+    },
+    {
+     "key": "డీలిమిటేషన్_కమిషన్_ఆఫ్_ఇండియా",
+     "value": 149
+    },
+    {
+     "key": "పసుపు_గణపతి_పూజ",
+     "value": 136
+    },
+    {
+     "key": "జగదేకవీరుని_కథ",
+     "value": 122
+    },
+    {
+     "key": "అమరిందర్_సింగ్",
+     "value": 118
+    },
+    {
+     "key": "మహేంద్రగిరి_వారాహి",
+     "value": 115
+    },
+    {
+     "key": "కేదారేశ్వర_వ్రతకల్పం",
+     "value": 113
+    },
+    {
+     "key": "డిసెంబర్_5",
+     "value": 112
+    },
+    {
+     "key": "తెల్లకాగితం",
+     "value": 111
+    },
+    {
+     "key": "అజిత్_డోవల్",
+     "value": 106
+    },
+    {
+     "key": "ఈనాడు",
+     "value": 104
+    },
+    {
+     "key": "తాంతియా_భిల్",
+     "value": 103
+    },
+    {
+     "key": "స్వామియే_శరణం_అయ్యప్ప",
+     "value": 99
+    },
+    {
+     "key": "హనుమాన్_అంశ్",
+     "value": 94
+    },
+    {
+     "key": "లలితా_సహస్రనామ_స్తోత్రం",
+     "value": 94
+    },
+    {
+     "key": "తెలుగు_అక్షరాలు",
+     "value": 93
+    },
+    {
+     "key": "2021_ఆంధ్రప్రదేశ్_గ్రామపంచాయతీ_ఎన్నికలు",
+     "value": 92
+    },
+    {
+     "key": "ఆంధ్రప్రదేశ్_శాసనసభ_నియోజకవర్గాల_జాబితా",
+     "value": 89
+    },
+    {
+     "key": "భారతదేశ_నౌకాదళ_దినోత్సవం",
+     "value": 88
+    },
+    {
+     "key": "బి.ఆర్._అంబేద్కర్",
+     "value": 88
+    },
+    {
+     "key": "నజ్రియా_నజీమ్",
+     "value": 87
+    },
+    {
+     "key": "ఇరుముడి_(2026_చిత్రం)",
+     "value": 86
+    },
+    {
+     "key": "గిల్లికజ్జాలు",
+     "value": 84
+    },
+    {
+     "key": "అయ్యప్ప",
+     "value": 82
+    },
+    {
+     "key": "ఆకాశం_లో_ఒక_తారా",
+     "value": 81
+    },
+    {
+     "key": "తెలుగు",
+     "value": 80
+    },
+    {
+     "key": "జయప్రద",
+     "value": 78
+    },
+    {
+     "key": "మనుస్మృతి",
+     "value": 72
+    },
+    {
+     "key": "కొణిజేటి_రోశయ్య",
+     "value": 70
+    },
+    {
+     "key": "విజయ్_పోలాకి",
+     "value": 70
+    },
+    {
+     "key": "ఆంధ్రప్రదేశ్_జిల్లాల_జాబితా",
+     "value": 70
+    },
+    {
+     "key": "భగవద్గీత",
+     "value": 70
+    },
+    {
+     "key": "మల్లికార్జున్_ఖర్గే",
+     "value": 70
+    },
+    {
+     "key": "భారత_రాజ్యాంగం",
+     "value": 70
+    },
+    {
+     "key": "వై.యస్.భారతి",
+     "value": 68
+    },
+    {
+     "key": "డిసెంబర్_4",
+     "value": 68
+    },
+    {
+     "key": "అన్నమయ్య",
+     "value": 67
+    },
+    {
+     "key": "కనిమొళి",
+     "value": 66
+    },
+    {
+     "key": "ఇంద్రజిత్_(1990_సినిమా)",
+     "value": 64
+    },
+    {
+     "key": "హస్తప్రయోగం",
+     "value": 63
+    },
+    {
+     "key": "బిగ్‌బాస్_(తెలుగు_రియాలిటీ_గేమ్)",
+     "value": 62
+    },
+    {
+     "key": "భూ_భారతి_పొర్టల్_తెలంగాణ_రాష్ట్ర_ప్రభుత్వం",
+     "value": 62
+    },
+    {
+     "key": "హనుమాన్_చాలీసా",
+     "value": 62
+    },
+    {
+     "key": "సంభోగం",
+     "value": 62
+    },
+    {
+     "key": "నరేంద్ర_మోదీ",
+     "value": 62
+    },
+    {
+     "key": "రామాయణం_(2026_సినిమా)",
+     "value": 61
+    },
+    {
+     "key": "సత్యనారాయణ_వ్రతం",
+     "value": 60
+    },
+    {
+     "key": "కల్పనా_చావ్లా",
+     "value": 60
+    },
+    {
+     "key": "గరివిడి_లక్ష్మి_(2026_సినిమా)",
+     "value": 59
+    },
+    {
+     "key": "ఆనంది_(నటి)",
+     "value": 58
+    },
+    {
+     "key": "2026_ఆంధ్రప్రదేశ్_గ్రామ_పంచాయతీ_ఎన్నికలు",
+     "value": 58
+    },
+    {
+     "key": "సుందరపు_విజయ్_కుమార్",
+     "value": 57
+    },
+    {
+     "key": "విశ్వంభర_(సినిమా)",
+     "value": 57
+    },
+    {
+     "key": "రాహువు_జ్యోతిషం",
+     "value": 57
+    },
+    {
+     "key": "శ్రీ_వేంకటేశ్వరస్వామి_ఆలయం_(తిరుమల)",
+     "value": 57
+    },
+    {
+     "key": "ప్రతిజ్ఞ_(1982_సినిమా)",
+     "value": 56
+    },
+    {
+     "key": "అమ్మల_గన్నయమ్మ_(పద్యం)",
+     "value": 56
+    },
+    {
+     "key": "శ్రీ_కృష్ణదేవ_రాయలు",
+     "value": 56
+    },
+    {
+     "key": "రాకేష్_మాస్టర్",
+     "value": 55
+    },
+    {
+     "key": "గాయత్రీ_మంత్రం",
+     "value": 55
+    },
+    {
+     "key": "రామాయణం",
+     "value": 55
+    },
+    {
+     "key": "లలితా_సహస్ర_నామములు-_1-100",
+     "value": 55
+    },
+    {
+     "key": "గోల్కొండ",
+     "value": 54
+    },
+    {
+     "key": "గోత్రాలు_జాబితా",
+     "value": 53
+    },
+    {
+     "key": "అమిత్_షా",
+     "value": 52
+    },
+    {
+     "key": "తిరుమల_(పట్టణం)",
+     "value": 52
+    },
+    {
+     "key": "ఫోర్‌ప్లే",
+     "value": 51
+    },
+    {
+     "key": "రింకు_సింగ్",
+     "value": 50
+    },
+    {
+     "key": "సింధు_లోయ_నాగరికత",
+     "value": 50
+    },
+    {
+     "key": "నారా_చంద్రబాబునాయుడు",
+     "value": 50
+    },
+    {
+     "key": "దేబ్జానీ_మోదక్",
+     "value": 49
+    },
+    {
+     "key": "అయ్యప్ప_స్వామి_అష్టోత్తర_శత_నామావళి",
+     "value": 49
+    },
+    {
+     "key": "తెలుగు_సినిమా",
+     "value": 48
+    },
+    {
+     "key": "రేణూ_దేశాయ్",
+     "value": 48
+    },
+    {
+     "key": "సావిత్రి_(నటి)",
+     "value": 47
+    },
+    {
+     "key": "అన్నాలెజినోవా",
+     "value": 47
+    },
+    {
+     "key": "కమల్_హాసన్",
+     "value": 47
+    },
+    {
+     "key": "గుడిమల్లం_పరశురామేశ్వరాలయం",
+     "value": 47
+    },
+    {
+     "key": "సుఖేశ్_చంద్రశేఖర్",
+     "value": 47
+    },
+    {
+     "key": "సంవత్సరాల_వారీగా_విడుదలైన_తెలుగు_సినిమాల_జాబితా",
+     "value": 47
+    },
+    {
+     "key": "నస్లెన్",
+     "value": 47
+    },
+    {
+     "key": "వై.ఎస్._జగన్మోహన్_రెడ్డి",
+     "value": 46
+    },
+    {
+     "key": "పవన్_కళ్యాణ్",
+     "value": 45
+    },
+    {
+     "key": "గుమ్మడి_నర్సయ్య",
+     "value": 45
+    },
+    {
+     "key": "ఉన్నవ_లక్ష్మీనారాయణ",
+     "value": 45
+    },
+    {
+     "key": "యోని",
+     "value": 45
+    },
+    {
+     "key": "ధురంధర్",
+     "value": 45
+    },
+    {
+     "key": "శోభారాజు",
+     "value": 45
+    },
+    {
+     "key": "తెలంగాణ",
+     "value": 45
+    },
+    {
+     "key": "విష్ణువు_వేయి_నామములు-_1-1000",
+     "value": 44
+    },
+    {
+     "key": "మహాభారతం",
+     "value": 44
+    },
+    {
+     "key": "లాలూ_ప్రసాద్_యాదవ్",
+     "value": 44
+    },
+    {
+     "key": "అరుణాచలేశ్వర_ఆలయం",
+     "value": 43
+    },
+    {
+     "key": "భారతదేశం",
+     "value": 43
+    },
+    {
+     "key": "నందమూరి_తారక_రామారావు",
+     "value": 43
+    },
+    {
+     "key": "నివేదా_థామస్",
+     "value": 43
+    },
+    {
+     "key": "మండల_ప్రజాపరిషత్",
+     "value": 43
+    },
+    {
+     "key": "ప్రభాస్",
+     "value": 42
+    },
+    {
+     "key": "అనంతిక_సనిల్‌కుమార్",
+     "value": 42
+    },
+    {
+     "key": "తారక్_పొన్నప్ప",
+     "value": 41
+    },
+    {
+     "key": "నక్షత్రం_(జ్యోతిషం)",
+     "value": 40
+    },
+    {
+     "key": "అంగచూషణ",
+     "value": 40
+    },
+    {
+     "key": "ఆంధ్రప్రదేశ్",
+     "value": 40
+    },
+    {
+     "key": "విష్ణు_సహస్రనామ_స్తోత్రము",
+     "value": 40
+    },
+    {
+     "key": "ఆసియా_సయ్యద్",
+     "value": 40
+    },
+    {
+     "key": "శబరిమల",
+     "value": 39
+    },
+    {
+     "key": "జెన్సన్_హువాంగ్",
+     "value": 39
+    },
+    {
+     "key": "క్రిస్టమస్",
+     "value": 39
+    },
+    {
+     "key": "ఆంధ్రప్రదేశ్_ముఖ్యమంత్రుల_జాబితా",
+     "value": 38
+    },
+    {
+     "key": "చిత్తా_విజయ్_ప్రతాప్_రెడ్డి",
+     "value": 38
+    },
+    {
+     "key": "తిరుప్పరంకుండ్రం",
+     "value": 38
+    },
+    {
+     "key": "ఆరుట్ల_బుగ్గ_రామలింగేశ్వర_ఆలయం",
+     "value": 37
+    },
+    {
+     "key": "మహిషాసురుడు",
+     "value": 37
+    },
+    {
+     "key": "కల్వకుంట్ల_చంద్రశేఖరరావు",
+     "value": 37
+    },
+    {
+     "key": "విరూపాక్ష",
+     "value": 37
+    },
+    {
+     "key": "జాన్వీ_కపూర్",
+     "value": 37
+    },
+    {
+     "key": "తెలుగు_సినిమాలు_2025",
+     "value": 37
+    },
+    {
+     "key": "జయప్రకాశ్_నారాయణ్",
+     "value": 36
+    },
+    {
+     "key": "సర్దార్_వల్లభ్‌భాయ్_పటేల్",
+     "value": 36
+    },
+    {
+     "key": "స్వామి_వివేకానంద",
+     "value": 36
+    },
+    {
+     "key": "శరద్_పవార్",
+     "value": 36
+    },
+    {
+     "key": "శ్రీశైల_క్షేత్రం",
+     "value": 36
+    },
+    {
+     "key": "రామ్‌దాస్_అథవాలే",
+     "value": 36
+    },
+    {
+     "key": "ఆంధ్రప్రదేశ్_పుణ్యక్షేత్రాల_జాబితా",
+     "value": 36
+    },
+    {
+     "key": "2029_ఆంధ్రప్రదేశ్_శాసనసభ_ఎన్నికలు",
+     "value": 35
+    },
+    {
+     "key": "బండారు_శ్రావణి_శ్రీ",
+     "value": 35
+    },
+    {
+     "key": "డింపుల్_హయాతి",
+     "value": 35
+    },
+    {
+     "key": "చిత్త_నక్షత్రము",
+     "value": 35
+    },
+    {
+     "key": "ఏ.పి.జె._అబ్దుల్_కలామ్",
+     "value": 35
+    },
+    {
+     "key": "వద్దిరాజు_రవిచంద్ర",
+     "value": 35
+    },
+    {
+     "key": "సుధా_రఘునాథన్",
+     "value": 35
+    },
+    {
+     "key": "అనుమాన_పక్షి",
+     "value": 35
+    },
+    {
+     "key": "రాశి",
+     "value": 35
+    },
+    {
+     "key": "దేవియాని_శర్మ",
+     "value": 35
+    },
+    {
+     "key": "అశ్విన్_హెబ్బర్",
+     "value": 34
+    }
+   ]
+  }
  ]
 }
