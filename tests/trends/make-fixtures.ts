@@ -49,6 +49,9 @@ days.forEach((date, i) => {
   writeFileSync(join(dir, `wiki-in-${date}.json`), JSON.stringify({ items: [{ country: 'IN', access: 'all-access', year: y, month: m, day: d, articles: inRows }] }));
   const hiRows = HI.map(([article, f]) => ({ article, views: f(i) })).sort((a, b) => b.views - a.views).map((a, r) => ({ ...a, rank: r + 1 }));
   writeFileSync(join(dir, `wiki-hi-${date}.json`), JSON.stringify({ items: [{ project: 'hi.wikipedia', access: 'all-access', year: y, month: m, day: d, articles: hiRows }] }));
+  // The other Indian-language lists: one quiet article each, so every day is complete.
+  for (const lang of ['bn', 'ta', 'te', 'mr', 'gu', 'kn', 'ml'])
+    writeFileSync(join(dir, `wiki-${lang}-${date}.json`), JSON.stringify({ items: [{ project: `${lang}.wikipedia`, access: 'all-access', year: y, month: m, day: d, articles: [{ article: 'India', views: 100, rank: 1 }] }] }));
 });
 
 // siteinfo, as each Wikipedia answers it.
