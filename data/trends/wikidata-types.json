@@ -1,4 +1,19 @@
 {
+ "Q1006644": {
+  "label": "federal government",
+  "parents": [
+   "Q7188"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q102336293": {
+  "label": "live streaming service",
+  "parents": [
+   "Q63241860",
+   "Q125807970"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q10264652": {
   "label": "monocracy",
   "parents": [
@@ -11,6 +26,21 @@
   "parents": [
    "Q20937557",
    "Q106213450"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q104098715": {
+  "label": "territorial entity type",
+  "parents": [
+   "Q125598210",
+   "Q137022846"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q104632637": {
+  "label": "video streaming",
+  "parents": [
+   "Q220499"
   ],
   "checked": "2026-12-31"
  },
@@ -52,6 +82,21 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q10541491": {
+  "label": "legal form",
+  "parents": [
+   "Q141403457"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q105889895": {
+  "label": "religious site",
+  "parents": [
+   "Q618123",
+   "Q27096235"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q105948247": {
   "label": "knowledge system",
   "parents": [
@@ -81,6 +126,29 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1065742": {
+  "label": "religious music",
+  "parents": [
+   "Q26897135"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q106706188": {
+  "label": "authorizing legislation",
+  "parents": [
+   "Q2135536",
+   "Q4441297",
+   "Q820655"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q106803732": {
+  "label": "conduct",
+  "parents": [
+   "Q5193264"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q1068473": {
   "label": "educational technology",
   "parents": [
@@ -92,6 +160,13 @@
   "label": "season",
   "parents": [
    "Q138341612"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q107289510": {
+  "label": "interpersonal activity",
+  "parents": [
+   "Q24902509"
   ],
   "checked": "2026-12-31"
  },
@@ -165,6 +240,14 @@
   "parents": [
    "Q14897293",
    "Q99527517"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q108823220": {
+  "label": "ritual song",
+  "parents": [
+   "Q11787379",
+   "Q7366"
   ],
   "checked": "2026-12-31"
  },
@@ -263,6 +346,24 @@
   "label": "wiki page",
   "parents": [
    "Q5358404"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q111360549": {
+  "label": "type of physical object",
+  "parents": [
+   "Q21146257",
+   "Q98119401",
+   "Q142310010"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1118771": {
+  "label": "practical poetry",
+  "parents": [
+   "Q182357",
+   "Q19562148",
+   "Q482"
   ],
   "checked": "2026-12-31"
  },
@@ -420,6 +521,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1151067": {
+  "label": "rule",
+  "parents": [
+   "Q628523",
+   "Q16686448"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q115215420": {
   "label": "machine learning model",
   "parents": [
@@ -432,6 +541,18 @@
   "label": "large language model",
   "parents": [
    "Q3621696"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q115484611": {
+  "label": "music",
+  "parents": [
+   "Q11461",
+   "Q386724",
+   "Q193544",
+   "Q1049625",
+   "Q209642",
+   "Q35140"
   ],
   "checked": "2026-12-31"
  },
@@ -484,6 +605,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q116505632": {
+  "label": "type of process",
+  "parents": [
+   "Q142077035"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q11660": {
   "label": "artificial intelligence",
   "parents": [
@@ -519,6 +647,20 @@
   "parents": [],
   "checked": "2026-12-31"
  },
+ "Q116968243": {
+  "label": "non-humanoid",
+  "parents": [
+   "Q7239"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q117023459": {
+  "label": "type of institution",
+  "parents": [
+   "Q17197366"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q1172284": {
   "label": "data set",
   "parents": [
@@ -537,6 +679,13 @@
    "Q117349473",
    "Q11660",
    "Q5532625"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1172540": {
+  "label": "data stream",
+  "parents": [
+   "Q133250"
   ],
   "checked": "2026-12-31"
  },
@@ -566,11 +715,49 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q11787379": {
+  "label": "ritual music",
+  "parents": [
+   "Q122149755"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q118140435": {
   "label": "very large online platform",
   "parents": [
    "Q35127",
    "Q4182287"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q118365": {
+  "label": "dictatorship of the proletariat",
+  "parents": [
+   "Q1188986"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q118471175": {
+  "label": "religious activity",
+  "parents": [
+   "Q451967",
+   "Q2110808"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1188986": {
+  "label": "phase",
+  "parents": [
+   "Q186081"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1190058": {
+  "label": "physical intimacy",
+  "parents": [
+   "Q16358629",
+   "Q877674",
+   "Q2713053"
   ],
   "checked": "2026-12-31"
  },
@@ -588,6 +775,14 @@
    "Q142413778",
    "Q141750035",
    "Q141751599"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1194040": {
+  "label": "Hindu text",
+  "parents": [
+   "Q179461",
+   "Q7725634"
   ],
   "checked": "2026-12-31"
  },
@@ -611,6 +806,14 @@
    "Q1445650",
    "Q2174956",
    "Q7124679"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q11990": {
+  "label": "reproduction",
+  "parents": [
+   "Q2996394",
+   "Q141119545"
   ],
   "checked": "2026-12-31"
  },
@@ -676,6 +879,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q122149755": {
+  "label": "event music",
+  "parents": [
+   "Q26897135"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q122759350": {
   "label": "user-generated content platform",
   "parents": [
@@ -715,6 +925,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q12378012": {
+  "label": "religious literature",
+  "parents": [
+   "Q1886036"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q124154791": {
   "label": "State Assembly elections in Punjab, India",
   "parents": [
@@ -731,12 +948,31 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q125542526": {
+  "label": "type of activity",
+  "parents": [
+   "Q116505632"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q12558574": {
   "label": "point of view",
   "parents": [
    "Q595523",
    "Q2145290"
   ],
+  "checked": "2026-12-31"
+ },
+ "Q125598210": {
+  "label": "immaterial entity type",
+  "parents": [
+   "Q125598382"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q125807970": {
+  "label": "User Generated Content Platform as a New Media for Technopreneur Writer in Industrial Age Version 4",
+  "parents": [],
   "checked": "2026-12-31"
  },
  "Q1272626": {
@@ -782,6 +1018,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1288568": {
+  "label": "modern language",
+  "parents": [
+   "Q20162172"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q12888920": {
   "label": "selection",
   "parents": [
@@ -820,6 +1063,16 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q13023682": {
+  "label": "non-human",
+  "parents": [
+   "Q24229398",
+   "Q116968243",
+   "Q729",
+   "Q4406616"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q130370861": {
   "label": "law, advocacy and politics",
   "parents": [],
@@ -830,6 +1083,24 @@
   "parents": [
    "Q24856",
    "Q196600"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q130583773": {
+  "label": "type of crime",
+  "parents": [
+   "Q125542526",
+   "Q21146257"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1307214": {
+  "label": "form of government",
+  "parents": [
+   "Q183039",
+   "Q2752458",
+   "Q28108",
+   "Q43229"
   ],
   "checked": "2026-12-31"
  },
@@ -936,6 +1207,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q134602505": {
+  "label": "group of beings",
+  "parents": [
+   "Q124711658",
+   "Q16887380"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q1347367": {
   "label": "aptitude",
   "parents": [
@@ -947,6 +1226,28 @@
   "label": "private data",
   "parents": [
    "Q42848"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q136772238": {
+  "label": "animal type",
+  "parents": [
+   "Q136772242"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q136772242": {
+  "label": "type of living thing",
+  "parents": [
+   "Q111360549",
+   "Q143254678"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q137022846": {
+  "label": "type of region",
+  "parents": [
+   "Q96251598"
   ],
   "checked": "2026-12-31"
  },
@@ -1129,6 +1430,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q141248195": {
+  "label": "written law",
+  "parents": [
+   "Q7748",
+   "Q47461344"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q141248991": {
   "label": "material agent",
   "parents": [
@@ -1136,6 +1445,22 @@
    "Q24229398",
    "Q141523012",
    "Q142352616"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141344358": {
+  "label": "planned act",
+  "parents": [
+   "Q141336142",
+   "Q104637332",
+   "Q141751569"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141403457": {
+  "label": "classification datum",
+  "parents": [
+   "Q142288941"
   ],
   "checked": "2026-12-31"
  },
@@ -1178,6 +1503,13 @@
   "label": "non-conscious thing",
   "parents": [
    "Q141445610"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141506583": {
+  "label": "non-affecting action",
+  "parents": [
+   "Q141453101"
   ],
   "checked": "2026-12-31"
  },
@@ -1240,10 +1572,31 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q141820436": {
+  "label": "source of authority",
+  "parents": [
+   "Q141819131"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q141905891": {
   "label": "divisible entity",
   "parents": [
    "Q141905832"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q141905953": {
+  "label": "divisible entity with discrete parts",
+  "parents": [
+   "Q141905891"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142077035": {
+  "label": "type of perdurant",
+  "parents": [
+   "Q141439648"
   ],
   "checked": "2026-12-31"
  },
@@ -1312,6 +1665,30 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q142288941": {
+  "label": "facet or category or characteristic",
+  "parents": [
+   "Q1896657"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142298419": {
+  "label": "document management object",
+  "parents": [
+   "Q142174221",
+   "Q6502323",
+   "Q142238051"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q142310010": {
+  "label": "type of concrete object",
+  "parents": [
+   "Q96251598",
+   "Q1744524"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q142325463": {
   "label": "physical or virtual location",
   "parents": [
@@ -1343,6 +1720,11 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q142401116": {
+  "label": "group or class of entities",
+  "parents": [],
+  "checked": "2026-12-31"
+ },
  "Q142839452": {
   "label": "individual animalian",
   "parents": [
@@ -1363,6 +1745,35 @@
   "label": "top-level domain",
   "parents": [
    "Q32635"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q143221906": {
+  "label": "type of temporally stuff-like thing",
+  "parents": [
+   "Q143221712"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q143253549": {
+  "label": "type of thing with distinct parts",
+  "parents": [
+   "Q104086571"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q143254678": {
+  "label": "type of temporal stuff-like thing with distinct parts",
+  "parents": [
+   "Q143221906",
+   "Q143253549"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q143288406": {
+  "label": "conventional classification type",
+  "parents": [
+   "Q5127848"
   ],
   "checked": "2026-12-31"
  },
@@ -1387,6 +1798,13 @@
   "parents": [
    "Q1190554",
    "Q186408"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q14885910": {
+  "label": "reproductive process",
+  "parents": [
+   "Q2996394"
   ],
   "checked": "2026-12-31"
  },
@@ -1471,6 +1889,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1549152": {
+  "label": "public institution",
+  "parents": [
+   "Q895526",
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q154954": {
   "label": "natural person",
   "parents": [
@@ -1485,6 +1911,15 @@
    "Q3778211",
    "Q141447391",
    "Q369729"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q15617994": {
+  "label": "administrative territorial entity type",
+  "parents": [
+   "Q104098715",
+   "Q10541491",
+   "Q117023459"
   ],
   "checked": "2026-12-31"
  },
@@ -1506,6 +1941,13 @@
   "label": "semantic unit",
   "parents": [
    "Q1786828"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q159344": {
+  "label": "heterotroph",
+  "parents": [
+   "Q7239"
   ],
   "checked": "2026-12-31"
  },
@@ -1563,6 +2005,22 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q16358629": {
+  "label": "intimacy",
+  "parents": [
+   "Q223642",
+   "Q609298"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q16390140": {
+  "label": "wild animal",
+  "parents": [
+   "Q729",
+   "Q69389160"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q1639378": {
   "label": "social system",
   "parents": [
@@ -1588,10 +2046,33 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q16521": {
+  "label": "taxon",
+  "parents": [
+   "Q21871294"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q1656682": {
   "label": "planned event",
   "parents": [
    "Q1914636"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1663557": {
+  "label": "initiative",
+  "parents": [
+   "Q4026292",
+   "Q4374347"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1665268": {
+  "label": "command",
+  "parents": [
+   "Q12772763",
+   "Q846882"
   ],
   "checked": "2026-12-31"
  },
@@ -1683,6 +2164,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q17197366": {
+  "label": "type of organization",
+  "parents": [
+   "Q134602570",
+   "Q141444839"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q17334923": {
   "label": "physical location",
   "parents": [
@@ -1697,6 +2186,13 @@
   "parents": [
    "Q28108",
    "Q20076236"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q17376908": {
+  "label": "languoid",
+  "parents": [
+   "Q141152464"
   ],
   "checked": "2026-12-31"
  },
@@ -1816,6 +2312,15 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q179461": {
+  "label": "religious text",
+  "parents": [
+   "Q7725634",
+   "Q49848",
+   "Q12378012"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q1799072": {
   "label": "method",
   "parents": [
@@ -1830,6 +2335,21 @@
    "Q11424",
    "Q64728694",
    "Q47495113"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q182357": {
+  "label": "lyric poetry",
+  "parents": [
+   "Q482",
+   "Q3326349"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q183039": {
+  "label": "form of state",
+  "parents": [
+   "Q28108"
   ],
   "checked": "2026-12-31"
  },
@@ -1930,6 +2450,13 @@
    "Q123095572",
    "Q141447415",
    "Q135524358"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1886036": {
+  "label": "spiritual literature",
+  "parents": [
+   "Q8242"
   ],
   "checked": "2026-12-31"
  },
@@ -2044,11 +2571,25 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q19562148": {
+  "label": "brugstekst",
+  "parents": [
+   "Q7725634"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q196600": {
   "label": "media franchise",
   "parents": [
    "Q15621286",
    "Q7725310"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q1973852": {
+  "label": "law of India",
+  "parents": [
+   "Q7748"
   ],
   "checked": "2026-12-31"
  },
@@ -2068,6 +2609,20 @@
   "parents": [
    "Q1668024",
    "Q11492760"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q20076236": {
+  "label": "state system",
+  "parents": [
+   "Q28108"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q20162172": {
+  "label": "human language",
+  "parents": [
+   "Q34770"
   ],
   "checked": "2026-12-31"
  },
@@ -2123,6 +2678,13 @@
    "Q20739124",
    "Q30941437",
    "Q11074464"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2083958": {
+  "label": "pattern",
+  "parents": [
+   "Q4184950"
   ],
   "checked": "2026-12-31"
  },
@@ -2213,6 +2775,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q2135536": {
+  "label": "legal basis",
+  "parents": [
+   "Q141820436"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q2135540": {
   "label": "legal action",
   "parents": [
@@ -2237,10 +2806,28 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q216200": {
+  "label": "legal norm",
+  "parents": [
+   "Q1665268",
+   "Q3878446",
+   "Q1151067"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q2174956": {
   "label": "non-working day",
   "parents": [
    "Q573"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q21871294": {
+  "label": "group or class of living things",
+  "parents": [
+   "Q98119401",
+   "Q136772242",
+   "Q143288406"
   ],
   "checked": "2026-12-31"
  },
@@ -2271,6 +2858,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q220499": {
+  "label": "streaming media",
+  "parents": [
+   "Q1172540"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q2221906": {
   "label": "geographic location",
   "parents": [
@@ -2280,12 +2874,35 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q22222786": {
+  "label": "government program",
+  "parents": [
+   "Q1663557",
+   "Q170584"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q2223653": {
   "label": "terrorist attack",
   "parents": [
    "Q1520311",
    "Q81672",
    "Q1174599"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q22299433": {
+  "label": "multicellular organismal process",
+  "parents": [
+   "Q2996394"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q223642": {
+  "label": "interpersonal relationship",
+  "parents": [
+   "Q853725",
+   "Q141220071"
   ],
   "checked": "2026-12-31"
  },
@@ -2430,6 +3047,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q24249370": {
+  "label": "non-human animal",
+  "parents": [
+   "Q729",
+   "Q13023682"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q2429814": {
   "label": "software system",
   "parents": [],
@@ -2446,11 +3071,28 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q2431958": {
+  "label": "non-human animal sexual behaviour",
+  "parents": [
+   "Q2990595",
+   "Q2990593"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q2439061": {
   "label": "dominant-party system",
   "parents": [
    "Q1539288",
    "Q7278"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q24398318": {
+  "label": "religious building",
+  "parents": [
+   "Q12910132",
+   "Q41176",
+   "Q1370598"
   ],
   "checked": "2026-12-31"
  },
@@ -2469,6 +3111,21 @@
    "Q7725310",
    "Q2431196",
    "Q196600"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q24902509": {
+  "label": "human activity",
+  "parents": [
+   "Q1914636"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2515874": {
+  "label": "behavior",
+  "parents": [
+   "Q29374366",
+   "Q69887007"
   ],
   "checked": "2026-12-31"
  },
@@ -2497,11 +3154,35 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q26401003": {
+  "label": "individual non-human animal",
+  "parents": [
+   "Q142839452",
+   "Q24249370"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2659904": {
+  "label": "government organization",
+  "parents": [
+   "Q155076",
+   "Q1549152",
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q266143": {
   "label": "rectified spirit",
   "parents": [
    "Q56139",
    "Q153"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q26897135": {
+  "label": "functional music",
+  "parents": [
+   "Q115484611"
   ],
   "checked": "2026-12-31"
  },
@@ -2538,6 +3219,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q2713053": {
+  "label": "physical love",
+  "parents": [
+   "Q316"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q271669": {
   "label": "landform",
   "parents": [
@@ -2554,6 +3242,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q2752458": {
+  "label": "administrative type",
+  "parents": [
+   "Q96247293"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q27968055": {
   "label": "recurring event edition",
   "parents": [
@@ -2565,6 +3260,13 @@
   "label": "digital platform",
   "parents": [
    "Q186165"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q28108": {
+  "label": "political system",
+  "parents": [
+   "Q1639378"
   ],
   "checked": "2026-12-31"
  },
@@ -2587,6 +3289,13 @@
   "label": "set",
   "parents": [
    "Q99527517"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q28872924": {
+  "label": "designation for an administrative territorial entity of a single country",
+  "parents": [
+   "Q15617994"
   ],
   "checked": "2026-12-31"
  },
@@ -2628,6 +3337,24 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q2990593": {
+  "label": "animal behavior",
+  "parents": [
+   "Q9332",
+   "Q22299433",
+   "Q2515874"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q2990595": {
+  "label": "reproductive behavior",
+  "parents": [
+   "Q2990593",
+   "Q14885910",
+   "Q11990"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q2995853": {
   "label": "contravention",
   "parents": [
@@ -2664,6 +3391,29 @@
    "Q375336",
    "Q11396960",
    "Q20739125"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q31464082": {
+  "label": "source entity",
+  "parents": [
+   "Q141693553"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3150005": {
+  "label": "legal instrument",
+  "parents": [
+   "Q49848",
+   "Q47461344"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q316": {
+  "label": "love",
+  "parents": [
+   "Q60539479",
+   "Q141803924"
   ],
   "checked": "2026-12-31"
  },
@@ -2714,6 +3464,15 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q327333": {
+  "label": "government agency",
+  "parents": [
+   "Q2659904",
+   "Q10541491",
+   "Q43229"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q3275581": {
   "label": "shared universe",
   "parents": [
@@ -2737,6 +3496,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q3326349": {
+  "label": "lyricism",
+  "parents": [
+   "Q268416"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q3331189": {
   "label": "version, edition or translation",
   "parents": [
@@ -2751,6 +3517,13 @@
   "parents": [
    "Q567521",
    "Q155076"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q33742": {
+  "label": "natural language",
+  "parents": [
+   "Q20162172"
   ],
   "checked": "2026-12-31"
  },
@@ -2782,6 +3555,14 @@
    "Q7725310",
    "Q70990126",
    "Q2431196"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q34770": {
+  "label": "language",
+  "parents": [
+   "Q17376908",
+   "Q3622126"
   ],
   "checked": "2026-12-31"
  },
@@ -2819,6 +3600,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q3523102": {
+  "label": "source of information",
+  "parents": [
+   "Q31464082"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q35798": {
   "label": "executive branch",
   "parents": [
@@ -2849,11 +3637,28 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q3622126": {
+  "label": "conceptual system",
+  "parents": [
+   "Q58778",
+   "Q16686448",
+   "Q7048977"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q3624078": {
   "label": "sovereign state",
   "parents": [
    "Q7275",
    "Q6256"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q36458": {
+  "label": "multicellular organism",
+  "parents": [
+   "Q112826975",
+   "Q3322575"
   ],
   "checked": "2026-12-31"
  },
@@ -2865,6 +3670,14 @@
    "Q3427877",
    "Q7397",
    "Q286583"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3689704": {
+  "label": "oral communication",
+  "parents": [
+   "Q3685487",
+   "Q1875737"
   ],
   "checked": "2026-12-31"
  },
@@ -2906,6 +3719,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q3769299": {
+  "label": "human behavior",
+  "parents": [
+   "Q9332"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q3778211": {
   "label": "legal person",
   "parents": [
@@ -2927,10 +3747,26 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q37866906": {
+  "label": "information resource",
+  "parents": [
+   "Q142298393",
+   "Q11028"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q37882474": {
   "label": "agent identifier",
   "parents": [
    "Q6545185"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q38183514": {
+  "label": "physical contact",
+  "parents": [
+   "Q17320256",
+   "Q813912"
   ],
   "checked": "2026-12-31"
  },
@@ -2949,6 +3785,13 @@
   "label": "work",
   "parents": [
    "Q16686448"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q3878446": {
+  "label": "norm",
+  "parents": [
+   "Q151885"
   ],
   "checked": "2026-12-31"
  },
@@ -3008,6 +3851,23 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q4026292": {
+  "label": "action",
+  "parents": [
+   "Q1190554",
+   "Q141506583",
+   "Q141344358"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q40953": {
+  "label": "prayer",
+  "parents": [
+   "Q118471175",
+   "Q234460"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q4167410": {
   "label": "Wikimedia disambiguation page",
   "parents": [
@@ -3041,6 +3901,14 @@
   "label": "persistent identifier",
   "parents": [
    "Q853614"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q421829": {
+  "label": "act",
+  "parents": [
+   "Q49848",
+   "Q3150005"
   ],
   "checked": "2026-12-31"
  },
@@ -3086,11 +3954,35 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q4374347": {
+  "label": "voluntary action",
+  "parents": [
+   "Q451967",
+   "Q4026292"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4406616": {
+  "label": "concrete object",
+  "parents": [
+   "Q488383",
+   "Q141681465",
+   "Q132907471"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q44127": {
   "label": "server",
   "parents": [
    "Q994895",
    "Q4925872"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q4441297": {
+  "label": "statute",
+  "parents": [
+   "Q820655"
   ],
   "checked": "2026-12-31"
  },
@@ -3103,12 +3995,36 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q44539": {
+  "label": "temple",
+  "parents": [
+   "Q697295"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q4502142": {
   "label": "visual artwork",
   "parents": [
    "Q838948",
    "Q110910970",
    "Q2342494"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q451967": {
+  "label": "intentional human activity",
+  "parents": [
+   "Q24902509"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q465613": {
+  "label": "people's republic",
+  "parents": [
+   "Q7270",
+   "Q118365",
+   "Q1307214",
+   "Q183039"
   ],
   "checked": "2026-12-31"
  },
@@ -3143,6 +4059,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q482": {
+  "label": "poetry",
+  "parents": [
+   "Q7725634"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q482994": {
   "label": "album",
   "parents": [
@@ -3162,6 +4085,15 @@
   "label": "territory",
   "parents": [
    "Q82794"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q484692": {
+  "label": "hymn",
+  "parents": [
+   "Q7366",
+   "Q1118771",
+   "Q5185279"
   ],
   "checked": "2026-12-31"
  },
@@ -3231,10 +4163,33 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q5127848": {
+  "label": "class",
+  "parents": [
+   "Q141906049",
+   "Q141905953"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q517386": {
   "label": "live action",
   "parents": [
    "Q11424"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5185279": {
+  "label": "poem",
+  "parents": [
+   "Q7725634",
+   "Q482"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q5193264": {
+  "label": "cultural behavior",
+  "parents": [
+   "Q9332"
   ],
   "checked": "2026-12-31"
  },
@@ -3317,10 +4272,25 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q5589178": {
+  "label": "regime",
+  "parents": [
+   "Q28108",
+   "Q183039"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q559618": {
   "label": "fictional universe",
   "parents": [
    "Q108764372"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q55983715": {
+  "label": "organisms known by a particular common name",
+  "parents": [
+   "Q21871294"
   ],
   "checked": "2026-12-31"
  },
@@ -3368,6 +4338,15 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q57812559": {
+  "label": "captive animal",
+  "parents": [
+   "Q16390140",
+   "Q26401003",
+   "Q729"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q58494026": {
   "label": "Wikimedia page",
   "parents": [
@@ -3405,6 +4384,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q59152282": {
+  "label": "video streaming service",
+  "parents": [
+   "Q63241860",
+   "Q104632637"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q5988403": {
   "label": "identity provider",
   "parents": [
@@ -3419,10 +4406,48 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q608": {
+  "label": "human sexual behavior",
+  "parents": [
+   "Q3769299",
+   "Q107289510",
+   "Q1190058",
+   "Q106803732",
+   "Q24902509",
+   "Q2431958"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q609298": {
+  "label": "social interaction",
+  "parents": [
+   "Q602884",
+   "Q52948",
+   "Q921513"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q61151961": {
   "label": "individual data",
   "parents": [
    "Q42848"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q61961344": {
+  "label": "group of physical objects",
+  "parents": [
+   "Q98119401",
+   "Q16887380"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q622852": {
+  "label": "domesticated animal",
+  "parents": [
+   "Q57812559",
+   "Q24249370",
+   "Q69389160"
   ],
   "checked": "2026-12-31"
  },
@@ -3431,6 +4456,27 @@
   "parents": [
    "Q4835091",
    "Q1048835"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q628523": {
+  "label": "message",
+  "parents": [
+   "Q141152439",
+   "Q142363116",
+   "Q37866906"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q63203971": {
+  "label": "religious hymn",
+  "parents": [
+   "Q64138195",
+   "Q935586",
+   "Q484692",
+   "Q40953",
+   "Q179461",
+   "Q5185279"
   ],
   "checked": "2026-12-31"
  },
@@ -3448,6 +4494,22 @@
   "label": "musician",
   "parents": [
    "Q483501"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q64137792": {
+  "label": "religious vocal music",
+  "parents": [
+   "Q685884",
+   "Q1065742"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q64138195": {
+  "label": "religious song",
+  "parents": [
+   "Q7366",
+   "Q64137792"
   ],
   "checked": "2026-12-31"
  },
@@ -3571,6 +4633,23 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q680655": {
+  "label": "constitutional document",
+  "parents": [
+   "Q421829",
+   "Q216200",
+   "Q49848"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q685884": {
+  "label": "vocal music",
+  "parents": [
+   "Q3689704",
+   "Q115484611"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q6881511": {
   "label": "enterprise",
   "parents": [
@@ -3586,6 +4665,21 @@
    "Q11204",
    "Q2097994",
    "Q115871265"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q69389160": {
+  "label": "animal population group",
+  "parents": [
+   "Q16334298"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q697295": {
+  "label": "shrine",
+  "parents": [
+   "Q24398318",
+   "Q105889895"
   ],
   "checked": "2026-12-31"
  },
@@ -3672,6 +4766,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q7270": {
+  "label": "republic",
+  "parents": [
+   "Q5589178"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q7275": {
   "label": "state",
   "parents": [
@@ -3748,6 +4849,15 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q762917": {
+  "label": "devotional song",
+  "parents": [
+   "Q63203971",
+   "Q64137792",
+   "Q108823220"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q7725310": {
   "label": "series of creative works",
   "parents": [
@@ -3762,6 +4872,25 @@
   "parents": [
    "Q838948",
    "Q47461344"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7748": {
+  "label": "law",
+  "parents": [
+   "Q1151067"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q7755": {
+  "label": "constitution",
+  "parents": [
+   "Q820655",
+   "Q846882",
+   "Q106706188",
+   "Q680655",
+   "Q7748",
+   "Q141594779"
   ],
   "checked": "2026-12-31"
  },
@@ -3896,6 +5025,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q81989119": {
+  "label": "video game distribution platform",
+  "parents": [
+   "Q19307174"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q8205328": {
   "label": "artificial physical object",
   "parents": [
@@ -3904,6 +5040,16 @@
    "Q386724",
    "Q136490012",
    "Q141756646"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q820655": {
+  "label": "statute",
+  "parents": [
+   "Q47461344",
+   "Q49848",
+   "Q1151067",
+   "Q141248195"
   ],
   "checked": "2026-12-31"
  },
@@ -3978,10 +5124,24 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q842402": {
+  "label": "Hindu temple",
+  "parents": [
+   "Q44539"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q844569": {
   "label": "identity",
   "parents": [
    "Q141750218"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q846882": {
+  "label": "source of law",
+  "parents": [
+   "Q3523102"
   ],
   "checked": "2026-12-31"
  },
@@ -4056,6 +5216,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q877674": {
+  "label": "touching",
+  "parents": [
+   "Q451967",
+   "Q38183514"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q88392887": {
   "label": "part of a work",
   "parents": [
@@ -4127,6 +5295,29 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q9332": {
+  "label": "behavior",
+  "parents": [
+   "Q2083958",
+   "Q1914636"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q935586": {
+  "label": "liturgical music",
+  "parents": [
+   "Q11787379",
+   "Q1065742"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q935741": {
+  "label": "election commission",
+  "parents": [
+   "Q327333"
+  ],
+  "checked": "2026-12-31"
+ },
  "Q937228": {
   "label": "property",
   "parents": [
@@ -4163,6 +5354,22 @@
   "label": "former or current state",
   "parents": [
    "Q1063239"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q96247293": {
+  "label": "type of management",
+  "parents": [
+   "Q21146257"
+  ],
+  "checked": "2026-12-31"
+ },
+ "Q98119401": {
+  "label": "group or class of physical objects",
+  "parents": [
+   "Q5127848",
+   "Q141905953",
+   "Q142401116"
   ],
   "checked": "2026-12-31"
  },
