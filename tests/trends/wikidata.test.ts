@@ -1,0 +1,57 @@
+// Wikidata rules: deaths in the last 60 days, disasters and elections through the type tree,
+// politicians, adult content and categories. Same rules for every language.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { judge, typeClosure, missingTypes, factsFrom, siteId, type WdFacts, type WdType } from '../../src/trends/wikidata.ts';
+
+const rules = JSON.parse(readFileSync(new URL('../../data/trend-wikidata.json', import.meta.url), 'utf8'));
+const T = (label: string, parents: string[] = []): WdType => ({ label, parents, checked: '2026-12-28' });
+const types: Record<string, WdType> = {
+  Q5: T('human'), Q11424: T('film'), Q8068: T('flood', ['Q8065']), Q8065: T('natural disaster', ['Q3839081']), Q3839081: T('disaster'),
+  Q900100: T('municipal election', ['Q40231']), Q40231: T('election'), Q7278: T('political party'),
+};
+const f = (x: Partial<WdFacts>): WdFacts => ({ qid: 'Q1', types: [], occupations: [], checked: '2026-12-28', ...x });
+const today = '2026-12-28';
+
+test('type tree: a flood is a natural disaster is a disaster', () => {
+  assert.ok(typeClosure(['Q8068'], types).has('Q3839081'));
+  assert.deepEqual(missingTypes([f({ types: ['Q8068', 'Q999'] })], types), ['Q999']);
+});
+
+test('death in the last 60 days hides a person; an old death does not', () => {
+  assert.equal(judge(f({ types: ['Q5'], died: '2026-12-20' }), rules, types, today).safety, 'sensitive');
+  assert.equal(judge(f({ types: ['Q5'], died: '2026-10-01' }), rules, types, today).safety, 'ok');
+  assert.equal(judge(f({ types: ['Q5'], died: '1950-03-01' }), rules, types, today).safety, 'ok');
+});
+
+test('disasters are sensitive; elections, parties and politicians are list only', () => {
+  assert.equal(judge(f({ types: ['Q8068'] }), rules, types, today).safety, 'sensitive');
+  assert.equal(judge(f({ types: ['Q900100'] }), rules, types, today).safety, 'listOnly');
+  assert.equal(judge(f({ types: ['Q7278'] }), rules, types, today).safety, 'listOnly');
+  assert.equal(judge(f({ types: ['Q5'], occupations: ['Q82955'] }), rules, types, today).safety, 'listOnly');
+  assert.equal(judge(f({ types: ['Q5'], party: true }), rules, types, today).safety, 'listOnly');
+});
+
+test('adult content is hidden', () => {
+  assert.equal(judge(f({ types: ['Q185529'] }), rules, types, today).safety, 'hidden');
+  assert.equal(judge(f({ types: ['Q5'], occupations: ['Q488111'] }), rules, types, today).safety, 'hidden');
+});
+
+test('categories from Wikidata types and occupations', () => {
+  assert.equal(judge(f({ types: ['Q11424'] }), rules, types, today).category, 'culture');
+  assert.equal(judge(f({ types: ['Q5'], occupations: ['Q12299841'] }), rules, types, today).category, 'sport');
+  assert.equal(judge(f({ types: ['Q5'], occupations: ['Q82955'] }), rules, types, today).category, undefined);
+});
+
+test('reading an entity, and site ids', () => {
+  const e = { id: 'Q7', claims: {
+    P31: [{ mainsnak: { datavalue: { value: { id: 'Q5' } } } }],
+    P106: [{ mainsnak: { datavalue: { value: { id: 'Q33999' } } } }],
+    P570: [{ mainsnak: { datavalue: { value: { time: '+2026-12-20T00:00:00Z' } } } }],
+    P102: [{ mainsnak: { datavalue: { value: { id: 'Q10230' } } } }],
+  } };
+  assert.deepEqual(factsFrom(e, today), { qid: 'Q7', types: ['Q5'], occupations: ['Q33999'], died: '2026-12-20', party: true, checked: today });
+  assert.equal(siteId('en.wikipedia'), 'enwiki');
+  assert.equal(siteId('hi.wikipedia'), 'hiwiki');
+});
