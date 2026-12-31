@@ -49,7 +49,7 @@ test('a real run writes daily files and latest.json, with the Wikidata rules app
   assert.match(why('Some Actor'), /died on 2026-12-20/);
   assert.match(why('2026 Mumbai floods'), /flood|disaster/);
   assert.match(why('Mystery Page'), /no Wikidata item/);
-  assert.match(why('One Day Thing'), /rose on 1 day only/);
+  assert.match(why('One Day Thing'), /up on 1 day only/);
   assert.match(why('Pornhub'), /adult/);
   assert.equal(files(join(dir, 'daily')).length, 39);
   for (const f of ['wikidata-items.json', 'wikidata-types.json', 'wiki-sites.json']) assert.ok(existsSync(join(dir, f)), f);
@@ -58,6 +58,17 @@ test('a real run writes daily files and latest.json, with the Wikidata rules app
   assert.match(again, /Wikipedia: 1 day\(s\) to fetch/); // only 2026-12-29, which is not published yet
   assert.match(again, /Days fetched: none/);
   assert.match(again, /Requests: 9\./, 'only the unpublished day is asked for: no Wikidata lookups');
+});
+
+test('a day with only some lists is fetched again for the rest', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'trends-'));
+  run(dir);
+  const f = join(dir, 'daily', '2026-12-20.json');
+  const day = JSON.parse(readFileSync(f, 'utf8'));
+  writeFileSync(f, JSON.stringify({ ...day, lists: day.lists.filter((l: any) => l.list === 'wiki-in') }));
+  const out = run(dir);
+  assert.match(out, /Days fetched: 2026-12-20 to 2026-12-20/);
+  assert.ok(JSON.parse(readFileSync(f, 'utf8')).lists.some((l: any) => l.list === 'wiki-hi'));
 });
 
 test('if every fetch fails, the previous latest.json is kept', () => {

@@ -3,7 +3,7 @@
  "recentDeathDays": 60,
  "hide": {
   "types": { "Q185529": "pornographic film" },
-  "occupations": { "Q488111": "pornographic actor" }
+  "occupations": { "Q488111": "pornographic film actor" }
  },
  "sensitive": {
   "types": {
@@ -16,7 +16,7 @@
   "occupations": {}
  },
  "listOnly": {
-  "types": { "Q40231": "election", "Q7278": "political party" },
+  "types": { "Q40231": "public election", "Q7278": "political party" },
   "occupations": { "Q82955": "politician" },
   "properties": { "P102": "member of political party" }
  },
