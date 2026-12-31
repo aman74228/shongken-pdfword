@@ -44,9 +44,15 @@ export interface ListInfo {
   keepDays: number;
 }
 
-/** unchecked: we could not read its Wikipedia categories yet, so we cannot tell if it is about a
- *  death, a disaster or an election. Treated like sensitive until the categories arrive. */
-export type Safety = 'ok' | 'sensitive' | 'unchecked' | 'blocked';
+/**
+ * ok: may appear anywhere.
+ * listOnly: politicians, parties and elections: in the full list as plain data only, never in
+ *   highlights, the game or Trend Calls.
+ * sensitive: deaths (in the last 60 days), disasters, crime, violence: kept out everywhere.
+ * unchecked: no Wikidata item to check, so we cannot tell; kept out everywhere.
+ * blocked: adult content.
+ */
+export type Safety = 'ok' | 'listOnly' | 'sensitive' | 'unchecked' | 'blocked';
 
 /** A computed trend, the unit every page shows. */
 export interface Trend {
@@ -55,8 +61,7 @@ export interface Trend {
   key: string;
   title: string;
   category: CategoryId;
-  /** ok: may appear anywhere. sensitive: kept out of highlights, the game and Trend Calls,
-   *  and out of the plain list too unless the config allows it. blocked/hidden never appear. */
+  /** Only 'ok' and 'listOnly' items are written to latest.json. */
   safety: Safety;
   safetyReason?: string;
   /** Sum over the last 7 days. */
@@ -69,6 +74,8 @@ export interface Trend {
   /** Extra views this week over a normal week. "Rising" lists are ordered by this. */
   gain: number;
   isNew: boolean;
+  /** Days in the last 7 above the item's normal level. Rising needs at least 2. */
+  risingDays: number;
   /** Position by last7 within its list (1 = most). */
   rank: number;
   /** Daily values for the chart, oldest first, 0 where the item was not in the list that day. */

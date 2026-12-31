@@ -10,6 +10,8 @@ export interface HttpOptions {
   pauseMs?: number;
   fetcher?: Fetcher;
   log?: (msg: string) => void;
+  /** Extra headers for a URL (an API token). Never logged. */
+  authFor?: (url: string) => Record<string, string> | undefined;
 }
 
 export class HttpError extends Error {
@@ -37,7 +39,7 @@ export function makeHttp(opts: HttpOptions) {
       let res;
       try {
         // A stuck request must never stall the daily job.
-        res = await fetcher(url, { headers: { 'User-Agent': opts.userAgent, 'Api-User-Agent': opts.userAgent, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
+        res = await fetcher(url, { headers: { 'User-Agent': opts.userAgent, 'Api-User-Agent': opts.userAgent, Accept: 'application/json', ...(opts.authFor?.(url) ?? {}) }, signal: AbortSignal.timeout(30000) });
       } catch {
         opts.log?.(`${label}: no answer, retry ${attempt + 1}`);
         if (opts.fetcher === undefined) await sleep(5000 * 2 ** attempt);

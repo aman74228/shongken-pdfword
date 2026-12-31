@@ -3,7 +3,8 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DayFile, TrendsOutput } from './types.ts';
-import type { ArticleMeta } from './sources/wikimedia.ts';
+import type { SiteInfo } from './sources/wikimedia.ts';
+import type { WdFacts, WdType } from './wikidata.ts';
 import { YT_KEEP_DAYS } from './sources/youtube.ts';
 import { addDays } from './math.ts';
 import { TREND } from './config.ts';
@@ -50,9 +51,17 @@ export function saveDay(s: Store, day: DayFile) {
   write(s, `daily/${day.date}.json`, { date: day.date, fetchedAt: day.fetchedAt, lists, ...(failed.length ? { failed } : {}) });
 }
 
-export const readArticleMeta = (s: Store): Record<string, ArticleMeta> => readJson(join(s.dir, 'article-meta.json'), {});
-export const saveArticleMeta = (s: Store, m: Record<string, ArticleMeta>) =>
-  write(s, 'article-meta.json', Object.fromEntries(Object.entries(m).sort(([a], [b]) => a.localeCompare(b))));
+const sortKeys = <T>(m: Record<string, T>) => Object.fromEntries(Object.entries(m).sort(([a], [b]) => a.localeCompare(b)));
+
+/** Wikidata answers per article ("project:Title"), reused for 30 days. */
+export const readFacts = (s: Store): Record<string, WdFacts> => readJson(join(s.dir, 'wikidata-items.json'), {});
+export const saveFacts = (s: Store, m: Record<string, WdFacts>) => write(s, 'wikidata-items.json', sortKeys(m));
+/** Wikidata type names and parents, reused for 90 days. */
+export const readTypes = (s: Store): Record<string, WdType> => readJson(join(s.dir, 'wikidata-types.json'), {});
+export const saveTypes = (s: Store, m: Record<string, WdType>) => write(s, 'wikidata-types.json', sortKeys(m));
+/** Each Wikipedia's namespace names and main page, reused for 30 days. */
+export const readSites = (s: Store): Record<string, SiteInfo> => readJson(join(s.dir, 'wiki-sites.json'), {});
+export const saveSites = (s: Store, m: Record<string, SiteInfo>) => write(s, 'wiki-sites.json', sortKeys(m));
 
 export const readLatest = (s: Store): TrendsOutput | null => readJson(join(s.dir, 'latest.json'), null);
 export const saveLatest = (s: Store, out: TrendsOutput) => write(s, 'latest.json', out);

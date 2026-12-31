@@ -1,7 +1,8 @@
-name: Trends update
+name: Trends data
 
-# Daily at 06:00 IST (00:30 UTC). GitHub runs schedules only from the default branch (main),
-# so the daily job starts once this file is merged. Until then, pushes run the checks below.
+# Collects trend data every day at 06:00 IST (00:30 UTC) so history builds up before launch.
+# The data is committed to the separate `trends-data` branch. Nothing is published: this workflow
+# never builds or deploys the site. GitHub runs schedules only from main.
 on:
   schedule:
     - cron: '30 0 * * *'
@@ -45,10 +46,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
-      contents: write   # commit data/trends
-      actions: write    # start the site rebuild
+      contents: write   # push to the trends-data branch only
     steps:
       - uses: actions/checkout@v4
+      - name: Get the data branch
+        uses: actions/checkout@v4
+        with:
+          ref: trends-data
+          path: store
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -56,24 +61,19 @@ jobs:
         run: node --test tests/trends/*.test.ts
       - name: Fetch and compute
         env:
-          # Optional. Without it YouTube is skipped and the job still succeeds.
+          # Both optional and never printed. Without a token Wikimedia's lower limits apply;
+          # without a YouTube key YouTube is skipped. The job succeeds either way.
+          WIKIMEDIA_TOKEN: ${{ secrets.WIKIMEDIA_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: node scripts/trends/update.ts $DRY_RUN
-      - name: Commit the new data
-        id: commit
-        if: ${{ !inputs.dry_run }}
+          DRY_RUN: ${{ (inputs.dry_run || github.ref_name != 'main') && '--dry-run' || '' }}
+        run: node scripts/trends/update.ts $DRY_RUN --data store/data/trends
+      - name: Commit to trends-data
+        if: ${{ !inputs.dry_run && github.ref_name == 'main' }}
+        working-directory: store
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/trends
-          if git diff --cached --quiet; then echo "No new data"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git diff --cached --quiet; then echo "No new data"; exit 0; fi
           git commit -q -m "Trends data $(date -u +%F)"
-          git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-      # A push made with the workflow's own token does not start other workflows, so ask for the deploy.
-      - name: Rebuild the site
-        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --ref main
+          git push origin HEAD:trends-data

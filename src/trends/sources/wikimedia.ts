@@ -68,7 +68,8 @@ export function isNonArticle(title: string, f: WikiFilter): boolean {
   return false;
 }
 
-export async function fetchWikiDay(http: Http, date: string, filter: WikiFilter, only?: string[]): Promise<{ lists: DayList[]; failed: string[] }> {
+/** A day's raw lists (Wikipedia articles only for India). Filter them with `cleanList` before saving. */
+export async function fetchWikiDay(http: Http, date: string, only?: string[]): Promise<{ lists: DayList[]; failed: string[] }> {
   const want = (list: string) => !only || only.includes(list);
   const lists: DayList[] = [];
   const failed: string[] = [];
@@ -78,9 +79,8 @@ export async function fetchWikiDay(http: Http, date: string, filter: WikiFilter,
     if (j) {
       const arts: any[] = j.items?.[0]?.articles ?? [];
       const rows = arts
-        .filter((a) => /\.wikipedia$/.test(a.project) && !isNonArticle(a.article, filter))
-        .map((a) => ({ key: `${a.project}:${a.article}`, value: Number(a.views_ceil ?? a.views ?? 0) }))
-        .slice(0, keepRows('wiki-in'));
+        .filter((a) => /\.wikipedia$/.test(a.project))
+        .map((a) => ({ key: `${a.project}:${a.article}`, value: Number(a.views_ceil ?? a.views ?? 0) }));
       lists.push({ list: 'wiki-in', rows });
     }
   } catch (e) {
@@ -93,10 +93,7 @@ export async function fetchWikiDay(http: Http, date: string, filter: WikiFilter,
       const j = await http.getJson(`${API}/top/${lang}.wikipedia/all-access/${ymd(date)}`, `${list} ${date}`);
       if (!j) continue;
       const arts: any[] = j.items?.[0]?.articles ?? [];
-      const rows = arts
-        .filter((a) => !isNonArticle(a.article, filter))
-        .map((a) => ({ key: String(a.article), value: Number(a.views ?? 0) }))
-        .slice(0, keepRows(list));
+      const rows = arts.map((a) => ({ key: String(a.article), value: Number(a.views ?? 0) }));
       lists.push({ list, rows });
     } catch {
       failed.push(list);
@@ -105,45 +102,31 @@ export async function fetchWikiDay(http: Http, date: string, filter: WikiFilter,
   return { lists, failed };
 }
 
-export interface ArticleMeta {
-  /** Visible (non-hidden) Wikipedia categories. */
-  cats: string[];
-  desc?: string;
-  qid?: string;
-  /** Wikipedia namespace; 0 is an article. Talk, user and other pages are dropped. */
-  ns?: number;
-  checked: string;
+/** One Wikipedia's own names for its namespaces and its main page (cached for 30 days). */
+export interface SiteInfo { mainPage: string; namespaces: string[]; checked: string }
+
+/** Reads a Wikipedia's namespace names (local, English and aliases) and main page. */
+export async function fetchSiteInfo(http: Http, project: string, today: string): Promise<SiteInfo | null> {
+  const params = new URLSearchParams({ action: 'query', meta: 'siteinfo', siprop: 'general|namespaces|namespacealiases', format: 'json', formatversion: '2', maxlag: '5' });
+  const j = await http.getJson(`https://${project}.org/w/api.php?${params}`, `${project} siteinfo`);
+  if (!j?.query) return null;
+  const names = new Set<string>();
+  for (const ns of Object.values<any>(j.query.namespaces ?? {})) {
+    if (ns.id === 0) continue;
+    for (const n of [ns.name, ns.canonical]) if (n) names.add(String(n).replace(/ /g, '_'));
+  }
+  for (const a of j.query.namespacealiases ?? []) if (a.id !== 0 && a.alias) names.add(String(a.alias).replace(/ /g, '_'));
+  return { mainPage: String(j.query.general?.mainpage ?? 'Main Page').replace(/ /g, '_'), namespaces: [...names], checked: today };
 }
 
-/** Categories, short description and Wikidata id for up to 50 titles per request, per wiki. */
-export async function fetchArticleMeta(http: Http, project: string, titles: string[], today: string): Promise<Record<string, ArticleMeta>> {
-  const out: Record<string, ArticleMeta> = {};
-  for (let i = 0; i < titles.length; i += 50) {
-    const batch = titles.slice(i, i + 50);
-    let cont: Record<string, string> = {};
-    for (let page = 0; page < 6; page++) {
-      const params = new URLSearchParams({
-        action: 'query', format: 'json', formatversion: '2', redirects: '1', maxlag: '5',
-        prop: 'categories|description|pageprops', ppprop: 'wikibase_item', clshow: '!hidden', cllimit: 'max',
-        titles: batch.map((t) => t.replace(/_/g, ' ')).join('|'), ...cont,
-      });
-      const j = await http.getJson(`https://${project}.org/w/api.php?${params}`, `${project} categories`);
-      if (!j) break;
-      // Map normalised and redirected titles back to the keys we asked for.
-      const back = new Map<string, string>();
-      for (const t of batch) back.set(t.replace(/_/g, ' '), t);
-      for (const n of [...(j.query?.normalized ?? []), ...(j.query?.redirects ?? [])]) back.set(n.to, back.get(n.from) ?? n.from);
-      for (const p of j.query?.pages ?? []) {
-        const key = back.get(p.title) ?? p.title.replace(/ /g, '_');
-        const m = (out[key] ??= { cats: [], checked: today });
-        for (const c of p.categories ?? []) m.cats.push(String(c.title).replace(/^[^:]+:/, ''));
-        if (typeof p.ns === 'number') m.ns = p.ns;
-        if (p.description) m.desc = p.description;
-        if (p.pageprops?.wikibase_item) m.qid = p.pageprops.wikibase_item;
-      }
-      if (!j.continue) break;
-      cont = j.continue;
-    }
-  }
-  return out;
+/** Drops non-articles (main page, any namespace of that wiki, plus the static backup list) and trims. */
+export function cleanList(l: DayList, sites: Record<string, SiteInfo>, backup: WikiFilter): DayList {
+  const rows = l.rows.filter((r) => {
+    const project = projectOf(l.list, r.key);
+    const title = titleOf(l.list, r.key);
+    const si = sites[project];
+    const f: WikiFilter = si ? { mainPages: [...backup.mainPages, si.mainPage], namespaces: [...backup.namespaces, ...si.namespaces] } : backup;
+    return !isNonArticle(title, f);
+  });
+  return { list: l.list, rows: rows.slice(0, keepRows(l.list)) };
 }

@@ -18,13 +18,15 @@ test('Wikipedia India list keeps only Wikipedia articles and drops non-articles'
     return { status: 404, json: async () => null };
   };
   const http = makeHttp({ userAgent: 'ShongkenTrends/test (contact page)', fetcher });
-  const { lists, failed } = await fetchWikiDay(http, '2026-12-28', block);
+  const { lists, failed } = await fetchWikiDay(http, '2026-12-28');
   assert.deepEqual(failed, []);
   const keys = lists.find((l) => l.list === 'wiki-in')!.rows.map((r) => r.key);
   assert.ok(keys.includes('en.wikipedia:India'));
-  assert.ok(!keys.some((k) => /Main_Page|Special:|commons/.test(k)));
-  const hi = lists.find((l) => l.list === 'wiki-hi')!.rows.map((r) => r.key);
-  assert.ok(!hi.includes('मुखपृष्ठ') && !hi.some((k) => k.startsWith('विशेष:')));
+  assert.ok(!keys.some((k) => /commons/.test(k)), 'only Wikipedia projects');
+  // Non-articles are dropped afterwards by cleanList, with each wiki's own namespace names.
+  const { cleanList } = await import('../../src/trends/sources/wikimedia.ts');
+  const clean = cleanList(lists.find((l) => l.list === 'wiki-in')!, {}, block).rows.map((r) => r.key);
+  assert.ok(!clean.some((k) => /Main_Page|Special:/.test(k)));
   assert.equal(lists.length, 2, 'wikis that answer 404 are skipped, not failed');
   assert.ok(seen.every((ua) => ua.startsWith('ShongkenTrends/')), 'every request names us');
 });
@@ -32,7 +34,7 @@ test('Wikipedia India list keeps only Wikipedia articles and drops non-articles'
 test('a failing list is reported, and the others still load', async () => {
   const fetcher: Fetcher = async (url) =>
     url.includes('top-per-country') ? { status: 403, json: async () => null } : { status: 200, json: async () => fixture('wiki-hi-2026-12-28.json') };
-  const { lists, failed } = await fetchWikiDay(makeHttp({ userAgent: 'x', fetcher }), '2026-12-28', block);
+  const { lists, failed } = await fetchWikiDay(makeHttp({ userAgent: 'x', fetcher }), '2026-12-28');
   assert.deepEqual(failed, ['wiki-in']);
   assert.ok(lists.length >= 1);
 });
@@ -58,4 +60,19 @@ test('YouTube with a key reads the chart, and errors never show the key', async 
   assert.equal(row.value, 5000);
   assert.equal(row.meta!.thumb, 'https://i.ytimg.com/vi/abc123/mqdefault.jpg');
   assert.ok(!JSON.stringify(r).includes(key) && !logs.join().includes(key));
+});
+
+test('the Wikimedia token goes only to Wikimedia hosts, and never into errors', async () => {
+  const seen: Record<string, string | undefined> = {};
+  const fetcher: Fetcher = async (url, init) => { seen[new URL(url).hostname] = init?.headers?.Authorization; return { status: 403, json: async () => null }; };
+  const token = 'TOKEN-ABC';
+  const wm = (u: string) => /^https:\/\/([a-z-]+\.wikipedia\.org|wikimedia\.org|www\.wikidata\.org)\//.test(u);
+  const http = makeHttp({ userAgent: 'x', fetcher, authFor: (u) => (wm(u) ? { Authorization: `Bearer ${token}` } : undefined) });
+  const errors: string[] = [];
+  for (const u of ['https://wikimedia.org/api/x', 'https://www.wikidata.org/w/api.php', 'https://www.googleapis.com/youtube/v3/videos'])
+    await http.getJson(u, 'label').catch((e: Error) => errors.push(e.message));
+  assert.equal(seen['wikimedia.org'], `Bearer ${token}`);
+  assert.equal(seen['www.wikidata.org'], `Bearer ${token}`);
+  assert.equal(seen['www.googleapis.com'], undefined);
+  assert.ok(!errors.join().includes(token));
 });

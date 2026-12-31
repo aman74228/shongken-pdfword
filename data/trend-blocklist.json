@@ -1,5 +1,5 @@
 {
- "_help": "Safety rules for Shongken Trends. See docs/trends-editing.md. blocked: never shown anywhere. sensitive: kept out of 'India this week' highlights, the game and Trend Calls, and (by default) out of every list. Keywords match whole words in the title or short description; wikiCategories match part of a Wikipedia category name. When unsure, add it. allow: trend slugs that a rule caught by mistake (for example a film called 'War 2'); they are shown again unless hidden by hand.",
+ "_help": "Word lists for Shongken Trends: a backup to the Wikidata rules in trend-wikidata.json, applied to every item. See docs/trends-editing.md. blocked: adult content, never shown. sensitive: deaths, disasters, crime, violence; never shown. listOnly: politics and elections; full list only, never in highlights, the game or Trend Calls. Keywords match whole words in the title; blocked.partOfWord matches anywhere inside a word (Pornhub). allow: trend slugs a rule caught by mistake. mainPages, namespaces, titles: pages that are not real topics (each Wikipedia's own namespace names are also read from it).",
  "mainPages": [
   "Main_Page",
   "मुखपृष्ठ",
@@ -90,8 +90,6 @@
    "xvideos",
    "xnxx",
    "camgirl",
-   "xxxx",
-   "xxxxx",
    "सेक्स",
    "सेक्सी",
    "पोर्न",
@@ -110,6 +108,16 @@
    "sex workers",
    "अश्लील",
    "यौन"
+  ],
+  "partOfWord": [
+   "porn",
+   "xxx",
+   "xvideo",
+   "xnxx",
+   "xhamster",
+   "hentai",
+   "onlyfans",
+   "brazzers"
   ]
  },
  "sensitive": {
@@ -147,18 +155,8 @@
    "tsunami",
    "disaster",
    "war",
-   "election",
-   "elections",
-   "lok sabha election",
-   "assembly election",
-   "by-election",
-   "poll",
-   "polls",
-   "exit poll",
    "communal",
    "mob lynching",
-   "चुनाव",
-   "निर्वाचन",
    "मृत्यु",
    "निधन",
    "हत्या",
@@ -200,8 +198,6 @@
    "stampedes",
    "wars",
    "military conflicts",
-   "elections",
-   "election",
    "religious conflict",
    "communal",
    "persecution",
@@ -211,7 +207,6 @@
    "pandemic",
    "निधन",
    "मृत्यु",
-   "चुनाव",
    "हत्या",
    "दंगे",
    "आपदा",
@@ -219,5 +214,19 @@
    "आतंकवाद"
   ]
  },
- "allow": []
+ "allow": [],
+ "listOnly": {
+  "keywords": [
+   "election",
+   "elections",
+   "lok sabha election",
+   "assembly election",
+   "by-election",
+   "poll",
+   "polls",
+   "exit poll",
+   "चुनाव",
+   "निर्वाचन"
+  ]
+ }
 }

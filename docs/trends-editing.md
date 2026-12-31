@@ -1,6 +1,6 @@
 # Editing Shongken Trends
 
-Five files in the `data/` folder control what Trends shows. You can edit each one on GitHub: open the file, click the pencil, change it, and commit to the `trends` branch (later `main`). The next daily update, or the next build, uses your change.
+Six files in the `data/` folder control what Trends shows. You can edit each one on GitHub: open the file, click the pencil, change it, and commit to `main`. The next daily update (06:00 IST) uses your change. The collected data itself lives on the `trends-data` branch; never edit it by hand.
 
 Each file is JSON, so:
 
@@ -67,18 +67,32 @@ Put a slug in `slugs` to hide that trend everywhere. You can also put a raw sour
 { "slugs": ["some-trend"], "keys": ["en.wikipedia:Some_Article"] }
 ```
 
-## 4. The blocklist: `data/trend-blocklist.json`
+## 4. Safety rules from Wikidata: `data/trend-wikidata.json`
 
-- **blocked**: never shown anywhere. This covers adult content.
-- **sensitive**: kept out of the highlights, the game and Trend Calls. For now it is also kept out of every list. This covers deaths, disasters, crime, violence, elections and communal conflict.
-  - **keywords** match whole words in the title or in Wikipedia's one-line description.
-  - **wikiCategories** match part of a Wikipedia category name. For example, `deaths` catches "2026 deaths".
-- **allow**: slugs that a rule caught by mistake. For example, a film called "War 2" is caught by the word "war". Allowed trends show again, unless you also hid them.
-- **mainPages**, **namespaces** and **titles**: pages that are not real topics, such as the Main Page and Special pages. They are never counted.
+Every Wikipedia article, in every language, is checked against Wikidata, the shared database behind Wikipedia. An article with no Wikidata item is left out, because we cannot check it.
+
+- **recentDeathDays** (60): a person who died in the last 60 days is left out everywhere.
+- **hide**: adult content. Never shown.
+- **sensitive**: disasters, accidents, crime, violence, war, epidemics. Left out everywhere.
+- **listOnly**: elections, political parties, politicians (and anyone with a party listed). Shown in the full list as plain data only; never in highlights, the game or Trend Calls.
+- **categories**: which types and jobs go in which category, for example `"Q11424": "film"` goes in Culture.
+
+Each rule is a Wikidata ID and its English name, for example `"Q8068": "flood"`. Find an ID by searching wikidata.org. **types** match what an article is ("instance of"), including broader types: a "municipal election" counts as an "election". **occupations** match a person's job. Every run checks that each ID still has the name you wrote; a mismatch shows in the run summary.
+
+## 5. The word list (backup): `data/trend-blocklist.json`
+
+Words catch what Wikidata misses, in every language.
+
+- **blocked**: adult content, never shown. **partOfWord** matches inside words (so "porn" catches "Pornhub").
+- **sensitive**: deaths, disasters, crime, violence. Left out everywhere.
+- **listOnly**: elections and politics words. Full list only.
+- **keywords** match whole words in the title.
+- **allow**: slugs that a rule caught by mistake. For example, a film called "War 2" is caught by the word "war". Allowed trends show again, unless you also hid them. (Allow does not undo a Wikidata rule; use a category override and tell Claude if Wikidata is wrong.)
+- **mainPages**, **namespaces** and **titles**: pages that are not real topics. Each Wikipedia's own namespace names (Talk, User, वार्ता…) are also read from it automatically.
 
 When unsure, add it. It is easier to allow something back than to explain why it showed.
 
-## 5. Categories: `data/trend-categories.json`
+## 6. Categories: `data/trend-categories.json`
 
 There are seven categories:
 
@@ -90,7 +104,7 @@ There are seven categories:
 - `shopping`
 - `other`
 
-Each category has **keywords** (whole words in the title or description) and **wikiCategories** (part of a Wikipedia category name).
+Wikidata decides the category first (section 4). When it has no answer, the words here are used: each category has **keywords** (whole words in the title).
 
 - The category with the most matches wins. A keyword counts twice as much as a category match.
 - **youtubeCategories** maps YouTube's own category numbers to ours. For example, 17 is Sports.
@@ -104,4 +118,4 @@ For Indian scripts, add the words as they are written, for example `"क्र�
 
 ## Checking your change
 
-The checks run by themselves on GitHub after every commit: open **Actions → Trends update**. A red cross means a file has a mistake; the log says which one.
+The checks run by themselves on GitHub after every commit: open **Actions → Trends data**. A red cross means a file has a mistake; the log says which one.

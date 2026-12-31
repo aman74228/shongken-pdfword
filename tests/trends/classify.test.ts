@@ -35,13 +35,16 @@ test('an override wins over every rule', () => {
   assert.equal(categorise(item('ChatGPT'), m), 'money');
 });
 
-test('adult content is blocked; deaths, disasters, crime and elections are sensitive', () => {
-  assert.equal(safetyOf(item('Pornhub', { wikiCats: ['Pornographic websites'] }), block, noHide).safety, 'blocked');
+test('word backup: adult content is blocked, disasters and crime are sensitive, elections are list only', () => {
+  assert.equal(safetyOf(item('Pornhub'), block, noHide).safety, 'blocked');
+  assert.equal(safetyOf(item('XNXX'), block, noHide).safety, 'blocked');
   assert.equal(safetyOf(item('2026 Mumbai floods'), block, noHide).safety, 'sensitive');
-  assert.equal(safetyOf(item('Some Actor', { wikiCats: ['2026 deaths'] }), block, noHide).safety, 'sensitive');
-  assert.equal(safetyOf(item('2026 Bihar Legislative Assembly election'), block, noHide).safety, 'sensitive');
   assert.equal(safetyOf(item('Murder of Someone'), block, noHide).safety, 'sensitive');
+  assert.equal(safetyOf(item('2026 Bihar Legislative Assembly election'), block, noHide).safety, 'listOnly');
+  assert.equal(safetyOf(item('भारत में 2027 के चुनाव'), block, noHide).safety, 'listOnly');
+  assert.equal(safetyOf(item('ब्लू मूवी'), block, noHide).safety, 'blocked');
   assert.equal(safetyOf(item('Indian Premier League'), block, noHide).safety, 'ok');
+  assert.equal(safetyOf(item('Middlesex'), block, noHide).safety, 'ok');
 });
 
 test('the hide list wins; the allow list rescues a mistaken match', () => {
@@ -66,35 +69,14 @@ test('slugs are readable, prefixed by list, and stable for Indian scripts', () =
   assert.equal(slugFor('yt-in', 'dQw4w9WgXcQ', 'Some video'), 'yt-dqw4w9wgxcq');
 });
 
-test('a Wikipedia item without category data is "unchecked" and kept out', async () => {
-  const { buildTrends } = await import('../../src/trends/build.ts');
-  const { dateRange } = await import('../../src/trends/math.ts');
-  const d = dateRange('2026-12-28', 35).map((date) => ({ date, fetchedAt: '', lists: [{ list: 'wiki-in', rows: [{ key: 'en.wikipedia:Some_Person', value: 50000 }, { key: 'en.wikipedia:ChatGPT', value: 50000 }] }] }));
-  const meta = { 'en.wikipedia:ChatGPT': { cats: ['Chatbots'], checked: '2026-12-28' } };
-  const { out, report } = buildTrends(d, { categories: map, blocklist: block, hide: noHide }, meta);
-  assert.deepEqual(out.trends.map((t) => t.title), ['ChatGPT']);
-  assert.ok(report.dropped.some((x) => x.key === 'en.wikipedia:Some_Person' && /no Wikipedia categories/.test(x.why)));
-});
-
-test('Hindi words are caught; talk pages and unreviewed languages are kept out', async () => {
-  assert.equal(safetyOf(item('ब्लू मूवी'), block, noHide).safety, 'blocked');
-  assert.equal(safetyOf(item('भारत में 2027 के चुनाव'), block, noHide).safety, 'sensitive');
-  assert.ok(isNonArticle('वार्ता:कुछ', block));
-  const { buildTrends } = await import('../../src/trends/build.ts');
-  const { dateRange } = await import('../../src/trends/math.ts');
-  const rows = [
-    { key: 'ta.wikipedia:இந்தியா', value: 50000 },
-    { key: 'hi.wikipedia:भारत', value: 50000 },
-    { key: 'hi.wikipedia:Odd_page', value: 50000 },
-  ];
-  const d = dateRange('2026-12-28', 35).map((date) => ({ date, fetchedAt: '', lists: [{ list: 'wiki-in', rows }] }));
-  const meta = {
-    'ta.wikipedia:இந்தியா': { cats: ['நாடுகள்'], checked: '2026-12-28', ns: 0 },
-    'hi.wikipedia:भारत': { cats: ['देश'], checked: '2026-12-28', ns: 0 },
-    'hi.wikipedia:Odd_page': { cats: [], checked: '2026-12-28', ns: 1 },
+test('Main Page, Special pages and namespaces from each Wikipedia are dropped', async () => {
+  const { cleanList } = await import('../../src/trends/sources/wikimedia.ts');
+  const sites = {
+    'en.wikipedia': { mainPage: 'Main_Page', namespaces: ['Talk', 'Special', 'Wikipedia'], checked: '2026-12-28' },
+    'ta.wikipedia': { mainPage: 'முதற்_பக்கம்', namespaces: ['பேச்சு', 'சிறப்பு'], checked: '2026-12-28' },
   };
-  const { out, report } = buildTrends(d, { categories: map, blocklist: block, hide: noHide }, meta);
-  assert.deepEqual(out.trends.map((t) => t.title), ['भारत']);
-  assert.ok(report.dropped.some((x) => x.key.startsWith('ta.') && /ta words not reviewed/.test(x.why)));
-  assert.ok(report.dropped.some((x) => x.key === 'hi.wikipedia:Odd_page' && x.why === 'not an article'));
+  const rows = ['en.wikipedia:Main_Page', 'en.wikipedia:Talk:India', 'en.wikipedia:India', 'ta.wikipedia:முதற்_பக்கம்', 'ta.wikipedia:பேச்சு:இந்தியா', 'ta.wikipedia:இந்தியா']
+    .map((key) => ({ key, value: 1 }));
+  const kept = cleanList({ list: 'wiki-in', rows }, sites, block).rows.map((r) => r.key);
+  assert.deepEqual(kept, ['en.wikipedia:India', 'ta.wikipedia:இந்தியா']);
 });

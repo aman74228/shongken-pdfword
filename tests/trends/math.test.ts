@@ -47,11 +47,13 @@ test('items under the minimum volume are dropped', () => {
   assert.equal(a.dropped, 'low-volume');
 });
 
-test('a one-day spike under the spike volume is dropped; a big one stays', () => {
-  const small = computeList(days('wiki-in', { A: (i) => (i === 33 ? 60000 : undefined) }), 'wiki-in')!.stats[0];
-  assert.equal(small.dropped, 'spike');
-  const big = computeList(days('wiki-in', { A: (i) => (i === 33 ? 500000 : undefined) }), 'wiki-in')!.stats[0];
-  assert.equal(big.dropped, undefined);
+test('a rise must last at least 2 days; a one-day jump is dropped', () => {
+  const one = computeList(days('wiki-in', { A: (i) => (i === 33 ? 500000 : 3000), F: () => 2000 }), 'wiki-in')!.stats.find((s) => s.key === 'A')!;
+  assert.equal(one.risingDays, 1);
+  assert.equal(one.dropped, 'one-day');
+  const two = computeList(days('wiki-in', { A: (i) => (i >= 33 ? 250000 : 3000), F: () => 2000 }), 'wiki-in')!.stats.find((s) => s.key === 'A')!;
+  assert.equal(two.risingDays, 2);
+  assert.equal(two.dropped, undefined);
 });
 
 test('rank is by 7-day total within the list', () => {

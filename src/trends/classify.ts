@@ -15,9 +15,11 @@ export interface Blocklist {
   /** Never shown anywhere (titles or keys, exact). */
   titles: string[];
   /** Hidden everywhere: adult content. */
-  blocked: { keywords: string[]; wikiCategories: string[] };
-  /** Kept out of highlights, the game and Trend Calls (and the plain list unless allowed). */
+  blocked: { keywords: string[]; wikiCategories: string[]; partOfWord?: string[] };
+  /** Kept out everywhere: deaths, disasters, crime, violence. */
   sensitive: { keywords: string[]; wikiCategories: string[] };
+  /** Politics and elections: full list only. */
+  listOnly?: { keywords: string[] };
   /** Slugs a rule caught by mistake; shown again (the hide list still wins). */
   allow?: string[];
 }
@@ -69,15 +71,17 @@ export function categorise(item: ItemFacts, map: CategoryMap): CategoryId {
 }
 
 export function safetyOf(item: ItemFacts, block: Blocklist, hide: HideList): { safety: Safety | 'hidden'; reason?: string } {
-  if (hide.slugs.includes(item.slug) || hide.keys.includes(item.key)) return { safety: 'hidden', reason: 'hidden by hand' };
-  if (block.titles.some((t) => norm(t) === norm(item.title) || t === item.key)) return { safety: 'hidden', reason: 'on the blocklist' };
+  if (hide.slugs.includes(item.slug) || hide.keys.includes(item.key)) return { safety: 'hidden', reason: 'hidden by hand (trend-hide.json)' };
+  if (block.titles.some((t) => norm(t) === norm(item.title) || t === item.key)) return { safety: 'hidden', reason: 'on the blocklist (titles)' };
   if (block.allow?.includes(item.slug)) return { safety: 'ok' };
   const text = `${item.title} ${item.desc ?? ''}`;
   const kw = (list: string[]) => list.find((k) => hasKeyword(text, k));
   const ct = (list: string[]) => list.find((c) => catHit(item.wikiCats, c));
-  const b = kw(block.blocked.keywords) ?? ct(block.blocked.wikiCategories);
-  if (b) return { safety: 'blocked', reason: `blocked: ${b}` };
+  const b = kw(block.blocked.keywords) ?? ct(block.blocked.wikiCategories) ?? (block.blocked.partOfWord ?? []).find((w) => norm(text).includes(norm(w)));
+  if (b) return { safety: 'blocked', reason: `adult content (word "${b}")` };
   const s = kw(block.sensitive.keywords) ?? ct(block.sensitive.wikiCategories);
-  if (s) return { safety: 'sensitive', reason: `sensitive: ${s}` };
+  if (s) return { safety: 'sensitive', reason: `word "${s}"` };
+  const l = kw(block.listOnly?.keywords ?? []);
+  if (l) return { safety: 'listOnly', reason: `word "${l}"` };
   return { safety: 'ok' };
 }

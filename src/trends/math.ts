@@ -12,11 +12,12 @@ export interface Stat {
   /** Extra views this week over a normal week (from the base average). Orders "rising". */
   gain: number;
   isNew: boolean;
+  risingDays: number;
   rank: number;
   series: { date: string; value: number }[];
   meta?: Record<string, string>;
   /** Why it was left out, when it was. */
-  dropped?: 'low-volume' | 'spike' | 'not-recent';
+  dropped?: 'low-volume' | 'one-day';
 }
 
 export const addDays = (date: string, n: number) => {
@@ -93,15 +94,17 @@ export function computeList(days: DayFile[], list: string, endDate?: string): Li
       const avgBefore = baseForGrowth / base.length;
       growth = Math.round((avgNow / avgBefore - 1) * 100);
     }
-    const normalWeek = base.length ? (baseForGrowth / base.length) * recent.length : 0;
-    const gain = Math.max(0, Math.round(last7 - normalWeek));
+    const normalDay = base.length ? baseForGrowth / base.length : 0;
+    const gain = Math.max(0, Math.round(last7 - normalDay * recent.length));
+    // A rise must last: count the days clearly above the item's normal level.
+    const risingDays = vals.filter((v) => v > 0 && v > normalDay * TREND.risingFactor).length;
     const s: Stat = {
-      list, key, last7, prev28, growth, gain, isNew, rank: 0,
+      list, key, last7, prev28, growth, gain, isNew, risingDays, rank: 0,
       series: chart.map((date) => ({ date, value: all.get(date)?.get(key) ?? 0 })),
       meta: meta.get(key),
     };
     if (last7 < min) s.dropped = 'low-volume';
-    else if (Math.max(...vals) > TREND.spikeShare * last7 && last7 < TREND.spikeMinMultiple * min && recent.length > 1) s.dropped = 'spike';
+    else if (gain > 0 && enoughBase && risingDays < TREND.minRisingDays) s.dropped = 'one-day';
     return s;
   });
   stats.sort((a, b) => b.last7 - a.last7 || a.key.localeCompare(b.key));
