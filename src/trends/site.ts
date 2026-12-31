@@ -7,6 +7,7 @@ import type { CategoryId, Trend, TrendsOutput, ListInfo } from './types.ts';
 import { CATEGORIES } from './config.ts';
 import { LISTS, listInfo } from './sources/index.ts';
 import { risingOrder } from './math.ts';
+import { scorecard, type Call, type CallResult, type Scorecard } from './calls.ts';
 
 export { CATEGORIES };
 export type { Trend, ListInfo, CategoryId };
@@ -129,4 +130,35 @@ export function citation(t: Trend, first: string | undefined, lastDate: string, 
   const pts = chartPoints(t, first);
   const from = pts[0]?.date ?? lastDate;
   return `Shongken Trends, “${t.title}”: daily ${info(t.list).measure}, ${longDate(from)} to ${longDate(lastDate)}. Data from ${sourceName(t.list)}. ${pageUrl}`;
+}
+
+// ---- Trend Calls and the game (Phase 3)
+
+export interface ShownCall { call: Call; result: CallResult }
+export interface CallsData { open: ShownCall[]; done: ShownCall[]; card: Scorecard; withdrawn: number; generatedAt?: string }
+
+/**
+ * Aman's calls with the job's results. null when there is no call to show, so the page and its
+ * links are not built. TRENDS_CALLS_FILE swaps in sample calls for screenshots and tests only.
+ */
+export function loadCalls(dir = process.env.TRENDS_DATA_DIR ?? join(root, 'data/trends')): CallsData | null {
+  const file = process.env.TRENDS_CALLS_FILE ?? join(root, 'data/trend-calls.json');
+  const calls: Call[] = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).calls ?? [] : [];
+  if (!calls.length) return null;
+  const saved = join(dir, 'calls.json');
+  const got = existsSync(saved) ? JSON.parse(readFileSync(saved, 'utf8')) : { results: [] };
+  const byId = new Map<string, CallResult>(got.results.map((r: CallResult) => [r.id, r]));
+  // Aman's own verdict shows at once, even before the job has run again.
+  const all = calls.map((call) => ({ call, result: call.result ? { id: call.id, status: call.result, by: 'aman' as const } : byId.get(call.id) ?? { id: call.id, status: 'open' as const } }));
+  const shown = all.filter((c) => c.result.status !== 'withdrawn');
+  if (!shown.length) return null;
+  const open = shown.filter((c) => c.result.status === 'open' || c.result.status === 'undecided').sort((a, b) => a.call.check.localeCompare(b.call.check));
+  const done = shown.filter((c) => c.result.status === 'right' || c.result.status === 'wrong').sort((a, b) => b.call.check.localeCompare(a.call.check));
+  return { open, done, card: scorecard(all.map((c) => c.result)), withdrawn: all.length - shown.length, generatedAt: got.generatedAt };
+}
+
+/** Topics for the game: safe, on Wikipedia in India, with this week's views. */
+export function gameItems(out: TrendsOutput): { slug: string; title: string; views: number; cat: string }[] {
+  return out.trends.filter((t) => t.list === 'wiki-in' && t.safety === 'ok' && t.last7 > 0)
+    .map((t) => ({ slug: pageSlug(t), title: t.title, views: t.last7, cat: t.category }));
 }

@@ -1,5 +1,6 @@
 // Reading and writing data/trends/. Daily files for 13 months, then monthly totals.
 // YouTube rows are removed once older than YouTube's storage limit.
+import type { CallResult } from './calls.ts';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DayFile, TrendsOutput } from './types.ts';
@@ -65,6 +66,9 @@ export const saveSites = (s: Store, m: Record<string, SiteInfo>) => write(s, 'wi
 
 export const readLatest = (s: Store): TrendsOutput | null => readJson(join(s.dir, 'latest.json'), null);
 export const saveLatest = (s: Store, out: TrendsOutput) => write(s, 'latest.json', out);
+/** Trend Call results worked out by the job; pages read them. */
+export const readCallResults = (s: Store): CallResult[] => readJson<{ results: CallResult[] }>(join(s.dir, 'calls.json'), { results: [] }).results;
+export const saveCallResults = (s: Store, results: CallResult[], at: string) => write(s, 'calls.json', { generatedAt: at, results });
 
 /**
  * Housekeeping, run after each update:

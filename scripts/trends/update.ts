@@ -17,7 +17,8 @@ import { makeHttp, type Fetcher } from '../../src/trends/http.ts';
 import { fetchWikiDay, fetchSiteInfo, cleanList, projectOf, titleOf, WIKI_LISTS, type SiteInfo } from '../../src/trends/sources/wikimedia.ts';
 import { fetchYouTubeDay } from '../../src/trends/sources/youtube.ts';
 import { fetchFactsByTitle, fetchTypes, missingTypes, ruleIds, FACTS_VERSION, type WdFacts } from '../../src/trends/wikidata.ts';
-import { openStore, readDays, readDay, saveDay, dailyDates, readFacts, saveFacts, readTypes, saveTypes, readSites, saveSites, readLatest, saveLatest, tidy } from '../../src/trends/store.ts';
+import { openStore, readDays, readDay, saveDay, dailyDates, readFacts, saveFacts, readTypes, saveTypes, readSites, saveSites, readLatest, saveLatest, readCallResults, saveCallResults, tidy } from '../../src/trends/store.ts';
+import { judgeCall, checkCalls, callKeys, type Call, type CallResult } from '../../src/trends/calls.ts';
 import { buildTrends, topRising, type Rules } from '../../src/trends/build.ts';
 import { computeList, addDays, dateRange } from '../../src/trends/math.ts';
 import { CATEGORIES, TREND } from '../../src/trends/config.ts';
@@ -205,6 +206,37 @@ if (days.length === 0 && previous) {
 } else if (days.length) {
   saveLatest(store, out);
 }
+// 6b. Trend Calls. A call is checked once its check date has data; a decided result is kept, so a
+//     later change to the data never rewrites history. A call about a topic that is now unsafe to
+//     show (a death, a crime, politics, hidden by hand) is withdrawn and left off the page.
+// --calls FILE reads sample calls instead of Aman's file (for screenshots and tests only).
+const calls: Call[] = (opt('calls') ? JSON.parse(readFileSync(opt('calls')!, 'utf8')) : readRule<{ calls: Call[] }>('trend-calls.json')).calls;
+const callProblems = checkCalls(calls);
+for (const p of callProblems) notes.push(`trend-calls.json: ${p}`);
+let callResults: CallResult[] = [];
+if (!callProblems.length && calls.length) {
+  const before = new Map(readCallResults(store).map((r) => [r.id, r]));
+  const unsafe = new Set([
+    ...report.dropped.filter((d) => ['adult', 'hidden', 'sensitive', 'unchecked'].includes(d.kind)).map((d) => `${d.list} ${d.key}`),
+    ...out.trends.filter((t) => t.safety !== 'ok').map((t) => `${t.list} ${t.key}`),
+  ]);
+  const dayMap = new Map<string, DayFile>();
+  const dayOf = (d: string) => dayMap.get(d) ?? dayMap.set(d, readDay(store, d)).get(d)!;
+  for (const c of calls) {
+    if (callKeys(c).some(({ list, key }) => unsafe.has(`${list} ${key}`) || rules.hide.keys.includes(key))) {
+      callResults.push({ id: c.id, status: 'withdrawn', detail: 'The topic is no longer one we show.' });
+      continue;
+    }
+    const old = before.get(c.id);
+    if (!c.result && old && (old.status === 'right' || old.status === 'wrong') && old.by === 'data') { callResults.push(old); continue; }
+    if (c.rule.type !== 'manual') for (let i = 0; i < 7; i++) dayOf(addDays(c.check, -i));
+    const list = c.rule.type === 'manual' ? undefined : c.rule.list;
+    const r = judgeCall(c, dayMap, list ? out.lastDate[list] : today);
+    callResults.push(r.status === 'right' || r.status === 'wrong' ? { ...r, checkedAt: today } : r);
+  }
+}
+if (!callProblems.length) saveCallResults(store, callResults, new Date().toISOString());
+
 if (sitesChanged) saveSites(store, sites);
 if (factsChanged) saveFacts(store, facts);
 if (typesChanged) saveTypes(store, types);
@@ -218,6 +250,7 @@ lines.push(`Requests: ${http.requests}. Days fetched: ${fetchedDays.length ? `${
 lines.push(`Last data date: ${Object.entries(out.lastDate).map(([l, d]) => `${l} ${d}`).join(', ') || 'none'}`);
 lines.push(`History in the 28-day base window: ${Object.entries(report.baseCoverage).map(([l, n]) => `${l} ${n}d`).join(', ')}`);
 lines.push(`Trends: ${out.trends.length} kept (${out.trends.filter((t) => t.safety === 'listOnly').length} politics, list only). Left out: ${count('volume')} under the minimum, ${count('one-day')} rose on one day only, ${count('unchecked')} without a Wikidata item, ${count('sensitive')} sensitive, ${count('adult')} adult, ${count('hidden')} hidden by hand, ${count('not-article')} not articles.`);
+if (calls.length) lines.push(`Trend Calls: ${calls.length} (${['open', 'right', 'wrong', 'undecided', 'withdrawn'].map((k) => `${callResults.filter((r) => r.status === k).length} ${k}`).join(', ')}).`);
 for (const n of notes) lines.push(`Note: ${n}`);
 for (const c of CATEGORIES) {
   const top = topRising(out, { category: c.id, limit: 5 });

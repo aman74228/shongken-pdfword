@@ -1,0 +1,235 @@
+---
+// /trends/game/: "Which got more attention?". Built only when TRENDS_GAME is on (site.config.mjs);
+// off by default until Aman has checked India's online gaming rules. Points only, kept in this
+// browser. Pairs: safe topics on Wikipedia in India, same category, this week.
+import TrendsLayout from '../../../trends/ui/TrendsLayout.astro';
+import Icon from '../../../brand/ui/Icon.astro';
+import { url } from '../../../lib/url';
+import { SITE_URL, TRENDS_GAME } from '../../../../site.config.mjs';
+import { loadSiteData, gameItems, longDate, CATEGORIES } from '../../../trends/site';
+import { makePool, ROUNDS } from '../../../trends/game';
+
+export function getStaticPaths() {
+  const d = loadSiteData();
+  // A game needs at least 10 rounds with no topic twice.
+  return TRENDS_GAME && d && makePool(gameItems(d.out)).length >= ROUNDS ? [{ params: { x: undefined } }] : [];
+}
+
+const data = loadSiteData()!;
+const week = data.out.lastDate['wiki-in'];
+const game = {
+  items: gameItems(data.out),
+  cats: Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label])),
+  week: longDate(week),
+  url: new URL(url('trends/game/'), SITE_URL).href,
+};
+const question = 'Which was viewed more on Wikipedia in India this week?';
+---
+<TrendsLayout
+  pageTitle="Which got more attention? A Wikipedia game | Shongken Trends"
+  description={`Guess which of two topics was viewed more on Wikipedia in India in the 7 days to ${longDate(week)}. 10 rounds, a new set of topics every day.`}
+  crumbs={[['Trends', 'trends/'], ['Game', 'trends/game/']]}
+  title="Which got more attention?"
+  lede={`Two topics from the same category. Pick the one viewed more on Wikipedia in India in the 7 days to ${longDate(week)}. ${ROUNDS} rounds.`}
+>
+  <section class="wrap game-wrap">
+    <div class="game card" data-game>
+      <noscript><p>This game needs JavaScript. You can still see this week’s numbers on the <a href={url('trends/all/')}>full list</a>.</p></noscript>
+
+      <div data-screen="start" hidden>
+        <p class="best small muted" data-best></p>
+        <button type="button" class="btn btn-primary btn-lg" data-start>Start the game</button>
+        <p class="small muted">Points only, kept in this browser. No sign-up, no prizes.</p>
+      </div>
+
+      <div data-screen="round" hidden>
+        <div class="bar small">
+          <span data-round-no></span>
+          <span class="num" data-score></span>
+        </div>
+        <h2 class="q" id="q" tabindex="-1">{question}</h2>
+        <p class="cat-line small muted" data-cat></p>
+        <div class="pair" role="group" aria-labelledby="q">
+          {['a', 'b'].map((side) => (
+            <button type="button" class="pick" data-pick={side}>
+              <span class="pick-title" data-title></span>
+              <span class="pick-views num" data-views aria-hidden="true"></span>
+              <span class="pick-meter" aria-hidden="true"><span data-meter></span></span>
+              <span class="pick-mark small" data-mark></span>
+            </button>
+          ))}
+        </div>
+        <div class="after" data-after hidden>
+          <p class="verdict" data-verdict></p>
+          <button type="button" class="btn btn-primary" data-next>Next</button>
+        </div>
+      </div>
+
+      <div data-screen="end" hidden>
+        <h2 class="end-title" tabindex="-1" data-end-title></h2>
+        <p class="end-line" data-end-line></p>
+        <p class="small muted" data-end-best></p>
+        <div class="end-actions">
+          <button type="button" class="btn btn-primary" data-again>Play again</button>
+          <button type="button" class="btn btn-secondary" data-share><Icon name="share-2" size="sm" /> Share my score</button>
+        </div>
+        <p class="small muted" role="status" data-share-status></p>
+        <p class="small"><a href={url('trends/')}>See what is rising this week</a></p>
+      </div>
+
+      <p class="visually-hidden" role="status" aria-live="polite" data-live></p>
+    </div>
+    <p class="small muted foot">
+      Numbers are views on Wikipedia in India from the Wikimedia Foundation (CC0), rounded by Wikimedia for privacy. Topics about deaths, disasters, crime, politics and adult content are never used.
+      <a href={url('trends/methodology/')}>How we measure this</a>
+    </p>
+  </section>
+  <script is:inline type="application/json" id="game-data" set:html={JSON.stringify(game)} />
+</TrendsLayout>
+
+<script>
+  import { makePool, pickRounds, rng, winner, answer, startScore, mergeBest, readBest, verdictLine, ROUNDS, type GamePair, type Score } from '../../../trends/game';
+  import { shareScore } from '../../../trends/ui/share-score';
+
+  const root = document.querySelector<HTMLElement>('[data-game]')!;
+  const data = JSON.parse(document.getElementById('game-data')!.textContent!);
+  const pool = makePool(data.items);
+  const KEY = 'shongken-trends-game';
+  const nf = new Intl.NumberFormat('en-IN');
+  const $ = <T extends HTMLElement>(s: string, el: ParentNode = root) => el.querySelector<T>(s)!;
+  const screens = ['start', 'round', 'end'].map((s) => $(`[data-screen="${s}"]`));
+  const live = $('[data-live]');
+  const picks = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let best = readBest(safeGet());
+  let rounds: GamePair[] = [];
+  let i = 0;
+  let score: Score = startScore();
+
+  function safeGet() { try { return localStorage.getItem(KEY); } catch { return null; } }
+  function safeSet(v: string) { try { localStorage.setItem(KEY, v); } catch { /* private mode: the score just is not kept */ } }
+  function show(name: string) { screens.forEach((s) => (s.hidden = s.dataset.screen !== name)); }
+  function bestText() { return best.score ? `Your best: ${best.score} out of ${ROUNDS}. Longest run of right answers: ${best.streak}.` : ''; }
+
+  function start() {
+    rounds = pickRounds(pool, rng(Math.floor(Math.random() * 2 ** 31)));
+    i = 0; score = startScore();
+    show('round'); round();
+  }
+
+  function round() {
+    const p = rounds[i];
+    $('[data-round-no]').textContent = `Round ${i + 1} of ${rounds.length}`;
+    $('[data-score]').textContent = `${score.points} point${score.points === 1 ? '' : 's'}`;
+    $('[data-cat]').textContent = data.cats[p.cat] ?? '';
+    picks.forEach((b) => {
+      const it = p[b.dataset.pick as 'a' | 'b'];
+      b.disabled = false; b.removeAttribute('data-result'); b.setAttribute('aria-pressed', 'false');
+      $('[data-title]', b).textContent = it.title;
+      $('[data-views]', b).textContent = '';
+      $('[data-mark]', b).textContent = '';
+      $<HTMLElement>('[data-meter]', b).style.width = '0';
+    });
+    $('[data-after]').hidden = true;
+    $<HTMLElement>('#q').focus();
+  }
+
+  function choose(side: 'a' | 'b') {
+    const p = rounds[i];
+    const win = winner(p);
+    const right = side === win;
+    score = answer(score, right);
+    const max = Math.max(p.a.views, p.b.views);
+    picks.forEach((b) => {
+      const s = b.dataset.pick as 'a' | 'b';
+      const it = p[s];
+      b.disabled = true;
+      b.setAttribute('aria-pressed', String(s === side));
+      b.dataset.result = s === win ? 'more' : 'less';
+      $('[data-views]', b).textContent = `${nf.format(it.views)} views`;
+      $('[data-mark]', b).textContent = s === win ? 'Viewed more' : '';
+      const meter = $<HTMLElement>('[data-meter]', b);
+      const w = `${Math.round((100 * it.views) / max)}%`;
+      if (reduce) meter.style.width = w; else requestAnimationFrame(() => (meter.style.width = w));
+    });
+    const say = `${right ? 'Right.' : 'Not this time.'} ${p[win].title} had ${nf.format(p[win].views)} views, ${p[win === 'a' ? 'b' : 'a'].title} had ${nf.format(p[win === 'a' ? 'b' : 'a'].views)}.`;
+    const v = $('[data-verdict]');
+    v.textContent = say;
+    v.dataset.tone = right ? 'pass' : 'fail';
+    live.textContent = say;
+    $('[data-score]').textContent = `${score.points} point${score.points === 1 ? '' : 's'}`;
+    const next = $<HTMLButtonElement>('[data-next]');
+    next.textContent = i + 1 < rounds.length ? 'Next' : 'See my score';
+    $('[data-after]').hidden = false;
+    next.focus();
+  }
+
+  function end() {
+    const before = best.score;
+    best = mergeBest(best, score);
+    safeSet(JSON.stringify(best));
+    show('end');
+    const t = $('[data-end-title]');
+    t.textContent = `${score.points} out of ${rounds.length}`;
+    $('[data-end-line]').textContent = `${verdictLine(score.points, rounds.length)}${score.points > before && before > 0 ? ' A new best score.' : ''}`;
+    $('[data-end-best]').textContent = bestText();
+    $('[data-share-status]').textContent = '';
+    t.focus();
+  }
+
+  picks.forEach((b) => b.addEventListener('click', () => choose(b.dataset.pick as 'a' | 'b')));
+  $('[data-start]').addEventListener('click', start);
+  $('[data-again]').addEventListener('click', start);
+  $('[data-next]').addEventListener('click', () => { i++; if (i < rounds.length) round(); else end(); });
+  const share = $<HTMLButtonElement>('[data-share]');
+  share.hidden = !('toBlob' in HTMLCanvasElement.prototype);
+  share.addEventListener('click', async () => {
+    const r = await shareScore({ points: score.points, rounds: rounds.length, week: data.week, url: data.url });
+    $('[data-share-status]').textContent = { shared: 'Shared.', downloaded: 'Picture saved to your downloads.', cancelled: '', failed: 'Sorry, the picture could not be made in this browser.' }[r];
+  });
+
+  $('[data-best]').textContent = bestText();
+  show('start');
+</script>
+
+<style>
+  .game-wrap { padding-block: var(--space-2) var(--space-10); display: grid; gap: var(--space-3); }
+  .game { padding: var(--space-3); max-width: 760px; display: grid; gap: var(--space-2); }
+  @media (min-width: 768px) { .game { padding: var(--space-5); } }
+  .game [data-screen] { display: grid; gap: var(--space-2); justify-items: start; }
+  .game [data-screen][hidden] { display: none; }
+  .bar { display: flex; justify-content: space-between; width: 100%; color: var(--text-muted); }
+  .q { font-size: var(--text-h3); line-height: 1.3; outline: none; }
+  .cat-line { margin-top: -8px; }
+  .pair { display: grid; gap: 12px; width: 100%; }
+  @media (min-width: 600px) { .pair { grid-template-columns: 1fr 1fr; } }
+  .pick {
+    display: grid; gap: 8px; align-content: start; text-align: left; min-height: 132px; width: 100%;
+    padding: var(--space-2) var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-card);
+    background: var(--bg); color: var(--text); font: inherit; cursor: pointer;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+  .pick:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+  .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pick:disabled { cursor: default; }
+  .pick-title { font-size: 1.125rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .pick-views { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; min-height: 1.5em; }
+  .pick-meter { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+  .pick-meter span { display: block; height: 100%; width: 0; background: var(--text-muted); transition: width 400ms ease-out; }
+  .pick[data-result='more'] { border-color: var(--success); }
+  .pick[data-result='more'] .pick-meter span { background: var(--accent); }
+  .pick[data-result='more'] .pick-mark { color: var(--success); font-weight: 600; }
+  .pick[aria-pressed='true'][data-result='less'] { border-color: var(--error); }
+  .pick-mark { min-height: 1.4em; }
+  @media (prefers-reduced-motion: reduce) { .pick, .pick-meter span { transition: none; } }
+  .after { display: grid; gap: var(--space-2); justify-items: start; width: 100%; }
+  .after[hidden] { display: none; }
+  .verdict { padding: 12px 14px; border-radius: var(--radius-control); width: 100%; }
+  .verdict[data-tone='pass'] { color: var(--success); background: var(--success-bg); }
+  .verdict[data-tone='fail'] { color: var(--error); background: var(--error-bg); }
+  .end-title { font-size: clamp(2.5rem, 8vw, 3.5rem); letter-spacing: -0.03em; outline: none; }
+  .end-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-lg { min-height: 52px; }
+  .foot { max-width: 46em; }
+</style>

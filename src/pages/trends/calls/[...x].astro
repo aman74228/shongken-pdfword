@@ -1,0 +1,119 @@
+---
+// /trends/calls/: Trend Calls, Shongken's public predictions (data/trend-calls.json, written by
+// Aman). Built only once there is a call to show. Open calls first, then a scorecard and every
+// checked call, wrong ones included. Points and predictions only: no money, bets or prizes.
+import TrendsLayout from '../../../trends/ui/TrendsLayout.astro';
+import Icon from '../../../brand/ui/Icon.astro';
+import { url } from '../../../lib/url';
+import { loadCalls, longDate, type ShownCall } from '../../../trends/site';
+
+export function getStaticPaths() {
+  return loadCalls() ? [{ params: { x: undefined } }] : [];
+}
+
+const data = loadCalls()!;
+const { card } = data;
+const tone = (c: ShownCall) => (c.result.status === 'right' ? 'pass' : c.result.status === 'wrong' ? 'fail' : 'warn');
+const label = (c: ShownCall) => ({ right: 'Right', wrong: 'Wrong', undecided: 'Waiting for a check', open: 'Open' } as Record<string, string>)[c.result.status];
+const icon = (c: ShownCall) => ({ right: 'check', wrong: 'x', undecided: 'clock', open: 'clock' } as Record<string, string>)[c.result.status];
+---
+<TrendsLayout
+  pageTitle="Trend Calls: our public predictions | Shongken Trends"
+  description="Shongken's predictions about what India will read about on Wikipedia, each with a clear rule and check date. Every result is kept, right or wrong."
+  crumbs={[['Trends', 'trends/'], ['Trend Calls', 'trends/calls/']]}
+  title="Trend Calls"
+  lede="Our predictions about what people in India will read about on Wikipedia. Each call says how it is measured and when it is checked. We keep every result, including the ones we got wrong."
+>
+  <section class="wrap body">
+    <section aria-labelledby="score-title">
+      <h2 id="score-title" class="sec-title">Scorecard</h2>
+      <dl class="stats">
+        <div><dt>Calls made</dt><dd class="num">{card.made}</dd></div>
+        <div><dt>Right</dt><dd class="num">{card.right}</dd></div>
+        <div><dt>Wrong</dt><dd class="num">{card.wrong}</dd></div>
+        <div><dt>Accuracy</dt><dd class="num">{card.accuracy === null ? '–' : `${card.accuracy}%`}</dd></div>
+      </dl>
+      <p class="small muted note">
+        {card.accuracy === null ? 'No call has been checked yet.' : `Accuracy is right calls out of the ${card.decided} checked so far.`}
+        {data.withdrawn > 0 && ` ${data.withdrawn} call${data.withdrawn > 1 ? 's were' : ' was'} withdrawn because the topic became one we do not show, such as news about a death or politics.`}
+      </p>
+    </section>
+
+    {data.open.length > 0 && (
+      <section aria-labelledby="open-title">
+        <h2 id="open-title" class="sec-title">Open calls</h2>
+        <ul class="calls">
+          {data.open.map((c) => (
+            <li class="call card">
+              <p class="call-claim">{c.call.claim}</p>
+              <p class="small muted">{c.call.measure}</p>
+              <div class="result-row call-state" data-tone={tone(c)}>
+                <span class="result-mark"><Icon name={icon(c)} size="sm" /></span>
+                <div>
+                  <p class="result-title">{label(c)}</p>
+                  <p class="result-detail">
+                    {c.result.status === 'open' ? `Checked on ${longDate(c.call.check)}.` : c.result.detail}
+                  </p>
+                </div>
+              </div>
+              <p class="call-dates small muted">Made on {longDate(c.call.made)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {data.done.length > 0 && (
+      <section aria-labelledby="done-title">
+        <h2 id="done-title" class="sec-title">Checked calls</h2>
+        <ul class="calls">
+          {data.done.map((c) => (
+            <li class="call card">
+              <p class="call-claim">{c.call.claim}</p>
+              <p class="small muted">{c.call.measure}</p>
+              <div class="result-row call-state" data-tone={tone(c)}>
+                <span class="result-mark"><Icon name={icon(c)} size="sm" /></span>
+                <div>
+                  <p class="result-title">{label(c)}</p>
+                  {c.result.detail && <p class="result-detail">{c.result.detail}</p>}
+                  {c.call.note && <p class="result-detail">{c.call.note}</p>}
+                  <p class="result-detail">{c.result.by === 'aman' ? 'Checked by Shongken' : 'Checked automatically from the data'} on {longDate(c.call.check)}.</p>
+                </div>
+              </div>
+              <p class="call-dates small muted">Made on {longDate(c.call.made)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="sec-title">How calls work</h2>
+      <ul class="how-list">
+        <li>Each call has a rule anyone can check, such as “more views on Wikipedia in India than another topic over 7 days”.</li>
+        <li>Most calls are checked automatically from the same Wikimedia data as our charts. If the data cannot settle a call, it waits until we check it by hand.</li>
+        <li>A wrong call stays on this page. We do not edit a call after it is made.</li>
+        <li>These are predictions for fun and for learning. There is no money, betting or prize of any kind.</li>
+      </ul>
+      <p><a href={url('trends/methodology/')}>How we measure this</a></p>
+    </section>
+  </section>
+</TrendsLayout>
+
+<style>
+  .body { display: grid; gap: var(--space-6); padding-block: var(--space-2) var(--space-10); }
+  .sec-title { font-size: var(--text-h3); margin-bottom: var(--space-2); }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); max-width: 960px; }
+  @media (min-width: 900px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stats div { border-top: 1px solid var(--border); padding-top: 12px; }
+  .stats dt { font-size: var(--text-small); color: var(--text-muted); }
+  .stats dd { margin: 4px 0 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; }
+  .note { margin-top: var(--space-2); max-width: 46em; }
+  .calls { list-style: none; display: grid; gap: var(--space-2); max-width: 760px; }
+  .call { padding: var(--space-3); display: grid; gap: 8px; }
+  .call-claim { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
+  .call-state { padding: 12px 0 0; border-top: 1px solid var(--border); margin-top: 4px; background: none; }
+  .call-dates { margin-top: 0; }
+  .how { max-width: 46em; }
+  .how-list { display: grid; gap: 8px; padding-left: 1.2em; margin-bottom: var(--space-2); }
+</style>

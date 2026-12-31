@@ -6,7 +6,9 @@ import TrendsLayout from '../../trends/ui/TrendsLayout.astro';
 import TrendCard from '../../trends/ui/TrendCard.astro';
 import Icon from '../../brand/ui/Icon.astro';
 import { url } from '../../lib/url';
-import { loadSiteData, listsWithData, highlights, topOverall, CATEGORIES, longDate } from '../../trends/site';
+import { loadSiteData, listsWithData, highlights, topOverall, loadCalls, gameItems, CATEGORIES, longDate } from '../../trends/site';
+import { makePool, ROUNDS } from '../../trends/game';
+import { TRENDS_GAME } from '../../../site.config.mjs';
 
 const data = loadSiteData();
 const out = data?.out;
@@ -17,6 +19,9 @@ const panels = lists.map((l) => ({
   groups: CATEGORIES.map((c) => ({ c, items: highlights(out!, l.id, c.id) })).filter((g) => g.items.length),
 }));
 const last = out ? Object.values(out.lastDate).sort().at(-1) : undefined;
+// The same tests the game and calls pages use to decide whether they are built.
+const gameOn = TRENDS_GAME && !!out && makePool(gameItems(out)).length >= ROUNDS;
+const calls = loadCalls();
 ---
 <TrendsLayout
   pageTitle="Rising in India this week: Shongken Trends"
@@ -76,6 +81,27 @@ const last = out ? Object.values(out.lastDate).sort().at(-1) : undefined;
           </div>
         ))}
       </div>
+
+      {(gameOn || calls) && (
+        <section class="wrap extras" aria-label="More from Shongken Trends">
+          <ul class="extra-grid">
+            {gameOn && (
+              <li><a class="extra card" href={url('trends/game/')}>
+                <Icon name="gamepad-2" />
+                <span class="extra-name">Which got more attention?</span>
+                <span class="small muted">Guess which of two topics was viewed more this week. 10 rounds.</span>
+              </a></li>
+            )}
+            {calls && (
+              <li><a class="extra card" href={url('trends/calls/')}>
+                <Icon name="target" />
+                <span class="extra-name">Trend Calls</span>
+                <span class="small muted">Our predictions and how many we got right{calls.card.accuracy !== null ? `: ${calls.card.right} of ${calls.card.decided} so far` : ''}.</span>
+              </a></li>
+            )}
+          </ul>
+        </section>
+      )}
 
       <section class="band how" aria-labelledby="how-title">
         <div class="wrap">
@@ -159,4 +185,10 @@ const last = out ? Object.values(out.lastDate).sort().at(-1) : undefined;
   .how-list { margin-top: var(--space-3); display: grid; gap: var(--space-2); padding-left: 1.2em; max-width: 46em; }
   .how-list a, .how-more a { color: var(--accent); }
   .how-more { margin-top: var(--space-3); }
+  .extras { padding-bottom: var(--space-8); }
+  .extra-grid { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 760px; }
+  .extra { display: grid; gap: 6px; padding: var(--space-3); height: 100%; color: inherit; text-decoration: none; transition: border-color 150ms ease-out; }
+  .extra:hover { border-color: var(--border-strong); }
+  .extra :global(.icon) { color: var(--accent); }
+  .extra-name { font-weight: 600; }
 </style>

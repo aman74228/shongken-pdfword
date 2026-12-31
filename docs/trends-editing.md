@@ -27,35 +27,54 @@ Keep each note to one or two short sentences of fact. Do not guess.
 
 ## 2. Trend Calls: `data/trend-calls.json`
 
-These are our public predictions. Each call needs:
+These are our public predictions, shown on `/trends/calls/`. The page and its link on `/trends/` appear only once this file has a call. Each call needs:
 
-- **id**: a short name;
+- **id**: a short name, used once;
+- **made**: the date you publish it, like `2027-01-05`;
+- **check**: the date it is checked (after `made`);
 - **claim**: the prediction in plain words;
-- **rule**: exactly how we decide if it was right;
-- **made**: the date the call was made;
-- **check**: the date we check it;
-- **result**: `"open"`, `"right"` or `"wrong"`.
+- **measure**: one line saying how it is measured, shown under the claim;
+- **rule**: what the site checks (see below);
+- **result** (optional): `"right"` or `"wrong"`, only if you mark it yourself. Yours always wins.
+- **note** (optional): a line shown with the result.
 
-The page that reads these files comes in Phase 3. The rule format the site can check automatically will be added then, so write rules in plain words for now.
+Topics are written as their key: `en.wikipedia:` plus the article title with underscores, copied from the article's address. For example `en.wikipedia:King_(2026_film)`. The list is `wiki-in` (Wikipedia in India).
+
+Three kinds of rule are checked automatically every morning once the check date has data:
+
+| Rule | Right when |
+|---|---|
+| `{"type": "beats", "list": "wiki-in", "a": "…", "b": "…"}` | topic a had more views than b in the 7 days ending on the check date |
+| `{"type": "top", "list": "wiki-in", "key": "…", "n": 10}` | the topic was in the top n of that day's list on the check date |
+| `{"type": "over", "list": "wiki-in", "key": "…", "views": 500000}` | the topic had more than that many views in the 7 days ending on the check date |
+| `{"type": "manual"}` | you write `result` yourself |
+
+If a topic dropped below the list on some days, we only know its views were under that day's cut-off. When that leaves the answer unclear, the call shows "Waiting for a check" with the numbers, and you mark it.
 
 ```json
 {
   "calls": [
     {
-      "id": "ipl-auction-2027",
-      "claim": "The IPL will be in the top 10 Sport trends in the week of the auction.",
-      "rule": "Indian Premier League is in the top 10 rising Sport items on Wikipedia in India on the check date.",
+      "id": "king-v-dune",
       "made": "2027-01-05",
       "check": "2027-01-20",
-      "result": "open"
+      "claim": "King (2026 film) will be viewed more than Dune: Part Three in the week to 20 January.",
+      "measure": "Views on Wikipedia in India, 14 to 20 January.",
+      "rule": { "type": "beats", "list": "wiki-in", "a": "en.wikipedia:King_(2026_film)", "b": "en.wikipedia:Dune:_Part_Three" }
     }
   ]
 }
 ```
 
-Wrong calls stay on the page. Never delete them.
+- Wrong calls stay on the page. Never delete them, and do not change a call after you publish it.
+- A call about a topic that later becomes unsafe to show (a death, crime, politics, or hidden by hand) is withdrawn automatically. The page says how many calls were withdrawn.
+- No money, bets or prizes in the wording. The checks refuse them.
 
-## 3. Hiding something by hand: `data/trend-hide.json`
+## 3. The game: `site.config.mjs`
+
+The game ("Which got more attention?" at `/trends/game/`) is off. When off, the page is not built and nothing links to it. To switch it on after checking India's online gaming rules, change `TRENDS_GAME` to `'true'` in `site.config.mjs` (or set the `TRENDS_GAME` variable in the deploy). It needs at least 10 fair pairs of safe topics in a week; otherwise it stays off by itself.
+
+## 4. Hiding something by hand: `data/trend-hide.json`
 
 Put a slug in `slugs` to hide that trend everywhere. You can also put a raw source key in `keys`:
 
@@ -63,11 +82,13 @@ Put a slug in `slugs` to hide that trend everywhere. You can also put a raw sour
 - for the India list, include the project, such as `en.wikipedia:Some_Article`;
 - a YouTube video ID.
 
+To hide a topic in every language at once, put its Wikidata ID (the Q number on wikidata.org) in `qids`.
+
 ```json
-{ "slugs": ["some-trend"], "keys": ["en.wikipedia:Some_Article"] }
+{ "slugs": ["some-trend"], "keys": ["en.wikipedia:Some_Article"], "qids": ["Q12345"] }
 ```
 
-## 4. Safety rules from Wikidata: `data/trend-wikidata.json`
+## 5. Safety rules from Wikidata: `data/trend-wikidata.json`
 
 Every Wikipedia article, in every language, is checked against Wikidata, the shared database behind Wikipedia. An article with no Wikidata item is left out, because we cannot check it.
 
@@ -79,7 +100,7 @@ Every Wikipedia article, in every language, is checked against Wikidata, the sha
 
 Each rule is a Wikidata ID and its English name, for example `"Q8068": "flood"`. Find an ID by searching wikidata.org. **types** match what an article is ("instance of"), including broader types: a "municipal election" counts as an "election". **occupations** match a person's job. Every run checks that each ID still has the name you wrote; a mismatch shows in the run summary.
 
-## 5. The word list (backup): `data/trend-blocklist.json`
+## 6. The word list (backup): `data/trend-blocklist.json`
 
 Words catch what Wikidata misses, in every language.
 
@@ -92,7 +113,7 @@ Words catch what Wikidata misses, in every language.
 
 When unsure, add it. It is easier to allow something back than to explain why it showed.
 
-## 6. Categories: `data/trend-categories.json`
+## 7. Categories: `data/trend-categories.json`
 
 There are seven categories:
 

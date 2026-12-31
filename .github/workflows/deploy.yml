@@ -31,7 +31,9 @@ jobs:
         with:
           ref: trends-data
           path: .trends-data
-          sparse-checkout: data/trends/latest.json
+          sparse-checkout: |
+            data/trends/latest.json
+            data/trends/calls.json
           sparse-checkout-cone-mode: false
       - run: echo "TRENDS_DATA_DIR=$GITHUB_WORKSPACE/.trends-data/data/trends" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
