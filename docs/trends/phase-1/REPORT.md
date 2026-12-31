@@ -121,6 +121,99 @@ Adult content is left out of this table; flags are shown instead of applied.
   - Two documentation pages: Wikimedia's rate-limit page and the CC0 licence statement for pageview data. Reading them from this server was blocked. I will confirm both before the methodology page in Phase 2.
   - The YouTube API behaviour: there is no key to test with.
 
+
+## Update, 31 December: Aman's decisions applied
+
+| Decision | Done |
+|---|---|
+| 1. `WIKIMEDIA_TOKEN` | Read from the secret when present; sent as a Bearer token only to wikimedia.org, *.wikipedia.org and www.wikidata.org; never printed (tested). |
+| 2. Wikidata checks | 50 titles per request, cached 30 days, same rules for every language (`data/trend-wikidata.json`). Types are followed up to 4 levels ("municipal election" counts as an election). Every run checks each rule ID still has the name we gave it. Words stay as a backup. |
+| 3. Human views, 2-day rise | A rise needs at least 2 of the last 7 days above 1.5 times the normal level. Human only: see the note below. |
+| 4. Namespaces | Each Wikipedia's own namespace names are read from it (cached 30 days). |
+| 5. Politics list only | New `listOnly` level: in the full list, never in highlights, the game or Trend Calls. |
+| 7. Data on `main` | Merged in [aman74228/shongken-pdfword#17](https://github.com/aman74228/shongken-pdfword/pull/17) and [#18](https://github.com/aman74228/shongken-pdfword/pull/18). Runs daily at 06:00 IST and when trend code changes on `main`; commits only to `trends-data`; never deploys. |
+
+**Human-only views.** Wikimedia builds its "top" lists from traffic it classes as human (user agent), so the lists we read already leave out traffic it identifies as bots. Its classifier misses some: the "xxx" titles at lakhs of views a day are almost certainly automated. The two-day rule and the adult word list remove those. I could not open Wikimedia's documentation page from this server to quote it, so this point is still to be confirmed.
+
+**This server is blocked.** Wikimedia and Wikidata answer "too many requests" to everything from this cloud server, so the run below happened on GitHub (two runs, 192 and 246 requests, no failures). The 8 language lists now have the full 28 days of history.
+
+**After the run:** 220 trends kept, 25 of them politics (list only). Left out: 55 that rose on one day only, 20 adult, 4 sensitive (deaths, disasters), 2 without a Wikidata item, 4 on the title blocklist.
+
+### Rising: wiki-in, week ending 2026-12-30 (28 of 28 base days)
+
+| # | Article | Extra views this week | Views, 7 days | Growth | Days up | Category | Where it may appear |
+|---|---|---|---|---|---|---|---|
+| 1 | King (2026 film) | 20,04,375 | 21,29,800 | +1598% | 7 | Culture and entertainment | Anywhere |
+| 2 | National Payments Corporation of India | 8,49,650 | 9,00,600 | +1668% | 7 | Other | Anywhere |
+| 3 | Irandu Vaanam | 5,57,425 | 5,68,500 | +5033% | 7 | Culture and entertainment | Anywhere |
+| 4 | Aakasamlo Oka Tara | 4,57,300 | 5,21,100 | +717% | 6 | Culture and entertainment | Anywhere |
+| 5 | Avengers: Doomsday | 2,07,600 | 7,69,800 | +37% | 3 | Culture and entertainment | Anywhere |
+| 6 | Hail Mary (2026 film) | 1,99,475 | 2,15,300 | +1261% | 7 | Culture and entertainment | Anywhere |
+| 7 | Athimanoharam | 1,21,000 | 1,33,500 | +968% | 7 | Culture and entertainment | Anywhere |
+| 8 | Dada (2026 film) | 1,17,950 | 1,31,000 | +904% | 7 | Culture and entertainment | Anywhere |
+| 9 | Mamitha Baiju | 1,17,075 | 1,36,400 | +606% | 6 | Culture and entertainment | Anywhere |
+| 10 | Harry Potter (TV series) | 1,09,225 | 1,20,200 | +995% | 7 | Culture and entertainment | Anywhere |
+| 11 | K. Jayakumar | 1,05,625 | 1,16,300 | New | 4 | Other | Anywhere |
+| 12 | Dulquer Salmaan | 1,03,125 | 1,20,800 | +583% | 6 | Culture and entertainment | Anywhere |
+| 13 | 2026 Chandigarh Municipal Corporation election | 1,01,650 | 1,14,900 | +767% | 6 | Other | Full list only: word "election" |
+| 14 | Aadhaar | 94,250 | 1,54,800 | +156% | 7 | AI and tech | Anywhere |
+| 15 | Vishnu Vishal | 86,000 | 97,400 | +754% | 6 | Culture and entertainment | Anywhere |
+| 16 | Ruhani Sharma | 84,525 | 98,500 | +605% | 6 | Culture and entertainment | Anywhere |
+| 17 | Dune: Part Three | 84,400 | 1,91,900 | +79% | 5 | Culture and entertainment | Anywhere |
+| 18 | Bigg Boss Kannada season 13 | 84,400 | 1,10,700 | +321% | 2 | Culture and entertainment | Anywhere |
+| 19 | Siddharth Anand | 82,050 | 1,03,400 | +384% | 7 | Culture and entertainment | Anywhere |
+| 20 | List of highest-grossing films | 71,700 | 1,26,300 | +131% | 7 | Other | Anywhere |
+| 21 | List of Tamil films of 2026 | 71,225 | 1,39,200 | +105% | 6 | Other | Anywhere |
+| 22 | Abhay Verma | 70,375 | 92,100 | +324% | 7 | Culture and entertainment | Anywhere |
+| 23 | Jumanji: Open World | 69,950 | 82,500 | +557% | 7 | Culture and entertainment | Anywhere |
+| 24 | Kalpana Chawla | 67,075 | 78,100 | +608% | 6 | Other | Anywhere |
+| 25 | Sheikh Hasina | 62,950 | 73,900 | +575% | 6 | Other | Full list only: politician (Wikidata) |
+| 26 | Aryan Khan | 60,800 | 71,600 | +563% | 7 | Culture and entertainment | Anywhere |
+| 27 | Medha Shankr | 60,275 | 73,900 | +442% | 6 | Culture and entertainment | Anywhere |
+| 28 | Vrushakarma | 57,500 | 1,22,300 | +89% | 4 | Culture and entertainment | Anywhere |
+| 29 | Shah Rukh Khan | 56,825 | 84,900 | +202% | 7 | Culture and entertainment | Anywhere |
+| 30 | Ratsasan | 55,825 | 68,200 | +451% | 6 | Culture and entertainment | Anywhere |
+
+### Left out: the 30 with the most extra views (of 51)
+
+| Article | Extra views this week | Why |
+|---|---|---|
+| (adult title not shown) | 18,60,900 | adult content (word "xxx") |
+| (adult title not shown) | 2,82,300 | adult content (word "xxx") |
+| (adult title not shown) | 2,52,625 | adult content (word "xxx") |
+| (adult title not shown) | 1,15,625 | adult content (word "xnxx") |
+| (adult title not shown) | 62,050 | adult content (word "xxx") |
+| (adult title not shown) | 49,350 | adult content (word "xvideos") |
+| (adult title not shown) | 38,750 | adult content (word "ब्लू मूवी") |
+| Clint Eastwood | 38,475 | died on 2026-12-22 (Wikidata) |
+| 2027 Uttar Pradesh Legislative Assembly election | 24,925 | up on 1 day only (needs 2) |
+| (adult title not shown) | 24,525 | adult content (word "xhamster") |
+| Ram Kumar (filmmaker) | 17,625 | no Wikidata item found |
+| (adult title not shown) | 16,650 | adult content (word "pornography") |
+| (adult title not shown) | 14,625 | adult content (word "porn") |
+| 1337x | 13,125 | up on 1 day only (needs 2) |
+| List of Hindi film families | 10,600 | up on 1 day only (needs 2) |
+| (adult title not shown) | 10,175 | adult content (word "xxx") |
+| Salman Khan | 9,700 | up on 1 day only (needs 2) |
+| (adult title not shown) | 8,200 | adult content (word "xxx") |
+| Narendra Modi | 8,050 | no day clearly above normal |
+| Dhurandhar | 6,900 | up on 1 day only (needs 2) |
+| Freida Pinto | 6,500 | up on 1 day only (needs 2) |
+| (adult title not shown) | 6,450 | adult content (word "sex") |
+| Doordarshan | 6,250 | no day clearly above normal |
+| Sexy | 5,750 | up on 1 day only (needs 2) |
+| (adult title not shown) | 5,675 | adult content (word "sex") |
+| Dune: Part Two | 5,525 | no day clearly above normal |
+| Toxic (2026 film) | 5,175 | up on 1 day only (needs 2) |
+| YouTube | 4,775 | no day clearly above normal |
+| Avengers: Endgame | 4,625 | no day clearly above normal |
+| (adult title not shown) | 4,425 | adult content (word "sex") |
+
+All left out on wiki-in: 32 rose on one day only, 1 without a Wikidata item, 2 sensitive, 19 adult, 2 hidden by hand, 733 under the minimum views.
+
+
+**Worth a look:** "National Payments Corporation of India" rose on 7 days in a row, so it passes the rules. If Aman thinks it is bot traffic, add its slug to `trend-hide.json`.
+
 ## Still to do in later phases
 
 - Pages, charts, downloads and the methodology page (Phase 2).
