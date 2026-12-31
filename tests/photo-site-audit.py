@@ -30,13 +30,16 @@ def page_file(path):
         if cand and os.path.isfile(f): return f
     return os.path.join(dist, 'index.html') if rel == '' else None
 
-# Built public pages (no 404, no engine lab page, no design system page).
+# Built public pages (no 404, no engine lab page, no design system page, and no page that is
+# noindex on every host: trend pages without a written note, the full trends list).
+ALWAYS_NOINDEX = re.compile(r'<meta name="robots" content="noindex[^"]*" data-always')
 built = set()
 for root, _, files in os.walk(dist):
     for f in files:
         if f == 'index.html':
             rel = os.path.relpath(os.path.join(root, f), dist).replace(os.sep, '/')
             if '/lab/' in '/' + rel or rel.startswith(('engines/', 'design-system/')): continue
+            if rel.startswith('trends/') and ALWAYS_NOINDEX.search(read(os.path.join(root, f))): continue
             built.add(base + rel[:-len('index.html')])
 
 # ---------------------------------------------------------------- sitemap and robots

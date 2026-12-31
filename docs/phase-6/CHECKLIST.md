@@ -1,3 +1,5 @@
+> **Updated 31 Dec 2026:** the setting is now `DOMAIN` (was `SITE_URL`). The full launch list is `docs/launch/CHECKLIST.md`.
+
 # Moving Shongken PDF to Cloudflare Pages and a .com
 
 The code is ready. Every step below happens in a web browser, on Cloudflare's and Google's sites. Allow about an hour, plus up to a day for the domain to start working everywhere.
@@ -12,7 +14,7 @@ The code is ready. Every step below happens in a web browser, on Cloudflare's an
 
 ## What is already done in the code
 
-- `npm run build:cloudflare` builds the site for the root of a domain with search indexing switched on. It refuses to run until `SITE_URL` is set, so the site can never go live with the wrong address in it.
+- `npm run build:cloudflare` builds the site for the root of a domain with search indexing switched on. It refuses to run until `DOMAIN` is set, so the site can never go live with the wrong address in it.
 - `dist/_headers` (made by `scripts/write-headers.mjs`) tells Cloudflare to:
   - isolate `/word-to-pdf/` (the COOP and COEP headers LibreOffice needs);
   - stop every page from sending data to any other website (Content Security Policy, `connect-src 'self'`). This turns "your files never leave your device" into a rule the browser enforces;
@@ -48,7 +50,7 @@ The code is ready. Every step below happens in a web browser, on Cloudflare's an
 
    | Name | Value |
    |---|---|
-   | `SITE_URL` | `https://yourdomain.com` (no slash at the end) |
+   | `DOMAIN` | `https://yourdomain.com` (no slash at the end) |
    | `NODE_VERSION` | `22` |
 
 5. Save and deploy. The first build takes about 3 minutes.
@@ -98,6 +100,6 @@ This is a separate step, not part of the move.
 
 ## If something goes wrong
 
-- **The build fails on Cloudflare:** open the build log and send it to me. A missing `SITE_URL` gives a clear message.
+- **The build fails on Cloudflare:** open the build log and send it to me. A missing `DOMAIN` gives a clear message.
 - **Word to PDF says the browser is not supported:** the headers did not apply. Check that the build output directory is `dist` and that `dist/_headers` exists in the build log.
 - **Back out:** GitHub Pages keeps working until you switch it off, so the old address stays live throughout.

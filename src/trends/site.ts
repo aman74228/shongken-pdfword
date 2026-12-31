@@ -7,6 +7,7 @@ import type { CategoryId, Trend, TrendsOutput, ListInfo } from './types.ts';
 import { CATEGORIES } from './config.ts';
 import { LISTS, listInfo } from './sources/index.ts';
 import { risingOrder } from './math.ts';
+import { safetyOf, type Blocklist, type HideList } from './classify.ts';
 import { scorecard, type Call, type CallResult, type Scorecard } from './calls.ts';
 
 export { CATEGORIES };
@@ -30,10 +31,33 @@ export function loadSiteData(dir = process.env.TRENDS_DATA_DIR ?? join(root, 'da
   if (cached !== undefined) return cached;
   const file = join(dir, 'latest.json');
   if (!existsSync(file)) return (cached = null);
-  const out: TrendsOutput = JSON.parse(readFileSync(file, 'utf8'));
+  const raw: TrendsOutput = JSON.parse(readFileSync(file, 'utf8'));
+  const out = recheck(raw, readRules());
   const notesFile = join(root, 'data/trend-notes.json');
   const notes: Record<string, string> = existsSync(notesFile) ? JSON.parse(readFileSync(notesFile, 'utf8')).notes ?? {} : {};
   return (cached = { out, notes, firstDate: firstDates(out) });
+}
+
+const readRules = () => ({
+  block: JSON.parse(readFileSync(join(root, 'data/trend-blocklist.json'), 'utf8')) as Blocklist,
+  hide: JSON.parse(readFileSync(join(root, 'data/trend-hide.json'), 'utf8')) as HideList,
+});
+
+/**
+ * A second safety check at build time with today's block and hide lists, so a change to those
+ * files takes effect on the next build even if latest.json was made with older rules. It can only
+ * remove a topic or move it to the full list; it never makes one safer.
+ */
+export function recheck(out: TrendsOutput, rules: { block: Blocklist; hide: HideList }): TrendsOutput {
+  const trends = out.trends.flatMap((t) => {
+    if (t.meta?.qid && rules.hide.qids?.includes(t.meta.qid)) return [];
+    const v = safetyOf({ slug: t.slug, key: t.key.replace(/^[a-z]{2,3}\.wikipedia:/, ''), title: t.title }, rules.block, rules.hide);
+    if (rules.hide.keys.includes(t.key)) return [];
+    if (v.safety === 'ok') return [t];
+    if (v.safety === 'listOnly') return [t.safety === 'ok' ? { ...t, safety: 'listOnly' as const, safetyReason: v.reason } : t];
+    return [];
+  });
+  return { ...out, trends };
 }
 
 export function firstDates(out: TrendsOutput): Record<string, string> {

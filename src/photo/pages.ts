@@ -252,7 +252,7 @@ const gds: PhotoPage = {
   path: examPath('gds'),
   parent: HUB,
   name: 'India Post GDS',
-  pageTitle: 'GDS photo and signature size: 50 KB and 20 KB resizer | Shongken',
+  pageTitle: 'GDS photo and signature size, with resizer | Shongken',
   description: 'India Post GDS photo (up to 50 KB) and signature (up to 20 KB) resizer, from the official GDS portal. Free, nothing is uploaded.',
   h1: 'GDS photo and signature size',
   lede: `The India Post GDS portal asks for a JPG photo ${kb('india-post-gds-photo')} and a JPG signature ${kb('india-post-gds-signature')}. It gives no pixel size. Make both here.`,
@@ -323,7 +323,7 @@ const ibps = bankPage('ibps-clerk', 'ibps-clerk', 'IBPS Clerk', {
 const hub: PhotoPage = {
   path: HUB,
   name: 'Exam photo resizer',
-  pageTitle: 'Exam photo resizer: photo and signature for every exam | Shongken',
+  pageTitle: 'Exam photo and signature resizer, free | Shongken',
   description: 'Resize your photo and signature for NEET, JEE Main, CUET, GATE, SSC, India Post GDS, SBI and IBPS Clerk. Sizes from each official notice. Free.',
   h1: 'Exam photo resizer',
   lede: 'Pick your exam and we set the size, KB range and file type from its official notice. Your photo never leaves your device.',
@@ -445,7 +445,7 @@ const tnpsc: PhotoPage = {
   path: examPath('tnpsc-group-4'),
   parent: HUB,
   name: 'TNPSC Group 4',
-  pageTitle: `TNPSC Group 4 photo with name and date: ${px('tnpsc-group4-photo')} | Shongken`,
+  pageTitle: `TNPSC Group 4 photo size: ${px('tnpsc-group4-photo')} | Shongken`,
   description: `TNPSC Group 4 photo (${px('tnpsc-group4-photo')}, ${kb('tnpsc-group4-photo')}) with your name and date, and signature (${px('tnpsc-group4-signature')}). Free.`,
   h1: 'TNPSC Group 4 photo and signature size',
   lede: `TNPSC Group 4 asks for a photo of ${px('tnpsc-group4-photo')} (${kb('tnpsc-group4-photo')}) with your name and the photo date printed at the bottom, and a signature of ${px('tnpsc-group4-signature')} (${kb('tnpsc-group4-signature')}). Make both here.`,
@@ -538,7 +538,7 @@ const usRange = (() => { const s = S('us-visa-photo'); return `${s.minPx!.width}
 const usVisa: PhotoPage = {
   path: 'us-visa-photo/',
   name: 'US visa photo',
-  pageTitle: `US visa photo size: ${px('us-visa-photo')}, up to ${S('us-visa-photo').kb!.max} KB | Shongken`,
+  pageTitle: `US visa photo: ${px('us-visa-photo')}, up to ${S('us-visa-photo').kb!.max} KB | Shongken`,
   description: `US visa digital photo: square, ${usRange}, JPEG, ${kb('us-visa-photo')}. Make yours free in your browser.`,
   h1: 'US visa photo size and resizer',
   lede: `A US visa photo is square, ${usRange}, a colour JPEG of ${kb('us-visa-photo')}. We make it ${px('us-visa-photo')}.`,
@@ -573,7 +573,7 @@ const usVisa: PhotoPage = {
 const sat: PhotoPage = {
   path: 'sat-photo-requirements/',
   name: 'SAT photo',
-  pageTitle: 'SAT photo requirements: checklist before you upload | Shongken',
+  pageTitle: 'SAT photo requirements: a checklist | Shongken',
   description: 'SAT photo requirements in plain words: file types, what must show, and what gets a photo refused. Crop yours free in your browser.',
   h1: 'SAT photo requirements',
   lede: 'College Board sets no pixel or KB size for the SAT photo. It must be a JPG, GIF or PNG, and you can crop it on their site. What matters is what the photo shows, so check the list below before you upload.',
@@ -656,7 +656,7 @@ const kbAny: PhotoPage = {
 const signature: PhotoPage = {
   path: 'signature-resize/',
   name: 'Signature resize',
-  pageTitle: 'Signature resize in KB: 140 × 60 pixels, 10 to 20 KB | Shongken',
+  pageTitle: 'Signature resize in KB, free online | Shongken',
   description: 'Resize your signature in KB and pixels, for example 140 × 60 pixels and 10 to 20 KB. Cleans up shadows and paper colour. Free, in your browser.',
   h1: 'Signature resize',
   lede: 'Sign on white paper, take a photo and choose it here. We clean up the paper, crop to your signature and save it in the size you need: 140 × 60 pixels and 10 to 20 KB is set to start.',

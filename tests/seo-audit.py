@@ -51,8 +51,8 @@ for page in sorted(pages):
     lab = '/lab/' in rel or rel.endswith('404.html')
     if p.h1 != 1: bad(f'{rel}: {p.h1} H1s')
     d = p.meta.get('description') or ''
-    if not (50 <= len(d) <= 170) and not lab: bad(f'{rel}: description length {len(d)}')
-    if not (10 <= len(p.title) <= 70) and not lab: bad(f'{rel}: title length {len(p.title)} "{p.title}"')
+    if not (50 <= len(d) <= 155) and not lab: bad(f'{rel}: description length {len(d)}')
+    if not (10 <= len(p.title) <= 60) and not lab: bad(f'{rel}: title length {len(p.title)} "{p.title}"')
     for k, v in (('title', p.title), ('description', d), ('canonical', p.canon)):
         if v in seen[k]: bad(f'{rel}: same {k} as {seen[k][v]}')
         seen[k][v] = rel

@@ -67,3 +67,19 @@ test('numbers: Indian grouping, growth text, round axis steps', () => {
   assert.equal(niceMax(9000), 10000);
   assert.equal(niceMax(0), 4);
 });
+
+test('the build re-checks topics with today’s block and hide lists', async () => {
+  const { recheck } = await import('../../src/trends/site.ts');
+  const { readFileSync } = await import('node:fs');
+  const read = (f: string) => JSON.parse(readFileSync(new URL(`../../data/${f}`, import.meta.url), 'utf8'));
+  const rules = { block: read('trend-blocklist.json'), hide: read('trend-hide.json') };
+  const mk = (slug: string, title: string, x: Partial<Trend> = {}) => T(slug, { title, key: `en.wikipedia:${title.replace(/ /g, '_')}`, ...x });
+  const o = recheck({ ...out, trends: [
+    mk('film', 'Some film'),
+    mk('bn-q1', 'শিশু যৌনতা', { list: 'wiki-bn', key: 'শিশু_যৌনতা' }),
+    mk('matka-gambling', 'Matka gambling'),
+    mk('sponsored-top-level-domain', 'Sponsored top-level domain'),
+    mk('ta-q1', 'தமிழ் ராக்கர்ஸ்', { meta: { qid: 'Q30641014' } }),
+  ] }, rules);
+  assert.deepEqual(o.trends.map((t) => t.slug), ['film']);
+});

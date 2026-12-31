@@ -48,9 +48,9 @@ const jsonLd = note ? [{
 // Search results show about 70 characters of a title and 170 of a description: long names are cut at a word.
 const clip = (s: string, max: number) => (s.length <= max ? s : s.slice(0, max - 1).replace(/\s+\S*$/, '') + '…');
 const tail = `: ${l.badge} views`;
-const pageTitle = `${clip(t.title, 70 - tail.length - ' | Shongken'.length)}${tail} | Shongken`;
+const pageTitle = `${clip(t.title, 60 - tail.length - ' | Shongken'.length)}${tail} | Shongken`;
 const descEnd = ` had ${num(t.last7)} ${l.measure} in the 7 days to ${longDate(lastDate)} (${growthText(t)}). Daily chart and data to download.`;
-const description = `${clip(t.title, Math.max(20, 168 - descEnd.length))}${descEnd}`;
+const description = `${clip(t.title, Math.max(20, 153 - descEnd.length))}${descEnd}`;
 const chartData = { title: t.title, measure: `Daily ${l.measure}`, points, stamp: `Source: Shongken Trends, data from ${sourceName(t.list)}`, url: pageUrl, file: `${pageSlug(t)}-shongken-trends.png` };
 ---
 <TrendsLayout

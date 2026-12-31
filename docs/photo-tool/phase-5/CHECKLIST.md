@@ -10,7 +10,7 @@ Today: `photo-tool` is 13 commits ahead of `main`. `main` has no commits since t
 - [ ] **GitHub Pages deploy is switched off or replaced.** `.github/workflows/deploy.yml` deploys every push to `main` to `aman74228.github.io/shongken-pdfword/`. Once that address shows redirect pages (PDF move, step 6), a merge would rebuild the old copy over them. Before merging, do one of these:
   - delete `deploy.yml`, if Cloudflare Pages builds from `main` itself, or
   - change it to publish only the redirect pages.
-- [ ] Cloudflare Pages build settings for `main`: build command `npm run build:cloudflare`, env `SITE_URL=https://shongken.com`, output `dist`. `build:cloudflare` sets `BASE_PATH=/` and `INDEXABLE=true`.
+- [ ] Cloudflare Pages build settings for `main`: build command `npm run build:cloudflare`, env `DOMAIN=https://shongken.com`, output `dist`. `build:cloudflare` sets `SITE_TARGET=domain`, which gives base `/` and indexing on.
 - [ ] Re-check the notices. Update `src/data/photo-specs.ts`, its quotes and check dates, then run `npm run test:specs`.
   - New bulletins: NEET UG 2027, JEE Main 2027, CUET 2027, SSC 2026–27, IBPS and SBI 2026.
   - TNPSC Group 4: notice 11/2026 is closed (last date 05.11.2026). The page shows no date. Update it when the next Group 4 notice is out.
@@ -73,7 +73,7 @@ node tests/e2e/a11y.mjs http://localhost:4321/shongken-pdfword/ chromium && node
 ## 4. The Cloudflare build (indexing on)
 
 ```bash
-SITE_URL=https://shongken.com npm run build:cloudflare
+DOMAIN=https://shongken.com npm run build:cloudflare
 ```
 ```bash
 python3 -I tests/photo-site-audit.py dist / https://shongken.com && python3 tests/seo-audit.py dist /

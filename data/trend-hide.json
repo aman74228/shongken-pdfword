@@ -2,6 +2,8 @@
  "_help": "Hide a trend everywhere by hand. Put its slug (the last part of its /trends/<slug>/ address) in slugs, the raw source key in keys, or its Wikidata ID (Q…) in qids to hide it in every language at once. See docs/trends-editing.md.",
  "slugs": [
   "1337x",
+  "ajmal-kasab",
+  "dawood-ibrahim",
   "sponsored-top-level-domain"
  ],
  "keys": [],

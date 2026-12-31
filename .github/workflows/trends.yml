@@ -78,3 +78,12 @@ jobs:
           if git diff --cached --quiet; then echo "No new data"; exit 0; fi
           git commit -q -m "Trends data $(date -u +%F)"
           git push origin HEAD:trends-data
+      # After the move: ask Cloudflare Pages to rebuild so /trends/ shows the new day. The deploy
+      # hook URL is a secret (Cloudflare Pages, Settings, Builds, Deploy hooks). Skipped until it is set.
+      - name: Rebuild the site on Cloudflare
+        if: ${{ !inputs.dry_run && github.ref_name == 'main' }}
+        env:
+          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK" ]; then echo "No CF_DEPLOY_HOOK secret yet: skipped"; exit 0; fi
+          curl -fsS -X POST "$CF_DEPLOY_HOOK" > /dev/null && echo "Cloudflare rebuild requested"
