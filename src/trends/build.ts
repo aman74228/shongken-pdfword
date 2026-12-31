@@ -48,7 +48,13 @@ export function buildTrends(days: DayFile[], rules: Rules, wd: Wd, now = new Dat
       const title = isYt ? (s.meta?.title ?? s.key) : titleOf(list, s.key).replace(/_/g, ' ');
       const drop = (kind: Dropped['kind'], why: string) => report.dropped.push({ list, key: s.key, title, last7: s.last7, gain: s.gain, why, kind });
       if (s.dropped === 'low-volume') { drop('volume', 'under the minimum views'); continue; }
-      if (s.dropped === 'one-day') { drop('one-day', `rose on ${s.risingDays} day${s.risingDays === 1 ? '' : 's'} only (needs 2)`); continue; }
+      if (s.dropped === 'one-day') {
+        // Adult titles keep that reason, so reports never print them.
+        const w = safetyOf({ slug: '', key: s.key, title }, rules.blocklist, rules.hide);
+        if (w.safety === 'blocked') drop('adult', w.reason ?? 'adult content');
+        else drop('one-day', s.risingDays ? `up on ${s.risingDays} day only (needs 2)` : 'no day clearly above normal');
+        continue;
+      }
 
       const facts = isYt ? undefined : wd.facts[`${projectOf(list, s.key)}:${titleOf(list, s.key)}`];
       let slug = slugFor(list, s.key, title, facts?.qid);

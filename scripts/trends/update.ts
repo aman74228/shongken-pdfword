@@ -104,7 +104,9 @@ async function ensureSites(projects: Iterable<string>) {
 
 // 2. Wikipedia: every day in the window without complete data, oldest first.
 //    Wikimedia publishes a day some hours after it ends, so a 404 just means "not yet".
-const have = new Set(dailyDates(store).filter((d) => { const day = readDay(store, d); return day.lists.some((l) => l.list === 'wiki-in') && !day.failed?.length; }));
+// A day is complete when every Wikipedia list is in it (an early run may have fetched India only).
+const wikiIds = WIKI_LISTS.map((l) => l.id).filter((id) => !only || only.includes(id));
+const have = new Set(dailyDates(store).filter((d) => { const day = readDay(store, d); return wikiIds.every((id) => day.lists.some((l) => l.list === id)) && !day.failed?.length; }));
 const wanted = offline ? [] : dateRange(addDays(today, -1), backfill).filter((d) => !have.has(d));
 log(`Wikipedia: ${wanted.length} day(s) to fetch`);
 const fetchedDays: string[] = [];
