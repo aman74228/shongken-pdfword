@@ -144,3 +144,7 @@ For Indian scripts, add the words as they are written, for example `"क्र�
 ## Checking your change
 
 The checks run by themselves on GitHub after every commit: open **Actions → Trends data**. A red cross means a file has a mistake; the log says which one.
+
+## Religion and law (Aman, 1 Jan 2027)
+
+Religious buildings, deities, religious texts, religions, and religious leaders (guru, saint, cleric, theologian), plus proposed laws such as the Uniform Civil Code, follow the politics rule: full list only, never in highlights, the game or Trend Calls. The rules are in `listOnly` in `data/trend-wikidata.json`. Festivals and holidays (Christmas, Diwali) go to Culture and may be highlighted. Lists of films and filmographies go to Culture.

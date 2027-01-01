@@ -39,10 +39,20 @@
  "listOnly": {
   "types": {
    "Q40231": "public election",
-   "Q7278": "political party"
+   "Q7278": "political party",
+   "Q24398318": "religious building",
+   "Q178885": "deity",
+   "Q179461": "religious text",
+   "Q9174": "religion",
+   "Q10553236": "proposed law"
   },
   "occupations": {
-   "Q82955": "politician"
+   "Q82955": "politician",
+   "Q15995642": "religious leader",
+   "Q484260": "guru",
+   "Q43115": "saint",
+   "Q2259532": "cleric",
+   "Q1234713": "theologian"
   },
   "properties": {
    "P102": "member of political party"
@@ -57,7 +67,9 @@
     "Q11660": "artificial intelligence",
     "Q7889": "video game"
    },
-   "occupations": {}
+   "occupations": {
+    "Q11631": "astronaut"
+   }
   },
   "money": {
    "types": {
@@ -77,7 +89,9 @@
     "Q11424": "film",
     "Q5398426": "television series",
     "Q482994": "album",
-    "Q7366": "song"
+    "Q7366": "song",
+    "Q1371849": "filmography",
+    "Q1445650": "holiday"
    },
    "occupations": {
     "Q33999": "actor",
@@ -85,7 +99,9 @@
     "Q177220": "singer",
     "Q639669": "musician",
     "Q2526255": "film director",
-    "Q245068": "comedian"
+    "Q245068": "comedian",
+    "Q36180": "writer",
+    "Q49757": "poet"
    }
   },
   "sport": {
