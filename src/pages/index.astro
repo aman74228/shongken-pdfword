@@ -1,120 +1,142 @@
 ---
+// The Shongken homepage: one tool-first page for PDF tools, photo tools and Trends
+// (homepage brief, Jan 2027). Links come from src/brand/home.ts, which checks every one is real.
 import Shell from '../layouts/Shell.astro';
 import Header from '../brand/ui/Header.astro';
 import Footer from '../brand/ui/Footer.astro';
-import FoldMark from '../brand/ui/FoldMark.astro';
-import ToolGrid from '../brand/ui/ToolGrid.astro';
-import PrivacyStrip from '../brand/ui/PrivacyStrip.astro';
+import Icon from '../brand/ui/Icon.astro';
 import Faq from '../brand/ui/Faq.astro';
-import FilePicker from '../pdf/components/FilePicker.astro';
 import { url } from '../lib/url';
 import { SITE_URL } from '../../site.config.mjs';
-import { TOOLS, GRID_PHOTO_TOOLS, HEADER_POPULAR } from '../pdf/nav';
+import { iconFor } from '../pdf/nav';
+import { QUICK_CHIPS, HOME_TOOLS, MORE_PDF, MORE_PHOTO, EXAM_CHIPS } from '../brand/home';
+import { loadSiteData, topOverall, pageSlug, categoryLabel, num } from '../trends/site';
+
+// Trends strip: the top 3 highlight-eligible rises on Wikipedia in India. Left out when the
+// data is missing or more than 3 days old, so the page never shows an empty or stale box.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dayText = (iso: string) => { const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const data = loadSiteData();
+const lastDay = data?.out.lastDate['wiki-in'];
+const fresh = !!lastDay && Date.now() - Date.parse(`${lastDay}T00:00:00Z`) <= 4 * 86400000; // data day + 3 days
+const rises = fresh && data ? topOverall(data.out, 'wiki-in', 3) : [];
+const showTrends = rises.length === 3;
+const updated = showTrends ? dayText(data!.out.generatedAt || lastDay!) : '';
 
 const faqs = [
-  {
-    q: 'Is it free?',
-    a: 'Yes. There is no sign-up and no watermark, and you can convert as many files as you like.',
-  },
-  {
-    q: 'Is my file uploaded anywhere?',
-    a: 'No. The converter runs inside your browser, so your file is read and converted on your own phone or computer. It is never sent to a server, not even ours.',
-  },
-  {
-    q: 'Why is the first Word to PDF conversion slower?',
-    a: 'The first time, your browser downloads the converter, about 74 MB. It is saved on your device, so later conversions start in a few seconds without downloading it again.',
-  },
-  {
-    q: 'Does it keep Hindi, Gujarati and the ₹ sign?',
-    a: 'Yes. Word to PDF includes fonts for Hindi and Gujarati, and keeps the rupee sign, tables, images, headers, footers and page numbers.',
-  },
-  {
-    q: 'Does it work on my phone?',
-    a: 'Yes, in recent versions of Safari, Chrome, Edge and Firefox. Word to PDF needs about 1 GB of memory, so a very old phone may not manage it. If that happens, you will see a message, not a broken file.',
-  },
-  {
-    q: 'Where do the exam photo sizes come from?',
-    a: 'From each exam’s own notice. Every exam page names the notice, quotes its wording and says when we last checked it. Always confirm with the latest notice before you submit.',
-  },
-  {
-    q: 'Will PDF to Word keep my layout?',
-    a: 'It rebuilds real paragraphs, headings, lists and simple tables you can edit. A complex layout, like a magazine page, may need a few touch-ups. If a PDF is a scan, we tell you there is no text to convert.',
-  },
+  { q: 'Is it free?', a: 'Yes. There is no sign-up, no watermark and no limit on how many files you make.' },
+  { q: 'Are my files uploaded?', a: 'No. Every tool runs inside your browser, so your file is read and changed on your own phone or computer. It is never sent to a server, not even ours.' },
+  { q: 'Will my photo be accepted by the exam?', a: 'We match the size in the exam’s notice and link it, but the exam body has the final say.' },
+  { q: 'Does Word to PDF keep Hindi and Gujarati?', a: 'Yes. Word to PDF includes fonts for Hindi and Gujarati, and keeps the ₹ sign, bullets, tables, images, headers, footers and page numbers.' },
+  { q: 'Does it work on phones?', a: 'Yes, in recent versions of Chrome, Safari, Edge and Firefox. Word to PDF needs about 1 GB of memory, so a very old phone may not manage it. If that happens, you see a message, not a broken file.' },
 ];
 
 const home = new URL(url(''), SITE_URL).href;
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shongken', url: home, inLanguage: 'en', description: 'Free Word, PDF and photo tools that run in your browser. Files never leave your device.' },
-  {
-    '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Shongken PDF', url: home,
-    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in a web browser)',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-    description: 'Convert Word to PDF and PDF to Word, merge, split, rotate and reorder PDFs, and convert JPG to PDF and PDF to JPG in your browser.',
-  },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Shongken', url: home, logo: new URL(url('icon-512.png'), SITE_URL).href },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shongken', url: home, inLanguage: 'en' },
 ];
+const link = (slug: string) => url(`${slug}/`);
 ---
 <Shell
-  title="Shongken: free Word to PDF, PDF and photo tools"
-  description="Convert Word to PDF and back, edit PDF pages, and resize photos and signatures for exams in your browser. Free, and your files never leave your device."
+  title="Shongken: Free PDF and Exam Photo Tools"
+  description="Convert Word and PDF files and resize photos and signatures for exam forms, free in your browser. Nothing is uploaded or stored."
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Header questions={'#questions'} />
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <h1 id="hero-title" class="hero-title">Free PDF and photo tools that never upload your files.</h1>
-        <p class="lead hero-lead">Convert Word and PDF, fix PDF pages, and make photos and signatures for exam forms. It all runs in your browser.</p>
-        <div class="hero-tool"><FilePicker id="picker" /></div>
-        <div class="hero-fold" aria-hidden="true">
-          <FoldMark class="fold-word" dir="word" bg="var(--bg)" />
-          <FoldMark class="fold-pdf" dir="pdf" bg="var(--bg)" />
-          <p class="fold-cap small muted">
-            <span class="fold-word">Word in, PDF out, on your own device.</span>
-            <span class="fold-pdf">PDF in, Word out, on your own device.</span>
-          </p>
+      <div class="wrap">
+        <h1 id="hero-title">Free PDF and photo tools that work in your browser</h1>
+        <p class="lead hero-lead">Convert Word and PDF files, and resize photos and signatures for exam forms. Nothing is uploaded. Nothing is stored.</p>
+        <form class="search" role="search" data-search>
+          <label class="search-label" for="q">What do you need to do?</label>
+          <div class="search-box">
+            <Icon name="search" />
+            <input class="search-input" id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+              placeholder="Try: SBI photo, Word to PDF, signature 20 KB" />
+          </div>
+        </form>
+        <ul class="chips quick" aria-label="Popular tools">
+          {QUICK_CHIPS.map((c) => <li><a class="chip" href={link(c.slug)}>{c.name}</a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <h2 id="tools-title" class="section-title">Pick a tool</h2>
+        <ul class="tool-grid home-grid">
+          {HOME_TOOLS.map((t) => (
+            <li>
+              <a class="tool-tile" href={link(t.slug)}>
+                <span class="tool-tile-icon"><Icon name={iconFor(t.slug)} /></span>
+                <span class="tool-tile-name">{t.name} <Icon name="arrow-right" size="sm" /></span>
+                <span class="tool-tile-blurb">{t.blurb}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="more">
+          <p><span class="more-label">More PDF tools</span>
+            {MORE_PDF.map((t, i) => <>{i > 0 && <span class="dot" aria-hidden="true">·</span>}<a href={link(t.slug)}>{t.name}</a></>)}</p>
+          <p><span class="more-label">More photo tools</span>
+            {MORE_PHOTO.map((t, i) => <>{i > 0 && <span class="dot" aria-hidden="true">·</span>}<a href={link(t.slug)}>{t.name}</a></>)}</p>
         </div>
       </div>
     </section>
 
-    <section class="section tools" id="tools" aria-labelledby="tools-title">
+    <section class="band" aria-labelledby="exams-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="tools-title">Every tool runs on your device</h2>
-          <p class="lead muted">Pick a tool. Each one opens with the file picker ready.</p>
+          <h2 id="exams-title">Resize for your exam</h2>
+          <p class="lead">Sizes taken from each exam’s own notice, with the source linked on every page.</p>
         </div>
-        <ToolGrid groups={[{ title: 'PDF tools', tools: TOOLS }, { title: 'Photo and signature tools', tools: GRID_PHOTO_TOOLS }]} />
-        <div class="popular" id="photo-tools">
-          <h3 class="tool-group-title" id="popular-title">Popular exams and visas</h3>
-          <ul class="chips" aria-labelledby="popular-title">
-            {HEADER_POPULAR.map((p) => <li><a class="chip" href={url(`${p.slug}/`)}>{p.name}</a></li>)}
-            <li><a class="chip" href={url('exam-photo-resizer/')}>All exams</a></li>
-          </ul>
+        <ul class="chips exam-chips">
+          {EXAM_CHIPS.map((c) => <li><a class="chip" href={link(c.slug)}>{c.name}</a></li>)}
+        </ul>
+        <p class="see-all"><a href={link('exam-photo-resizer')}>See all exams <Icon name="arrow-right" size="sm" /></a></p>
+      </div>
+    </section>
+
+    {showTrends && (
+      <section class="section" aria-labelledby="trends-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="trends-title">What India is reading this week</h2>
+            <p class="lead">Biggest rises on Wikipedia in India, updated daily.</p>
+          </div>
+          <ol class="rises">
+            {rises.map((t) => (
+              <li class="rise">
+                <a class="rise-title" href={url(`trends/${pageSlug(t)}/`)}>{t.title}</a>
+                <span class="rise-cat small muted">{categoryLabel(t.category)}</span>
+                <span class="rise-gain">+{num(t.gain)} extra views</span>
+              </li>
+            ))}
+          </ol>
+          <p class="rises-foot small muted">
+            <span>Updated {updated}. Source: Wikimedia Foundation.</span>
+            <a href={url('trends/')}>See all trends <Icon name="arrow-right" size="sm" /></a>
+          </p>
         </div>
-      </div>
-    </section>
+      </section>
+    )}
 
-    <section class="band" id="privacy" aria-labelledby="privacy-title">
+    <section class="band" aria-labelledby="privacy-title">
       <div class="wrap">
-        <h2 class="visually-hidden" id="privacy-title">Your privacy</h2>
-        <PrivacyStrip />
-        <p class="privacy-more muted">Most converters upload your file to a server. Shongken brings the converter to your browser instead. Once a converter has loaded, you can turn off Wi-Fi and mobile data, and it still works.</p>
+        <h2 id="privacy-title" class="section-title">Your files stay on your device</h2>
+        <ul class="points">
+          <li><Icon name="monitor-smartphone" size="lg" /><h3>Runs in your browser</h3><p class="muted">The conversion happens on your phone or computer, not on our servers.</p></li>
+          <li><Icon name="hard-drive-download" size="lg" /><h3>Nothing is saved</h3><p class="muted">We don’t keep files, photos, names or dates of birth.</p></li>
+          <li><Icon name="user-round-x" size="lg" /><h3>No sign-up</h3><p class="muted">Open a tool and use it.</p></li>
+        </ul>
+        <p class="proof"><Icon name="wifi-off" /><span>Load the <a href={link('exam-photo-resizer')}>exam photo resizer</a>, turn off your internet, and it still works.</span></p>
       </div>
     </section>
 
-    <section class="section" id="how" aria-labelledby="steps-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="steps-title">Three steps, one screen</h2></div>
-        <ol class="steps">
-          <li class="step"><span class="step-num">01</span><h3>Choose a file</h3><p class="muted">Drop it on the card or pick it from your phone or computer.</p></li>
-          <li class="step"><span class="step-num">02</span><h3>We process it in your browser</h3><p class="muted">Nothing is uploaded. The first Word to PDF conversion downloads the converter once.</p></li>
-          <li class="step"><span class="step-num">03</span><h3>Download</h3><p class="muted">Your new file saves with the same name and the new file ending.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="band" id="questions" aria-labelledby="faq-title">
+    <section class="section" id="questions" aria-labelledby="faq-title">
       <div class="wrap"><div class="faq-wrap">
         <h2 id="faq-title">Questions</h2>
         <Faq items={faqs} />
@@ -127,40 +149,60 @@ const jsonLd = [
 
 <style>
   section { scroll-margin-top: 80px; }
+  .section-title { margin-bottom: var(--space-4); }
 
-  /* Hero: copy on the left, the tool card on the right. On phones the card comes right after the
-     heading and one line, so "Choose Word file" is in view without scrolling. */
-  .hero { padding: var(--space-5) 0 var(--space-8); }
-  .hero-grid { display: grid; gap: var(--space-3); grid-template-areas: 'title' 'lead' 'tool' 'fold'; }
-  .hero-title { grid-area: title; }
-  .hero-lead { grid-area: lead; max-width: 34em; }
-  .hero-tool { grid-area: tool; }
-  .hero-fold { grid-area: fold; display: flex; align-items: center; gap: var(--space-3); }
-  .hero-fold :global(.foldmark) { --w: 64px; }
-  @media (min-width: 1024px) {
-    .hero { padding: var(--space-10) 0 var(--space-6); }
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: var(--space-8); row-gap: 0;
-      grid-template-areas: 'title tool' 'lead tool' 'fold tool'; align-items: start;
-    }
-    .hero-title { align-self: end; }
-    .hero-lead { margin-top: var(--space-3); }
-    .hero-fold { margin-top: var(--space-6); }
-    .hero-fold :global(.foldmark) { --w: 88px; }
+  /* Hero: heading, one line, search, chips. Everything fits the first screen on a 375 px phone. */
+  .hero { padding: var(--space-10) 0 var(--space-4); }
+  .hero h1 { max-width: 15em; }
+  .hero-lead { margin-top: var(--space-3); max-width: 36em; }
+  .search { margin-top: var(--space-5); max-width: 640px; display: grid; gap: var(--space-1); }
+  .search-label { font-size: var(--text-small); font-weight: 600; }
+  .search-box {
+    display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 var(--space-2);
+    background: var(--bg); border: 1px solid var(--border-input); border-radius: var(--radius-control);
+    color: var(--text-muted);
   }
-  @media (max-width: 479.98px) {
-    .hero { padding-top: var(--space-3); }
-    .hero-grid { gap: var(--space-2); }
-    .hero-lead { font-size: var(--text-body); margin-bottom: var(--space-1); }
+  .search-box:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; }
+  .search-input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; font: inherit; font-size: var(--text-body); color: var(--text); outline: none; }
+  .search-input::placeholder { color: var(--text-muted); }
+  .quick { margin-top: var(--space-2); max-width: 760px; }
+  @media (max-width: 599.98px) {
+    .hero { padding: var(--space-3) 0 var(--space-5); }
+    .hero-lead { margin-top: var(--space-2); font-size: var(--text-body); }
+    .search { margin-top: var(--space-3); }
+    .search-box { height: 52px; }
   }
 
-  /* The fold follows the picker's direction */
-  .hero-fold :global(.fold-pdf) { display: none; }
-  .hero-grid:has(input[value='pdf']:checked) .hero-fold :global(.fold-pdf) { display: inline-block; }
-  .hero-grid:has(input[value='pdf']:checked) .hero-fold :global(.fold-word) { display: none; }
-  .fold-cap { max-width: 18em; }
+  /* Tool cards: 3 across on desktop, 2 on tablets, 1 on phones */
+  .home-grid { grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .more { margin-top: var(--space-4); display: grid; gap: var(--space-1); font-size: var(--text-small); }
+  .more p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+  .more-label { font-weight: 600; margin-right: 4px; }
+  .dot { color: var(--border-strong); }
 
-  .popular { margin-top: var(--space-6); }
-  .privacy-more { margin-top: var(--space-3); max-width: 44em; font-size: var(--text-small); }
+  .exam-chips { max-width: 880px; }
+  .see-all, .rises-foot a { margin-top: var(--space-3); }
+  .see-all a, .rises-foot a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+
+  /* Trends strip */
+  .rises { list-style: none; display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .rises { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .rise { display: grid; gap: 4px; align-content: start; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+  .rise-title { font-weight: 600; font-size: var(--text-h3); line-height: 1.3; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+  .rise-title:hover { color: var(--accent); }
+  .rise-gain { margin-top: var(--space-1); font-variant-numeric: tabular-nums; font-weight: 500; }
+  .rises-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); }
+  .rises-foot a { margin-top: 0; font-size: var(--text-body); }
+
+  /* Privacy */
+  .points { list-style: none; display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .points li { display: grid; gap: var(--space-1); align-content: start; }
+  .points h3 { margin-top: var(--space-1); }
+  .points p { margin: 0; }
+  .proof { margin-top: var(--space-5); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
   .faq-wrap { display: grid; gap: var(--space-4); max-width: 800px; }
 </style>
