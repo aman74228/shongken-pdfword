@@ -42,3 +42,10 @@ On Astro's plain preview server (no `_headers`), Word to PDF scored 95 with LCP 
 - The real `trends-data` is from before the Phase 2 rules; the first daily run from `main` replaces it.
 
 What Aman must do before launch: `docs/launch/CHECKLIST.md`.
+
+## Fixes after approval (1 Jan 2027)
+
+1. **Data workflow on main.** Only `.github/workflows/trends.yml` changed on `main` (pushed with `[skip ci]`, so no deploy ran). It runs the collector from the `trends` branch until that branch is merged, then switches to main's own code by itself. It still commits only to `trends-data`.
+2. **Privacy page.** Names the YouTube Terms of Service and Google Privacy Policy whenever YouTube lists are shown (none yet: no `YOUTUBE_API_KEY`). On the .com it describes Cloudflare Web Analytics (no cookies, nothing stored in the browser), and the security policy allows only its two Cloudflare addresses.
+3. **github.io redirect build**, ready but not deployed: 200 old pages plus a catch-all 404 send visitors to the same path on the .com, keeping `?query` and `#hash`, with canonical and noindex. It also clears the old Word to PDF engine cache. Tested in Chromium, Firefox and WebKit.
+4. **Game and calls.** Confirmed in both builds: `/trends/game/` is not built (`TRENDS_GAME` is off) and `/trends/calls/` is not built or linked (no calls yet). The launch audit now fails if either appears while off.

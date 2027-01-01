@@ -56,6 +56,18 @@ for b in blocks:
     if 'Cross-Origin-Embedder-Policy' in b and path != f'{base}word-to-pdf/*': fail(f'_headers: COEP on {path}')
 if not any(b.startswith(f'{base}word-to-pdf/*') and 'Cross-Origin-Opener-Policy: same-origin' in b for b in blocks): fail('_headers: no COOP on /word-to-pdf/')
 
+# The Trends game is built only when TRENDS_GAME is on; Trend Calls only once a call exists.
+game_on = os.environ.get('TRENDS_GAME') == 'true'
+calls_file = os.environ.get('TRENDS_CALLS_FILE') or 'data/trend-calls.json'
+has_calls = bool(json.load(open(calls_file)).get('calls'))
+hub = open(f'{dist}/trends/index.html', encoding='utf8').read() if os.path.isfile(f'{dist}/trends/index.html') else ''
+sm = open(f'{dist}/sitemap.xml').read()
+for name, on in (('game', game_on), ('calls', has_calls)):
+    built = os.path.isdir(f'{dist}/trends/{name}')
+    linked = f'{base}trends/{name}/' in hub or f'/trends/{name}/' in sm
+    if not on and (built or linked): fail(f'/trends/{name}/ is built or linked while it should be hidden')
+    print(f'/trends/{name}/: {"on" if on else "hidden"}, built {built}, linked {linked}')
+
 for m in bad[:40]: print('FAIL ', m)
 print(f'{mode}: {len(pages)} pages, {len(bad)} problems')
 sys.exit(1 if bad else 0)

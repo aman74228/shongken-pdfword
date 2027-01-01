@@ -22,3 +22,4 @@ dist-lh/
 # Trends data lives on the trends-data branch
 data/trends/
 .trends-data/
+dist-redirect/

@@ -20,7 +20,8 @@
     "test:photo": "node --test tests/photo/*.test.ts",
     "test:trends": "node --test tests/trends/*.test.ts",
     "trends:update": "node scripts/trends/update.ts",
-    "trends:dry-run": "node scripts/trends/update.ts --dry-run"
+    "trends:dry-run": "node scripts/trends/update.ts --dry-run",
+    "build:redirect": "npm run build && node scripts/make-redirect-site.mjs dist dist-redirect"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",

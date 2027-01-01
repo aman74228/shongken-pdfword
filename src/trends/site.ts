@@ -38,6 +38,9 @@ export function loadSiteData(dir = process.env.TRENDS_DATA_DIR ?? join(root, 'da
   return (cached = { out, notes, firstDate: firstDates(out) });
 }
 
+/** True when the Trends pages show any YouTube list (only once a YOUTUBE_API_KEY secret is set). */
+export const usesYouTube = (d: SiteData | null = loadSiteData()) => !!d?.out.trends.some((t) => t.list.startsWith('yt-'));
+
 const readRules = () => ({
   block: JSON.parse(readFileSync(join(root, 'data/trend-blocklist.json'), 'utf8')) as Blocklist,
   hide: JSON.parse(readFileSync(join(root, 'data/trend-hide.json'), 'utf8')) as HideList,

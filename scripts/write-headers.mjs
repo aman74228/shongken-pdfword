@@ -6,17 +6,21 @@
 //  3. Long caching for files whose names change when their content changes.
 // Run by `npm run build` after astro build.
 import { writeFileSync } from 'node:fs';
-import { BASE_PATH } from '../site.config.mjs';
+import { BASE_PATH, CF_ANALYTICS } from '../site.config.mjs';
 
 const b = BASE_PATH.endsWith('/') ? BASE_PATH : BASE_PATH + '/';
+// Cloudflare Web Analytics (.com only): its script comes from static.cloudflareinsights.com and
+// reports page visits to cloudflareinsights.com. Nothing else outside this site is allowed.
+const beaconScript = CF_ANALYTICS ? ' https://static.cloudflareinsights.com' : '';
+const beaconSend = CF_ANALYTICS ? ' https://cloudflareinsights.com' : '';
 const policy = (script) => [
   "default-src 'self'",
-  `script-src ${script}`,
+  `script-src ${script}${beaconScript}`,
   "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' blob: data:",
+  `connect-src 'self' blob: data:${beaconSend}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

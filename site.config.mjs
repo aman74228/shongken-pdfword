@@ -23,6 +23,10 @@ export const BASE_PATH = onDomain ? '/' : '/shongken-pdfword/';
 // github.io: every page gets <meta name="robots" content="noindex"> and robots.txt blocks all.
 export const INDEXABLE = onDomain;
 // hello@ works only once email forwarding is set up on the domain (see docs/launch/CHECKLIST.md).
+// Cloudflare Web Analytics (Aman, 1 Jan 2027): on for the .com only. Cloudflare adds its own small
+// script to each page; it counts visits without cookies. This lets our security policy allow it and
+// makes the Privacy page describe it. Set CF_ANALYTICS=false if it is switched off in Cloudflare.
+export const CF_ANALYTICS = onDomain && env.CF_ANALYTICS !== 'false';
 export const CONTACT_EMAIL = onDomain ? `hello@${new URL(DOMAIN).hostname}` : 'aman74228@gmail.com';
 // Trends game (/trends/game/). Off: the page is not built and nothing links to it. Aman turns it
 // on after checking India's online gaming rules.
