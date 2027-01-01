@@ -63,7 +63,8 @@
    "types": {
     "Q22687": "bank",
     "Q891723": "public company",
-    "Q8142": "currency"
+    "Q8142": "currency",
+    "Q650241": "financial institution"
    },
    "occupations": {}
   },

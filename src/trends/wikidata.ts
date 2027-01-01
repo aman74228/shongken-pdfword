@@ -4,6 +4,7 @@
 // The same rules work for every language's Wikipedia, because Wikidata is shared.
 import type { Http } from './http.ts';
 import type { CategoryId, Safety } from './types.ts';
+import type { DeathCat } from './deaths.ts';
 
 const API = 'https://www.wikidata.org/w/api.php';
 
@@ -19,6 +20,8 @@ export interface WdFacts {
   en?: string;
   /** Watched properties the item has (WATCHED), e.g. P1399 "convicted of". */
   has?: string[];
+  /** English Wikipedia's "YYYY deaths" category and when it was added (people only; see deaths.ts). */
+  deathCat?: DeathCat;
   /** Shape version: older answers are fetched again. */
   v?: number;
   checked: string;
@@ -146,6 +149,10 @@ export function judge(f: WdFacts, rules: WdRules, known: Record<string, WdType>,
   if (f.died) {
     const since = (Date.parse(today) - Date.parse(f.died)) / 86400000;
     if (since >= 0 && since <= rules.recentDeathDays) return { safety: 'sensitive', reason: `died on ${f.died} (Wikidata)` };
+  }
+  if (f.deathCat) {
+    const since = (Date.parse(today) - Date.parse(f.deathCat.added)) / 86400000;
+    if (since >= 0 && since <= rules.recentDeathDays) return { safety: 'sensitive', reason: `Wikipedia added "${f.deathCat.cat}" on ${f.deathCat.added}` };
   }
   h = hit(rules.sensitive, all, f.occupations, f.has);
   if (h) return { safety: 'sensitive', reason: `${name(h, rules.sensitive)} (Wikidata)` };

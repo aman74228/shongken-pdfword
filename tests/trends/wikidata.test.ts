@@ -62,3 +62,24 @@ test('reading an entity, and site ids', () => {
 test('a conviction on Wikidata leaves a person out', () => {
   assert.equal(judge(f({ types: ['Q5'], has: ['P1399'] }), rules, types, today).safety, 'sensitive');
 });
+
+test('a "YYYY deaths" category added on Wikipedia in the last 60 days hides a person Wikidata has not updated', async () => {
+  assert.equal(judge(f({ types: ['Q5'], deathCat: { cat: '2026 deaths', added: '2026-12-28' } }), rules, types, today).safety, 'sensitive');
+  assert.equal(judge(f({ types: ['Q5'], deathCat: { cat: '2026 deaths', added: '2026-09-01' } }), rules, types, today).safety, 'ok');
+  const { fetchDeathCats, deathCategories } = await import('../../src/trends/deaths.ts');
+  assert.deepEqual(deathCategories('2027-01-01'), ['Category:2027 deaths', 'Category:2026 deaths']);
+  const { makeHttp } = await import('../../src/trends/http.ts');
+  let asked = '';
+  const http = makeHttp({ userAgent: 'x', minGapMs: 0, fetcher: async (url: string) => {
+    asked = url;
+    return { status: 200, json: async () => ({ query: {
+      normalized: [{ from: 'K._Jayakumar', to: 'K. Jayakumar' }],
+      pages: [
+        { title: 'K. Jayakumar', categories: [{ title: 'Category:2026 deaths', timestamp: '2026-12-27T14:02:11Z' }] },
+        { title: 'Shah Rukh Khan' },
+      ] } }) };
+  } } as any);
+  const got = await fetchDeathCats(http, ['K._Jayakumar', 'Shah Rukh Khan'], '2027-01-01');
+  assert.deepEqual(got, { 'K._Jayakumar': { cat: '2026 deaths', added: '2026-12-27' } });
+  assert.equal(new URL(asked).searchParams.get('clcategories'), 'Category:2027 deaths|Category:2026 deaths');
+});

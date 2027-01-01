@@ -9,6 +9,14 @@
  "keys": [],
  "qids": [
   "Q30641014",
-  "Q134296090"
- ]
+  "Q134296090",
+  "Q6323425",
+  "Q6712813",
+  "Q58756257"
+ ],
+ "_notes": {
+  "Q6323425": "K. Jayakumar: died 27 Dec 2026 (Wikipedia); Wikidata had no date of death yet. Safe to remove after 25 Feb 2027.",
+  "Q6712813": "M. Krishnan Nair (director): his father, rising because of the death. Remove with Q6323425.",
+  "Q58756257": "Sreekumar Krishnan Nair: his brother, rising because of the death. Remove with Q6323425."
+ }
 }

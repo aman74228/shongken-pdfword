@@ -27,6 +27,7 @@ const IN: [string, string, (i: number) => number][] = [
   ['en.wikipedia', '2026_Mumbai_floods', (i) => (recent(i) ? 40000 : 0)],  // Wikidata: flood
   ['en.wikipedia', 'Pornhub', () => 20000],                                 // word backup: adult
   ['en.wikipedia', 'Some_Actor', (i) => (recent(i) ? 60000 : 3000)],       // Wikidata: died 2026-12-20
+  ['en.wikipedia', 'Late_Writer', (i) => (recent(i) ? 40000 : 3000)],      // no death on Wikidata yet; Wikipedia added "2026 deaths"
   ['en.wikipedia', 'Old_Poet', (i) => (recent(i) ? 30000 : 3000)],         // died 1950: fine
   ['en.wikipedia', 'A_Politician', (i) => (recent(i) ? 45000 : 4000)],     // Wikidata: politician → list only
   ['en.wikipedia', '2026_Town_municipal_election', (i) => (recent(i) ? 35000 : 0)], // municipal election ⊂ election
@@ -84,6 +85,7 @@ writeFileSync(join(dir, 'wikidata.json'), JSON.stringify({ entities: Object.from
   item('Q900002', 'enwiki', '2026 Mumbai floods', { P31: ['Q8068'] }),
   item('Q900003', 'enwiki', 'Pornhub', { P31: ['Q35127'] }),
   item('Q900004', 'enwiki', 'Some Actor', { P31: ['Q5'], P106: ['Q33999'], P570: '2026-12-20' }),
+  item('Q900008', 'enwiki', 'Late Writer', { P31: ['Q5'], P106: ['Q49757'] }),
   item('Q900005', 'enwiki', 'Old Poet', { P31: ['Q5'], P106: ['Q49757'], P570: '1950-03-01' }),
   item('Q900006', 'enwiki', 'A Politician', { P31: ['Q5'], P106: ['Q82955'], P102: true }),
   item('Q900007', 'enwiki', '2026 Town municipal election', { P31: ['Q900100'] }),
@@ -96,4 +98,9 @@ writeFileSync(join(dir, 'wikidata.json'), JSON.stringify({ entities: Object.from
   type('Q900100', 'municipal election', ['Q40231']), type('Q40231', 'election'), type('Q223371', 'stock market index'),
   type('Q1149474', 'standardized test'), type('Q7278', 'political party'), type('Q185529', 'pornographic film'), type('Q488111', 'pornographic actor'),
 ]) }));
+// English Wikipedia's death categories, with the time each was added (see src/trends/deaths.ts).
+writeFileSync(join(dir, 'death-cats.json'), JSON.stringify({
+  'Late Writer': { title: 'Category:2026 deaths', timestamp: '2026-12-27T10:00:00Z' },
+  'Old Poet': { title: 'Category:2026 deaths', timestamp: '2026-01-05T10:00:00Z' },
+}));
 console.log(`Wrote fixtures to ${dir}`);

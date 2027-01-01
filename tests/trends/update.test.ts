@@ -47,6 +47,7 @@ test('a real run writes daily files and latest.json, with the Wikidata rules app
   const rep = JSON.parse(readFileSync(join(dir, '..', `${dir.split('/').at(-1)}-report.json`), 'utf8')).report;
   const why = (t: string) => rep.dropped.find((d: any) => d.title === t)?.why;
   assert.match(why('Some Actor'), /died on 2026-12-20/);
+  assert.match(why('Late Writer'), /Wikipedia added "2026 deaths" on 2026-12-27/, 'Wikipedia knew before Wikidata');
   assert.match(why('2026 Mumbai floods'), /flood|disaster/);
   assert.match(why('Mystery Page'), /no Wikidata item/);
   assert.match(why('One Day Thing'), /up on 1 day only/);
@@ -57,7 +58,7 @@ test('a real run writes daily files and latest.json, with the Wikidata rules app
   const again = run(dir);
   assert.match(again, /Wikipedia: 1 day\(s\) to fetch/); // only 2026-12-29, which is not published yet
   assert.match(again, /Days fetched: none/);
-  assert.match(again, /Requests: 9\./, 'only the unpublished day is asked for: no Wikidata lookups');
+  assert.match(again, /Requests: 10\./, 'only the unpublished day and the daily death check: no Wikidata lookups');
 });
 
 test('a day with only some lists is fetched again for the rest', () => {

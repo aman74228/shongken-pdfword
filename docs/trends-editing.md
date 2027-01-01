@@ -84,6 +84,10 @@ Put a slug in `slugs` to hide that trend everywhere. You can also put a raw sour
 
 To hide a topic in every language at once, put its Wikidata ID (the Q number on wikidata.org) in `qids`.
 
+Write why in `_notes`, keyed by the same Q number or slug, with a date after which it is safe to remove. The job ignores `_notes`.
+
+**Recent deaths.** Wikidata is often days behind. So every day the job also asks English Wikipedia whether each person in the lists has been put in the "2026 deaths" or "2027 deaths" category, and when. If that happened in the last 60 days, the person is left out, the same as a Wikidata date of death. If Wikipedia shows a death before either does, add the person's Q number here by hand, as was done for K. Jayakumar.
+
 ```json
 { "slugs": ["some-trend"], "keys": ["en.wikipedia:Some_Article"], "qids": ["Q12345"] }
 ```

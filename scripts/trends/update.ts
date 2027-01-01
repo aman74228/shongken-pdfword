@@ -16,6 +16,7 @@ import { join, resolve } from 'node:path';
 import { makeHttp, type Fetcher } from '../../src/trends/http.ts';
 import { fetchWikiDay, fetchSiteInfo, cleanList, projectOf, titleOf, WIKI_LISTS, type SiteInfo } from '../../src/trends/sources/wikimedia.ts';
 import { fetchYouTubeDay } from '../../src/trends/sources/youtube.ts';
+import { fetchDeathCats } from '../../src/trends/deaths.ts';
 import { fetchFactsByTitle, fetchTypes, missingTypes, ruleIds, FACTS_VERSION, type WdFacts } from '../../src/trends/wikidata.ts';
 import { openStore, readDays, readDay, saveDay, dailyDates, readFacts, saveFacts, readTypes, saveTypes, readSites, saveSites, readLatest, saveLatest, readCallResults, saveCallResults, tidy } from '../../src/trends/store.ts';
 import { judgeCall, checkCalls, callKeys, type Call, type CallResult } from '../../src/trends/calls.ts';
@@ -59,6 +60,12 @@ function fixtureFetcher(dir: string): Fetcher {
     m = u.pathname.match(/\/top\/(\w+)\.wikipedia\/all-access\/(\d{4})\/(\d\d)\/(\d\d)/);
     if (m) { const b = read(`wiki-${m[1]}-${m[2]}-${m[3]}-${m[4]}.json`); return b ? ok(b) : missing; }
     if (u.pathname.endsWith('/w/api.php') && u.searchParams.get('meta') === 'siteinfo') { const b = read(`site-${u.hostname.replace('.org', '')}.json`); return b ? ok(b) : missing; }
+    if (u.hostname === 'en.wikipedia.org' && u.searchParams.get('prop') === 'categories') {
+      const all = read('death-cats.json');
+      if (!all) return missing;
+      const asked = (u.searchParams.get('titles') ?? '').split('|');
+      return ok({ query: { pages: asked.map((t) => ({ title: t, ...(all[t] ? { categories: [all[t]] } : {}) })) } });
+    }
     if (u.hostname === 'www.wikidata.org') {
       const all = read('wikidata.json');
       if (!all) return missing;
@@ -149,11 +156,13 @@ for (const d of days) d.lists = d.lists.map((l) => (l.list.startsWith('yt') ? l 
 const facts: Record<string, WdFacts> = readFacts(store);
 const types = readTypes(store);
 const need = new Map<string, Set<string>>();
+const candidates = new Set<string>();
 for (const list of new Set(days.flatMap((d) => d.lists.map((l) => l.list)))) {
   if (list.startsWith('yt')) continue;
   for (const s of computeList(days, list)?.stats ?? []) {
     if (s.dropped) continue;
     const project = projectOf(list, s.key);
+    candidates.add(`${project}:${titleOf(list, s.key)}`);
     const f = facts[`${project}:${titleOf(list, s.key)}`];
     if (f && (f.v === FACTS_VERSION || !f.qid) && fresh(f.checked, TREND.wikidataDays)) continue;
     (need.get(project) ?? need.set(project, new Set()).get(project)!).add(titleOf(list, s.key));
@@ -171,6 +180,20 @@ if (!offline) {
       for (const t of got.answered) if (!got.facts[t]) facts[`${project}:${t}`] = { qid: '', types: [], occupations: [], checked: today };
       factsChanged = true;
     } catch (e) { notes.push(`Wikidata for ${project}: ${(e as Error).message}`); }
+  }
+  // Recent deaths that Wikidata may not have yet: English Wikipedia's "YYYY deaths" category,
+  // checked every day for every person who could be shown (the Wikidata answer is kept 30 days).
+  const people = new Map<string, string[]>();
+  for (const k of candidates) { const f = facts[k]; if (f?.types.includes('Q5') && f.en) (people.get(f.en) ?? people.set(f.en, []).get(f.en)!).push(k); }
+  if (people.size) {
+    try {
+      const got = await fetchDeathCats(http, [...people.keys()], today);
+      for (const [en, keys] of people) for (const k of keys) {
+        const before = JSON.stringify(facts[k].deathCat);
+        if (got[en]) facts[k].deathCat = got[en]; else delete facts[k].deathCat;
+        if (JSON.stringify(facts[k].deathCat) !== before) factsChanged = true;
+      }
+    } catch (e) { notes.push(`Wikipedia death categories: ${(e as Error).message}`); }
   }
   // Walk up the type tree (P279) so "Lok Sabha election" is known to be an election.
   for (let level = 0; level < 4; level++) {
