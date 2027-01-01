@@ -231,7 +231,7 @@ if (days.length === 0 && previous) {
 }
 // 6b. Trend Calls. A call is checked once its check date has data; a decided result is kept, so a
 //     later change to the data never rewrites history. A call about a topic that is now unsafe to
-//     show (a death, a crime, politics, hidden by hand) is withdrawn and left off the page.
+//     show (a death, a crime, politics, a place, hidden by hand) is withdrawn and left off the page.
 // --calls FILE reads sample calls instead of Aman's file (for screenshots and tests only).
 const calls: Call[] = (opt('calls') ? JSON.parse(readFileSync(opt('calls')!, 'utf8')) : readRule<{ calls: Call[] }>('trend-calls.json')).calls;
 const callProblems = checkCalls(calls);
@@ -241,7 +241,7 @@ if (!callProblems.length && calls.length) {
   const before = new Map(readCallResults(store).map((r) => [r.id, r]));
   const unsafe = new Set([
     ...report.dropped.filter((d) => ['adult', 'hidden', 'sensitive', 'unchecked'].includes(d.kind)).map((d) => `${d.list} ${d.key}`),
-    ...out.trends.filter((t) => t.safety !== 'ok').map((t) => `${t.list} ${t.key}`),
+    ...out.trends.filter((t) => t.safety !== 'ok' || t.place).map((t) => `${t.list} ${t.key}`),
   ]);
   const dayMap = new Map<string, DayFile>();
   const dayOf = (d: string) => dayMap.get(d) ?? dayMap.set(d, readDay(store, d)).get(d)!;

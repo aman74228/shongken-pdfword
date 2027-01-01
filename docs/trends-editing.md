@@ -148,3 +148,7 @@ The checks run by themselves on GitHub after every commit: open **Actions → Tr
 ## Religion and law (Aman, 1 Jan 2027)
 
 Religious buildings, deities, religious texts, religions, and religious leaders (guru, saint, cleric, theologian), plus proposed laws such as the Uniform Civil Code, follow the politics rule: full list only, never in highlights, the game or Trend Calls. The rules are in `listOnly` in `data/trend-wikidata.json`. Festivals and holidays (Christmas, Diwali) go to Culture and may be highlighted. Lists of films and filmographies go to Culture.
+
+## Places (Aman, 1 Jan 2027)
+
+Anything Wikidata calls a country, state or city (`places` in `data/trend-wikidata.json`, including narrower types such as "sovereign state" or "big city") is a place. A place always goes to Other and never counts as politics, whatever else Wikidata says: Cuba is also a "communist state", which leads up to "political party". Places appear in the full list and highlights but never in the game or Trend Calls, and a call about a place is withdrawn. Only adult content and the hide list beat this rule. Animals stay in Other.

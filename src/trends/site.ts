@@ -184,8 +184,8 @@ export function loadCalls(dir = process.env.TRENDS_DATA_DIR ?? join(root, 'data/
   return { open, done, card: scorecard(all.map((c) => c.result)), withdrawn: all.length - shown.length, generatedAt: got.generatedAt };
 }
 
-/** Topics for the game: safe, on Wikipedia in India, with this week's views. */
+/** Topics for the game: safe, not a place, on Wikipedia in India, with this week's views. */
 export function gameItems(out: TrendsOutput): { slug: string; title: string; views: number; cat: string }[] {
-  return out.trends.filter((t) => t.list === 'wiki-in' && t.safety === 'ok' && t.last7 > 0)
+  return out.trends.filter((t) => t.list === 'wiki-in' && t.safety === 'ok' && !t.place && t.last7 > 0)
     .map((t) => ({ slug: pageSlug(t), title: t.title, views: t.last7, cat: t.category }));
 }

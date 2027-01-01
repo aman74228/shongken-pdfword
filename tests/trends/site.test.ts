@@ -2,7 +2,7 @@
 // show gaps instead of zeros, CSV files carry the source, page addresses never clash.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { highlights, topOverall, fullList, pageTrends, pageSlug, chartPoints, csvFor, citation, firstDates, related, growthText, num } from '../../src/trends/site.ts';
+import { gameItems, highlights, topOverall, fullList, pageTrends, pageSlug, chartPoints, csvFor, citation, firstDates, related, growthText, num } from '../../src/trends/site.ts';
 import { niceMax, linePath } from '../../src/trends/ui/chart.ts';
 import type { Trend, TrendsOutput } from '../../src/trends/types.ts';
 
@@ -82,4 +82,11 @@ test('the build re-checks topics with today’s block and hide lists', async () 
     mk('ta-q1', 'தமிழ் ராக்கர்ஸ்', { meta: { qid: 'Q30641014' } }),
   ] }, rules);
   assert.deepEqual(o.trends.map((t) => t.slug), ['film']);
+});
+
+test('places show in highlights but never in the game', () => {
+  const o: TrendsOutput = { ...out, trends: [T('cuba', { place: true, category: 'other', gain: 99999 }), T('film-c')] };
+  assert.ok(highlights(o, 'wiki-in', 'other').some((t) => t.slug === 'cuba'), 'category highlights');
+  assert.ok(topOverall(o, 'wiki-in', 5).some((t) => t.slug === 'cuba'), 'biggest rises');
+  assert.deepEqual(gameItems(o).map((g) => g.title), ['film-c']);
 });

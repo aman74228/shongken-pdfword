@@ -36,6 +36,11 @@ test('a real run writes daily files and latest.json, with the Wikidata rules app
   assert.equal(by('Old Poet').safety, 'ok', 'a death long ago is fine');
   assert.equal(by('A Politician').safety, 'listOnly');
   assert.equal(by('2026 Town municipal election').safety, 'listOnly');
+  for (const place of ['Cuba', 'India']) {
+    assert.equal(by(place).safety, 'ok', `${place} is a place, not politics`);
+    assert.equal(by(place).category, 'other');
+    assert.equal(by(place).place, true);
+  }
   for (const gone of ['Main Page', 'Special:Search', 'Talk:India', 'Pornhub', '2026 Mumbai floods', 'Some Actor', 'One Day Thing', 'Small topic', 'Mystery Page'])
     assert.equal(by(gone), undefined, gone);
   const titles = (latest.trends as any[]).filter((t) => t.list === 'wiki-hi').map((t) => t.title);
@@ -119,4 +124,19 @@ test('when the rules leave nothing, latest.json is emptied rather than keeping o
   execFileSync(process.execPath, ['scripts/trends/update.ts', '--offline', '--today', '2026-12-30', '--data', dir], { cwd: root, encoding: 'utf8' });
   const latest = JSON.parse(readFileSync(join(dir, 'latest.json'), 'utf8'));
   assert.deepEqual(latest.trends, []);
+});
+
+test('Trend Calls about a place are withdrawn', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'trends-'));
+  const file = join(dir, '..', `${dir.split('/').at(-1)}-calls.json`);
+  const rule = (key: string) => ({ type: 'over', list: 'wiki-in', key, views: 1 });
+  writeFileSync(file, JSON.stringify({ calls: [
+    { id: 'cuba', made: '2026-12-20', claim: 'x', measure: 'y', check: '2026-12-28', rule: rule('en.wikipedia:Cuba') },
+    { id: 'ipl', made: '2026-12-20', claim: 'x', measure: 'y', check: '2026-12-28', rule: rule('en.wikipedia:Indian_Premier_League') },
+  ] }));
+  run(dir, '--calls', file);
+  const res = JSON.parse(readFileSync(join(dir, 'calls.json'), 'utf8')).results;
+  const st = (id: string) => res.find((r: any) => r.id === id)?.status;
+  assert.equal(st('cuba'), 'withdrawn');
+  assert.notEqual(st('ipl'), 'withdrawn');
 });

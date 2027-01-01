@@ -66,16 +66,14 @@ export function buildTrends(days: DayFile[], rules: Rules, wd: Wd, now = new Dat
       // Words are the backup: they apply to everything. Wikidata decides for Wikipedia items.
       let v: { safety: Safety | 'hidden'; reason?: string; category?: CategoryId } = safetyOf(item, rules.blocklist, rules.hide);
       if (facts?.qid && rules.hide.qids?.includes(facts.qid)) v = { safety: 'hidden', reason: 'hidden by hand (trend-hide.json)' };
-      if (!isYt) {
-        const today = (lastDate[list] ?? now).slice(0, 10);
-        v = facts ? worst(v, judge(facts, rules.wikidata, wd.types, today)) : worst(v, { safety: 'unchecked', reason: 'no Wikidata item found' });
-      }
+      const wdv = !isYt && facts ? judge(facts, rules.wikidata, wd.types, (lastDate[list] ?? now).slice(0, 10)) : undefined;
+      if (!isYt) v = wdv ? worst(v, wdv) : worst(v, { safety: 'unchecked', reason: 'no Wikidata item found' });
       if (v.safety === 'hidden') { drop('hidden', v.reason ?? 'hidden'); continue; }
       if (v.safety === 'blocked') { drop('adult', v.reason ?? 'adult content'); continue; }
       if (v.safety === 'sensitive') { drop('sensitive', v.reason ?? 'sensitive'); continue; }
       if (v.safety === 'unchecked') { drop('unchecked', v.reason ?? 'not checked'); continue; }
 
-      const fromWd = !isYt && facts ? judge(facts, rules.wikidata, wd.types, (lastDate[list] ?? now).slice(0, 10)).category : undefined;
+      const fromWd = wdv?.category;
       const meta = { ...(s.meta ?? {}), ...(facts?.qid ? { qid: facts.qid } : {}) };
       trends.push({
         slug, list, key: s.key, title,
@@ -83,6 +81,7 @@ export function buildTrends(days: DayFile[], rules: Rules, wd: Wd, now = new Dat
         safety: v.safety, safetyReason: v.reason,
         last7: s.last7, prev28: s.prev28, growth: s.growth, gain: s.gain, isNew: s.isNew, risingDays: s.risingDays, rank: s.rank,
         series: s.series,
+        ...(wdv?.place ? { place: true } : {}),
         ...(Object.keys(meta).length ? { meta } : {}),
       });
     }

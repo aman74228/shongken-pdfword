@@ -1,5 +1,5 @@
 {
- "_help": "Wikidata rules for Shongken Trends. Each rule is a Wikidata ID with its English name; every run checks the names against Wikidata and reports any that do not match. 'types' match an item's 'instance of' (P31), including broader types it belongs to (P279, up to 4 levels). 'occupations' match P106. 'properties' match when the item has that property at all (P1399 convicted of: left out; P102 party: list only). See docs/trends-editing.md.",
+ "_help": "Wikidata rules for Shongken Trends. Each rule is a Wikidata ID with its English name; every run checks the names against Wikidata and reports any that do not match. 'types' match an item's 'instance of' (P31), including broader types it belongs to (P279, up to 4 levels). 'occupations' match P106. 'properties' match when the item has that property at all (P1399 convicted of: left out; P102 party: list only). See docs/trends-editing.md. 'places' (country, state, city) win over every other rule except adult content: category Other, allowed in lists and highlights, never in the game or Trend Calls.",
  "recentDeathDays": 60,
  "hide": {
   "types": {
@@ -57,6 +57,14 @@
   "properties": {
    "P102": "member of political party"
   }
+ },
+ "places": {
+  "types": {
+   "Q6256": "country",
+   "Q7275": "state",
+   "Q515": "city"
+  },
+  "occupations": {}
  },
  "categories": {
   "ai-tech": {

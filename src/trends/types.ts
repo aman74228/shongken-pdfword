@@ -64,6 +64,8 @@ export interface Trend {
   /** Only 'ok' and 'listOnly' items are written to latest.json. */
   safety: Safety;
   safetyReason?: string;
+  /** A country, state or city (Wikidata). Shown in lists and highlights, never in the game or Trend Calls. */
+  place?: boolean;
   /** Sum over the last 7 days. */
   last7: number;
   /** Sum over the 28 days before those. */

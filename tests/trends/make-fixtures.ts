@@ -20,6 +20,7 @@ const IN: [string, string, (i: number) => number][] = [
   ['en.wikipedia', 'Talk:India', () => 90000],            // dropped by en.wikipedia's own namespace list
   ['commons.wikimedia', 'File:Example.jpg', () => 90000],
   ['en.wikipedia', 'India', () => 30000],
+  ['en.wikipedia', 'Cuba', (i) => (recent(i) ? 20000 : 3000)],           // country and "communist state" → … → political party
   ['en.wikipedia', 'Indian_Premier_League', (i) => (recent(i) ? 15000 : 5000)],
   ['en.wikipedia', 'ChatGPT', (i) => (recent(i) ? 25000 : 10000)],
   ['en.wikipedia', 'Pushpa_3', (i) => (i >= days.length - 5 ? 50000 : 0)],
@@ -79,6 +80,7 @@ const item = (id: string, site: string, title: string, c: { P31?: string[]; P106
 const type = (id: string, label: string, parents: string[] = []) => [id, { id, labels: { en: { value: label } }, claims: parents.length ? { P279: parents.map(claim) } : {} }];
 writeFileSync(join(dir, 'wikidata.json'), JSON.stringify({ entities: Object.fromEntries([
   item('Q668', 'enwiki', 'India', { P31: ['Q6256'] }),
+  item('Q241', 'enwiki', 'Cuba', { P31: ['Q849866', 'Q6256'] }),
   item('Q1199', 'enwiki', 'Indian Premier League', { P31: ['Q15991290'] }),
   item('Q115564437', 'enwiki', 'ChatGPT', { P31: ['Q7397'] }),
   item('Q900001', 'enwiki', 'Pushpa 3', { P31: ['Q11424'] }),
@@ -96,6 +98,7 @@ writeFileSync(join(dir, 'wikidata.json'), JSON.stringify({ entities: Object.from
   type('Q8068', 'flood', ['Q8065']), type('Q8065', 'natural disaster', ['Q3839081']), type('Q3839081', 'disaster'),
   type('Q35127', 'website'), type('Q5', 'human'), type('Q33999', 'actor'), type('Q49757', 'poet'), type('Q82955', 'politician'),
   type('Q900100', 'municipal election', ['Q40231']), type('Q40231', 'election'), type('Q223371', 'stock market index'),
+  type('Q849866', 'communist state', ['Q7275', 'Q117405789']), type('Q7275', 'state'), type('Q117405789', 'one-party dictatorship', ['Q7278']),
   type('Q1149474', 'standardized test'), type('Q7278', 'political party'), type('Q185529', 'pornographic film'), type('Q488111', 'pornographic actor'),
 ]) }));
 // English Wikipedia's death categories, with the time each was added (see src/trends/deaths.ts).

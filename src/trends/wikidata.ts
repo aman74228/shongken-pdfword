@@ -40,6 +40,9 @@ export interface WdRules {
   hide: WdRuleGroup;
   sensitive: WdRuleGroup;
   listOnly: WdRuleGroup;
+  /** Countries, states and cities: always category Other and never political, whatever else
+   *  Wikidata says (Cuba is also a "communist state", which leads up to "political party"). */
+  places?: WdRuleGroup;
   categories: Partial<Record<CategoryId, WdRuleGroup>>;
 }
 
@@ -139,13 +142,15 @@ export function missingTypes(items: WdFacts[], known: Record<string, WdType>, de
 const hit = (g: WdRuleGroup, all: Set<string>, occ: string[], has: string[] = []) =>
   Object.keys(g.types).find((q) => all.has(q)) ?? Object.keys(g.occupations).find((q) => occ.includes(q)) ?? Object.keys(g.properties ?? {}).find((p) => has.includes(p));
 
-export interface WdVerdict { safety: Safety | 'hidden'; reason?: string; category?: CategoryId }
+export interface WdVerdict { safety: Safety | 'hidden'; reason?: string; category?: CategoryId; place?: true }
 
 export function judge(f: WdFacts, rules: WdRules, known: Record<string, WdType>, today: string): WdVerdict {
   const all = typeClosure(f.types, known);
   const name = (q: string, g: WdRuleGroup) => g.types[q] ?? g.occupations[q] ?? g.properties?.[q] ?? q;
   let h = hit(rules.hide, all, f.occupations);
   if (h) return { safety: 'hidden', reason: `adult content (Wikidata: ${name(h, rules.hide)})` };
+  // A place is a place: no other Wikidata rule applies to it.
+  if (rules.places && hit(rules.places, all, [])) return { safety: 'ok', category: 'other', place: true };
   if (f.died) {
     const since = (Date.parse(today) - Date.parse(f.died)) / 86400000;
     if (since >= 0 && since <= rules.recentDeathDays) return { safety: 'sensitive', reason: `died on ${f.died} (Wikidata)` };
@@ -168,7 +173,7 @@ export function judge(f: WdFacts, rules: WdRules, known: Record<string, WdType>,
 export function ruleIds(rules: WdRules): Record<string, string> {
   const out: Record<string, string> = {};
   const add = (g?: WdRuleGroup) => { if (g) { Object.assign(out, g.types, g.occupations, g.properties ?? {}); } };
-  add(rules.hide); add(rules.sensitive); add(rules.listOnly);
+  add(rules.hide); add(rules.sensitive); add(rules.listOnly); add(rules.places);
   for (const g of Object.values(rules.categories)) add(g);
   return out;
 }
