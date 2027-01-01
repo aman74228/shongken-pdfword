@@ -1,4 +1,14 @@
 {
+ "P102": {
+  "label": "member of political party",
+  "parents": [],
+  "checked": "2027-01-01"
+ },
+ "P1399": {
+  "label": "convicted of",
+  "parents": [],
+  "checked": "2027-01-01"
+ },
  "Q1006644": {
   "label": "federal government",
   "parents": [
