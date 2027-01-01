@@ -26,6 +26,18 @@
   "party": true,
   "checked": "2026-12-31"
  },
+ "bn.wikipedia:কিউবা": {
+  "qid": "Q241",
+  "types": [
+   "Q112099",
+   "Q3624078",
+   "Q179164",
+   "Q849866",
+   "Q6256"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
+ },
  "bn.wikipedia:খালেদা_জিয়া": {
   "qid": "Q234814",
   "types": [
@@ -294,6 +306,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "en.wikipedia:Animal_sex": {
+  "qid": "Q4764976",
+  "types": [
+   "Q4167410"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
+ },
  "en.wikipedia:Anu_Sithara": {
   "qid": "Q24514909",
   "types": [
@@ -444,6 +464,19 @@
   ],
   "occupations": [],
   "checked": "2026-12-31"
+ },
+ "en.wikipedia:Chris_Hemsworth": {
+  "qid": "Q54314",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q4610556",
+   "Q10798782",
+   "Q10800557",
+   "Q33999"
+  ],
+  "checked": "2027-01-01"
  },
  "en.wikipedia:Christmas": {
   "qid": "Q19809",
@@ -615,6 +648,14 @@
   "occupations": [],
   "checked": "2026-12-31"
  },
+ "en.wikipedia:Dune_(2021_film)": {
+  "qid": "Q60834962",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
+ },
  "en.wikipedia:Dune:_Part_Three": {
   "qid": "Q124714245",
   "types": [
@@ -630,6 +671,24 @@
   ],
   "occupations": [],
   "checked": "2026-12-31"
+ },
+ "en.wikipedia:Emma_Watson": {
+  "qid": "Q39476",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q4610556",
+   "Q10800557",
+   "Q2259451",
+   "Q15253558",
+   "Q970153",
+   "Q2405480",
+   "Q33999",
+   "Q3357567",
+   "Q2526255"
+  ],
+  "checked": "2027-01-01"
  },
  "en.wikipedia:Fighter_(2024_film)": {
   "qid": "Q114889877",
@@ -651,6 +710,14 @@
    "Q753110"
   ],
   "checked": "2026-12-31"
+ },
+ "en.wikipedia:Gatta_Kusthi_2": {
+  "qid": "Q140419796",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
  },
  "en.wikipedia:Gauri_Khan": {
   "qid": "Q45870",
@@ -1224,6 +1291,15 @@
   "occupations": [],
   "checked": "2026-12-31"
  },
+ "en.wikipedia:New_Year's_Eve": {
+  "qid": "Q11269",
+  "types": [
+   "Q1445650",
+   "Q1238731"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
+ },
  "en.wikipedia:O.M:_Operation_Mole": {
   "qid": "Q140800638",
   "types": [
@@ -1275,6 +1351,14 @@
    "Q10873124"
   ],
   "checked": "2026-12-31"
+ },
+ "en.wikipedia:Premalu": {
+  "qid": "Q124467044",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
  },
  "en.wikipedia:Qazi_Touqeer": {
   "qid": "Q7267309",
@@ -1671,6 +1755,17 @@
   ],
   "checked": "2026-12-31"
  },
+ "en.wikipedia:Vanessa_Kirby": {
+  "qid": "Q6159535",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q3357567"
+  ],
+  "checked": "2027-01-01"
+ },
  "en.wikipedia:Verity_(film)": {
   "qid": "Q131523413",
   "types": [
@@ -1948,6 +2043,22 @@
   ],
   "occupations": [],
   "checked": "2026-12-31"
+ },
+ "hi.wikipedia:खाटूश्यामजी": {
+  "qid": "Q3634500",
+  "types": [
+   "Q842402"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
+ },
+ "hi.wikipedia:गुनाहों_का_देवता": {
+  "qid": "Q5618483",
+  "types": [
+   "Q7725634"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
  },
  "hi.wikipedia:गुरु_गोबिन्द_सिंह": {
   "qid": "Q312967",
@@ -2232,6 +2343,15 @@
   "party": true,
   "checked": "2026-12-31"
  },
+ "hi.wikipedia:समान_नागरिक_संहिता": {
+  "qid": "Q2722672",
+  "types": [
+   "Q1923776",
+   "Q10553236"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
+ },
  "hi.wikipedia:सम्भोग": {
   "qid": "Q5873",
   "types": [],
@@ -2417,5 +2537,22 @@
   ],
   "occupations": [],
   "checked": "2026-12-31"
+ },
+ "zh.wikipedia:N221/222次列车": {
+  "qid": "Q60991958",
+  "types": [
+   "Q10874184"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
+ },
+ "zh.wikipedia:PlentyOfFish": {
+  "qid": "Q1410238",
+  "types": [
+   "Q28134845",
+   "Q35127"
+  ],
+  "occupations": [],
+  "checked": "2027-01-01"
  }
 }

@@ -89,6 +89,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q10553236": {
+  "label": "proposed law",
+  "parents": [
+   "Q686822"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q105889895": {
   "label": "religious site",
   "parents": [
@@ -141,6 +148,14 @@
    "Q820655"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1067164": {
+  "label": "transport service itinerary",
+  "parents": [
+   "Q2806437",
+   "Q1322323"
+  ],
+  "checked": "2027-01-01"
  },
  "Q106803732": {
   "label": "conduct",
@@ -197,6 +212,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1076579": {
+  "label": "act of parliament",
+  "parents": [
+   "Q7243147"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q1076968": {
   "label": "digital media",
   "parents": [
@@ -235,6 +257,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q10874184": {
+  "label": "China Railway train service",
+  "parents": [
+   "Q15141321"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q108764372": {
   "label": "fictional collective entity",
   "parents": [
@@ -265,6 +294,14 @@
    "Q34104"
   ],
   "checked": "2026-12-31"
+ },
+ "Q110548223": {
+  "label": "proposed legislation",
+  "parents": [
+   "Q49848",
+   "Q3918409"
+  ],
+  "checked": "2027-01-01"
  },
  "Q110551885": {
   "label": "mammal",
@@ -902,6 +939,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q123095572": {
+  "label": "relative time",
+  "parents": [
+   "Q141182953"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q123232207": {
   "label": "mark",
   "parents": [
@@ -910,6 +954,13 @@
    "Q80071"
   ],
   "checked": "2026-12-31"
+ },
+ "Q123486088": {
+  "label": "code",
+  "parents": [
+   "Q428148"
+  ],
+  "checked": "2027-01-01"
  },
  "Q123599121": {
   "label": "non-human intelligence",
@@ -931,6 +982,13 @@
    "Q1886036"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1238731": {
+  "label": "vigil",
+  "parents": [
+   "Q1445650"
+  ],
+  "checked": "2027-01-01"
  },
  "Q124154791": {
   "label": "State Assembly elections in Punjab, India",
@@ -1118,6 +1176,14 @@
   "parents": [],
   "checked": "2026-12-31"
  },
+ "Q1322323": {
+  "label": "itinerary",
+  "parents": [
+   "Q1297806",
+   "Q1371819"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q13226383": {
   "label": "facility",
   "parents": [
@@ -1222,12 +1288,35 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q135241265": {
+  "label": "compilation",
+  "parents": [
+   "Q17489659"
+  ],
+  "checked": "2027-01-01"
+ },
+ "Q135524358": {
+  "label": "zero-dimensional temporal region",
+  "parents": [
+   "Q135524355"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q135930417": {
   "label": "private data",
   "parents": [
    "Q42848"
   ],
   "checked": "2026-12-31"
+ },
+ "Q136490012": {
+  "label": "material artifact",
+  "parents": [
+   "Q141148364",
+   "Q142207488",
+   "Q142338301"
+  ],
+  "checked": "2027-01-01"
  },
  "Q136772238": {
   "label": "animal type",
@@ -1328,6 +1417,14 @@
    "Q141257229"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1404878": {
+  "label": "script",
+  "parents": [
+   "Q49848",
+   "Q10383930"
+  ],
+  "checked": "2027-01-01"
  },
  "Q140961552": {
   "label": "structural quality",
@@ -1448,6 +1545,16 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q141257229": {
+  "label": "perdurant",
+  "parents": [
+   "Q67518978",
+   "Q141183644",
+   "Q141817795",
+   "Q142167538"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q141344358": {
   "label": "planned act",
   "parents": [
@@ -1506,6 +1613,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q141447415": {
+  "label": "non-decomposable object",
+  "parents": [
+   "Q141445610",
+   "Q141905900"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q141506583": {
   "label": "non-affecting action",
   "parents": [
@@ -1551,6 +1666,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q141750035": {
+  "label": "eventuality",
+  "parents": [
+   "Q6502323"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q141750218": {
   "label": "characteristic",
   "parents": [
@@ -1564,6 +1686,21 @@
    "Q141183644"
   ],
   "checked": "2026-12-31"
+ },
+ "Q141756646": {
+  "label": "physical human-made thing",
+  "parents": [
+   "Q141501601",
+   "Q141756664"
+  ],
+  "checked": "2027-01-01"
+ },
+ "Q141756664": {
+  "label": "artificial object or type of object",
+  "parents": [
+   "Q141756883"
+  ],
+  "checked": "2027-01-01"
  },
  "Q141762747": {
   "label": "government service",
@@ -1665,6 +1802,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q142238051": {
+  "label": "non-link entity",
+  "parents": [
+   "Q141905635"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q142288941": {
   "label": "facet or category or characteristic",
   "parents": [
@@ -1724,6 +1868,15 @@
   "label": "group or class of entities",
   "parents": [],
   "checked": "2026-12-31"
+ },
+ "Q142413778": {
+  "label": "coherent temporal entity",
+  "parents": [
+   "Q67518978",
+   "Q142415224",
+   "Q142084639"
+  ],
+  "checked": "2027-01-01"
  },
  "Q142839452": {
   "label": "individual animalian",
@@ -1801,6 +1954,15 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1485500": {
+  "label": "tangible good",
+  "parents": [
+   "Q28877",
+   "Q337060",
+   "Q61964280"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q14885910": {
   "label": "reproductive process",
   "parents": [
@@ -1831,6 +1993,14 @@
    "Q191067"
   ],
   "checked": "2026-12-31"
+ },
+ "Q15141321": {
+  "label": "train service",
+  "parents": [
+   "Q1067164",
+   "Q178512"
+  ],
+  "checked": "2027-01-01"
  },
  "Q151885": {
   "label": "concept",
@@ -1966,6 +2136,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1614239": {
+  "label": "compilation",
+  "parents": [
+   "Q135241265",
+   "Q1404878"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q161837": {
   "label": "public service",
   "parents": [
@@ -2059,6 +2237,15 @@
    "Q1914636"
   ],
   "checked": "2026-12-31"
+ },
+ "Q166142": {
+  "label": "application software",
+  "parents": [
+   "Q7397",
+   "Q17537576",
+   "Q142238051"
+  ],
+  "checked": "2027-01-01"
  },
  "Q1663557": {
   "label": "initiative",
@@ -2294,6 +2481,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q178512": {
+  "label": "public transport",
+  "parents": [
+   "Q2806437",
+   "Q161837"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q178561": {
   "label": "battle",
   "parents": [
@@ -2503,6 +2698,16 @@
    "Q141187917"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1923776": {
+  "label": "civil code",
+  "parents": [
+   "Q922203",
+   "Q222249",
+   "Q1076579",
+   "Q858700"
+  ],
+  "checked": "2027-01-01"
  },
  "Q192776": {
   "label": "artificial neural network",
@@ -2815,6 +3020,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q21743174": {
+  "label": "mobile software",
+  "parents": [
+   "Q7397",
+   "Q620615"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q2174956": {
   "label": "non-working day",
   "parents": [
@@ -2882,6 +3095,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q222249": {
+  "label": "civil law",
+  "parents": [
+   "Q7748"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q2223653": {
   "label": "terrorist attack",
   "parents": [
@@ -2897,6 +3117,15 @@
    "Q2996394"
   ],
   "checked": "2026-12-31"
+ },
+ "Q223557": {
+  "label": "physical object",
+  "parents": [
+   "Q4406616",
+   "Q53617407",
+   "Q12352399"
+  ],
+  "checked": "2027-01-01"
  },
  "Q223642": {
   "label": "interpersonal relationship",
@@ -3263,12 +3492,28 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q2806437": {
+  "label": "transport service",
+  "parents": [
+   "Q7406919"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q28108": {
   "label": "political system",
   "parents": [
    "Q1639378"
   ],
   "checked": "2026-12-31"
+ },
+ "Q28134845": {
+  "label": "dating app",
+  "parents": [
+   "Q620615",
+   "Q615985",
+   "Q612825"
+  ],
+  "checked": "2027-01-01"
  },
  "Q28314507": {
   "label": "recurring entity",
@@ -3654,6 +3899,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q3635085": {
+  "label": "communication software",
+  "parents": [
+   "Q166142",
+   "Q7397"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q36458": {
   "label": "multicellular organism",
   "parents": [
@@ -3687,6 +3940,14 @@
    "Q488383"
   ],
   "checked": "2026-12-31"
+ },
+ "Q369594": {
+  "label": "household goods",
+  "parents": [
+   "Q2184715",
+   "Q59679273"
+  ],
+  "checked": "2027-01-01"
  },
  "Q369729": {
   "label": "formal organization",
@@ -3912,6 +4173,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q428148": {
+  "label": "regulation",
+  "parents": [
+   "Q3249551",
+   "Q1864008"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q42848": {
   "label": "data",
   "parents": [
@@ -4123,6 +4392,16 @@
    "Q141751599"
   ],
   "checked": "2026-12-31"
+ },
+ "Q49371": {
+  "label": "legislation",
+  "parents": [
+   "Q820655",
+   "Q740464",
+   "Q428148",
+   "Q91615393"
+  ],
+  "checked": "2027-01-01"
  },
  "Q494756": {
   "label": "data",
@@ -4434,6 +4713,21 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q612825": {
+  "label": "online dating service",
+  "parents": [
+   "Q3220391",
+   "Q1194970"
+  ],
+  "checked": "2027-01-01"
+ },
+ "Q615985": {
+  "label": "social software",
+  "parents": [
+   "Q3635085"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q61961344": {
   "label": "group of physical objects",
   "parents": [
@@ -4441,6 +4735,17 @@
    "Q16887380"
   ],
   "checked": "2026-12-31"
+ },
+ "Q620615": {
+  "label": "mobile app",
+  "parents": [
+   "Q166142",
+   "Q21743174",
+   "Q340169",
+   "Q40056",
+   "Q7397"
+  ],
+  "checked": "2027-01-01"
  },
  "Q622852": {
   "label": "domesticated animal",
@@ -4650,6 +4955,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q686822": {
+  "label": "bill",
+  "parents": [
+   "Q110548223",
+   "Q47461344"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q6881511": {
   "label": "enterprise",
   "parents": [
@@ -4766,6 +5079,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q7243147": {
+  "label": "primary legislation",
+  "parents": [
+   "Q49371",
+   "Q686822"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q7270": {
   "label": "republic",
   "parents": [
@@ -4831,6 +5152,14 @@
    "Q2424752"
   ],
   "checked": "2026-12-31"
+ },
+ "Q740464": {
+  "label": "legal act",
+  "parents": [
+   "Q1864008",
+   "Q327197"
+  ],
+  "checked": "2027-01-01"
  },
  "Q7406919": {
   "label": "service",
@@ -5194,6 +5523,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q858700": {
+  "label": "legal system",
+  "parents": [
+   "Q7748"
+  ],
+  "checked": "2027-01-01"
+ },
  "Q868257": {
   "label": "economic value",
   "parents": [
@@ -5294,6 +5630,17 @@
    "Q2305441"
   ],
   "checked": "2026-12-31"
+ },
+ "Q922203": {
+  "label": "code of law",
+  "parents": [
+   "Q49371",
+   "Q1614239",
+   "Q858700",
+   "Q123486088",
+   "Q820655"
+  ],
+  "checked": "2027-01-01"
  },
  "Q9332": {
   "label": "behavior",
