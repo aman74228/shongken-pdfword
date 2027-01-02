@@ -1,10 +1,11 @@
 ---
 // /trends/[slug]/: one topic. Chart of its days, the numbers, downloads (PNG drawn in the
-// browser, CSV made at build), "Cite this chart", related topics. Indexable only with Aman's note.
+// browser, CSV made at build), "Cite this chart", "What next?" (src/brand/what-next.ts). Indexable only with Aman's note.
 import TrendsLayout from '../../trends/ui/TrendsLayout.astro';
 import TrendChart from '../../trends/ui/TrendChart.astro';
-import TrendCard from '../../trends/ui/TrendCard.astro';
 import Icon from '../../brand/ui/Icon.astro';
+import WhatNext from '../../brand/ui/WhatNext.astro';
+import { TREND_SAME_CATEGORY } from '../../brand/what-next';
 import { url } from '../../lib/url';
 import { SITE_URL } from '../../../site.config.mjs';
 import {
@@ -28,7 +29,11 @@ const points = chartPoints(t, first);
 const note = data.notes[t.slug];
 const pageUrl = new URL(url(`trends/${pageSlug(t)}/`), SITE_URL).href;
 const cite = citation(t, first, lastDate, pageUrl);
-const rel = related(out, t);
+const rel = related(out, t, TREND_SAME_CATEGORY);
+const next = [
+  { href: url('trends/'), name: 'See all trends', blurb: 'Every rising topic this week, by source and category.', icon: 'trending-up' },
+  ...rel.map((r) => ({ href: url(`trends/${pageSlug(r)}/`), name: r.title, blurb: `${categoryLabel(r.category)} · +${num(r.gain)} extra views`, icon: 'chart-line' })),
+];
 const lang = langOf(t);
 const measure = l.measure[0].toUpperCase() + l.measure.slice(1);
 const chartLabel = `Daily ${l.measure}: ${t.title}`;
@@ -113,13 +118,8 @@ const chartData = { title: t.title, measure: `Daily ${l.measure}`, points, stamp
       <p class="copied small" role="status" data-copied></p>
     </section>
 
-    {rel.length > 0 && (
-      <section class="related" aria-labelledby="rel-title">
-        <h2 id="rel-title" class="rel-title">{t.category === 'other' ? 'More rising topics' : `More in ${categoryLabel(t.category).toLowerCase()}`}</h2>
-        <ul class="grid">{rel.map((r) => <li><TrendCard t={r} first={first} /></li>)}</ul>
-      </section>
-    )}
-    <p class="back"><a href={url('trends/')}>All rising topics this week</a> · <a href={url('trends/methodology/')}>How we measure this</a></p>
+    <WhatNext links={next} bare />
+    <p class="back"><a href={url('trends/methodology/')}>How we measure this</a></p>
   </div>
   <script is:inline type="application/json" id="chart-data" set:html={JSON.stringify(chartData)} />
 </TrendsLayout>

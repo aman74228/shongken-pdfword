@@ -798,5 +798,21 @@ export function initPhotoTool(root: HTMLElement) {
   $('[data-again]').addEventListener('click', () => { clearAll(); announce('Cleared. Nothing is kept.'); el.input.focus(); });
   window.addEventListener('pagehide', clearAll);
 
+  // A link such as /exam-photo-resizer/sbi-clerk/#signature opens on that upload ("What next?").
+  // The same link on that page itself switches the upload and brings the tool into view.
+  function pickFromHash(): boolean {
+    const wanted = location.hash.slice(1);
+    if (!wanted || el.exam.value === 'custom') return false;
+    const match = specs.find((s) => s.examId === el.exam.value && s.upload === wanted);
+    const radio = match && root.querySelector<HTMLInputElement>(`[name="pt-upload"][value="${match.id}"]`);
+    if (radio) radio.checked = true;
+    return !!radio;
+  }
+  pickFromHash();
+  window.addEventListener('hashchange', () => {
+    if (!pickFromHash()) return;
+    applyPreset();
+    root.scrollIntoView({ block: 'start' });
+  });
   applyPreset();
 }

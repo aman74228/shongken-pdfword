@@ -37,7 +37,6 @@ export interface PhotoPage {
   /** Where the list comes from, when no requirements table shows it (SAT). */
   rejectSource?: { label: string; url: string; checked: string };
   faqs: { q: string; a: string }[];
-  related: string[];
   /** Exam pages sit under the hub in the breadcrumb. */
   parent?: string;
 }
@@ -126,7 +125,6 @@ const neet: PhotoPage = {
     { q: 'What size should the fingers and thumb impressions file be?', a: 'The bulletin gives two ranges: 10 to 200 KB on page 16 and 50 to 300 KB on page 17. We make it 50 to 200 KB, which meets both.' },
     privacyFaq,
   ],
-  related: [examPath('jee-main'), examPath('cuet'), 'signature-resize/', 'check-photo-for-exam/', 'jpg-to-pdf/'],
 };
 
 const jee: PhotoPage = {
@@ -154,7 +152,6 @@ const jee: PhotoPage = {
     kbFaq,
     privacyFaq,
   ],
-  related: [examPath('neet'), examPath('gate'), 'signature-resize/', 'check-photo-for-exam/'],
 };
 
 const cuet: PhotoPage = {
@@ -182,7 +179,6 @@ const cuet: PhotoPage = {
     kbFaq,
     privacyFaq,
   ],
-  related: [examPath('neet'), examPath('jee-main'), 'check-photo-for-exam/', 'signature-resize/'],
 };
 
 const gate: PhotoPage = {
@@ -211,7 +207,6 @@ const gate: PhotoPage = {
     kbFaq,
     privacyFaq,
   ],
-  related: [examPath('jee-main'), 'passport-size-photo/', 'check-photo-for-exam/', 'signature-resize/'],
 };
 
 const ssc: PhotoPage = {
@@ -245,7 +240,6 @@ const ssc: PhotoPage = {
     kbFaq,
     privacyFaq,
   ],
-  related: [examPath('gds'), 'signature-resize/', 'check-photo-for-exam/', 'resize-image-to-20kb/'],
 };
 
 const gds: PhotoPage = {
@@ -273,7 +267,6 @@ const gds: PhotoPage = {
     kbFaq,
     privacyFaq,
   ],
-  related: [examPath('ssc'), 'resize-image-to-20kb/', 'resize-image-to-50kb/', 'check-photo-for-exam/'],
 };
 
 function bankPage(slug: string, examId: string, short: string, extraFaq: { q: string; a: string }): PhotoPage {
@@ -305,7 +298,6 @@ function bankPage(slug: string, examId: string, short: string, extraFaq: { q: st
       extraFaq,
       privacyFaq,
     ],
-    related: [examPath(slug === 'sbi-clerk' ? 'ibps-clerk' : 'sbi-clerk'), 'signature-resize/', 'check-photo-for-exam/', 'photo-and-signature-resize/'],
   };
 }
 
@@ -337,7 +329,6 @@ const hub: PhotoPage = {
     { q: 'Can you make my photo background white?', a: 'Yes, for exam photos. Turn on “Make the background white” in the editor. It runs on your device and downloads about 4 MB the first time. Only the background changes, never your face. We do not offer it for the Indian passport, because its guideline says photos must not be altered by software.' },
     privacyFaq,
   ],
-  related: ['passport-size-photo/', 'signature-resize/', 'check-photo-for-exam/', 'resize-image-in-kb/'],
 };
 
 const passport: PhotoPage = {
@@ -371,7 +362,6 @@ const passport: PhotoPage = {
     { q: 'Can I print the photo at home?', a: 'The passport instructions say photos printed on a computer are not accepted. Download the file and print it at a photo studio or lab.' },
     privacyFaq,
   ],
-  related: ['pan-card-photo-resize/', HUB, 'check-photo-for-exam/', 'jpg-to-pdf/'],
 };
 
 const pan: PhotoPage = {
@@ -399,7 +389,6 @@ const pan: PhotoPage = {
     { q: 'Can I use a passport size photo for PAN?', a: 'The size is the same, 3.5 × 4.5 cm, and both need a white background.' },
     privacyFaq,
   ],
-  related: ['passport-size-photo/', 'resize-image-in-kb/', 'signature-resize/', HUB],
 };
 
 const ukMin = (() => { const m = S('uk-visa-photo').minPx!; return `${m.width} × ${m.height} pixels`; })();
@@ -435,7 +424,6 @@ const ukVisa: PhotoPage = {
     { q: 'Is the UK passport photo the same?', a: 'This page is for visa and permission applications only. UK passport photos have their own rules on GOV.UK.' },
     privacyFaq,
   ],
-  related: ['passport-size-photo/', 'check-photo-for-exam/', 'resize-image-in-kb/', 'jpg-to-pdf/'],
 };
 
 // ---------------------------------------------------------------- Phase 4: TNPSC, OJAS, US visa, SAT
@@ -474,7 +462,6 @@ const tnpsc: PhotoPage = {
     { q: 'Can I use a selfie?', a: 'No. The notice says photos taken on mobile phones and selfies should not be uploaded, and asks for a studio photo. This tool sizes the studio photo; it does not replace it.' },
     privacyFaq,
   ],
-  related: [examPath('ssc'), 'signature-resize/', 'resize-image-to-50kb/', 'check-photo-for-exam/'],
 };
 
 const cm = (id: string) => { const b = S(id).size!; return `${b.width} cm wide and ${b.height} cm tall`; };
@@ -503,7 +490,6 @@ const ojas: PhotoPage = {
     { q: 'Does GPSC use the same sizes?', a: `The same centimetres, but GPSC’s own guide says ${kb('gpsc-photo')} with no minimum. GPSC runs on a separate system, so use the GPSC page for GPSC posts.` },
     privacyFaq,
   ],
-  related: [examPath('gpsc'), examPath('tnpsc-group-4'), 'signature-resize/', 'check-photo-for-exam/'],
 };
 
 const gpsc: PhotoPage = {
@@ -531,7 +517,6 @@ const gpsc: PhotoPage = {
     { q: 'Is GPSC the same as Gujarat OJAS?', a: `The centimetres are the same. OJAS asks for ${kb('gujarat-ojas-photo')}; GPSC’s guide says ${kb('gpsc-photo')}. They run on separate systems.` },
     privacyFaq,
   ],
-  related: [examPath('gujarat-ojas'), examPath('tnpsc-group-4'), 'signature-resize/', 'check-photo-for-exam/'],
 };
 
 const usRange = (() => { const s = S('us-visa-photo'); return `${s.minPx!.width} × ${s.minPx!.height} to ${s.maxPx!.width} × ${s.maxPx!.height} pixels`; })();
@@ -567,7 +552,6 @@ const usVisa: PhotoPage = {
     { q: 'Can you make the background white?', a: 'Not on this page. For visa photos we only crop and size. Take the photo against a plain white or off-white wall.' },
     privacyFaq,
   ],
-  related: ['uk-visa-photo/', 'sat-photo-requirements/', 'passport-size-photo/', 'check-photo-for-exam/'],
 };
 
 const sat: PhotoPage = {
@@ -603,7 +587,6 @@ const sat: PhotoPage = {
     { q: 'Can the photo be black and white?', a: 'Yes, College Board says black-and-white photos are acceptable.' },
     privacyFaq,
   ],
-  related: ['us-visa-photo/', 'passport-size-photo/', 'check-photo-for-exam/', 'resize-image-in-kb/'],
 };
 
 // ---------------------------------------------------------------- KB pages, signature, photo + signature, check
@@ -635,7 +618,6 @@ function kbPage(n: number, also: string): PhotoPage {
     howTitle: `Resize to ${n} KB in five steps`,
     steps: kbSteps(n),
     faqs: kbFaqs(n),
-    related: ['resize-image-in-kb/', ...[20, 50, 100].filter((x) => x !== n).map((x) => `resize-image-to-${x}kb/`), HUB],
   };
 }
 
@@ -650,7 +632,6 @@ const kbAny: PhotoPage = {
   howTitle: 'Resize a photo in KB in five steps',
   steps: kbSteps(),
   faqs: kbFaqs(),
-  related: ['resize-image-to-20kb/', 'resize-image-to-50kb/', 'resize-image-to-100kb/', HUB, 'check-photo-for-exam/'],
 };
 
 const signature: PhotoPage = {
@@ -678,7 +659,6 @@ const signature: PhotoPage = {
     kbFaq,
     privacyFaq,
   ],
-  related: ['photo-and-signature-resize/', examPath('sbi-clerk'), examPath('ssc'), 'check-photo-for-exam/'],
 };
 
 const photoSig: PhotoPage = {
@@ -705,7 +685,6 @@ const photoSig: PhotoPage = {
     kbFaq,
     privacyFaq,
   ],
-  related: [HUB, 'signature-resize/', 'passport-size-photo/', 'check-photo-for-exam/'],
 };
 
 const check: PhotoPage = {
@@ -729,7 +708,6 @@ const check: PhotoPage = {
     { q: 'Does a pass mean the portal will accept my file?', a: 'No one can promise that. A pass means the file meets the measurable rules from the notice. Confirm the rules in the official notice before you apply.' },
     privacyFaq,
   ],
-  related: [HUB, 'resize-image-in-kb/', 'signature-resize/', 'passport-size-photo/'],
 };
 
 export const PHOTO_PAGES: PhotoPage[] = [

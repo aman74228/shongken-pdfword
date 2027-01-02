@@ -1,8 +1,10 @@
 ---
+import WhatNext from '../../brand/ui/WhatNext.astro';
+import { whatNextFor } from '../../brand/what-next';
 /**
  * The layout every PDF tool page shares (UI refresh): breadcrumb, icon and H1, one-line intro and
  * the tool card first; then how to use, what converts well and known limits, questions and
- * related tools. Writes the page's structured data (WebApplication, BreadcrumbList, FAQPage).
+ * "What next?" (src/brand/what-next.ts). Writes the page's structured data (WebApplication, BreadcrumbList, FAQPage).
  * The headline goes in the "title" slot, the tool in the default slot.
  */
 import Shell from '../../layouts/Shell.astro';
@@ -10,10 +12,9 @@ import Header from '../../brand/ui/Header.astro';
 import Footer from '../../brand/ui/Footer.astro';
 import Icon from '../../brand/ui/Icon.astro';
 import Faq from '../../brand/ui/Faq.astro';
-import ToolGrid from '../../brand/ui/ToolGrid.astro';
 import { url } from '../../lib/url';
 import { SITE_URL } from '../../../site.config.mjs';
-import { TOOLS, iconFor } from '../nav';
+import { iconFor } from '../nav';
 
 interface Props {
   path: string;
@@ -34,7 +35,7 @@ interface Props {
 }
 const p = Astro.props;
 const slug = p.path.replace(/\/$/, '');
-const related = TOOLS.filter((t) => t.slug !== slug);
+const next = whatNextFor(p.path, url);
 const pageUrl = new URL(url(p.path), SITE_URL).href;
 const homeUrl = new URL(url(''), SITE_URL).href;
 const jsonLd = [
@@ -122,12 +123,7 @@ const jsonLd = [
     </section>
     <slot name="after" />
 
-    <section class="section" aria-labelledby="more-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="more-title">More PDF tools</h2></div>
-        <ToolGrid groups={[{ title: '', tools: related }]} />
-      </div>
-    </section>
+    <WhatNext links={next} />
   </main>
 
   <Footer />

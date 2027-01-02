@@ -1,7 +1,7 @@
 ---
 /**
  * The layout every photo tool page shares (UI refresh): breadcrumb, icon, H1, intro and the preset tool first; then the requirements table
- * (from the data file), how-to, rejection reasons, questions, related links and the disclaimer.
+ * (from the data file), how-to, rejection reasons, questions, "What next?" and the disclaimer.
  * Writes WebApplication, HowTo, FAQPage and BreadcrumbList data. No rating markup.
  */
 import Shell from '../../layouts/Shell.astro';
@@ -12,8 +12,10 @@ import Faq from '../../brand/ui/Faq.astro';
 import PhotoTool from './PhotoTool.astro';
 import { url } from '../../lib/url';
 import { SITE_URL } from '../../../site.config.mjs';
-import { TOOLS, GRID_PHOTO_TOOLS, iconFor } from '../../pdf/nav';
+import { iconFor } from '../../pdf/nav';
 import ToolGrid from '../../brand/ui/ToolGrid.astro';
+import WhatNext from '../../brand/ui/WhatNext.astro';
+import { whatNextFor } from '../../brand/what-next';
 import { photoSpecs, type PhotoSpec } from '../../data/photo-specs';
 import { planFor, kbRangeText } from '../engine/plan';
 import { shortDate } from '../ui/describe';
@@ -40,18 +42,7 @@ const notices = [...new Set(rows.map((s) => s.nextNotice).filter(Boolean))] as s
 // One line under each exam's name: its KB ranges, straight from the data file.
 const examBlurb = (exam: string) => photoSpecs.filter((s) => s.examId === exam && s.kb).map((s) => `${s.label}: ${kbRangeText(s.kb!)}`).join(' · ');
 const firstSentence = (t: string) => t.split(/(?<=\.)\s/)[0];
-/** Related pages drawn as tool cards (icon, name, one line), the same as on PDF tool pages. */
-const tileFor = (path: string) => {
-  const slug = path.replace(/\/$/, '');
-  const ph = pageByPath(path);
-  if (ph) {
-    const blurb = (ph.parent && examBlurb(ph.tool.exam ?? '')) || GRID_PHOTO_TOOLS.find((t) => t.slug === slug)?.blurb || firstSentence(ph.description);
-    return { slug, name: ph.name, blurb };
-  }
-  const t = TOOLS.find((x) => x.slug === slug);
-  return t ? { slug, name: t.name, blurb: t.blurb } : undefined;
-};
-const related = [...new Set([...p.related, 'jpg-to-pdf/', 'merge-pdf/'])].map(tileFor).filter(Boolean) as { slug: string; name: string; blurb: string }[];
+const next = whatNextFor(p.path, url);
 const examLinks = PHOTO_PAGES.filter((x) => x.parent === 'exam-photo-resizer/');
 const examTiles = [
   ...examLinks.map((x) => ({ slug: x.path.replace(/\/$/, ''), name: x.name, blurb: examBlurb(x.tool.exam ?? '') })),
@@ -200,13 +191,9 @@ const jsonLd = [
       </div></div>
     </section>
 
-    <section class={tone('more')} aria-labelledby="more-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="more-title">Related tools</h2></div>
-        <ToolGrid groups={[{ title: '', tools: related }]} />
-        <p class="disclaimer muted small">Shongken is independent and not linked to any exam body or government. We take every rule from the exam body’s own notice or website, but notices change: confirm the rules in the official notice before you apply.</p>
-      </div>
-    </section>
+    <WhatNext links={next} class={tone('more')}>
+      <p class="disclaimer muted small">Shongken is independent and not linked to any exam body or government. We take every rule from the exam body’s own notice or website, but notices change: confirm the rules in the official notice before you apply.</p>
+    </WhatNext>
   </main>
 
   <Footer />

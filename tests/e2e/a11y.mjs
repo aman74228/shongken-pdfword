@@ -67,8 +67,10 @@ for (const p of pages) {
       if (!el || el === document.body) return null;
       const s = getComputedStyle(el), w = el.closest('label') ? getComputedStyle(el.closest('label')) : null;
       const ring = (x) => x && ((x.outlineStyle !== 'none' && parseFloat(x.outlineWidth) >= 2) || /rgb/.test(x.boxShadow) && x.boxShadow !== 'none');
+      // A borderless field may draw its ring on the box around it (:focus-within), like the homepage search.
+      const box = el.tagName === 'INPUT' && el.parentElement?.matches(':focus-within') ? getComputedStyle(el.parentElement) : null;
       const name = (el.getAttribute('aria-label') || el.textContent || el.getAttribute('href') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40);
-      return { name, ring: ring(s) || ring(w), tag: el.tagName };
+      return { name, ring: ring(s) || ring(w) || ring(box), tag: el.tagName };
     });
     if (!f) break;
     stops++;

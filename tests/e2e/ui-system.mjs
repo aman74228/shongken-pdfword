@@ -161,8 +161,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   const page = await ctx.newPage();
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  const box = await page.locator('#picker .choose').first().boundingBox();
-  ok(box && box.y + box.height <= h, `home ${w}px: "Choose Word file" is in view without scrolling (bottom ${Math.round(box.y + box.height)} of ${h})`);
+  // The tool comes first (homepage brief, Jan 2027): H1, search and chips in the first screen.
+  const box = await page.locator('.hero .quick').boundingBox();
+  ok(box && box.y + box.height <= h, `home ${w}px: search and chips are in view without scrolling (bottom ${Math.round(box.y + box.height)} of ${h})`);
   const twoBands = await page.evaluate(() => [...document.querySelectorAll('main > .band')].some((b) => b.nextElementSibling?.classList.contains('band')));
   ok(!twoBands, `home ${w}px: never two grey bands in a row`);
   const dark = await page.evaluate(() => [...document.querySelectorAll('main section, header, footer')].filter((el) => {
@@ -170,18 +171,11 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     return (+m[0] + +m[1] + +m[2]) / 3 < 200;
   }).length);
   ok(dark === 0, `home ${w}px: no dark sections`);
-  // The switch changes the card and the fold together
-  await page.locator('#picker .switch label', { hasText: 'PDF to Word' }).click();
-  ok(await page.locator('#picker label.choose.for-pdf').isVisible() && await page.locator('#picker label.choose.for-word').isHidden(), `home ${w}px: PDF to Word shows "Choose PDF file"`);
-  ok(await page.locator('.hero-fold .foldmark.fold-pdf').isVisible() && await page.locator('.hero-fold .foldmark.fold-word').isHidden(), `home ${w}px: the fold turns the other way`);
-  await page.locator('#picker .switch label', { hasText: 'Word to PDF' }).click();
-  // Selected state
-  await page.locator('#picker input[data-input="word"]').setInputFiles({ name: 'Report.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.alloc(2048) });
-  ok((await page.locator('#picker [data-convert]').innerText()) === 'Convert to PDF' && await page.locator('#picker [data-convert]').evaluate((b) => b === document.activeElement), `home ${w}px: selected file shows "Convert to PDF", focused`);
-  ok((await page.locator('#picker [data-remove]').getAttribute('aria-label')) === 'Remove Report.docx', `home ${w}px: Remove names the file`);
+  // Results open (the search itself is tested in tests/e2e/home-search.mjs)
+  await page.locator('#q').fill('signature');
+  ok(await page.locator('#q-results [role=option]').count() > 0, `home ${w}px: typing shows results`);
   if (name === 'chromium') await compare(page, `home-hero-${w}.png`, await page.locator('.hero').screenshot());
-  await page.locator('#picker [data-remove]').click();
-  ok(await page.locator('#picker .empty').isVisible(), `home ${w}px: Remove goes back to the empty card`);
+  await page.locator('#q').fill('');
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
   await axe(page, `home ${w}px, FAQ open`);
   if (w === 1440) {

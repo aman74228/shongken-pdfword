@@ -10,6 +10,7 @@ import { url } from '../lib/url';
 import { SITE_URL } from '../../site.config.mjs';
 import { iconFor } from '../pdf/nav';
 import { QUICK_CHIPS, HOME_TOOLS, MORE_PDF, MORE_PHOTO, EXAM_CHIPS } from '../brand/home';
+import { searchIndex } from '../brand/search-index';
 import { loadSiteData, topOverall, pageSlug, categoryLabel, num } from '../trends/site';
 
 // Trends strip: the top 3 highlight-eligible rises on Wikipedia in India. Left out when the
@@ -37,6 +38,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shongken', url: home, inLanguage: 'en' },
 ];
 const link = (slug: string) => url(`${slug}/`);
+const MAIN_TOOLS = HOME_TOOLS.slice(0, 3);
 ---
 <Shell
   title="Shongken: Free PDF and Exam Photo Tools"
@@ -52,12 +54,29 @@ const link = (slug: string) => url(`${slug}/`);
         <p class="lead hero-lead">Convert Word and PDF files, and resize photos and signatures for exam forms. Nothing is uploaded. Nothing is stored.</p>
         <form class="search" role="search" data-search>
           <label class="search-label" for="q">What do you need to do?</label>
-          <div class="search-box">
-            <Icon name="search" />
-            <input class="search-input" id="q" name="q" type="search" autocomplete="off" spellcheck="false"
-              placeholder="Try: SBI photo, Word to PDF, signature 20 KB" />
+          <div class="search-field">
+            <div class="search-box">
+              <Icon name="search" />
+              <input class="search-input" id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-results" aria-describedby="q-hint"
+                placeholder="Try: SBI photo, Word to PDF, signature 20 KB" />
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            </div>
+            <div class="search-panel" data-search-panel hidden>
+              <div class="search-list" id="q-results" role="listbox" aria-label="Matching tools" data-search-list></div>
+              <div class="search-empty" data-search-empty hidden>
+                <p>We don’t have that yet.</p>
+                <p class="small muted">Try one of these:</p>
+                <ul class="search-main">
+                  {MAIN_TOOLS.map((t) => <li><a href={link(t.slug)}>{t.name}</a></li>)}
+                </ul>
+              </div>
+            </div>
           </div>
+          <p class="visually-hidden" id="q-hint">Type to see matching tools. Use the up and down arrows to choose one, and Enter to open it. Press slash to come back here.</p>
+          <p class="visually-hidden" role="status" data-search-status></p>
         </form>
+        <script is:inline type="application/json" id="search-data" set:html={JSON.stringify(searchIndex(url))} />
         <ul class="chips quick" aria-label="Popular tools">
           {QUICK_CHIPS.map((c) => <li><a class="chip" href={link(c.slug)}>{c.name}</a></li>)}
         </ul>
@@ -147,6 +166,89 @@ const link = (slug: string) => url(`${slug}/`);
   <Footer />
 </Shell>
 
+<script>
+  // Homepage search: filter tools and exam presets as you type. Arrow keys and Enter choose; "/" comes back here.
+  import { prepare, search, type Entry } from '../brand/search';
+
+  const form = document.querySelector<HTMLFormElement>('[data-search]')!;
+  const input = form.querySelector<HTMLInputElement>('#q')!;
+  const panel = form.querySelector<HTMLElement>('[data-search-panel]')!;
+  const list = form.querySelector<HTMLElement>('[data-search-list]')!;
+  const empty = form.querySelector<HTMLElement>('[data-search-empty]')!;
+  const status = form.querySelector<HTMLElement>('[data-search-status]')!;
+  const index = prepare(JSON.parse(document.getElementById('search-data')!.textContent!) as Entry[]);
+  let options: HTMLAnchorElement[] = [];
+  let active = -1;
+
+  function setActive(i: number) {
+    active = i;
+    options.forEach((o, j) => o.setAttribute('aria-selected', String(j === i)));
+    if (i >= 0) { input.setAttribute('aria-activedescendant', options[i].id); options[i].scrollIntoView({ block: 'nearest' }); }
+    else input.removeAttribute('aria-activedescendant');
+  }
+  function close() {
+    panel.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    setActive(-1);
+  }
+  function render() {
+    const q = input.value.trim();
+    if (!q) { close(); status.textContent = ''; return; }
+    const found = search(index, q);
+    options = found.map((e, i) => {
+      const a = document.createElement('a');
+      a.href = e.h; a.id = `q-opt-${i}`; a.className = 'search-opt'; a.tabIndex = -1;
+      a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false');
+      const name = document.createElement('span'); name.className = 'search-opt-name'; name.textContent = e.n;
+      const line = document.createElement('span'); line.className = 'search-opt-line'; line.textContent = e.g;
+      a.append(name, line);
+      return a;
+    });
+    list.replaceChildren(...options);
+    list.hidden = !found.length;
+    empty.hidden = found.length > 0;
+    panel.hidden = false;
+    input.setAttribute('aria-expanded', String(found.length > 0));
+    setActive(-1);
+    status.textContent = found.length ? `${found.length} ${found.length === 1 ? 'tool matches' : 'tools match'}.` : 'We don’t have that yet.';
+  }
+
+  input.addEventListener('input', render);
+  input.addEventListener('focus', () => { if (input.value.trim()) render(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (panel.hidden) render();
+      if (!options.length) return;
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      setActive(Math.min(options.length - 1, Math.max(-1, active + step)));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (panel.hidden) render();
+      (options[active] ?? options[0])?.click();
+    } else if (e.key === 'Escape') {
+      if (!panel.hidden) { e.preventDefault(); close(); }
+    }
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  // Clicking an option must not blur the field first.
+  panel.addEventListener('mousedown', (e) => { if ((e.target as Element).closest('.search-opt')) e.preventDefault(); });
+  list.addEventListener('mousemove', (e) => {
+    const o = (e.target as Element).closest<HTMLAnchorElement>('.search-opt');
+    if (o) setActive(options.indexOf(o));
+  });
+  form.addEventListener('focusout', () => setTimeout(() => { if (!form.contains(document.activeElement)) close(); }));
+  document.addEventListener('pointerdown', (e) => { if (!form.contains(e.target as Node)) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target as HTMLElement;
+    if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    e.preventDefault();
+    input.focus();
+    input.select();
+  });
+</script>
+
 <style>
   section { scroll-margin-top: 80px; }
   .section-title { margin-bottom: var(--space-4); }
@@ -155,7 +257,7 @@ const link = (slug: string) => url(`${slug}/`);
   .hero { padding: var(--space-10) 0 var(--space-4); }
   .hero h1 { max-width: 15em; }
   .hero-lead { margin-top: var(--space-3); max-width: 36em; }
-  .search { margin-top: var(--space-5); max-width: 640px; display: grid; gap: var(--space-1); }
+  .search { margin-top: var(--space-5); max-width: 640px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .search-label { font-size: var(--text-small); font-weight: 600; }
   .search-box {
     display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 var(--space-2);
@@ -163,8 +265,35 @@ const link = (slug: string) => url(`${slug}/`);
     color: var(--text-muted);
   }
   .search-box:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; }
-  .search-input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; font: inherit; font-size: var(--text-body); color: var(--text); outline: none; }
+  .search-input { flex: 1; min-width: 0; width: 100%; height: 100%; border: 0; background: none; font: inherit; font-size: var(--text-body); color: var(--text); outline: none; }
   .search-input::placeholder { color: var(--text-muted); }
+  .search-input::-webkit-search-cancel-button { cursor: pointer; }
+  .search-field { position: relative; }
+  .search-kbd {
+    display: none; min-width: 24px; padding: 2px 6px; border: 1px solid var(--border-strong); border-radius: 6px;
+    font: inherit; font-size: var(--text-tiny); line-height: 1.4; text-align: center; color: var(--text-muted);
+  }
+  @media (hover: hover) and (pointer: fine) { .search-kbd { display: inline-block; } }
+  .search-input:not(:placeholder-shown) ~ .search-kbd { display: none; }
+  .search-panel {
+    position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px);
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-pop); padding: 6px; overflow: hidden;
+  }
+  .search-list { display: grid; }
+  :global(.search-opt) {
+    display: grid; gap: 2px; min-width: 0; padding: 10px 12px; border-radius: 8px; color: var(--text); text-decoration: none;
+    transition: background-color 150ms ease-out;
+  }
+  :global(.search-opt[aria-selected='true']) { background: var(--surface-2); }
+  :global(.search-opt-name) { font-weight: 500; }
+  :global(.search-opt-line) { font-size: var(--text-small); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-list[hidden], .search-empty[hidden] { display: none; }
+  .search-empty { padding: 10px 12px; display: grid; gap: 4px; }
+  .search-empty p { margin: 0; }
+  .search-empty p:first-child { font-weight: 500; }
+  .search-main { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+  @media (prefers-reduced-motion: reduce) { :global(.search-opt) { transition: none; } }
   .quick { margin-top: var(--space-2); max-width: 760px; }
   @media (max-width: 599.98px) {
     .hero { padding: var(--space-3) 0 var(--space-5); }

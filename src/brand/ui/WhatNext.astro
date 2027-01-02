@@ -1,0 +1,36 @@
+---
+// "What next?": up to 3 links at the end of a page. Rules in src/brand/what-next.ts.
+import Icon from './Icon.astro';
+import type { NextLink } from '../what-next';
+/** bare: no section padding or page width, for pages that already sit in a column (Trends). */
+interface Props { links: NextLink[]; class?: string; bare?: boolean }
+const { links, class: cls = 'section', bare = false } = Astro.props;
+const innerClass = bare ? undefined : 'wrap';
+---
+{(links.length > 0 || Astro.slots.has('default')) && (
+  <section class={bare ? 'what-next' : `what-next ${cls}`} aria-labelledby={links.length > 0 ? 'next-title' : undefined}>
+    <div class={innerClass}>
+      {links.length > 0 && <h2 id="next-title" class="next-title">What next?</h2>}
+      {links.length > 0 && <ul class="tool-grid next-grid">
+        {links.map((l) => (
+          <li>
+            <a class="tool-tile" href={l.href}>
+              <span class="tool-tile-icon"><Icon name={l.icon} /></span>
+              <span class="tool-tile-name">{l.name} <Icon name="arrow-right" size="sm" /></span>
+              <span class="tool-tile-blurb">{l.blurb}</span>
+            </a>
+          </li>
+        ))}
+      </ul>}
+      <slot />
+    </div>
+  </section>
+)}
+
+<style>
+  .next-title { margin-bottom: var(--space-4); }
+  .what-next:not(.section):not(.band) .next-title { font-size: var(--text-h3); margin-bottom: var(--space-2); }
+  .next-grid { grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .next-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .next-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
