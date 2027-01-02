@@ -1,15 +1,9 @@
 ---
+import { PDF_FAQS } from '../../brand/faqs';
 import ToolPage from '../../pdf/components/ToolPage.astro';
 import FileListTool from '../../pdf/components/FileListTool.astro';
 
-const faqs = [
-  { q: 'Is JPG to PDF free?', a: 'Yes. There is no sign-up, no watermark and no limit on the number of pictures.' },
-  { q: 'Are my photos uploaded?', a: 'No. The PDF is made in your browser, on your own phone or computer. Your photos are never sent to a server.' },
-  { q: 'Can I put several photos in one PDF?', a: 'Yes. Choose as many as you like. Each photo becomes one page, in the order shown in the list.' },
-  { q: 'Does it make my photos blurry?', a: 'No. JPG and PNG pictures go into the PDF as they are, without being squeezed again.' },
-  { q: 'Which page size should I choose?', a: '“Same as picture” makes each page the size of its photo. Choose A4 or Letter if you will print it or send it as a document. The photo is fitted inside the page.' },
-  { q: 'Does it work with PNG and iPhone photos?', a: 'PNG works everywhere. iPhone HEIC photos work in Safari. In other browsers, save them as JPG first.' },
-];
+const faqs = PDF_FAQS['jpg-to-pdf'];
 const steps = [
   { title: 'Choose your pictures', text: 'Tap “Choose pictures”, or drop JPG or PNG files on the box.' },
   { title: 'Set the order and page size', text: 'Move the pictures into order. Pick a page size, and a white border if you want one.' },

@@ -1,14 +1,9 @@
 ---
+import { PDF_FAQS } from '../../brand/faqs';
 import ToolPage from '../../pdf/components/ToolPage.astro';
 import PageGridTool from '../../pdf/components/PageGridTool.astro';
 
-const faqs = [
-  { q: 'Is splitting a PDF free?', a: 'Yes. There is no sign-up, no watermark and no page limit.' },
-  { q: 'Is my PDF uploaded?', a: 'No. The pages are taken out in your browser, on your own phone or computer. Your file is never sent to a server.' },
-  { q: 'How do I take out only some pages?', a: 'Tap the pages you want, or type them, for example “1-3, 7”. You get one new PDF with just those pages.' },
-  { q: 'Can I get every page as its own PDF?', a: 'Yes. Choose “Every page as its own PDF”. You get a zip file with one PDF per page.' },
-  { q: 'Can I get each range as a separate file?', a: 'Yes. Type the ranges, such as “1-3, 4-6”, and tick “Each range as a separate PDF”. You get a zip with one PDF per range.' },
-];
+const faqs = PDF_FAQS['split-pdf'];
 const steps = [
   { title: 'Choose your PDF', text: 'Tap “Choose PDF file” or drop a PDF on the box. You see every page.' },
   { title: 'Pick the pages', text: 'Tap pages or type ranges such as “1-3, 7”. Or choose to split every page into its own PDF.' },

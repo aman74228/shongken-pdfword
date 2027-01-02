@@ -75,9 +75,9 @@ const axe = async (page, label) => {
 
   await page.goto(base + 'exam-photo-resizer/neet/');
   await page.locator('[data-header] a', { hasText: 'Questions' }).click();
-  ok(page.url().endsWith('#questions'), 'Questions goes to the page’s own questions');
-  await page.goto(base + 'privacy/');
-  ok((await page.locator('[data-header] a', { hasText: 'Questions' }).getAttribute('href')).endsWith('/#questions'), 'on a page without questions, Questions goes to the homepage questions');
+  await page.waitForURL(/\/questions\/$/);
+  ok(await page.locator('h1').textContent() === 'Questions', 'Questions opens the questions page');
+  ok(await page.locator('[data-header] a', { hasText: 'Questions' }).getAttribute('aria-current') === 'page', 'on the questions page, Questions is marked as the current page');
   ok(await page.locator('.menu-btn').isHidden(), 'no Menu button on desktop');
 }
 
@@ -108,7 +108,9 @@ const axe = async (page, label) => {
   await btn.click(); await page.locator('.close-btn').click();
   ok(await menu.isHidden(), 'Close closes it');
   await btn.click(); await page.locator('#site-menu a', { hasText: 'Questions' }).click();
-  ok(await menu.isHidden() && page.url().endsWith('#questions'), 'Questions closes the list and goes to the questions');
+  await page.waitForURL(/\/questions\/$/);
+  ok(await page.locator('#site-menu').isHidden(), 'Questions in the list opens the questions page');
+  await page.goBack();
   await btn.click(); await page.locator('#site-menu a', { hasText: 'Passport size photo' }).click();
   await page.waitForURL(/passport-size-photo/);
   ok(true, 'a link in the list opens its page');

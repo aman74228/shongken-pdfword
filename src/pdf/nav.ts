@@ -27,6 +27,7 @@ export interface LinkGroup { title: string; links: { href: string; label: string
 /** About, privacy and other site pages (Phase 5). */
 export const INFO_PAGES = [
   { slug: 'about', name: 'About' },
+  { slug: 'questions', name: 'Questions' },
   { slug: 'privacy', name: 'Privacy' },
   { slug: 'terms', name: 'Terms' },
   { slug: 'contact', name: 'Contact' },

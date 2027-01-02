@@ -80,7 +80,7 @@ const jsonLd = [
 ---
 <Shell title={p.pageTitle} description={p.description} ogImage={ogName(p.path)}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <Header questions={'#questions'} />
+  <Header />
 
   <main id="main">
     <section class="tool-hero" aria-labelledby="hero-title">

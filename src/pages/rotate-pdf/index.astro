@@ -1,13 +1,9 @@
 ---
+import { PDF_FAQS } from '../../brand/faqs';
 import ToolPage from '../../pdf/components/ToolPage.astro';
 import PageGridTool from '../../pdf/components/PageGridTool.astro';
 
-const faqs = [
-  { q: 'Is rotating a PDF free?', a: 'Yes. There is no sign-up and no watermark.' },
-  { q: 'Is my PDF uploaded?', a: 'No. The pages are turned in your browser, on your own phone or computer. Your file is never sent to a server.' },
-  { q: 'Can I rotate just one page?', a: 'Yes. Each page has its own turn left and turn right buttons. Use “All pages” to turn every page at once.' },
-  { q: 'Is the rotation permanent?', a: 'Yes. The new PDF opens with the pages turned in every PDF reader. Nothing else on the page changes.' },
-];
+const faqs = PDF_FAQS['rotate-pdf'];
 const steps = [
   { title: 'Choose your PDF', text: 'Tap “Choose PDF file” or drop a PDF on the box. You see every page.' },
   { title: 'Turn the pages', text: 'Turn single pages with their buttons, or all pages at once.' },

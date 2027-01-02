@@ -47,5 +47,6 @@ export function searchIndex(url: (p: string) => string): Entry[] {
     return { n: p.name, h: url(p.path), g: sizes || (p.parent ? 'Exam' : 'Photo tool'), k: `${exam ? '' : 'photo '}${extra}` };
   });
   const trends: Entry = { n: 'Trends', h: url('trends/'), g: 'What India is reading on Wikipedia', k: 'trending popular news wikipedia india rising' };
-  return [...tools.slice(0, 2), ...photo, ...tools.slice(2), trends];
+  const questions: Entry = { n: 'Questions', h: url('questions/'), g: 'Answers about every tool', k: 'faq help answers how why' };
+  return [...tools.slice(0, 2), ...photo, ...tools.slice(2), trends, questions];
 }

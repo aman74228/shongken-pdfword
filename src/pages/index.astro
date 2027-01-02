@@ -1,4 +1,5 @@
 ---
+import { HOME_FAQS } from '../brand/faqs';
 // The Shongken homepage: one tool-first page for PDF tools, photo tools and Trends
 // (homepage brief, Jan 2027). Links come from src/brand/home.ts, which checks every one is real.
 import Shell from '../layouts/Shell.astro';
@@ -24,13 +25,7 @@ const rises = fresh && data ? topOverall(data.out, 'wiki-in', 3) : [];
 const showTrends = rises.length === 3;
 const updated = showTrends ? dayText(data!.out.generatedAt || lastDay!) : '';
 
-const faqs = [
-  { q: 'Is it free?', a: 'Yes. There is no sign-up, no watermark and no limit on how many files you make.' },
-  { q: 'Are my files uploaded?', a: 'No. Every tool runs inside your browser, so your file is read and changed on your own phone or computer. It is never sent to a server, not even ours.' },
-  { q: 'Will my photo be accepted by the exam?', a: 'We match the size in the exam’s notice and link it, but the exam body has the final say.' },
-  { q: 'Does Word to PDF keep Hindi and Gujarati?', a: 'Yes. Word to PDF includes fonts for Hindi and Gujarati, and keeps the ₹ sign, bullets, tables, images, headers, footers and page numbers.' },
-  { q: 'Does it work on phones?', a: 'Yes, in recent versions of Chrome, Safari, Edge and Firefox. Word to PDF needs about 1 GB of memory, so a very old phone may not manage it. If that happens, you see a message, not a broken file.' },
-];
+const faqs = HOME_FAQS;
 
 const home = new URL(url(''), SITE_URL).href;
 const jsonLd = [
@@ -45,9 +40,9 @@ const MAIN_TOOLS = HOME_TOOLS.slice(0, 3);
   description="Convert Word and PDF files and resize photos and signatures for exam forms, free in your browser. Nothing is uploaded or stored."
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <Header questions={'#questions'} />
+  <Header />
 
-  <main id="main">
+  <main id="main" class="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <h1 id="hero-title">Free PDF and photo tools that work in your browser</h1>
@@ -59,7 +54,8 @@ const MAIN_TOOLS = HOME_TOOLS.slice(0, 3);
               <Icon name="search" />
               <input class="search-input" id="q" name="q" type="search" autocomplete="off" spellcheck="false"
                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-results" aria-describedby="q-hint"
-                placeholder="Try: SBI photo, Word to PDF, signature 20 KB" />
+                placeholder="Try: SBI photo, Word to PDF, signature 20 KB"
+                data-placeholder-short="Try: SBI photo" />
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </div>
             <div class="search-panel" data-search-panel hidden>
@@ -159,6 +155,7 @@ const MAIN_TOOLS = HOME_TOOLS.slice(0, 3);
       <div class="wrap"><div class="faq-wrap">
         <h2 id="faq-title">Questions</h2>
         <Faq items={faqs} />
+        <p class="see-all"><a href={url('questions/')}>See all questions <Icon name="arrow-right" size="sm" /></a></p>
       </div></div>
     </section>
   </main>
@@ -172,6 +169,11 @@ const MAIN_TOOLS = HOME_TOOLS.slice(0, 3);
 
   const form = document.querySelector<HTMLFormElement>('[data-search]')!;
   const input = form.querySelector<HTMLInputElement>('#q')!;
+  // Under 480 px the full hint doesn't fit, so it gets the short one.
+  const longHint = input.placeholder, shortHint = input.dataset.placeholderShort || longHint;
+  const narrow = matchMedia('(max-width: 479.98px)');
+  const setHint = () => { input.placeholder = narrow.matches ? shortHint : longHint; };
+  setHint(); narrow.addEventListener('change', setHint);
   const panel = form.querySelector<HTMLElement>('[data-search-panel]')!;
   const list = form.querySelector<HTMLElement>('[data-search-list]')!;
   const empty = form.querySelector<HTMLElement>('[data-search-empty]')!;
@@ -295,8 +297,12 @@ const MAIN_TOOLS = HOME_TOOLS.slice(0, 3);
   .search-main { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
   @media (prefers-reduced-motion: reduce) { :global(.search-opt) { transition: none; } }
   .quick { margin-top: var(--space-2); max-width: 760px; }
+  /* Phones: half the usual space between sections (Aman, Jan 2027). */
+  @media (max-width: 767.98px) {
+    .home > :global(.section), .home > :global(.band) { padding-block: var(--space-4); }
+  }
   @media (max-width: 599.98px) {
-    .hero { padding: var(--space-3) 0 var(--space-5); }
+    .hero { padding: var(--space-3) 0 var(--space-2); }
     .hero-lead { margin-top: var(--space-2); font-size: var(--text-body); }
     .search { margin-top: var(--space-3); }
     .search-box { height: 52px; }

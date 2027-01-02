@@ -38,3 +38,7 @@ test('"ssc photo" still finds SSC, whose line says it makes a signature', () => 
   assert.equal(r[0].n, 'SSC');
   assert.match(r[0].g, /Signature/);
 });
+test('"questions" and "faq" find the questions page', () => {
+  assert.equal(names('questions')[0], 'Questions');
+  assert.equal(names('faq')[0], 'Questions');
+});

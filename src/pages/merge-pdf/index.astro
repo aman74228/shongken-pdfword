@@ -1,14 +1,9 @@
 ---
+import { PDF_FAQS } from '../../brand/faqs';
 import ToolPage from '../../pdf/components/ToolPage.astro';
 import FileListTool from '../../pdf/components/FileListTool.astro';
 
-const faqs = [
-  { q: 'Is merging PDFs free?', a: 'Yes. There is no sign-up, no watermark and no limit on how many files you join.' },
-  { q: 'Are my PDFs uploaded?', a: 'No. The files are joined in your browser, on your own phone or computer. They are never sent to a server.' },
-  { q: 'Can I change the order?', a: 'Yes. Use the up and down arrows next to each file, or drag a file to a new place. The files are joined from top to bottom.' },
-  { q: 'Does merging lower the quality?', a: 'No. Pages are copied as they are, so text, pictures and fonts stay exactly the same.' },
-  { q: 'Can I merge PDFs that have a password?', a: 'Not yet. Open the file with its password in a PDF reader, save a copy without the password, and add that copy.' },
-];
+const faqs = PDF_FAQS['merge-pdf'];
 const steps = [
   { title: 'Choose your PDFs', text: 'Tap “Choose PDF files”, or drop two or more PDFs on the box. You can add more at any time.' },
   { title: 'Put them in order', text: 'Use the arrows or drag the files so they read from top to bottom in the order you want.' },

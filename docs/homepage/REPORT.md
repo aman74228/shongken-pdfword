@@ -39,3 +39,14 @@ Decisions (Aman, Phase A): 6 cards plus links; "SBI photo" chip instead of "SSC 
 ## Screenshots
 
 `desktop-1440.png`, `phone-375.png`, `phone-375-first-screen.png`, `search-results-1440.png`, `search-empty-1440.png`, `search-sbi-375.png`, `what-next-sbi-1440.png`, `what-next-trend-1440.png`.
+
+## Fixes after approval (2 January 2027)
+
+- **Screenshots** retaken on the latest `trends` branch, with the logo.
+- **Search placeholder:** under 480 px it is "Try: SBI photo"; wider screens keep the full hint.
+- **Phone spacing:** sections on phones now have half the padding (32 px instead of 64 px). The gap from the hero chips to "Pick a tool" is 48 px, down from 104 px.
+- **/questions/:** every FAQ already on the site, in three groups: About Shongken (homepage), PDF tools (one list per tool) and Photo, signature and exam tools. There is one H1, an H2 per group and an H3 per tool. It holds 130 answers. A question that repeats with the same answer on several photo pages appears once, under "Common questions". The header's "Questions" link and the homepage's new "See all questions" link both go there. The page is also in the footer, the sitemap and the search ("questions" and "faq" find it).
+- **No Trends group:** the Trends pages have no FAQs to gather, so none is shown.
+- **Checks:** Lighthouse 100 in every category on home, Questions and Word to PDF (phone settings, .com build), CLS 0. The launch and SEO audits found 0 problems on 181 pages. All suites pass. The header test now checks that "Questions" opens the page, and the phone hero baseline was updated for the new spacing.
+
+New screenshots: `desktop-1440.png`, `phone-375.png`, `phone-375-first-screen.png`, `questions-1440.png`, `questions-375.png`.

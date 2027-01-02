@@ -13,11 +13,7 @@ import { TOOLS, HEADER_PHOTO_TOOLS, HEADER_POPULAR, iconFor } from '../../pdf/na
 import Icon from './Icon.astro';
 import LogoMark from './LogoMark.astro';
 
-interface Props {
-  /** Where "Questions" goes: '#questions' on pages with their own FAQ, else the homepage FAQ. */
-  questions?: string;
-}
-const { questions = `${url('')}#questions` } = Astro.props;
+const questions = url('questions/'); // every question on the site (src/pages/questions/)
 const here = Astro.url.pathname;
 const item = (t: { slug: string; name: string; blurb?: string }) => ({ href: url(`${t.slug}/`), name: t.name, blurb: t.blurb ?? '', icon: iconFor(t.slug) });
 const pdf = TOOLS.map(item);
@@ -77,7 +73,7 @@ const cur = (href: string) => (href === here ? 'page' : undefined);
           </div>
         </li>
         <li class="group group--plain"><a class="trigger plain" href={url('trends/')} aria-current={here.startsWith(url('trends/')) ? 'page' : undefined}>Trends</a></li>
-        <li class="group group--plain"><a class="trigger plain" href={questions} data-close-on-click>Questions</a></li>
+        <li class="group group--plain"><a class="trigger plain" href={questions} aria-current={cur(questions)}>Questions</a></li>
       </ul>
     </div>
   </nav>

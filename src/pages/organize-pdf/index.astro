@@ -1,14 +1,9 @@
 ---
+import { PDF_FAQS } from '../../brand/faqs';
 import ToolPage from '../../pdf/components/ToolPage.astro';
 import PageGridTool from '../../pdf/components/PageGridTool.astro';
 
-const faqs = [
-  { q: 'Is it free to reorder PDF pages?', a: 'Yes. There is no sign-up and no watermark.' },
-  { q: 'Is my PDF uploaded?', a: 'No. Everything happens in your browser, on your own phone or computer. Your file is never sent to a server.' },
-  { q: 'How do I move a page?', a: 'Drag it to a new place, or use the arrow buttons under it to move it one place earlier or later. The arrows work with a keyboard too.' },
-  { q: 'Can I delete pages as well?', a: 'Yes. Use the bin button under a page to remove it from the new PDF. Your original file is not changed.' },
-  { q: 'Can I rotate pages here too?', a: 'Yes. Each page has turn left and turn right buttons.' },
-];
+const faqs = PDF_FAQS['organize-pdf'];
 const steps = [
   { title: 'Choose your PDF', text: 'Tap “Choose PDF file” or drop a PDF on the box. You see every page.' },
   { title: 'Move, turn or remove pages', text: 'Drag pages into a new order, or use the buttons under each page.' },

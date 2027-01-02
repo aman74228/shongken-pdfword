@@ -1,4 +1,5 @@
 ---
+import { PDF_FAQS } from '../../brand/faqs';
 import ToolPage from '../../pdf/components/ToolPage.astro';
 import WordToPdfTool from '../../pdf/components/WordToPdfTool.astro';
 import { url } from '../../lib/url';
@@ -7,14 +8,7 @@ import { MAX_BYTES } from '../../pdf/word/inspect';
 const maxMb = Math.round(MAX_BYTES / 1024 / 1024);
 const coiUrl = url('word-to-pdf/coi-serviceworker.js');
 
-const faqs = [
-  { q: 'Is this Word to PDF converter free?', a: 'Yes. There is no sign-up, no watermark and no limit on the number of files.' },
-  { q: 'Is my Word file uploaded?', a: 'No. The converter runs in your browser, so your file is read and converted on your own phone or computer. It is never sent to a server.' },
-  { q: 'Why does the first conversion take longer?', a: 'The first time, your browser downloads the converter, about 74 MB. It is saved on your device, so later conversions start in a few seconds, even offline.' },
-  { q: 'Will my fonts look the same?', a: 'Calibri, Cambria, Arial, Times New Roman and Courier New are matched with fonts of the same size, so lines break in the same places. Hindi and Gujarati fonts are included. If your file uses a font the converter does not have, you are told before you convert, and a similar font is used.' },
-  { q: 'Can I convert a Word file that has a password?', a: 'Yes. Type the password when asked. It is used on your device only and is not stored.' },
-  { q: 'What is the largest file I can convert?', a: `Up to ${maxMb} MB per file. Big files take longer and need more memory, so on a phone, files with many large photos may be slow.` },
-];
+const faqs = PDF_FAQS['word-to-pdf'];
 
 const steps = [
   { title: 'Choose your Word file', text: 'Tap “Choose Word file”, or drop one or more .docx or .doc files on the box. If something might not come through, you see a note before you convert.' },
