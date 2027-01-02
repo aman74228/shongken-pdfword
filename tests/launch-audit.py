@@ -45,7 +45,7 @@ contact = open(f'{dist}/contact/index.html', encoding='utf8').read()
 host = site.split('//')[1]
 if mode == 'domain' and f'hello@{host}' not in contact: fail('contact page does not show hello@')
 if mode == 'github' and 'hello@' in contact: fail('contact shows hello@ before the domain is live')
-for f in ('favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest'):
+for f in ('favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'brand/logo-512.png', 'site.webmanifest'):
     if not os.path.isfile(f'{dist}/{f}'): fail(f'{f} missing')
 man = json.load(open(f'{dist}/site.webmanifest'))
 if not all(i['src'].startswith(base) for i in man['icons']): fail('manifest icons not under the base path')

@@ -11,6 +11,7 @@
 import { url } from '../../lib/url';
 import { TOOLS, HEADER_PHOTO_TOOLS, HEADER_POPULAR, iconFor } from '../../pdf/nav';
 import Icon from './Icon.astro';
+import LogoMark from './LogoMark.astro';
 
 interface Props {
   /** Where "Questions" goes: '#questions' on pages with their own FAQ, else the homepage FAQ. */
@@ -26,14 +27,14 @@ const cur = (href: string) => (href === here ? 'page' : undefined);
 ---
 <header class="site-header" data-header>
   <nav class="bar" aria-label="Main">
-    <a class="wordmark" href={url('')} translate="no">Shongken</a>
+    <a class="wordmark" href={url('')} translate="no"><LogoMark height={24} /><span>Shongken</span></a>
     <button class="hbtn menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
       <Icon name="menu" size="sm" /> Menu
     </button>
 
     <div class="menu" id="site-menu" data-menu>
       <div class="menu-top">
-        <a class="wordmark" href={url('')} translate="no">Shongken</a>
+        <a class="wordmark" href={url('')} translate="no"><LogoMark height={24} /><span>Shongken</span></a>
         <button class="hbtn close-btn" type="button" data-menu-close><Icon name="x" size="sm" /> Close</button>
       </div>
       <ul class="groups">
@@ -160,7 +161,8 @@ const cur = (href: string) => (href === here ? 'page' : undefined);
   .site-header p { margin: 0; }
   .bar { display: flex; align-items: center; gap: 40px; min-height: 64px; width: min(100% - 48px, 1200px); margin-inline: auto; }
   @media (min-width: 1024px) { .bar { width: min(100% - 80px, 1200px); } }
-  .wordmark { color: var(--text); font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.025em; white-space: nowrap; }
+  .wordmark { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.025em; white-space: nowrap; text-decoration: none; }
+  .wordmark :global(.logo-mark) { flex: none; display: block; }
   .menu-top, .group-title { display: none; }
 
   .hbtn {

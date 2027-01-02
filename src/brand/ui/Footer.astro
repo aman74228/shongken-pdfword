@@ -2,6 +2,7 @@
 // The Shongken footer (UI refresh): white, top border, four columns, the independence line
 // and the licences link.
 import { url } from '../../lib/url';
+import LogoMark from './LogoMark.astro';
 import { TOOLS, HEADER_PHOTO_TOOLS, HEADER_POPULAR, INFO_PAGES } from '../../pdf/nav';
 
 const link = (slug: string, label: string) => ({ href: url(`${slug}/`), label });
@@ -24,7 +25,7 @@ const year = new Date().getFullYear();
       ))}
     </nav>
     <div class="base">
-      <p class="wordmark" translate="no">Shongken</p>
+      <p class="brand"><a class="wordmark" href={url('')} translate="no"><LogoMark height={20} /><span>Shongken</span></a></p>
       <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
       <p class="fine">Shongken is independent and not linked to any exam body or government.</p>
       <p class="fine">© {year} <span translate="no">Shongken</span> · <a href={url('licenses/')}>Open-source licences</a></p>
@@ -41,7 +42,9 @@ const year = new Date().getFullYear();
   a { color: var(--text-muted); text-decoration: none; font-size: var(--text-small); display: inline-block; padding: 4px 0; transition: color var(--motion-fast) var(--ease-out); }
   a:hover { color: var(--text); text-decoration: underline; }
   .base { display: grid; gap: 6px; margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--border); }
-  .wordmark { font-weight: 600; letter-spacing: -0.025em; font-size: 1.0625rem; margin-bottom: 4px; }
+  .brand { margin-bottom: 4px; }
+  .wordmark { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-weight: 600; letter-spacing: -0.025em; font-size: 1.0625rem; }
+  .wordmark :global(.logo-mark) { flex: none; display: block; }
   .fine { font-size: var(--text-small); color: var(--text-muted); }
   .fine a { padding: 0; text-decoration: underline; text-underline-offset: 0.2em; }
 </style>

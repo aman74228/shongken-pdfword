@@ -1,0 +1,13 @@
+---
+// The Shongken logo mark, inlined from Aman's file (public/brand/shongken-logo.svg) at build time:
+// no extra request, shapes and colours unchanged. Decorative: the name "Shongken" always sits next to it.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { height: number; class?: string }
+const { height, class: cls } = Astro.props;
+const file = join(process.cwd(), 'public/brand/shongken-logo.svg'); // builds run from the repo root
+const shapes = (readFileSync(file, 'utf8').match(/<rect\b[^>]*\/>/g) ?? []).join('');
+if (!shapes) throw new Error('No shapes found in public/brand/shongken-logo.svg');
+const width = Math.round((height * 100) / 120 * 100) / 100; // the logo is 100 × 120
+---
+<svg class:list={['logo-mark', cls]} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width={width} height={height} aria-hidden="true" focusable="false" set:html={shapes} />

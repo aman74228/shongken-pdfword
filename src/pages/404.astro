@@ -1,4 +1,5 @@
 ---
+import LogoMark from '../brand/ui/LogoMark.astro';
 import Shell from '../layouts/Shell.astro';
 import Header from '../brand/ui/Header.astro';
 import Footer from '../brand/ui/Footer.astro';
@@ -11,6 +12,7 @@ import { TOOLS, GRID_PHOTO_TOOLS } from '../pdf/nav';
   <main id="main">
     <section class="nf" aria-labelledby="nf-title">
       <div class="wrap nf-inner">
+        <LogoMark height={48} class="nf-logo" />
         <p class="eyebrow">Error 404</p>
         <h1 id="nf-title">This page is not here</h1>
         <p class="lead muted">The link may be old, or the address may have a typo. Every tool is listed below.</p>

@@ -34,7 +34,7 @@ const faqs = [
 
 const home = new URL(url(''), SITE_URL).href;
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Shongken', url: home, logo: new URL(url('icon-512.png'), SITE_URL).href },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Shongken', url: home, logo: new URL(url('brand/logo-512.png'), SITE_URL).href },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shongken', url: home, inLanguage: 'en' },
 ];
 const link = (slug: string) => url(`${slug}/`);
