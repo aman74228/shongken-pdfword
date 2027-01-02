@@ -114,6 +114,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q10593227": {
+  "label": "Red letter day",
+  "parents": [
+   "Q573"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q105948247": {
   "label": "knowledge system",
   "parents": [
@@ -222,6 +229,15 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1076105": {
+  "label": "general election",
+  "parents": [
+   "Q40231",
+   "Q15275719",
+   "Q30111082"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q1076579": {
   "label": "act of parliament",
   "parents": [
@@ -304,6 +320,13 @@
    "Q34104"
   ],
   "checked": "2026-12-31"
+ },
+ "Q110227435": {
+  "label": "past occurrence",
+  "parents": [
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
  },
  "Q110548223": {
   "label": "proposed legislation",
@@ -439,12 +462,28 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1121708": {
+  "label": "failure",
+  "parents": [
+   "Q2995644",
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q113145171": {
   "label": "type of chemical entity",
   "parents": [
    "Q21146257"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1132455": {
+  "label": "hazard",
+  "parents": [
+   "Q25499573",
+   "Q124711306"
+  ],
+  "checked": "2027-01-02"
  },
  "Q113364611": {
   "label": "deep learning model",
@@ -591,6 +630,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q115431196": {
+  "label": "violent conflict",
+  "parents": [
+   "Q180684",
+   "Q124490"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q115484611": {
   "label": "music",
   "parents": [
@@ -651,6 +698,15 @@
    "Q369594"
   ],
   "checked": "2026-12-31"
+ },
+ "Q11631": {
+  "label": "astronaut",
+  "parents": [
+   "Q373021",
+   "Q901",
+   "Q12356615"
+  ],
+  "checked": "2027-01-02"
  },
  "Q116505632": {
   "label": "type of process",
@@ -783,6 +839,13 @@
    "Q1188986"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1184244": {
+  "label": "delict",
+  "parents": [
+   "Q1456832"
+  ],
+  "checked": "2027-01-02"
  },
  "Q118471175": {
   "label": "religious activity",
@@ -965,6 +1028,32 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q123349660": {
+  "label": "geolocatable entity",
+  "parents": [
+   "Q35120",
+   "Q53617407",
+   "Q4406616",
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q123349687": {
+  "label": "geographically localized event",
+  "parents": [
+   "Q123349660",
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q1234713": {
+  "label": "theologian",
+  "parents": [
+   "Q16727193",
+   "Q4504549"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q123486088": {
   "label": "code",
   "parents": [
@@ -1006,6 +1095,15 @@
    "Q40231"
   ],
   "checked": "2026-12-31"
+ },
+ "Q124490": {
+  "label": "violence",
+  "parents": [
+   "Q191797",
+   "Q1914636",
+   "Q60971579"
+  ],
+  "checked": "2027-01-02"
  },
  "Q124757": {
   "label": "riot",
@@ -1072,6 +1170,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1280151": {
+  "label": "security studies",
+  "parents": [
+   "Q166542",
+   "Q258307"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q12811862": {
   "label": "neural network",
   "parents": [
@@ -1099,6 +1205,13 @@
    "Q12778120"
   ],
   "checked": "2026-12-31"
+ },
+ "Q12890393": {
+  "label": "incident",
+  "parents": [
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
  },
  "Q12893838": {
   "label": "order",
@@ -1283,6 +1396,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q13418847": {
+  "label": "historical event",
+  "parents": [
+   "Q110227435"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q134602505": {
   "label": "group of beings",
   "parents": [
@@ -1304,6 +1424,18 @@
    "Q17489659"
   ],
   "checked": "2027-01-01"
+ },
+ "Q135524355": {
+  "label": "temporal region",
+  "parents": [
+   "Q67518978",
+   "Q140919303",
+   "Q141182775",
+   "Q141182953",
+   "Q142235771",
+   "Q142273020"
+  ],
+  "checked": "2027-01-02"
  },
  "Q135524358": {
   "label": "zero-dimensional temporal region",
@@ -1676,6 +1808,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q141647768": {
+  "label": "legal obstacle",
+  "parents": [
+   "Q1717246"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q141750035": {
   "label": "eventuality",
   "parents": [
@@ -1719,6 +1858,21 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q141807840": {
+  "label": "chronoid",
+  "parents": [
+   "Q135524355",
+   "Q142174207"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q141817795": {
+  "label": "weak process",
+  "parents": [
+   "Q141817786"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q141820436": {
   "label": "source of authority",
   "parents": [
@@ -1747,6 +1901,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q142084639": {
+  "label": "discrete spatial feature",
+  "parents": [
+   "Q142414596",
+   "Q141438987"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q142090925": {
   "label": "top annotation property",
   "parents": [
@@ -1760,6 +1922,13 @@
    "Q141973867"
   ],
   "checked": "2026-12-31"
+ },
+ "Q142167538": {
+  "label": "situation or perdurant",
+  "parents": [
+   "Q142238051"
+  ],
+  "checked": "2027-01-02"
  },
  "Q142167700": {
   "label": "set or class",
@@ -1775,6 +1944,14 @@
    "Q142118900"
   ],
   "checked": "2026-12-31"
+ },
+ "Q142174207": {
+  "label": "entity characterized by firstness",
+  "parents": [
+   "Q141905635",
+   "Q12370437"
+  ],
+  "checked": "2027-01-02"
  },
  "Q142175156": {
   "label": "description content",
@@ -1888,6 +2065,13 @@
   ],
   "checked": "2027-01-01"
  },
+ "Q142415224": {
+  "label": "phenomenal spacetime volume",
+  "parents": [
+   "Q23956024"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q142839452": {
   "label": "individual animalian",
   "parents": [
@@ -1940,6 +2124,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q143376818": {
+  "label": "primstav day",
+  "parents": [
+   "Q10593227"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q1445650": {
   "label": "holiday",
   "parents": [
@@ -1948,6 +2139,15 @@
    "Q2174956"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1456832": {
+  "label": "violation of law",
+  "parents": [
+   "Q3537603",
+   "Q451967",
+   "Q141647768"
+  ],
+  "checked": "2027-01-02"
  },
  "Q146923": {
   "label": "middleware of distributed system",
@@ -1989,6 +2189,15 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q149086": {
+  "label": "homicide",
+  "parents": [
+   "Q844482",
+   "Q74948922",
+   "Q29142"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q15075508": {
   "label": "beer brand",
   "parents": [
@@ -2022,6 +2231,16 @@
    "Q121770302"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1520311": {
+  "label": "violent crime",
+  "parents": [
+   "Q83267",
+   "Q124490",
+   "Q3839081",
+   "Q178844"
+  ],
+  "checked": "2027-01-02"
  },
  "Q152450": {
   "label": "municipal election",
@@ -2117,6 +2336,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q15835236": {
+  "label": "military action",
+  "parents": [
+   "Q2423459"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q15916540": {
   "label": "semantic unit",
   "parents": [
@@ -2145,6 +2371,13 @@
    "Q171283"
   ],
   "checked": "2026-12-31"
+ },
+ "Q15995642": {
+  "label": "religious leader",
+  "parents": [
+   "Q25713832"
+  ],
+  "checked": "2027-01-02"
  },
  "Q1614239": {
   "label": "compilation",
@@ -2291,6 +2524,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q16688120": {
+  "label": "crime against life",
+  "parents": [
+   "Q1456832",
+   "Q83267"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q167037": {
   "label": "corporation",
   "parents": [
@@ -2321,6 +2562,15 @@
    "Q141444735"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1689296": {
+  "label": "calamity",
+  "parents": [
+   "Q1190554",
+   "Q1121708",
+   "Q1132455"
+  ],
+  "checked": "2027-01-02"
  },
  "Q16963602": {
   "label": "intellectual property infringement",
@@ -2470,6 +2720,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1762059": {
+  "label": "film production company",
+  "parents": [
+   "Q11396960",
+   "Q104649845"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q177220": {
   "label": "singer",
   "parents": [
@@ -2510,6 +2768,21 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q178844": {
+  "label": "felony",
+  "parents": [
+   "Q83267"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q178885": {
+  "label": "deity",
+  "parents": [
+   "Q4271324",
+   "Q28855038"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q179164": {
   "label": "unitary state",
   "parents": [
@@ -2542,6 +2815,22 @@
    "Q47495113"
   ],
   "checked": "2026-12-31"
+ },
+ "Q18033462": {
+  "label": "calendar awareness event",
+  "parents": [
+   "Q15275719",
+   "Q23387"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q180684": {
+  "label": "conflict",
+  "parents": [
+   "Q839578",
+   "Q86923152"
+  ],
+  "checked": "2027-01-02"
  },
  "Q182357": {
   "label": "lyric poetry",
@@ -2607,6 +2896,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q18603648": {
+  "label": "contributing factor",
+  "parents": [
+   "Q813912"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q186081": {
   "label": "time interval",
   "parents": [
@@ -2639,6 +2935,13 @@
    "Q1668024"
   ],
   "checked": "2026-12-31"
+ },
+ "Q186290": {
+  "label": "correlation",
+  "parents": [
+   "Q930933"
+  ],
+  "checked": "2027-01-02"
  },
  "Q1864008": {
   "label": "legal act",
@@ -2709,6 +3012,21 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q191797": {
+  "label": "aggression",
+  "parents": [
+   "Q4026292"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q1920219": {
+  "label": "social issue",
+  "parents": [
+   "Q621184",
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q1923776": {
   "label": "civil code",
   "parents": [
@@ -2729,6 +3047,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q192781": {
+  "label": "military history",
+  "parents": [
+   "Q1066186",
+   "Q17524420"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q19307174": {
   "label": "digital distribution platform",
   "parents": [
@@ -2736,6 +3062,13 @@
    "Q8513"
   ],
   "checked": "2026-12-31"
+ },
+ "Q1931388": {
+  "label": "cause of death",
+  "parents": [
+   "Q2574811"
+  ],
+  "checked": "2027-01-02"
  },
  "Q193424": {
   "label": "web service",
@@ -2819,6 +3152,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q1980736": {
+  "label": "New Year celebrations",
+  "parents": [
+   "Q1445650"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q19967801": {
   "label": "online service",
   "parents": [
@@ -2855,6 +3195,13 @@
    "Q107307154"
   ],
   "checked": "2026-12-31"
+ },
+ "Q205892": {
+  "label": "calendar date",
+  "parents": [
+   "Q141807840"
+  ],
+  "checked": "2027-01-02"
  },
  "Q205895": {
   "label": "landmass",
@@ -3003,6 +3350,17 @@
    "Q451967"
   ],
   "checked": "2026-12-31"
+ },
+ "Q2142347": {
+  "label": "environmental factor",
+  "parents": [
+   "Q2574811",
+   "Q186290",
+   "Q18603648",
+   "Q2249676",
+   "Q7991"
+  ],
+  "checked": "2027-01-02"
  },
  "Q2145290": {
   "label": "mental representation",
@@ -3160,6 +3518,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q2249676": {
+  "label": "environment",
+  "parents": [
+   "Q2920644"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q2250224": {
   "label": "individual person",
   "parents": [
@@ -3168,6 +3533,13 @@
    "Q141164427"
   ],
   "checked": "2026-12-31"
+ },
+ "Q2259532": {
+  "label": "cleric",
+  "parents": [
+   "Q3111753"
+  ],
+  "checked": "2027-01-02"
  },
  "Q22645": {
   "label": "smartphone",
@@ -3215,6 +3587,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q23387": {
+  "label": "week",
+  "parents": [
+   "Q29441572",
+   "Q186081"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q2342494": {
   "label": "collectable",
   "parents": [
@@ -3254,6 +3634,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q2373910": {
+  "label": "syllabogram",
+  "parents": [
+   "Q9788"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q23807345": {
   "label": "competition",
   "parents": [
@@ -3278,6 +3665,14 @@
    "Q141905832"
   ],
   "checked": "2026-12-31"
+ },
+ "Q2423459": {
+  "label": "military deployment",
+  "parents": [
+   "Q68482296",
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
  },
  "Q2424752": {
   "label": "product",
@@ -3344,6 +3739,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q2483208": {
+  "label": "social security",
+  "parents": [
+   "Q22222786"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q24856": {
   "label": "film series",
   "parents": [
@@ -3384,6 +3786,39 @@
    "Q11660"
   ],
   "checked": "2026-12-31"
+ },
+ "Q2545446": {
+  "label": "grapheme",
+  "parents": [
+   "Q3695082",
+   "Q3241972",
+   "Q11953984",
+   "Q5371079"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q2558684": {
+  "label": "world day",
+  "parents": [
+   "Q422695",
+   "Q205892"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q2574811": {
+  "label": "cause",
+  "parents": [
+   "Q23894381",
+   "Q141818795"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q2618461": {
+  "label": "legislative election",
+  "parents": [
+   "Q1076105"
+  ],
+  "checked": "2027-01-02"
  },
  "Q26256810": {
   "label": "topic",
@@ -3540,6 +3975,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q28786318": {
+  "label": "alphanumeric character",
+  "parents": [
+   "Q3241972"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q28813620": {
   "label": "set",
   "parents": [
@@ -3577,6 +4019,14 @@
    "Q2424752"
   ],
   "checked": "2026-12-31"
+ },
+ "Q29142": {
+  "label": "criminal attempt",
+  "parents": [
+   "Q12897867",
+   "Q578241"
+  ],
+  "checked": "2027-01-02"
  },
  "Q29380": {
   "label": "sponsored top-level domain",
@@ -3616,6 +4066,14 @@
    "Q1456832"
   ],
   "checked": "2026-12-31"
+ },
+ "Q30111082": {
+  "label": "political event",
+  "parents": [
+   "Q1656682",
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
  },
  "Q30241068": {
   "label": "observable entity",
@@ -3663,6 +4121,15 @@
    "Q47461344"
   ],
   "checked": "2026-12-31"
+ },
+ "Q3152824": {
+  "label": "cultural institution",
+  "parents": [
+   "Q178706",
+   "Q141507421",
+   "Q43229"
+  ],
+  "checked": "2027-01-02"
  },
  "Q316": {
   "label": "love",
@@ -3862,6 +4329,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q3537603": {
+  "label": "transgression",
+  "parents": [
+   "Q567555",
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q35798": {
   "label": "executive branch",
   "parents": [
@@ -3870,6 +4345,15 @@
    "Q7210356"
   ],
   "checked": "2026-12-31"
+ },
+ "Q36180": {
+  "label": "writer",
+  "parents": [
+   "Q482980",
+   "Q483501",
+   "Q108762424"
+  ],
+  "checked": "2027-01-02"
  },
  "Q3621696": {
   "label": "language model",
@@ -4097,6 +4581,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q4": {
+  "label": "death",
+  "parents": [
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q40050": {
   "label": "drink",
   "parents": [
@@ -4148,6 +4639,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q41770487": {
+  "label": "Bengali–Assamese letter",
+  "parents": [
+   "Q2373910"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q4182287": {
   "label": "search engine",
   "parents": [
@@ -4175,6 +4673,11 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q421702": {
+  "label": "च",
+  "parents": [],
+  "checked": "2027-01-02"
+ },
  "Q421829": {
   "label": "act",
   "parents": [
@@ -4182,6 +4685,14 @@
    "Q3150005"
   ],
   "checked": "2026-12-31"
+ },
+ "Q422695": {
+  "label": "awareness day",
+  "parents": [
+   "Q18033462",
+   "Q573"
+  ],
+  "checked": "2027-01-02"
  },
  "Q428148": {
   "label": "regulation",
@@ -4212,6 +4723,14 @@
    "Q6501447"
   ],
   "checked": "2026-12-31"
+ },
+ "Q43115": {
+  "label": "saint",
+  "parents": [
+   "Q17573152",
+   "Q4120621"
+  ],
+  "checked": "2027-01-02"
  },
  "Q43229": {
   "label": "organization",
@@ -4367,6 +4886,14 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q484260": {
+  "label": "guru",
+  "parents": [
+   "Q29352392",
+   "Q15995642"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q484692": {
   "label": "hymn",
   "parents": [
@@ -4421,6 +4948,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q49757": {
+  "label": "poet",
+  "parents": [
+   "Q36180"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q49848": {
   "label": "document",
   "parents": [
@@ -4459,6 +4993,16 @@
    "Q141905953"
   ],
   "checked": "2026-12-31"
+ },
+ "Q515": {
+  "label": "city",
+  "parents": [
+   "Q124250988",
+   "Q7930989",
+   "Q15284",
+   "Q56061"
+  ],
+  "checked": "2027-01-02"
  },
  "Q517386": {
   "label": "live action",
@@ -4681,6 +5225,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q595523": {
+  "label": "notion",
+  "parents": [
+   "Q2145290"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q5988403": {
   "label": "identity provider",
   "parents": [
@@ -4715,6 +5266,13 @@
    "Q921513"
   ],
   "checked": "2026-12-31"
+ },
+ "Q60971579": {
+  "label": "destructive behavior",
+  "parents": [
+   "Q9332"
+  ],
+  "checked": "2027-01-02"
  },
  "Q61151961": {
   "label": "individual data",
@@ -4836,6 +5394,15 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q645883": {
+  "label": "military operation",
+  "parents": [
+   "Q15835236",
+   "Q71266556",
+   "Q1190554"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q64728693": {
   "label": "non-existent entity",
   "parents": [
@@ -4892,6 +5459,17 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q650711": {
+  "label": "combat",
+  "parents": [
+   "Q124490",
+   "Q180684",
+   "Q9332",
+   "Q1931388",
+   "Q451967"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q651943": {
   "label": "signifier",
   "parents": [
@@ -4940,6 +5518,14 @@
    "Q27096213"
   ],
   "checked": "2026-12-31"
+ },
+ "Q67518978": {
+  "label": "occurrent particular",
+  "parents": [
+   "Q136433660",
+   "Q142645406"
+  ],
+  "checked": "2027-01-02"
  },
  "Q678774": {
   "label": "employee benefit",
@@ -5063,6 +5649,17 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q71266556": {
+  "label": "warfare and armed conflicts",
+  "parents": [
+   "Q1920219",
+   "Q24902509",
+   "Q115431196",
+   "Q1280151",
+   "Q192781"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q7188": {
   "label": "government",
   "parents": [
@@ -5096,6 +5693,13 @@
    "Q686822"
   ],
   "checked": "2027-01-01"
+ },
+ "Q7251376": {
+  "label": "protective factor",
+  "parents": [
+   "Q2142347"
+  ],
+  "checked": "2027-01-02"
  },
  "Q7270": {
   "label": "republic",
@@ -5187,6 +5791,36 @@
    "Q11822042"
   ],
   "checked": "2026-12-31"
+ },
+ "Q74817647": {
+  "label": "aspect in a geographic region",
+  "parents": [
+   "Q21040055"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q74948922": {
+  "label": "violent death",
+  "parents": [
+   "Q4",
+   "Q1520311"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q750215": {
+  "label": "mass murder",
+  "parents": [
+   "Q132821",
+   "Q1184244"
+  ],
+  "checked": "2027-01-02"
+ },
+ "Q7551358": {
+  "label": "social safety net",
+  "parents": [
+   "Q7251376"
+  ],
+  "checked": "2027-01-02"
  },
  "Q762917": {
   "label": "devotional song",
@@ -5283,6 +5917,13 @@
    "Q24229398"
   ],
   "checked": "2026-12-31"
+ },
+ "Q7991": {
+  "label": "natural science",
+  "parents": [
+   "Q336"
+  ],
+  "checked": "2027-01-02"
  },
  "Q80071": {
   "label": "symbol",
@@ -5455,6 +6096,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q839578": {
+  "label": "group dynamics",
+  "parents": [
+   "Q609298"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q841654": {
   "label": "contest",
   "parents": [
@@ -5469,6 +6117,16 @@
    "Q44539"
   ],
   "checked": "2026-12-31"
+ },
+ "Q844482": {
+  "label": "killing",
+  "parents": [
+   "Q4026292",
+   "Q124490",
+   "Q1931388",
+   "Q2438541"
+  ],
+  "checked": "2027-01-02"
  },
  "Q844569": {
   "label": "identity",
@@ -5524,6 +6182,13 @@
   ],
   "checked": "2026-12-31"
  },
+ "Q855919": {
+  "label": "unnatural death",
+  "parents": [
+   "Q4"
+  ],
+  "checked": "2027-01-02"
+ },
  "Q85810444": {
   "label": "transformer",
   "parents": [
@@ -5546,6 +6211,14 @@
    "Q878143"
   ],
   "checked": "2026-12-31"
+ },
+ "Q86923152": {
+  "label": "risk source",
+  "parents": [
+   "Q18603648",
+   "Q31464082"
+  ],
+  "checked": "2027-01-02"
  },
  "Q870780": {
   "label": "chatbot",
@@ -5631,6 +6304,16 @@
    "Q16222597"
   ],
   "checked": "2026-12-31"
+ },
+ "Q9174": {
+  "label": "religion",
+  "parents": [
+   "Q5390013",
+   "Q49447",
+   "Q136485030",
+   "Q141152439"
+  ],
+  "checked": "2027-01-02"
  },
  "Q921513": {
   "label": "social behavior",
@@ -5720,6 +6403,14 @@
    "Q21146257"
   ],
   "checked": "2026-12-31"
+ },
+ "Q9788": {
+  "label": "letter",
+  "parents": [
+   "Q2545446",
+   "Q28786318"
+  ],
+  "checked": "2027-01-02"
  },
  "Q98119401": {
   "label": "group or class of physical objects",

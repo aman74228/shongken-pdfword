@@ -1,4 +1,14 @@
 {
+ "bn.wikipedia:.এক্সওয়াইজেড": {
+  "qid": "Q16049593",
+  "types": [
+   "Q29380"
+  ],
+  "occupations": [],
+  "en": ".xyz",
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "bn.wikipedia:অটল_বিহারী_বাজপেয়ী": {
   "qid": "Q233289",
   "types": [
@@ -29,7 +39,11 @@
    "P102"
   ],
   "v": 2,
-  "checked": "2027-01-01"
+  "checked": "2027-01-01",
+  "deathCat": {
+   "cat": "2026 deaths",
+   "added": "2026-12-24"
+  }
  },
  "bn.wikipedia:কিউবা": {
   "qid": "Q241",
@@ -62,6 +76,16 @@
   "v": 2,
   "checked": "2027-01-01"
  },
+ "bn.wikipedia:চ": {
+  "qid": "Q22815330",
+  "types": [
+   "Q421702",
+   "Q41770487"
+  ],
+  "occupations": [],
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "bn.wikipedia:তারেক_রহমান": {
   "qid": "Q7686199",
   "types": [
@@ -78,6 +102,19 @@
   "v": 2,
   "checked": "2027-01-01"
  },
+ "bn.wikipedia:নববর্ষ_(গ্রেগরীয়_বর্ষপঞ্জি)": {
+  "qid": "Q196627",
+  "types": [
+   "Q1197685",
+   "Q1980736",
+   "Q2558684",
+   "Q143376818"
+  ],
+  "occupations": [],
+  "en": "New Year's Day",
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "bn.wikipedia:পায়ুসঙ্গম": {
   "qid": "Q8398",
   "types": [
@@ -87,6 +124,18 @@
   "en": "Anal sex",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "bn.wikipedia:ফ্যামিলি_কার্ড": {
+  "qid": "Q138639183",
+  "types": [
+   "Q2483208",
+   "Q7551358",
+   "Q116687357"
+  ],
+  "occupations": [],
+  "en": "Family Card",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "bn.wikipedia:বাইক_অ্যাম্বুলেন্স_দাদা": {
   "qid": "Q142240978",
@@ -199,7 +248,11 @@
    "P102"
   ],
   "v": 2,
-  "checked": "2027-01-01"
+  "checked": "2027-01-01",
+  "deathCat": {
+   "cat": "2026 deaths",
+   "added": "2026-12-29"
+  }
  },
  "en.wikipedia:.xxx": {
   "qid": "Q481",
@@ -251,6 +304,16 @@
   "v": 2,
   "checked": "2027-01-01"
  },
+ "en.wikipedia:2027_Uttar_Pradesh_Legislative_Assembly_election": {
+  "qid": "Q131939402",
+  "types": [
+   "Q2618461"
+  ],
+  "occupations": [],
+  "en": "2027 Uttar Pradesh Legislative Assembly election",
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "en.wikipedia:Aadhaar": {
   "qid": "Q12052688",
   "types": [
@@ -271,6 +334,16 @@
   "en": "Aakasamlo Oka Tara",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "en.wikipedia:Aaryan_(film)": {
+  "qid": "Q136547120",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "en": "Aaryan (film)",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "en.wikipedia:Abhay_Verma": {
   "qid": "Q126871589",
@@ -349,6 +422,16 @@
   "en": "Akshay Oberoi",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "en.wikipedia:Alias_Rukmini": {
+  "qid": "Q142323637",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "en": "Alias Rukmini",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "en.wikipedia:Ameet_Satam": {
   "qid": "Q19605043",
@@ -463,6 +546,16 @@
   ],
   "occupations": [],
   "checked": "2026-12-31"
+ },
+ "en.wikipedia:Avengers:_Endgame": {
+  "qid": "Q23781155",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "en": "Avengers: Endgame",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "en.wikipedia:Avengers:_Secret_Wars": {
   "qid": "Q113244842",
@@ -627,7 +720,11 @@
    "P102"
   ],
   "v": 2,
-  "checked": "2027-01-01"
+  "checked": "2027-01-01",
+  "deathCat": {
+   "cat": "2026 deaths",
+   "added": "2026-12-25"
+  }
  },
  "en.wikipedia:Cosmic_Samson": {
   "qid": "Q142264394",
@@ -798,6 +895,16 @@
   "en": "Dune: Part Three",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "en.wikipedia:Dune:_Part_Two": {
+  "qid": "Q109228991",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "en": "Dune: Part Two",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "en.wikipedia:Eetha": {
   "qid": "Q140471519",
@@ -1148,7 +1255,11 @@
   ],
   "en": "K. Jayakumar",
   "v": 2,
-  "checked": "2027-01-01"
+  "checked": "2027-01-01",
+  "deathCat": {
+   "cat": "2026 deaths",
+   "added": "2026-12-27"
+  }
  },
  "en.wikipedia:Kalpana_Chawla": {
   "qid": "Q237879",
@@ -1167,6 +1278,16 @@
   "en": "Kalpana Chawla",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "en.wikipedia:Kara_(film)": {
+  "qid": "Q139496302",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "en": "Kara (film)",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "en.wikipedia:King_(2026_film)": {
   "qid": "Q131178539",
@@ -1360,6 +1481,27 @@
   "v": 2,
   "checked": "2027-01-01"
  },
+ "en.wikipedia:Manav_Kaul": {
+  "qid": "Q11766987",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q2526255",
+   "Q28389",
+   "Q36180",
+   "Q214917",
+   "Q3387717",
+   "Q49757",
+   "Q6625963",
+   "Q3282637",
+   "Q10843402"
+  ],
+  "en": "Manav Kaul",
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "en.wikipedia:Marvel_Cinematic_Universe": {
   "qid": "Q642878",
   "types": [
@@ -1538,6 +1680,19 @@
   ],
   "occupations": [],
   "checked": "2026-12-31"
+ },
+ "en.wikipedia:New_Year's_Day": {
+  "qid": "Q196627",
+  "types": [
+   "Q1197685",
+   "Q1980736",
+   "Q2558684",
+   "Q143376818"
+  ],
+  "occupations": [],
+  "en": "New Year's Day",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "en.wikipedia:New_Year's_Eve": {
   "qid": "Q11269",
@@ -1770,6 +1925,16 @@
   "en": "S. Niranjan Reddy",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "en.wikipedia:Sathya_Jyothi_Films": {
+  "qid": "Q27959494",
+  "types": [
+   "Q1762059"
+  ],
+  "occupations": [],
+  "en": "Sathya Jyothi Films",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "en.wikipedia:Satvika_Veeravalli": {
   "qid": "Q141735891",
@@ -2031,6 +2196,16 @@
   "en": "The Further Mis-Adventures of Cliff Booth",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "en.wikipedia:The_Hunger_Games:_Sunrise_on_the_Reaping": {
+  "qid": "Q126390739",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "en": "The Hunger Games: Sunrise on the Reaping",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "en.wikipedia:Tu_Hai_Meri_Kiran": {
   "qid": "Q141921131",
@@ -2347,6 +2522,22 @@
   "occupations": [],
   "checked": "2026-12-31"
  },
+ "en.wikipedia:YouTube": {
+  "qid": "Q866",
+  "types": [
+   "Q59152282",
+   "Q559856",
+   "Q122759350",
+   "Q6576792",
+   "Q102336293",
+   "Q35127",
+   "Q81989119"
+  ],
+  "occupations": [],
+  "en": "YouTube",
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "hi.wikipedia:अटल_बिहारी_वाजपेयी": {
   "qid": "Q233289",
   "types": [
@@ -2429,6 +2620,16 @@
   "v": 2,
   "checked": "2027-01-01"
  },
+ "hi.wikipedia:कोरेगाँव_की_लड़ाई": {
+  "qid": "Q3630511",
+  "types": [
+   "Q178561"
+  ],
+  "occupations": [],
+  "en": "Battle of Koregaon",
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "hi.wikipedia:क्रिसमस": {
   "qid": "Q19809",
   "types": [
@@ -2440,6 +2641,16 @@
   "en": "Christmas",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "hi.wikipedia:खरसावाँ_गोलीकांड": {
+  "qid": "Q131143732",
+  "types": [
+   "Q750215"
+  ],
+  "occupations": [],
+  "en": "Kharsawan massacre",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "hi.wikipedia:खाटूश्यामजी": {
   "qid": "Q3634500",
@@ -2523,6 +2734,19 @@
   "en": "Dulquer Salmaan",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "hi.wikipedia:नव_वर्ष_का_दिन": {
+  "qid": "Q196627",
+  "types": [
+   "Q1197685",
+   "Q1980736",
+   "Q2558684",
+   "Q143376818"
+  ],
+  "occupations": [],
+  "en": "New Year's Day",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "hi.wikipedia:नीम_करौली_बाबा": {
   "qid": "Q708116",
@@ -2751,6 +2975,25 @@
   "v": 2,
   "checked": "2027-01-01"
  },
+ "hi.wikipedia:मिया_खलीफ़ा": {
+  "qid": "Q18735049",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q488111",
+   "Q2906862",
+   "Q11499147",
+   "Q1027930",
+   "Q2045208",
+   "Q3286043",
+   "Q852857",
+   "Q17125263"
+  ],
+  "en": "Mia Khalifa",
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "hi.wikipedia:यूट्यूब": {
   "qid": "Q866",
   "types": [
@@ -2895,7 +3138,11 @@
   ],
   "en": "K. Jayakumar",
   "v": 2,
-  "checked": "2027-01-01"
+  "checked": "2027-01-01",
+  "deathCat": {
+   "cat": "2026 deaths",
+   "added": "2026-12-27"
+  }
  },
  "mr.wikipedia:अमित_साटम": {
   "qid": "Q19605043",
@@ -2907,6 +3154,16 @@
   ],
   "party": true,
   "checked": "2026-12-31"
+ },
+ "mr.wikipedia:कोरेगावची_लढाई": {
+  "qid": "Q3630511",
+  "types": [
+   "Q178561"
+  ],
+  "occupations": [],
+  "en": "Battle of Koregaon",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "mr.wikipedia:मटका": {
   "qid": "Q6787643",
@@ -2945,6 +3202,19 @@
   "en": "List of Tamil films of 2026",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "ta.wikipedia:மமிதா_பைஜு": {
+  "qid": "Q107304740",
+  "types": [
+   "Q5"
+  ],
+  "occupations": [
+   "Q33999",
+   "Q10800557"
+  ],
+  "en": "Mamitha Baiju",
+  "v": 2,
+  "checked": "2027-01-02"
  },
  "ta.wikipedia:ராம்குமார்_(இயக்குநர்)": {
   "qid": "Q60736475",
@@ -2988,6 +3258,16 @@
   "occupations": [],
   "checked": "2026-12-31"
  },
+ "te.wikipedia:భారతదేశంలో_కోడి_పందాలు": {
+  "qid": "Q25563060",
+  "types": [
+   "Q74817647"
+  ],
+  "occupations": [],
+  "en": "Cockfighting in India",
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "te.wikipedia:రహస్య_గోరక్": {
   "qid": "Q131178123",
   "types": [
@@ -3027,6 +3307,16 @@
   "occupations": [],
   "checked": "2026-12-31"
  },
+ "te.wikipedia:స్పిరిట్_(సినిమా)": {
+  "qid": "Q124460442",
+  "types": [
+   "Q11424"
+  ],
+  "occupations": [],
+  "en": "Spirit (2027 film)",
+  "v": 2,
+  "checked": "2027-01-02"
+ },
  "zh.wikipedia:N221/222次列车": {
   "qid": "Q60991958",
   "types": [
@@ -3046,5 +3336,14 @@
   "en": "Plenty of Fish",
   "v": 2,
   "checked": "2027-01-01"
+ },
+ "zh.wikipedia:任志强批评党媒姓党事件": {
+  "qid": "Q24840795",
+  "types": [
+   "Q12890393"
+  ],
+  "occupations": [],
+  "v": 2,
+  "checked": "2027-01-02"
  }
 }
