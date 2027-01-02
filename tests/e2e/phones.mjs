@@ -29,7 +29,13 @@ for (const [name, engine, device] of [['iPhone 15', webkit, devices['iPhone 15']
     check(box && box.y >= 0 && box.y + box.height <= device.viewport.height, `${name} /${slug}: file picker button fully visible (bottom ${Math.round(box.y + box.height)} of ${device.viewport.height})`);
   };
 
-  await visible('');
+  // Homepage (brief Jan 2027): the H1, search and chips are in the first screen.
+  await page.goto(base);
+  const hb = await page.locator('.hero .quick').boundingBox();
+  check(hb && hb.y + hb.height <= device.viewport.height, `${name} /: search and chips fully visible (bottom ${Math.round(hb.y + hb.height)} of ${device.viewport.height})`);
+  await page.locator('#q').tap();
+  await page.locator('#q').fill('sbi');
+  check((await page.locator('#q-results [role=option]').first().textContent()).startsWith('SBI Clerk'), `${name} /: search "sbi" finds SBI Clerk`);
   // PDF to Word
   await visible('pdf-to-word/');
   await page.locator('[data-empty] [data-input]').setInputFiles('tests/fixtures/pdf/invoice-inr.pdf');
